@@ -475,3 +475,11 @@ html :is(.replay-active,.replay-playing) #damage-overlay, html:has(#hud[hidden])
   min-height:44px; padding:0 12px; border:1px solid #557b9e; background:#162940; color:#eef6ff; font:inherit
 }
 .options-categories button:focus-visible { outline:2px solid #8fc6ff; outline-offset:2px }
+
+/* Whiteout is a viewport layer above the world, HUD and touch controls. */
+html body #flash-overlay {
+  position:fixed; inset:-1px; z-index:2147482500;
+  background:#fff; pointer-events:none; transition:none;
+}
+html:has(#hud[hidden]) #flash-overlay { display:none }
+html:has(#pause:not([hidden])) #flash-overlay { display:none }

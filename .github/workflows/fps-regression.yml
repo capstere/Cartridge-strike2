@@ -479,3 +479,26 @@ jobs:
             test-results/custom-match-settings/
           if-no-files-found: ignore
           retention-days: 7
+
+  experience-windows-desktop:
+    if: >-
+      github.event_name == 'pull_request' &&
+      (startsWith(github.head_ref, 'cs3x/') || github.head_ref == 'develop/cs3-experience-upgrade')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: server/.node-version
+      - run: npm ci --prefix server --ignore-scripts
+      - run: npm ci --prefix frontline/source/tools/dev
+      - run: node frontline/source/tools/dev/node_modules/playwright-core/cli.js install chromium
+      - run: node tools/experience-menu-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experience-windows-desktop
+          path: test-results/experience-menu
+          if-no-files-found: error

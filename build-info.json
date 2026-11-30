@@ -1371,8 +1371,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 39670,
-      "sha256": "65fec48642c6d1f02de2463868196d75ae1d40dc00c0d4ed7f12bbf2c0eb7a0a"
+      "bytes": 40001,
+      "sha256": "b5e318cd1cc94f9810ec8098dd0d2679f9eb56b77ce862e3666d902bd0e4944a"
     },
     {
       "path": "fps/icon-192.png",
@@ -1386,8 +1386,8 @@
     },
     {
       "path": "fps/index.html",
-      "bytes": 52886,
-      "sha256": "edd5807acd4965eb5ef39e83380ceeaab84c326a15121d8833e763aeb2b10dc3"
+      "bytes": 52959,
+      "sha256": "9aa21f87ec3d051e6dae50559602ce8408134d66516e4fa6409184c0fb9f01f8"
     },
     {
       "path": "fps/lobby.css",
@@ -2727,7 +2727,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "ac278d782a5049e42f743c95b0090c5264299f0c324cc88f9e22459f251f8b17"
+      "sha256": "754af33b514343b1084f6ba296dc539434d7126c99d250e88157f339b84129b8"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2747,7 +2747,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "c0a82245b9efed574d79d53fb3012ec67d574d9d920f2e4ca6c722fd5d5a1a0f"
+      "sha256": "d0dad8f8f81255caf3241ef88547b2935e33504cfccd46cd73724fdeaca2f9c3"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2767,7 +2767,7 @@
     {
       "path": "shared/multiplayer/rules.mjs",
       "bytes": 4990,
-      "sha256": "7235cfb7415245ec68ab97ae7dbd6e856bfcd40a9cd1621e878e1bea3e69afd0"
+      "sha256": "9253d6c544aca4bc856f39639b3fee4bd53b1ba6d893436d9054546d21ba69a1"
     },
     {
       "path": "shared/multiplayer/world.mjs",
@@ -2801,8 +2801,8 @@
     },
     {
       "path": "src/fps/action-rules.mjs",
-      "bytes": 15100,
-      "sha256": "32d12ddaaf5afdeb0002b2bb6222d1cb2f51bc9ff69ced34d6947b868b2d2e0a"
+      "bytes": 15120,
+      "sha256": "68c6458df2933fa569da2fe6dcd2ba653b3464db1375ea1ecd9bb3146ea471d4"
     },
     {
       "path": "src/fps/action-visuals.mjs",
@@ -2821,8 +2821,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 83008,
-      "sha256": "7d53312f8fc6c2db5c5229d1d671a0ffba25138965adb7f74e4238ff33f16e9a"
+      "bytes": 83295,
+      "sha256": "acb372d0c55620731f1e0f18e9a18204d554df779319fce8404c2c69e7c970ae"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -2846,8 +2846,8 @@
     },
     {
       "path": "src/fps/audio.mjs",
-      "bytes": 24800,
-      "sha256": "3cad6281b8e1955e7182aec8764684b67463c6b2f61d239e42f65272874f4a41"
+      "bytes": 24906,
+      "sha256": "cf0e184bf2dd66d84fc77e81573174e47cdcbf6d8b8f7cd2597906cf2abdf77c"
     },
     {
       "path": "src/fps/authored-hand-data.mjs",
@@ -2966,8 +2966,8 @@
     },
     {
       "path": "src/fps/config.mjs",
-      "bytes": 5758,
-      "sha256": "fe4937bd6ed0c02b638945bedca454d2fc935ef753cae3e4de9a2725bb3f6c0f"
+      "bytes": 5756,
+      "sha256": "f0c390760b69cc6d140827548366206f8bad9e566db3f702394a9ae5f567473a"
     },
     {
       "path": "src/fps/control-deployment.mjs",
@@ -3050,6 +3050,11 @@
       "sha256": "69b310d51123b57397c46503752b0a4f462f38474ffb8175bdf923546f7b1d66"
     },
     {
+      "path": "src/fps/flash.mjs",
+      "bytes": 2786,
+      "sha256": "886498c1af57128de9a383356a52bef3c306c943eb11e2e19ec04063b82633bb"
+    },
+    {
       "path": "src/fps/floor-audio.mjs",
       "bytes": 3441,
       "sha256": "8964d6493662c5a4f8da11c4d6684fb3f466ba827643ad92ef099950d210ae1a"
@@ -3086,8 +3091,8 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 51396,
-      "sha256": "9b8e13e94a08706a0d767f23c84c33cf9287d8dbd20f6a4379f1b55313f9cc5d"
+      "bytes": 51307,
+      "sha256": "f92c887d2fc0e8627f01b8fee278b6a3267b6b1c9f4b96d52b76e8d4f451b60c"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
@@ -3106,8 +3111,8 @@
     },
     {
       "path": "src/fps/grenade-physics.mjs",
-      "bytes": 5770,
-      "sha256": "54126fc9b3d7ed88e14d3f3143899976aa102cf27f2685f5ab58dfcfaf1943f8"
+      "bytes": 5859,
+      "sha256": "f05ec37179cce7ab08b7275efd9446e4a4c8d5c5ceedffb04713f64d1321be04"
     },
     {
       "path": "src/fps/hand-materials.mjs",
@@ -3256,8 +3261,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 47615,
-      "sha256": "e7d5fdec59191185a0b4197011c1d7a15b8ac98933668069bd5f473e28cd3f07"
+      "bytes": 47898,
+      "sha256": "0471e484655f7516590fcfabdd143df7e487334e556c74949976d33104abe0d8"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3401,8 +3406,8 @@
     },
     {
       "path": "src/fps/riposte-audio.mjs",
-      "bytes": 13938,
-      "sha256": "007da42b5fd729973573cf8d8d22fe6d0c9acba27cdbe0cc0fdc3fba1590acd8"
+      "bytes": 14620,
+      "sha256": "069c4f8c9e814770cb83daaebc29554b3b75b02a94026a1b22080f264da8ec8c"
     },
     {
       "path": "src/fps/riposte-cues.mjs",
@@ -3880,7 +3885,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82318225,
+  "bytes": 82322791,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

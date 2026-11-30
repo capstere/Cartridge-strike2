@@ -199,14 +199,26 @@ export class AudioSystem extends ExistingAudio {
       this.tone(own,event.head?680:470,.046,.18,'triangle',event.head?300:180);
     }
   }
-  explosion(event) {
+  explosion(event,scale=1) {
     const distance=this.distance(event),near=clamp(1-distance/40,0,1);
     const delay=Math.min(distance/450,.2);
-    if(!this.playTake(distance<35?'impacts/x_near-2.mp3':'impacts/x_far-2.mp3',event,distance<35?.95:1.1,delay)){
-      this.noise(event,.50,.65,1800,delay);
+    if(!this.playTake(distance<35?'impacts/x_near-2.mp3':'impacts/x_far-2.mp3',event,
+      (distance<35?.95:1.1)*scale,delay)){
+      this.noise(event,.50,.65*scale,1800,delay);
     }
-    if(distance<28)this.playTake('impacts/x_debris-1.mp3',event,.35+.3*near,delay+.35);
-    if(near>0)this.tone(event,62,.65,.52*near,'sine',24,delay);
+    if(distance<28)this.playTake('impacts/x_debris-1.mp3',event,(.35+.3*near)*scale,delay+.35);
+    if(near>0)this.tone(event,62,.65,.52*near*scale,'sine',24,delay);
+  }
+  flashBang(event) {
+    // Riposte 07-bots.js offsets the burst above the resting grenade.
+    // Its explosion plays on the weapons bus before the ear filters the world.
+    const origin=event.position||event;
+    const flash={...event,position:{x:origin.x,y:(origin.y||0)+.15,z:origin.z}};
+    const scale=this.settings.reducedFlash!==false?.40:1;
+    this.explosion({...flash,audioBus:'spatial-blast'},.4*scale);
+    this.noise(flash,.14,.42*scale,3200,0,{type:'highpass',endCutoff:2200});
+    this.tone(flash,900,.25,.12*scale,'square',200);
+    this.flashHearing(flash);
   }
   result(event) {
     if(event.reason==='detonation' && this.game?.bomb)this.explosion({...this.game.bomb,type:'he'});
@@ -242,6 +254,8 @@ export class AudioSystem extends ExistingAudio {
           this.confirm(e);return;
         case 'he': case 'rocket-explosion':
           this.explosion(e);return;
+        case 'flash':
+          this.flashBang(e);return;
         case 'result': case 'match':
           this.result(e);return;
         case 'control-captured':

@@ -57,19 +57,30 @@ try {
     const peak=samples.reduce((p,v)=>Math.max(p,Math.abs(v)),0);
     runs.push({latch:true,sources:latch.reuseStats.played,firstPcmMs:samples.findIndex(v=>Math.abs(v)>.03*peak)/48,peak,errors:latch.errors});
     await latch.dispose();
-    // Render the whole flash event, then measure after its short blast has ended.
+    // Render the confirmed flash's recorded blast as well as the ear. A narrow
+    // measurement separates the 3.109 kHz ring from the following blast tail.
     const flash = [];
     for (const [label,distance,clear,reduced] of [
-      ['near',2,true,false],['reduced',2,true,true],['wall',2,false,false],['far',20,true,false],['reset',2,true,false],
-      ['spectator',2,true,false],['newLife',2,true,false]
+      ['near',2,true,false],['rear',2,true,false],['reduced',2,true,true],
+      ['wall',2,false,false],['far',20,true,false],['reset',2,true,false],
+      ['muted',2,true,false],['spectator',2,true,false],['newLife',2,true,false],
     ]) {
       const audio=new AudioSystem({segmentClear:()=>clear},{volume:1,reducedFlash:reduced});
       const rate=48000,ctx=new OfflineAudioContext(1,rate*4,rate);
       audio.context=ctx; audio.master=ctx.createGain(); audio.master.connect(ctx.destination);
-      audio.updateListener({id:'self',lifeId:1,x:0,y:0,z:0});
+      audio.updateListener({id:'self',lifeId:1,x:0,y:0,z:0,yaw:label==='rear'?Math.PI:0});
+      for(const file of ['x_near-2','x_debris-1'])await audio.loadTake('impacts/'+file+'.mp3');
+      const sources=[];
+      const track=audio.track.bind(audio);
+      audio.track=(source,channel,duration,offset)=>{
+        const entry=source.buffer&&[...audio.reuseBuffers].find(([,buffer])=>buffer===source.buffer);
+        sources.push({take:entry?.[0]??source.type??'snap',start:channel.when});
+        track(source,channel,duration,offset);
+      };
       audio.play({type:'flash',x:0,y:0,z:-distance});
       const ringStarted=!!audio.flashVoice;
       if(label==='reset')audio.reset();
+      if(label==='muted')audio.setVolume(0);
       const changeEar=label==='spectator' || label==='newLife';
       const change=changeEar && ctx.suspend(.30);
       const rendering=ctx.startRendering();
@@ -79,15 +90,24 @@ try {
         await ctx.resume();
       }
       const data=(await rendering).getChannelData(0);
-      const rms=(start,end)=>{
-        const slice=data.subarray(Math.round(rate*start),Math.round(rate*end));
-        return Math.sqrt(slice.reduce((sum,value)=>sum+value*value,0)/slice.length);
+      const level=(start,end)=>{
+        const samples=data.subarray(Math.round(rate*start),Math.round(rate*end));
+        return Math.sqrt(samples.reduce((sum,value)=>sum+value*value,0)/samples.length);
       };
-      const crossings=[];
-      for(let i=Math.round(.45*rate);i<Math.round(.55*rate);i++)
-        if(data[i]<0 && data[i+1]>=0)crossings.push(i);
-      const frequency=crossings.length>1 ? rate*(crossings.length-1)/(crossings.at(-1)-crossings[0]) : 0;
-      flash.push({label,ringStarted,frequency,early:rms(.45,.55),late:rms(1.8,1.9),tail:rms(3.6,3.8)});
+      const ring=(start,end,frequency=3109)=>{
+        const samples=data.subarray(Math.round(rate*start),Math.round(rate*end));
+        let re=0,im=0;
+        for(let i=0;i<samples.length;i++){
+          const phase=2*Math.PI*frequency*i/rate;
+          const value=samples[i]*(1-Math.cos(2*Math.PI*i/samples.length));
+          re+=value*Math.cos(phase);im+=value*Math.sin(phase);
+        }
+        return Math.hypot(re,im)*Math.SQRT2/samples.length;
+      };
+      const frequencies=Array.from({length:25},(_,index)=>3097+index);
+      const frequency=frequencies.reduce((best,hz)=>ring(.45,.55,hz)>ring(.45,.55,best)?hz:best);
+      flash.push({label,ringStarted,frequency,early:ring(.45,.55),late:ring(1.8,1.9),tail:level(3.6,3.8),
+        transient:level(.001,.14),remaining:audio.active.size,sources,errors:audio.errors});
       await audio.dispose();
     }
     // A real continuing world tone follows the ducked bus. Project the result
@@ -130,14 +150,27 @@ try {
     return runs;
   });
   const cancelled=rows.pop(), {flash,worldTone}=rows.pop(), latch=rows.pop();
-  const [near,reduced,wall,far,reset,spectator,newLife]=flash;
-  assert(near.ringStarted && Math.abs(near.frequency-3109)<6 && Math.abs(reduced.frequency-3109)<6);
-  assert(near.early>near.late && near.late>0 && near.tail===0);
-  assert(reduced.early>0 && reduced.early<near.early*.3 && reduced.late===0);
+  const [near,rear,reduced,wall,far,reset,muted,spectator,newLife]=flash;
+  assert(near.ringStarted && rear.ringStarted && Math.abs(near.frequency-3109)<=2);
+  assert(Math.abs(rear.early/near.early-1)<.1,'ear exposure ignores viewing direction');
+  assert(near.early>near.late && near.late>.0003 && near.tail===0);
+  assert(reduced.early>0 && reduced.early<near.early*.3 && reduced.late<.0001);
+  assert(reduced.transient<near.transient*.5 && reduced.transient>.001,
+    `reduced transient ${reduced.transient} of ${near.transient}`);
   assert(wall.early>reduced.early && wall.early<near.early);
-  assert(!far.ringStarted && far.early===0);
-  assert(reset.ringStarted && reset.early===0 && reset.tail===0);
-  for(const change of [spectator,newLife])assert(change.ringStarted && change.early===0 && change.tail===0);
+  assert(!far.ringStarted && far.early<.0001 && far.transient>0);
+  for(const stopped of [reset,muted]){
+    assert(stopped.ringStarted&&stopped.early===0&&stopped.tail===0&&stopped.transient===0);
+  }
+  for(const change of [spectator,newLife]){
+    assert(change.ringStarted && change.early<near.early*.10 && change.tail===0);
+  }
+  for(const test of flash){
+    assert.deepEqual(test.sources.map(s=>s.take).slice(0,5),
+      ['impacts/x_near-2.mp3','impacts/x_debris-1.mp3','sine','snap','square']);
+    assert.deepEqual(test.errors,[]);
+    assert.equal(test.remaining,0);
+  }
   assert(worldTone.exposed<worldTone.before*.12);
   assert(Math.abs(worldTone.recovered/worldTone.before-1)<.01);
   assert.deepEqual(latch.errors,[]);

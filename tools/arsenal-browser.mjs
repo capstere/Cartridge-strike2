@@ -57,6 +57,8 @@ try{
   await page.locator('[data-class-progress]').filter({hasText:'Next slot at level 3'}).waitFor();
   assert.equal(await page.locator('[data-class-id]').count(),9);
   assert.doesNotMatch(await slot('assault').innerText(),/Equipped/);
+  assert(await slot('custom-1').isHidden());
+  await page.locator('#locked-class-slots summary').click();
   for(const [i,level] of [3,6,10,15,20].entries()){
     await slot('custom-'+(i+1)).click();
     assert.match(await page.locator('[data-class-note]').innerText(),new RegExp('level '+level+'\\.'));

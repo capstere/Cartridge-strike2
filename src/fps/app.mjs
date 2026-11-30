@@ -1,3 +1,4 @@
+import {flashOpacity} from "./flash.mjs";
 import {LEGACY_PRIVATE_CHARACTER} from './character-descriptor.mjs';
 import {KeyboardBindings,keyboardHints,mountKeyboardBindings} from './keyboard-bindings.mjs';
 import {damageFeedback} from './damage-feedback.mjs';
@@ -656,7 +657,7 @@ function classicObjective(state,player){
 
 function presentViewEffects() {
   const player = viewActor(), time = game.state.time;
-  $('flash-overlay').style.opacity = String((player?.flash || 0) * (settings.reducedFlash ? .45 : .94));
+  $('flash-overlay').style.opacity = String(flashOpacity(player===game.player&&!replayFrame?player:null,time,settings.reducedFlash));
   const target=player===game.player && game.phase==='active' && !replayFrame ? player : null;
   const {hitOpacity,edgeOpacity,direction}=damageFeedback(target,time,{
     hit:renderer.damageEvent,reducedFlash:settings.reducedFlash,
@@ -929,7 +930,8 @@ let pendingSoloMouse=false;
 $('start').addEventListener('cs-start-gesture',()=>{
  audio?.unlock();
  if(mobile.enabled||gamepad.active){mobile.attemptLandscape();return;}
- if(document.pointerLockElement===$('game'))return;
+ // Keep pointer access to Cancel while a map or private rig is still loading.
+ if(!$('loading').hidden||document.pointerLockElement===$('game'))return;
  pendingSoloMouse=true;
  try {
    $('game').requestPointerLock()?.catch(()=>{pendingSoloMouse=false;});
@@ -1046,13 +1048,16 @@ function interruptOrientation(){
 window.addEventListener('orientationchange',interruptOrientation);
 screen.orientation?.addEventListener?.('change',interruptOrientation);
 const touchPortrait=matchMedia('(orientation: portrait)');
-let wasTouchPortrait=touchPortrait.matches;
+const portraitViewport=()=>innerHeight>innerWidth;
+let wasTouchPortrait=portraitViewport();
 function checkTouchOrientation(){
- if(wasTouchPortrait===touchPortrait.matches)return;
- wasTouchPortrait=touchPortrait.matches;
+ const portrait=portraitViewport();
+ if(wasTouchPortrait===portrait)return;
+ wasTouchPortrait=portrait;
  interruptOrientation();
 }
 touchPortrait.addEventListener('change',checkTouchOrientation);
+window.addEventListener('resize',checkTouchOrientation);
 window.visualViewport?.addEventListener('resize',checkTouchOrientation);
 function syncClassLoadout(){
  const select=$('loadout'),kit=selectedArsenal(team);

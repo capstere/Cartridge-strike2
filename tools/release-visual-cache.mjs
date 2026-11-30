@@ -92,7 +92,7 @@ async function openPage(context,label,path,verify,forceHTML,reload=false) {
         sample.beforeCutover.savedVolume=storedVolume;
         sample.beforeCutover.responses={cs2:trace.filter(row=>row.servedBy==='CS2').length,cs3:trace.filter(row=>row.servedBy==='CS3').length};
         assert.equal(sample.beforeCutover.language,oldLanguage);assert.match(sample.beforeCutover.start,releasedCS3?/start match/i:/starta match/i);
-        assert(sample.beforeCutover.visible&&!sample.beforeCutover.soloChooser);
+        assert(sample.beforeCutover.visible);assert.equal(sample.beforeCutover.soloChooser,releasedCS3);
         assert.equal(storedVolume,.35);assert.equal(sample.beforeCutover.path,'/fps/');
         assert(sample.beforeCutover.responses.cs2>0&&sample.beforeCutover.responses.cs3===0);
         assert(trace.some(row=>row.type==='Document'&&row.servedBy==='CS2'));

@@ -10,7 +10,7 @@ export const AUDIO_SAMPLES = Object.freeze([
   'footstep_concrete_000', 'footstep_concrete_001', 'footstep_concrete_002',
   'impactMetal_light_000', 'impactMetal_light_001', 'impactMetal_medium_000',
   'impactSoft_medium_000', 'impactGeneric_light_000', 'explosionCrunch_000',
-  'lowFrequency_explosion_000', 'laserSmall_000', 'computerNoise_000',
+  'lowFrequency_explosion_000', 'computerNoise_000',
 ]);
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -252,7 +252,7 @@ export class AudioSystem {
     const ctx = this.context, now = ctx.currentTime, start = now + .04;
     this.worldOutput();
     const cutoff = this.worldFilter.frequency, gain = this.worldGain.gain;
-    const exposedCutoff = 4000 + (260-4000)*exposure;
+    const exposedCutoff = 4000 + (260-4000)*exposure*.85;
     const low = reduced ? 20000 + (exposedCutoff-20000)*.2 : exposedCutoff;
     for (const param of [cutoff,gain]) {
       const current = param.value;
@@ -312,7 +312,8 @@ export class AudioSystem {
       panner.panningModel = 'HRTF'; panner.distanceModel = 'inverse';
       panner.refDistance = 2.5; panner.maxDistance = 55; panner.rolloffFactor = 1.45;
       panner.positionX.value = position.x; panner.positionY.value = position.y; panner.positionZ.value = position.z;
-      filter.connect(panner).connect(this.worldOutput()); nodes.push(panner);
+      const output = event.audioBus === 'spatial-blast' ? this.master : this.worldOutput();
+      filter.connect(panner).connect(output); nodes.push(panner);
     } else {
       const output = announcement || event.type === 'radio' ? this.announcements ?? this.master
         : event.audioBus === 'first-person' ? this.firstPersonOutput() : this.master;
@@ -359,14 +360,19 @@ export class AudioSystem {
     osc.connect(channel.gain); this.track(osc, channel, duration + .02);
   }
 
-  noise(event, duration, volume, cutoff = 4000, delay = 0) {
+  noise(event, duration, volume, cutoff = 4000, delay = 0, {type='lowpass', endCutoff=cutoff} = {}) {
     const ctx = this.context, count = Math.ceil(ctx.sampleRate * duration), buffer = ctx.createBuffer(1, count, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     // Audio-only deterministic variation; never consumes the match PRNG.
     let seed = (this.serial + 1) * 7919;
     for (let i = 0; i < count; i++) { seed = (Math.imul(seed, 1664525) + 1013904223) | 0; data[i] = ((seed >>> 0) / 2147483648 - 1) * (1 - i / count); }
     const source = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), channel = this.channel(event, volume, delay);
-    source.buffer = buffer; filter.type = 'lowpass'; filter.frequency.value = cutoff;
+    source.buffer = buffer; filter.type = type; filter.frequency.value = cutoff;
+    if (endCutoff !== cutoff) {
+      filter.Q.value = .7;
+      filter.frequency.setValueAtTime(cutoff,channel.when);
+      filter.frequency.exponentialRampToValueAtTime(endCutoff,channel.when+duration);
+    }
     source.connect(filter).connect(channel.gain); channel.nodes.push(filter);
     this.track(source, channel, duration + .02);
   }
@@ -413,13 +419,7 @@ export class AudioSystem {
       case 'throw': this.noise(sound, .14, .22, 5000); this.sample('impactMetal_light_001', sound, .12, 2); break;
       case 'bounce': this.sample('impactMetal_light_000', sound, .28 * clamp(event.energy ?? 1, .2, 1), varied * 1.4); break;
       case 'smoke': this.noise(sound, 1.4, .25, 3400); this.sample('impactGeneric_light_000', sound, .18, .8); break;
-      case 'flash': {
-        const scale = this.settings.reducedFlash !== false ? .45 : 1;
-        this.sample('laserSmall_000',sound,.22*scale,1.5,0,.35);
-        this.noise(sound,.13,.36*scale,5600);
-        this.flashHearing(sound);
-        break;
-      }
+      case 'flash': this.flashHearing(sound); break;
       case 'he': this.sample('explosionCrunch_000', sound, .8, .9, 0, 1.8); this.sample('lowFrequency_explosion_000', sound, .65, 1, 0, 1.8); break;
       case 'plant': this.sample('computerNoise_000', sound, .1, 1.3, 0, .5); this.tone(sound, 520, .08, .13); break;
       case 'beep': this.tone(sound, 1250, .09, .25); break;

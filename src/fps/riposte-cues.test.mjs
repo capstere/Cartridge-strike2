@@ -66,3 +66,22 @@ test('a late announcement asset or delayed presentation cannot replay a start ev
   floor.update(audio,[]);
   assert.equal(played.length,0);
 });
+
+
+test('a confirmed flash is accepted once and stale or muted flashes cannot restart hearing',()=>{
+  const audio=new AudioSystem(null,{}),heard=[];
+  audio.flashBang=event=>heard.push(event.eventId);
+  audio.context={state:'running'};
+  audio.listener={x:0,y:0,z:0};
+  const confirm={type:'flash',matchId:2,round:3,time:8,eventId:17};
+  audio.handleEvent(confirm,8);
+  audio.handleEvent({...confirm},8.04);
+  audio.handleEvent({...confirm,eventId:18,time:7},8);
+  audio.volume=0;
+  audio.handleEvent({...confirm,eventId:19},8);
+  audio.volume=.55;
+  audio.handleEvent({...confirm,eventId:19},8);
+  assert.deepEqual(heard,[17]);
+  assert.equal(audio.stats.duplicates,2);
+  assert.equal(audio.stats.stale,1);
+});

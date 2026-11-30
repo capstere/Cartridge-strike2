@@ -339,7 +339,15 @@ try{
    }
   }
   // Rotation uses the existing mobile input/audio lifecycle, without room pause.
-  const beforeRotation=await state(b);await b.setViewportSize({width:390,height:844});await b.waitForFunction(()=>__fps.modal==='pause');await b.waitForTimeout(250);
+  const beforeRotation=await state(b);await b.setViewportSize({width:390,height:844});
+  try{
+   await b.waitForFunction(()=>__fps.modal==='pause');
+  }catch(error){
+   console.log('touch orientation',await b.evaluate(()=>({size:[innerWidth,innerHeight],visual:[visualViewport?.width,visualViewport?.height],
+      portrait:matchMedia('(orientation: portrait)').matches,enabled:__fps.mobile.enabled,modal:__fps.modal,hidden:document.hidden})));
+   throw error;
+  }
+  await b.waitForTimeout(250);
   assert((await state(b)).tick>beforeRotation.tick+5);assert.equal(await b.evaluate(()=>__fps.audio.active.size+__fps.audio.ambient.length),0);
   await b.setViewportSize({width:844,height:390});assert.equal(await b.evaluate(()=>__fps.modal),'pause');await b.locator('#resume').click();
   // Admission failures happen before a body/renderer is needed. Use a fresh

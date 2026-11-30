@@ -8,6 +8,7 @@ import '../../../vendor/colyseus/colyseus.js';
 import {Game,WEAPONS} from '../game.mjs';
 import {seededRandom} from '../config.mjs';
 import {moveActor} from '../movement.mjs';
+import {flashImpairment} from '../flash.mjs';
 import {multiplayerMapAnchors} from '../minimap-cache.mjs';
 import {TEAM_COMMS_TYPE,TEAM_COMMS_COMMANDS,TEAM_COMMS_RATE_MS,TEAM_COMMS_LIFETIME} from '../../../shared/multiplayer/protocol.mjs';
 import {CLASSIC_NETWORK_CONFIG,NETWORK_CONFIG,ROOM_TYPE,ROOM_CAPACITY,RECONNECT_SECONDS,reliableRoomInput,INTERPOLATION_MS,copyPose,wrapYaw} from '../../../shared/multiplayer/rules.mjs';
@@ -45,13 +46,15 @@ function cartridgeCount(actor,id){
   if(id==='flash')return actor.handling?.flashCount??0;
   return 0;
 }
-function actorView(s,localId){
+function actorView(s,localId,time){
   const a={outfitId:s.handling?.outfitId || 'issued',reloadStartedAt:s.handling?.reloadStartedAt||0,reloadDuration:s.handling?.reloadDuration||0,bonusEffect:publicBonus(s),id:s.id,name:s.name,team:s.team,index:Number(s.id.split('-').at(-1)),isPlayer:s.id===localId,controllerType:s.bot?'bot':'human',bot:null,
     cartridge:s.handling?.cartridgeStart?{type:s.weapon,started:s.handling.cartridgeStart,releaseAt:s.handling.cartridgeRelease,deadline:s.handling.cartridgeFuse}:null,
-    pending:!!s.pending,radius:NETWORK_CONFIG.radius,weapon:s.weapon,lastWeapon:s.lastWeapon,loadout:s.loadout,aimAmount:s.aimAmount,aiming:s.aiming,money:s.money,flash:s.handling?.flashAmount||0,action:s.actionType?{type:s.actionType,start:s.actionStart,duration:s.actionDuration}:null,
+    pending:!!s.pending,radius:NETWORK_CONFIG.radius,weapon:s.weapon,lastWeapon:s.lastWeapon,loadout:s.loadout,aimAmount:s.aimAmount,aiming:s.aiming,money:s.money,action:s.actionType?{type:s.actionType,start:s.actionStart,duration:s.actionDuration}:null,
+    flashStart:s.handling?.flashStart||0,flashUntil:s.handling?.flashUntil||0,flashStrength:s.handling?.flashStrength||0,
     inventory:{primary:s.primary?{...decodeEquipment(s.handling?.primaryKit),id:s.primary,ammo:s.primaryAmmo,reserve:s.primaryReserve}:null,pistol:{...decodeEquipment(s.handling?.pistolKit),id:s.pistol,ammo:s.pistolAmmo,reserve:s.pistolReserve},knife:{id:'knife',ammo:Infinity,reserve:0},smoke:cartridgeCount(s,'smoke'),flash:cartridgeCount(s,'flash'),he:cartridgeCount(s,'he')}};
   copyPose(a,s);
   for(const k of ['lifeId','controlEpoch','connected','alive','hp','armor','kills','deaths','reloadUntil','nextShot','respawnAt','spawnProtectedUntil','deathVariant','hurtTime','recoil'])a[k]=s[k];
+  a.flash=flashImpairment(a,time);
   a.points=s.handling?.points??0;
   // An unspawned Classic reservation also has alive=false, with no death.
   a.deathAt=s.deathWeapon?s.deathAt:null;
@@ -430,7 +433,7 @@ export class NetworkSession {
     this.view.state.drops=Array.from(state.drops?.values()??[],d=>({id:d.id,type:'weapon',x:d.x,y:d.y,z:d.z,createdAt:d.createdAt,
       item:{id:d.weapon,ammo:d.ammo,reserve:d.reserve,...decodeEquipment(d.equipment)}}));
     applyNetworkWorld(this.world.doors,state);
-    this.view.state.actors=ready.map(s=>actorView(s,this.localPlayerId));
+    this.view.state.actors=ready.map(s=>actorView(s,this.localPlayerId,state.time));
     if(this.classChoice&&this.view.player?.team===this.classChoice.team)this.view.player.arsenalClass=this.classChoice.kit;
     this.applyPrivateBonus();
     this.view.state.score={analysts:state.analysts,counterAnalysts:state.counterAnalysts};
@@ -474,7 +477,7 @@ export class NetworkSession {
     this.view.state.zombies=[...this.residents.values()].map(entry=>entry.view);
     if(!self?.ready)return;
     if(!this.prediction){
-      const actor=actorView(self,this.localPlayerId);
+      const actor=actorView(self,this.localPlayerId,this.room.state.time);
       const game={world:this.world,config:NETWORK_CONFIG,actors:[actor],hostages:[],state:{time:state.time,zombies:[]}};
       const dynamics=createPredictedWorld(this.world);
       // The pinned SDK only populates lastCorrection when diagnostics are
@@ -492,7 +495,7 @@ export class NetworkSession {
           w.actor.bonusEffect=publicBonus(s);w.actor.reloadUntil=s.reloadUntil;w.actor.cartridge=s.handling?.cartridgeStart || null;w.actor.action=s.actionType?{type:s.actionType}:null;w.actor.alive=s.alive;w.actor.lifeId=s.lifeId;w.game.state.time=this.room.state.time;
           w.game.hostages=this.view.hostages;
           w.game.state.zombies=[...this.residents.values()].map(({schema:s})=>({id:s.id,x:s.x,y:s.y,z:s.z,height:s.height,radius:s.radius,alive:s.alive}));
-          w.game.actors=[w.actor,...[...this.room.state.actors.values()].filter(a=>a.ready&&a.id!==s.id).map(a=>actorView(a,null))];
+          w.game.actors=[w.actor,...[...this.room.state.actors.values()].filter(a=>a.ready&&a.id!==s.id).map(a=>actorView(a,null,this.room.state.time))];
         },
         step:(ctx,w,f)=>{
           if(ctx.isReplay)this.metrics.replays++;
@@ -633,6 +636,7 @@ export class NetworkSession {
     this.updateDisplayTime(state,now);
     for(const a of this.view.actors){
       const s=state.actors.get(a.id);if(!s)continue;
+      a.flash=flashImpairment(a,this.view.state.time);
       if(a.isPlayer&&a.alive){
         copyPose(a,this.prediction.world.actor);
         for(const key of ['x','y','z'])a[key]=this.prediction.value(key);

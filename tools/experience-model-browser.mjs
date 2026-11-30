@@ -36,7 +36,7 @@ for(const [index,build] of ordered.entries()){
   await page.locator('[data-go=solo]:visible').click();
   assert.equal(await page.locator('#game-mode').inputValue(),'ffa');
   await page.locator('#start').click();
-  await page.locator('#csl-deploy').click();
+  if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
   await page.waitForFunction(()=>window.__fps?.game.player && document.querySelector('#cs-loading').hidden);
   const result=await page.evaluate(async()=>{
    const fps=window.__fps,{game,renderer,world}=fps,gpu=renderer.renderer;

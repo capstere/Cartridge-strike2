@@ -42,7 +42,10 @@ const open = async name => {
     await page.locator('[data-panel=main] [data-go=classes]').tap();
   await page.locator('[data-go="'+name+'"]:visible').first().tap();
 };
-const back = () => page.locator('#route-back').tap();
+const back = async (destination='main') => {
+  await page.locator('#route-back').tap();
+  await page.locator('#menu[data-screen="'+destination+'"]').waitFor();
+};
 try {
   const fresh=await browser.newContext({viewport,locale:'fr-FR',hasTouch:true,isMobile:true,deviceScaleFactor:1});
   const french=await fresh.newPage();french.on('pageerror',error=>report.errors.push(error.message));
