@@ -109,12 +109,12 @@ const flow = {
       brief: MODE_GUIDES[modeSel.value] || MODE_GUIDES.classic,
     };
   },
-  begin() {
+  begin(retryChoice) {
     if (this.active) return;                    // duplicate clicks / Enter presses
     clearTimeout(this.exitTimer);
     this.active = true; this.failed = false; this.attempt++;
     const s = this.snapshot();
-    this.request={};
+    this.request=retryChoice?{retryChoice}:{};
     startBtn.dispatchEvent(new CustomEvent('cs-solo-config',{detail:this.request}));
     html.dataset.csLoadTeam = s.team;
     ui.root.classList.toggle('csl-floor5', ['floor5-prepared','classic-floor5',null].includes(new URLSearchParams(location.search).get('level')));
@@ -174,24 +174,30 @@ const flow = {
   retry() {
     if (engineFailed() || !engineReady()) {
       const url = new URL(location.href);
-      url.searchParams.set('team', this.snapshot().team);
+      const {team,modeId}=this.snapshot();
+      url.searchParams.set('team',team);
+      url.searchParams.set('mode',modeId);
       url.searchParams.set('seed', $('seed').value || '42');
-      history.replaceState(null, '', url);
-      try { sessionStorage.setItem('cs-autostart', '1'); } catch {}
+      history.replaceState(history.state, '', url);
+      try {
+        const choice=this.request?.choice || $('solo-class').value;
+        sessionStorage.setItem('cs-autostart',JSON.stringify({choice}));
+      } catch {}
       location.reload();
       return;
     }
     startBtn.dispatchEvent(new Event('cs-start-gesture'));
     this.active = false; this.begin();
   },
-  toLobby() {
+  toLobby(restoreFocus = true) {
     fullscreen.exit();
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
     this.active = false; this.failed = false; this.request = null;
     startBtn.dispatchEvent(new Event('cs-start-cancel'));
     ui.root.hidden = true; html.classList.remove('cs-loading-open','cs-deploy-ready');
     menu.inert = false;
-    music.sync(); (startBtn.disabled ? $('player-character') : startBtn).focus();
+    music.sync();
+    if (restoreFocus) (startBtn.disabled ? $('player-character') : startBtn).focus();
   },
 };
 const engineText = () => UI_EN.loading[engineNote.dataset.stage] || UI_EN.loading.level;
@@ -228,20 +234,39 @@ function init() {
   for (const t of ['pointerdown', 'keydown', 'touchend']) addEventListener(t, kick, { capture: true, passive: true });
   new MutationObserver(() => music.sync()).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('visibilitychange', () => { music.sync(); flow.status(); });
-  addEventListener('pagehide', () => music.stop());
+  addEventListener('popstate', () => { if (flow.active) flow.toLobby(false); });
+  addEventListener('pagehide', () => {
+    if (flow.active) flow.toLobby(false);
+    music.stop();
+  });
   addEventListener('pageshow', e => { if (e.persisted) music.sync(); });
   addEventListener('keydown', e => { if (flow.active && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); flow.toLobby(); } }, true);
   const updates = new MutationObserver(() => flow.status());
   updates.observe(engineNote, { attributes: true, attributeFilter: ['hidden','data-stage','data-map-name'], childList: true, subtree: true });
   updates.observe(fatalBox, { attributes: true, attributeFilter: ['hidden'] });
-  let launchRequested = startBtn.dataset.launchRequested === '1';
+  let launchRequested = startBtn.dataset.launchRequested === '1', retryChoice;
   delete startBtn.dataset.launchRequested;
   try {
-    if (sessionStorage.getItem('cs-autostart')) launchRequested = true;
+    const retry = sessionStorage.getItem('cs-autostart');
     sessionStorage.removeItem('cs-autostart');
+    if (retry) {
+      launchRequested=true;
+      retryChoice=JSON.parse(retry)?.choice;
+    }
   } catch {}
   window.__csFlow = { flow, music, fullscreen }; // test hook (read-only use)
-  if (launchRequested && !menu.hidden) flow.begin();
+  if (launchRequested && !menu.hidden) {
+    if (menu.dataset.screen==='solo') flow.begin(retryChoice);
+    else {
+      const query=new URLSearchParams(location.search);
+      const belongsToSolo=query.get('screen')==='solo' || !query.has('screen')&&query.has('level');
+      if (belongsToSolo&&!query.has('network')) {
+        menu.addEventListener('cs-menu-screen',event=>{
+          if(event.detail.screen==='solo'&&!menu.hidden)flow.begin(retryChoice);
+        },{once:true});
+      }
+    }
+  }
 }
 // Loaded after the lobby markup, independently of the engine module graph.
 init();

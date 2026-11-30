@@ -3,6 +3,7 @@
  * Owns two small strip textures and two materials; never edits character data.
  */
 import * as T from '../../vendor/three/three.module.js';
+import {OPERATOR_VIEW_MATERIALS} from './character-descriptor.mjs';
 export const SHIRT_FRACTION=.32;
 function textureColor(material,u,v){
  const color=material.color.clone(),texture=material.map;if(!texture)return color;
@@ -13,11 +14,11 @@ function textureColor(material,u,v){
  else{const c=document.createElement('canvas');c.width=c.height=1;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,x,y,1,1,0,0,1,1);rgba=ctx.getImageData(0,0,1,1).data;}
  return color.multiply(new T.Color().setRGB(rgba[0]/255,rgba[1]/255,rgba[2]/255,texture.colorSpace));
 }
-export function createPrivateViewAppearance(asset){
+export function createPrivateViewAppearance(asset,{materials=OPERATOR_VIEW_MATERIALS}={}){
  const gloves=new Set(),shirts=[],faces=new Set();asset.scene.traverse(o=>{if(!o.isMesh)return;
-  if(o.material?.name==='gloves-leather')gloves.add(o.material);
-  if(o.material?.name==='jacket-fabric')shirts.push(o);
-  if(o.material?.name==='face-skin')faces.add(o.material);
+  if(o.material?.name===materials.glove)gloves.add(o.material);
+  if(o.material?.name===materials.shirt)shirts.push(o);
+  if(o.material?.name===materials.skin)faces.add(o.material);
  });
  if(gloves.size!==1||!shirts.length||faces.size!==1)throw Error('The hand and sleeve materials could not be matched. Choose another character in the lobby.');
  const hand=[...gloves][0],face=[...faces][0],shirt=shirts[0].material;
@@ -79,11 +80,11 @@ export function syncWeaponAppearance(model,profile){
 }
 
 /** Long- and short-sleeved exported designs share their actual material colours. */
-export function createRuntimeViewAppearance(asset,{shortSleeves=false}={}){
- let shirt,hand,skin;asset.scene.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.name==='jacket-fabric')shirt=m;if(m.name==='gloves-leather')hand=m;if(m.name==='face-skin')skin=m;}});
+export function createRuntimeViewAppearance(asset,{shortSleeves=false,materials=OPERATOR_VIEW_MATERIALS}={}){
+ let shirt,hand,skin;asset.scene.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.name===materials.shirt)shirt=m;if(m.name===materials.glove)hand=m;if(m.name===materials.skin)skin=m;}});
  if(!shirt||!hand||!skin)throw Error('The character is missing hand or sleeve materials.');
  // A short-sleeved export needs vertex/atlas matching; reuse its verified reader.
- if(shortSleeves)return createPrivateViewAppearance(asset);
+ if(shortSleeves)return createPrivateViewAppearance(asset,{materials});
  const cloth=textureColor(shirt,.005,.005),glove=hand.clone(),sleeve=new T.MeshStandardMaterial({color:cloth,roughness:shirt.roughness,metalness:shirt.metalness});
  glove.name='runtime-character-hands';sleeve.name='runtime-character-long-sleeves';for(const m of [glove,sleeve]){delete m.userData.ownedTexture;m.userData.sharedWeapon=true;}
  return {glove,sleeve,shortSleeves:false,cloth:cloth.toArray(),skin:skin.color.toArray(),dispose(){glove.dispose();sleeve.dispose();}};

@@ -23,6 +23,15 @@ test('each local weapon uses its own POV immediately and far observers use the m
   assert.equal(bank('bazooka',0),null);
 });
 
+test('equipped suppressors use the dedicated donor POV and distance banks',()=>{
+  const suppressed=(weapon,actorId,x)=>shotSound({weapon,suppressed:true,actorId,x,y:1.6},listener,'me');
+  assert.deepEqual(suppressed('p9','me',0),{bank:'g_sup_pistol_pov',delay:0,gain:.26});
+  assert.equal(suppressed('smg','me',0).bank,'g_sup_pistol_pov');
+  assert.equal(suppressed('cr4','me',0).bank,'g_sup_rifle_pov');
+  assert.equal(suppressed('cr4','remote',39.99).bank,'g_sup_near');
+  assert.equal(suppressed('cr4','remote',40).bank,'g_sup_far');
+});
+
 test('encoder delay compensation respects both the decoded length and the original peak',()=>{
   for(const rate of [32000,44100,48000])for(const pad of [0,576,1105]){
     const scale=rate/48000,n=16000,pk=121;
@@ -84,10 +93,10 @@ test('the movement slide ships the actual Nox Sound CC0 cut on all surfaces',()=
 test('slide foley uses one decoded movement source through 30 metres on carpet and concrete',async()=>{
  const {AudioSystem}=await import('./riposte-audio.mjs'),buf={duration:.82};
  const played=[];
- const sys={reuseBuffers:new Map([['foley/s_slide_soft.mp3',buf]]),reuseOffsets:new Map(),
+ const sys=Object.assign(new AudioSystem(null,{}),{reuseBuffers:new Map([['foley/s_slide_soft.mp3',buf]]),reuseOffsets:new Map(),
    listener:{x:0,y:0,z:0},listenerId:'self',active:new Set(),stats:{},reuseStats:{},
    context:{createBufferSource(){return{playbackRate:{value:1},connect(){}};}},
-   channel(event,gain,delay){return{event,gain,delay};},track(source,channel){played.push({source,channel});}};
+   channel(event,gain,delay){return{event,gain,delay};},track(source,channel){played.push({source,channel});}});
  for(const [actorId,x,surface] of [['self',55,'carpet'],['other',30,'concrete'],['other',30.01,'wood']]){
    AudioSystem.prototype.play.call(sys,{type:'slide',actorId,x,y:0,z:0,surface,serial:3});
  }

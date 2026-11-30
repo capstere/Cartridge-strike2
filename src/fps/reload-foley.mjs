@@ -89,7 +89,7 @@ export class ReloadFoley {
       }
       const actor=game?.actors.find(a=>a.id===actorId);
       if(actor?.alive && actor.weapon===weapon && !actor.reloadUntil)this.pending.set(actorId,{
-        weapon,marker,life:actor.lifeId,epoch:actor.controlEpoch,round:game.state.round,at:time+marker.at
+        weapon,marker,life:actor.lifeId,epoch:actor.controlEpoch,round:game.state.round,at:(event.time??time)+marker.at
       });
     }
     for(const [id,pending] of this.pending){

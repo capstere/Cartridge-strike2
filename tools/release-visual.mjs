@@ -37,7 +37,11 @@ async function photograph(name, locator) {
   report.scenes.push({name,path:name+'.jpg',sha256:createHash('sha256').update(bytes).digest('hex'),
     ms:Math.round(await camera.evaluate(()=>performance.now())),locale:await camera.evaluate(()=>navigator.language),text:(await locator.innerText()).trim().slice(0,1200)});
 }
-const open = name => page.locator('[data-go="'+name+'"]:visible').first().tap();
+const open = async name => {
+  if(name==='outfits'&&!(await page.locator('[data-go=outfits]:visible').count()))
+    await page.locator('[data-panel=main] [data-go=classes]').tap();
+  await page.locator('[data-go="'+name+'"]:visible').first().tap();
+};
 const back = () => page.locator('#route-back').tap();
 try {
   const fresh=await browser.newContext({viewport,locale:'fr-FR',hasTouch:true,isMobile:true,deviceScaleFactor:1});
@@ -46,13 +50,13 @@ try {
   await french.locator('#lobby-stage.is-ready').waitFor({state:'attached',timeout:120000});
   assert.equal(await french.locator('html').getAttribute('lang'),'en');
   const home=french.locator('[data-panel=main]');
-  for(const name of ['Play','Classes','Outfits','Options'])await home.getByRole('button',{name,exact:true}).waitFor();
+  for(const name of ['Play','Loadout','Options'])await home.getByRole('button',{name,exact:true}).waitFor();
   await french.getByRole('link',{name:'Credits'}).waitFor();
   await photograph('fresh-home',home);
   await home.getByRole('button',{name:'Play',exact:true}).tap();
   const play=french.locator('[data-panel=play]');
-  for(const name of [/Solo/,/With friends/,/Public matches/])await play.getByRole('button',{name}).waitFor();
-  assert(await play.getByRole('button',{name:/Public matches/}).isDisabled());
+  for(const name of [/Solo/,/With friends/])await play.getByRole('button',{name}).waitFor();
+  assert.equal(await play.getByRole('button',{name:/Public matches/}).count(),0);
   await photograph('fresh-play',play);
   await fresh.close();
   await page.goto(base.href,{waitUntil:'domcontentloaded'});
@@ -85,6 +89,8 @@ try {
     });
   },null,{timeout:120000});
   await photograph('saved-class',page.locator('[data-panel=classes]'));
+  assert(await slot('custom-5').isHidden());
+  await page.locator('#locked-class-slots summary').tap();
   await slot('custom-5').tap();
   assert.match(await page.locator('[data-class-note]').innerText(),/level 20/i);
   await photograph('locked-class',page.locator('[data-panel=classes]'));

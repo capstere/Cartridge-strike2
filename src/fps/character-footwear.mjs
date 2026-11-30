@@ -32,7 +32,7 @@ export function isLegacyFootwear(mesh){return mesh.userData?.legacyFootwear===tr
  * blends foot -> calf so its collar stays inside the trousers as the ankle bends.
  * Call before any animation or non-uniform authoring scale is applied.
  */
-export function makeFittedFootwear({root,bones,meshes,side,soleMaterial,upperMaterial}){
+export function fitFootwear({root,bones,meshes,side}){
  const foot=bones.get('foot_'+side),calf=bones.get('calf_'+side);
  const trousers=meshes.find(m=>m.isSkinnedMesh&&m.material?.name==='trousers-fabric');
  const original=meshes.find(m=>m.isSkinnedMesh&&m.material?.name==='boots-leather');
@@ -72,8 +72,8 @@ export function makeFittedFootwear({root,bones,meshes,side,soleMaterial,upperMat
  }
  if(!collar)throw Error('The shoe collar could not be fitted under the trouser cuff.');
  const origin=new T.Vector3(ankle.x,floor-.008,ankle.z+.023),geometry=makeFootwear();
- const sole=new T.Mesh(geometry.sole,soleMaterial);sole.name='boot-sole-'+side;
- sole.position.copy(origin);root.add(sole);root.updateWorldMatrix(true,true);foot.attach(sole);
+ const footMount=new T.Matrix4().copy(foot.matrixWorld).invert().multiply(root.matrixWorld);
+ footMount.multiply(new T.Matrix4().makeTranslation(origin.x,origin.y,origin.z));
  const upperGeometry=geometry.upper,positions=upperGeometry.attributes.position,joints=[],weights=[];
  const footIndex=trousers.skeleton.bones.indexOf(foot),calfIndex=trousers.skeleton.bones.indexOf(calf);
  if(footIndex<0||calfIndex<0)throw Error('The source skeleton is missing the bones required for the shoe.');
@@ -89,8 +89,16 @@ export function makeFittedFootwear({root,bones,meshes,side,soleMaterial,upperMat
  upperGeometry.setAttribute('skinIndex',new T.Uint16BufferAttribute(joints,4));
  upperGeometry.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
  positions.needsUpdate=true;upperGeometry.computeVertexNormals();upperGeometry.computeBoundingBox();upperGeometry.computeBoundingSphere();
- const upper=new T.SkinnedMesh(upperGeometry,upperMaterial);upper.name='shoe-upper-'+side;root.add(upper);
- upper.bind(trousers.skeleton,root.matrixWorld);upper.frustumCulled=false;
+ return {...geometry,footMount};
+}
+
+/** Geometry belongs to the source rig. Every wearer still binds its own bones. */
+export function mountFootwear({root,bones,skin,fit,side,soleMaterial,upperMaterial}){
+ const sole=new T.Mesh(fit.sole,soleMaterial);sole.name='boot-sole-'+side;
+ fit.footMount.decompose(sole.position,sole.quaternion,sole.scale);
+ bones.get('foot_'+side).add(sole);
+ const upper=new T.SkinnedMesh(fit.upper,upperMaterial);upper.name='shoe-upper-'+side;root.add(upper);
+ upper.bind(skin,root.matrixWorld);upper.frustumCulled=false;
  for(const mesh of [sole,upper]){mesh.userData.footwear='ankle-fitted-v2';mesh.castShadow=false;mesh.receiveShadow=true;}
  return {sole,upper};
 }

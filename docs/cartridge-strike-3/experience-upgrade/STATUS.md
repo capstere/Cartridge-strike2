@@ -1,6 +1,6 @@
 # Experience upgrade — current status
 
-**30 November 2026. CS3X-00 foundation checked locally.**
+**30 November 2026. Integrated preview available on the Pi LAN. Release qualification continues.**
 
 - Integration branch: `develop/cs3-experience-upgrade`.
 - Reviewed base/main: `090fd3d0757649831c4659b694bd9772452fd9d3`.
@@ -11,13 +11,13 @@
 
 | Package | State | Next action / evidence |
 | --- | --- | --- |
-| CS3X-00 Foundation | IMPLEMENTED | Worktree, live identity, matched viewports and CI branch filters checked. Actual foundation PR regression/distribution runs still need to qualify. |
-| CS3X-01 Visible menu slice | NOT STARTED | Build Main → Play → Solo/Loadout/Options with blue shell, correct Back and one normal Start. |
-| CS3X-02 Complete flows | NOT STARTED | Apply shared shell/navigation to remaining menus, profiles, admission, private/family lobby and pause; correct mode-derived information. |
-| CS3X-03 Controls and health | NOT STARTED | Shift/Ctrl/C/X bindings, migration, authoritative regeneration and HP-driven damage feedback. |
-| CS3X-04 Sound and motion | NOT STARTED | Direct donor click/animations and complete event/mix audit with death replacement. |
-| CS3X-05 Models | NOT STARTED | Bounded active-asset comparison and justified improvement; preserve future personal content. |
-| CS3X-06 Review and release | NOT STARTED | Integrated acceptance, independent review, required CI/soak, recovery-ready staging and authorized release. |
+| CS3X-00 Foundation | IMPLEMENTED | [PR #74](https://github.com/capstere/Cartridge-strike2/pull/74). Hosted distribution, Windows Chromium LAN and macOS WebKit LAN passed. The Mac gameplay job timed out on the baseline touch orientation transition. Only the failed job was rerun. [Run 46419125774](https://github.com/capstere/Cartridge-strike2/actions/runs/46419125774). |
+| CS3X-01 Visible menu slice | IMPLEMENTED | [PR #75](https://github.com/capstere/Cartridge-strike2/pull/75). Desktop V3D displayed the new Main and truthful FFA setup. The integrated head reached Solo through one Start with pointer lock. Update the English journey on the published PR to exercise the new Loadout and closed Locked slots. |
+| CS3X-02 Complete flows | IMPLEMENTED | Compact Pause and contextual Options, loadout tabs, locked slots, profile identity, room classes and blue admission. Independent review found Back/cold Retry, touch rotation, dialog Escape and asset policy issues. Follow-up commits address them. Final mounted seat and admission checks remain. |
+| CS3X-03 Controls and health | IN PROGRESS | Versioned Shift/Ctrl/C/X, authoritative health, HP-based feedback and source-to-runtime hooks integrated. The new mandatory Riposte flash grenade scope is being implemented. Record real Solo and two-client desktop/touch whiteout, recovery and Reduced flash. |
+| CS3X-04 Sound and motion | IN PROGRESS | Donor menu click, motion and combat cues integrated. [Event matrix](AUDIO.md). Flash detonation/ring alignment and joint rendered evidence remain. |
+| CS3X-05 Models | IMPLEMENTED | 36 focused tests and six native V3D runs. Ten warmed operators prepared in a median 84.3 ms versus 175.3 ms, with identical paired Floor 5 pixels. Saved rig parsed and was selected in-browser. Final normal rendered private-character deployment remains. [Model evidence](models/README.md). |
+| CS3X-06 Review and release | IN PROGRESS | [Integrated preview and protected predecessor backup](evidence/integration/README.md). Fulfill flash, final review, hosted regression/distribution and both mandated soaks. Keep the working Pi release active through qualification. |
 
 ## Preparation review
 
@@ -35,4 +35,4 @@ The lead owns HTML, routes, shared patterns, `app.mjs`, CI and generated manifes
 
 The menu emits explicit route and Solo setup state. The app captures validated Solo configuration on Start; one launch flow owns cancellation, retry and real capture recovery. Shared keyboard definitions feed runtime and settings. Health and audio enter the render/simulation loop through their existing authority and event boundaries.
 
-Current next step: qualify the CS3X-00 PR while developing the focused CS3X-01 menu/Solo slice. Capture the baseline pause on the old tree, then run the same real journeys on the new one.
+Current next step: integrate the shared donor flash curve and audio into the all-package candidate, regenerate the new protocol identity and record real layered frames. Finish the focused PR checks while preserving `ea446767` in production. The LAN preview on port 18638 predates the flash addition.

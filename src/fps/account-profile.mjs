@@ -194,6 +194,7 @@ export function mountAccountProfile(root) {
       }).catch(e=>{ if (list.isConnected) message(e.message); });
     }
     function render() {
+      window.dispatchEvent(new CustomEvent('cs-profile-identity',{detail:{name:data.user?.displayName||'Guest'}}));
       view.replaceChildren(); message('');
       if (!data.user) {
         view.append(element('h2','Local guest'),element('p','Sign in to save multiplayer results across devices. You can also play as a guest.'));

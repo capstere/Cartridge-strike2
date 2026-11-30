@@ -178,6 +178,7 @@ try {
   await phase('Measuring ordinary frame cadence');
   result.ordinary=await profileWindow();
   await press(p.locator('[data-mobile-action=pause]'));
+  await press(p.locator('#pause-options'));
   await p.locator('#pause-settings [data-setting=powerSaving]').check();
   await p.locator('#pause-settings [data-setting=touchStick]').selectOption('floating');
   await p.locator('#pause-settings [data-setting=touchRun]').selectOption('stick');

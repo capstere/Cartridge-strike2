@@ -42,6 +42,13 @@ function mountMenu() {
   const fullscreen = createFullscreenController(document);
   const fullscreenButton = document.getElementById('menu-fullscreen');
   const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'));
+  function displayIdentity(name='Guest') {
+    menu.querySelector('[data-profile-name]').textContent=name;
+    menu.querySelector('.profile-avatar').textContent=name.charAt(0).toUpperCase();
+  }
+  window.addEventListener('cs-profile-identity',event=>displayIdentity(event.detail.name));
+  window.addEventListener('cs-account-changed',event=>displayIdentity(event.detail.user?.displayName));
+
   menu.querySelector('[data-news-build]').textContent = 'Cartridge-Strike 3 · Build '+CONTRACT.buildHash.slice(0,12);
   let screen;
 
@@ -236,12 +243,12 @@ function mountMenu() {
     fullscreenButton.textContent = fullscreen.active ? 'Exit fullscreen' : 'Fullscreen';
   });
   addEventListener('popstate', () => {
-    if (!menu.hidden) show(initialScreen(new URL(location.href)), true, history.state?.csMenu?.focus);
+    show(initialScreen(new URL(location.href)), !menu.hidden, history.state?.csMenu?.focus);
   });
   addEventListener('keydown', event => {
     if (menu.hidden || menu.inert || event.defaultPrevented || event.repeat) return;
-    if (event.key === 'Escape' && screen !== 'main') {
-      event.preventDefault(); event.stopImmediatePropagation(); previous();
+    if (event.key === 'Escape' && screen !== 'main' && !document.querySelector('dialog[open]')) {
+      event.preventDefault(); event.stopImmediatePropagation(); document.dispatchEvent(new Event('cs-menu-back-sound')); previous();
       return;
     }
     const nav = event.target.closest?.('.home-nav, .route-cards');

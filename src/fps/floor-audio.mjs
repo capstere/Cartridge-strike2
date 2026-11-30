@@ -20,18 +20,21 @@ export class FloorAudio {
     const game=audio.game;
     if(!game || game.phase!=='active'){this.reset();return;}
     const round=game.state.round;
-    if(this.announced.get(game.player)!==round && events.some(e=>e.type==='start')){
+    const start=events.find(event=>event.type==='start');
+    if(start && this.announced.get(game.player)!==round){
       this.announced.set(game.player,round);
-      this.pending=audio.volume>0 ? game : null;
+      this.pending=audio.volume>0 ? {game,round,expiresAt:(start.time ?? Infinity)+.4} : null;
     }
+    if(this.pending && (this.pending.game!==game || this.pending.round!==round ||
+      game.state.time>this.pending.expiresAt))this.pending=null;
     if(!presenting || !audio.volume || game.state.paused || audio.context?.state!=='running'){
-      if(!audio.volume)this.pending=null;
+      if(!audio.volume || game.state.paused)this.pending=null;
       this.stopMusic();return;
     }
-    if(this.pending===game){
+    if(this.pending){
+      this.pending=null;
       const buffer=this.buffers.get('prepare-to-fight');
       if(buffer){
-        this.pending=null;
         const source=audio.context.createBufferSource();
         source.buffer=buffer;
         const channel=audio.channel({type:'round'},.65);

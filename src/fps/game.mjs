@@ -1,4 +1,4 @@
-import {FFA,finiteActionMode,respawnMode,resetModeObjectives,tickMatchMode} from './match-modes.mjs';
+import {FFA,finiteActionMode,respawnMode,resetModeObjectives,soloSideSize,tickMatchMode} from './match-modes.mjs';
 import {BONUSES,activeBonus,bonusTick,bonusOrigin,eligibleBonusKill,earnBonusKill,ordinaryCombatDamage,createBonusState,clearActorBonus,stepActorBonuses,requestActorBonus,visibleUav} from './bonuses.mjs';
 import {applyClassPurchase,equippedDefinition,quoteClass} from './arsenal.mjs';
 import {purchaseReasons} from './game-english.mjs';
@@ -15,6 +15,7 @@ import { CONFIG, TEAMS, WEAPONS, PRIORITY, seededRandom, DIFFICULTIES, DEFAULT_D
 import { BotController } from './bots.mjs';
 import {SquadTactics} from './bot-tactics.mjs';
 import {prepareActionRound,tickActionState,recordActionDeath,sendRadio,launchRocket,updateRockets,isEndless} from './action-rules.mjs';
+import {regenerateHealth} from './health.mjs';
 export { CONFIG, TEAMS, WEAPONS, DIFFICULTIES, DEFAULT_DIFFICULTY };
 
 export const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -105,8 +106,8 @@ export class Game {
     if (!TEAMS[team]) throw new Error('Unknown team');
     this.team = team; this.tacticalContacts = []; this.random = seededRandom(this.seed); this.events = []; this.soundEvents = []; this.accumulator = 0; this.eventSerial = 0;
     Object.assign(this.state, { phase: 'buy', matchId:(this.state.matchId||0)+1, time: 0, round: 0, score: { analysts: 0, counterAnalysts: 0 }, lossStreak: { analysts: 0, counterAnalysts: 0 }, actors: [], history: [], paused: false });
-    for (const side of Object.keys(TEAMS)) for (let i = 0; i < 5; i++) {
-      if(this.config.mode===FFA&&!this.config.networkSlice&&i===4)continue;
+    const sideSize = this.config.networkSlice ? 5 : soloSideSize(this.config.mode);
+    for (const side of Object.keys(TEAMS)) for (let i = 0; i < sideSize; i++) {
       const id = `${side}-${i}`, isPlayer = this.localPlayerId === undefined ? side === team && i === 0 : id === this.localPlayerId;
       const controllerType = this.controllers ? this.controllers.get(id) ?? 'unoccupied' : isPlayer && !this.autoplay ? 'human' : 'bot';
       if (this.config.networkSlice && controllerType !== 'human') continue;
@@ -264,6 +265,7 @@ export class Game {
     this.updateGrenades(dt);
     updateRockets(this,dt,rayActor);
     for (const hit of this.pendingDamage) this.damage(hit.target, hit.amount, hit.source, hit.kind, hit);
+    regenerateHealth(this.actors, s.time, dt, this.config.health);
     tickCombat(this,dt);
     tickMatchMode(this,dt);
     this.updateHostages(dt);
@@ -470,15 +472,19 @@ export class Game {
     if(activeBonus(target,bonusTick(this.state.time))==='immortal' && ordinaryCombatDamage(kind)){
       this.emit('immune',target,{sourceId,weapon:kind});return false;
     }
-    const absorbed = Math.min(target.armor || 0, amount * .32); target.armor = Math.max(0, (target.armor || 0) - absorbed);
-    const dealt = Math.min(target.hp, amount - absorbed); target.hp = Math.max(0, target.hp - dealt);
+    const armor = target.armor || 0, hp = target.hp;
+    const absorbed = Math.min(armor, amount * .32);
+    const dealt = Math.min(hp, amount - absorbed);
+    const remainingArmor = Math.max(0, armor - absorbed), remainingHp = Math.max(0, hp - dealt);
+    if (remainingHp === hp && remainingArmor === armor) return false;
+    target.armor = remainingArmor; target.hp = remainingHp;
     const hitPoint = context.point ?? { x: target.x, y: target.y + target.height * .6, z: target.z };
     const sourcePosition = context.sourcePosition ?? (source ? eye(source) : { ...hitPoint });
     const length = Math.hypot(hitPoint.x - sourcePosition.x, hitPoint.y - sourcePosition.y, hitPoint.z - sourcePosition.z) || 1;
     const incoming = context.direction ?? { x: (hitPoint.x - sourcePosition.x) / length, y: (hitPoint.y - sourcePosition.y) / length, z: (hitPoint.z - sourcePosition.z) / length };
     target.hurtTime = this.state.time; target.hurtDirection = { ...incoming };
     const head = context.head ?? inHeadRegion(target, hitPoint.y);
-    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: dealt, hp: target.hp, head,
+    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: target.hp < hp ? dealt : 0, hp: target.hp, head,
       point: { ...hitPoint }, direction: { ...incoming }, sourcePosition: { ...sourcePosition }, ...hitPoint };
     this.emit('damage', target, detail); this.emit('hit', target, detail);
     if(target.kind==='zombie')reactZombie(this,target,kind,detail,owner&&!currentSource?undefined:source);

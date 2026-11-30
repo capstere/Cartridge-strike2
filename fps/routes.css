@@ -98,7 +98,7 @@ html.touch-fps #menu .lb-foot { display: flex }
 }
 /* Ring diameter is 1.15 × the base stick, matching the Rush entry threshold. */
 html #mobile-controls .mobile-stick.active::after { content: ''; position: absolute; inset: -7.5%; border-radius: 50%; border: 2px dashed #c4d5df8a; border-bottom-color: transparent; pointer-events: none }
-html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid; border-color: #ffd36c; border-bottom-color: transparent; box-shadow: 0 -3px 12px #e1a73b65 }
+html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid; border-color: #83bdff; border-bottom-color: transparent; box-shadow: 0 -3px 12px #4b92f365 }
 
 #menu[data-screen=outfits] .wardrobe-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:12px; height:calc(100% - 64px); min-height:140px }
 #menu[data-screen=outfits] .wardrobe-stage { position:relative; border:1px solid #b6c6d644 }

@@ -1,0 +1,7 @@
+# Integrated preview and CS3 recovery
+
+The Pi LAN preview at `http://192.168.1.127:18638/fps/` serves the public distribution built from source commit `408dfc81e31ec8256974c09011faee2c0e8cfd00`. It uses protocol 22, build `16b98a9e89ea2bf3a0db8a8e01c2a5b43ec1ef4c80693c4092b7b26a750838f1` and manifest SHA-256 `5a90fe43e35e98d704252c8ba71a9e8afa1ce73d1dbb4843f45d11387506e968`. It includes the integrated menu, Pause, controls, health, audio and model changes produced before the new flash requirement. The private production installation serves the prior CS3 release.
+
+The Pi desktop scenario used native V3D through Chromium 156 in headless mode. It opened the normal public home, navigated to Solo, selected Free-for-All and Scout, and reached rendered play after one Start with pointer lock active. Escape opened the three-action Pause. Options and Escape returned to the same Pause. The native touch-emulated portrait run also reached gameplay. After selecting Continue in portrait, touch opened the same Pause and Options path. The [model report](../../models/README.md) covers the isolated comparison.
+
+The [protected predecessor receipt](predecessor-recovery.json) records a consistent SQLite v5 snapshot and an isolated restoration with the existing pinned backup tool. Family settings survived byte-for-byte. The released CS3 revision remains the normal rollback target, with the older CS2 installation retained. This receipt covers private data integrity. The new protocol and candidate-specific restart/play/reconnect evidence must still qualify independently.

@@ -146,6 +146,14 @@ Compare movement start/stop, Rush entry/release, slide, ADS, the first accepted 
 
 Record real continuous gameplay sequences. A static sprint pose, a synthetic key flag or a single best latency pair does not prove the intended feel. Use Windows as the target client; Pi native rendering and hosted/emulated checks have their own evidence labels.
 
+### 5.4 Flash grenade presentation
+
+A fully effective flash grenade fills the entire affected player's viewport with solid white, including weapon view and HUD. Vision returns progressively and smoothly. Reuse the actual Riposte: Frontline rendering curve and timing from the checked-in donor wherever compatible. Record the source function and reference version used. Partial exposure, facing, distance and line-of-sight retain the authoritative flash rules. Solo and multiplayer must present the same flash curve from authoritative exposure and simulation time, including desktop and mobile.
+
+Keep the existing Reduced flash option and its quieter/less intense experience. Its visual and audio alternatives must preserve accessibility without changing authoritative hit outcomes. Clear obsolete exposure on life, replay/spectator, map and match boundaries. Coordinate CS3X-03 with CS3X-04 so detonation, ringing and recovery agree with the actual flash seen by the victim and remain consistent across perspectives.
+
+Capture actual uninterrupted rendered gameplay in Solo and a two-client multiplayer fixture. Keep timestamped frames or recordings showing solid-white onset, return of the scene, partial effects and Reduced flash. Include desktop and a touch layout. Describe the capture environment and whether touch was physical or emulated.
+
 ## 6. Audio and interaction animation
 
 Use the actual donor implementations as the starting point:
@@ -192,8 +200,8 @@ Use one lead, up to three bounded delegated threads and one writer per shared fi
 | CS3X-00 Foundation | Owner kickoff | Verify refs/worktree/runtime; connect new branch to required CI; capture a reproducible current-menu baseline; establish shared navigation/setup/input/audio interfaces and file ownership. Reuse existing recovery evidence, refresh what changed. |
 | CS3X-01 Visible menu slice | 00 | Implement shared blue shell and Main → Play → Solo/Loadout/Options/Back as a working slice. Include pre-start class selection and the normal single-Start path. Capture desktop/mobile views early and share the preview while continuing work. |
 | CS3X-02 Complete surrounding flows | 01 | Apply the same system to map selection, profile/account/admission/private/family lobby, locked slots, news and three-action pause. Correct mode-derived information and return contexts across documents. |
-| CS3X-03 Controls and health | 00; integrate on 01 | Natural configurable bindings, migration, existing Rush/slide, common authoritative regeneration and integrated damage/low-HP response. Tune reference feel in real sequences. |
-| CS3X-04 Sound and motion | 01; coordinate with 03 | Direct donor click/interaction reuse, complete audio-event matrix, death replacement, event timing and category mix across menu/match/return. |
+| CS3X-03 Controls and health | 00; integrate on 01 | Natural configurable bindings, migration, existing Rush/slide, common authoritative regeneration and integrated damage/low-HP response and full-screen flash grenade recovery. Tune reference feel in real sequences. |
+| CS3X-04 Sound and motion | 01; coordinate with 03 | Direct donor click/interaction reuse, complete audio-event matrix, death replacement, flash audio alignment, event timing and category mix across menu/match/return. |
 | CS3X-05 Bounded model improvement | 01; coordinate with 03 | Measure selected active assets, implement justified simple optimization/replacement, preserve future personal-model adapter and existing private content. |
 | CS3X-06 Integrated release | 02, 03, 04, 05 | Independent review, targeted plus required release checks, versioned exports/cache update, recovery-ready staging, owner-authorized production release and verified live journeys. |
 

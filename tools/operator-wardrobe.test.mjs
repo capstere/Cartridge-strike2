@@ -124,3 +124,30 @@ test('original GLB stride steers in all four directions, keeps hands stable and 
     disposeCharacterLibrary();
   }
 });
+
+test('repeated issued avatars share fitted footwear geometry and keep bones and disposal independent',async()=>{
+  installCharacterTemplates(await originalOperator('male'),await originalOperator('female'));
+  const first=createAuthoredAvatar('analysts','fixture-first',false,{gender:'male'});
+  const second=createAuthoredAvatar('counterAnalysts','fixture-second',false,{gender:'male'});
+  const otherRig=createAuthoredAvatar('analysts','fixture-other',false,{gender:'female'});
+  const sole=first.shoes[0],secondSole=second.shoes[0];
+  const upper=first.root.getObjectByName('shoe-upper-l'),secondUpper=second.root.getObjectByName('shoe-upper-l');
+  let firstGeometryDisposals=0;
+  sole.geometry.addEventListener('dispose',()=>firstGeometryDisposals++);
+  try{
+    assert.equal(sole.geometry,secondSole.geometry);
+    assert.equal(upper.geometry,secondUpper.geometry);
+    assert.notEqual(sole.geometry,otherRig.shoes[0].geometry);
+    assert.notEqual(sole.parent,secondSole.parent);
+    assert.notEqual(upper.skeleton,secondUpper.skeleton);
+    assert.equal(upper.skeleton.bones.find(b=>b.name==='foot_l'),sole.parent);
+    assert.equal(secondUpper.skeleton.bones.find(b=>b.name==='foot_l'),secondSole.parent);
+    disposeAvatar(first);
+    assert.equal(firstGeometryDisposals,0);
+    animateAuthored(second,{x:0,z:0,y:0,height:1.7,weapon:'smg',onGround:true,crouching:true},1);
+    assert.ok(secondSole.matrixWorld.elements.every(Number.isFinite));
+  }finally{
+    disposeCharacterLibrary();
+  }
+  assert.equal(firstGeometryDisposals,1);
+});

@@ -8,6 +8,8 @@ import {extname,resolve,join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 
 const [oldRoot,currentRoot,output] = process.argv.slice(2);
+const releasedCS3=process.argv.includes('--released-cs3');
+const oldLanguage=releasedCS3?'en':'sv';
 assert(oldRoot && currentRoot && output,'Pass the exported CS2 site, the exported CS3 site and a new output directory.');
 await mkdir(output,{recursive:true});
 const hash = bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -23,7 +25,9 @@ async function site(root) {
   return {dir,html,files,build:JSON.parse(build.match(/"buildHash":\s*("[a-f0-9]{64}")/)[1])};
 }
 const old=await site(oldRoot),current=await site(currentRoot);
-assert.equal(old.html,legacyHTML,'Use the actual CS2 8307e911 HTML');
+if(releasedCS3)assert.equal(old.build,'aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b','Use the actual currently released CS3 build.');
+else assert.equal(old.html,legacyHTML,'Use the actual CS2 8307e911 HTML');
+assert.notEqual(old.build,current.build);
 let served=old;
 const server = createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
@@ -53,7 +57,9 @@ async function retainCS2Settings(page) {
   await page.waitForFunction(()=>window.__csFlow && document.querySelector('#loading')?.hidden,null,{timeout:120000});
   return page.evaluate(()=>{
     const key='cartridge-settings',data=JSON.parse(localStorage.getItem(key)||'{}');
-    data.graphics='low';data.volume=.35;localStorage.setItem(key,JSON.stringify(data));
+    data.graphics='low';data.volume=.35;
+    data.bonusKeys=['KeyU','KeyI','KeyO'];
+    localStorage.setItem(key,JSON.stringify(data));
     return JSON.parse(localStorage.getItem(key)).volume;
   });
 }
@@ -85,7 +91,7 @@ async function openPage(context,label,path,verify,forceHTML,reload=false) {
         }));
         sample.beforeCutover.savedVolume=storedVolume;
         sample.beforeCutover.responses={cs2:trace.filter(row=>row.servedBy==='CS2').length,cs3:trace.filter(row=>row.servedBy==='CS3').length};
-        assert.equal(sample.beforeCutover.language,'sv');assert.match(sample.beforeCutover.start,/starta match/i);
+        assert.equal(sample.beforeCutover.language,oldLanguage);assert.match(sample.beforeCutover.start,releasedCS3?/start match/i:/starta match/i);
         assert(sample.beforeCutover.visible&&!sample.beforeCutover.soloChooser);
         assert.equal(storedVolume,.35);assert.equal(sample.beforeCutover.path,'/fps/');
         assert(sample.beforeCutover.responses.cs2>0&&sample.beforeCutover.responses.cs3===0);
@@ -101,13 +107,13 @@ async function openPage(context,label,path,verify,forceHTML,reload=false) {
     sample.language=await page.locator('html').getAttribute('lang');
     if(forceHTML)assert.equal(sample.language,'en','This scenario requires fresh CS3 HTML');
     if(verify==='old'){
-      assert.equal(sample.language,'sv');
+      assert.equal(sample.language,oldLanguage);
       await retainCS2Settings(page);
     }else if(verify==='deploy'){
       await page.waitForFunction(()=>!!window.__csFlow||document.querySelector('#fatal:not([hidden])'),null,{timeout:120000});
       sample.readyModule=await page.locator('#solo-class').count()===1;
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')||'{}'));
-      sample.savedGraphics=saved.graphics;sample.savedVolume=saved.volume;
+      sample.savedGraphics=saved.graphics;sample.savedVolume=saved.volume;sample.savedBonusKeys=saved.bonusKeys;
       if(reload==='direct'){
         assert.equal(page.url(),origin+'/fps/');
         const volume=page.locator('#menu-settings [data-setting=volume]');
@@ -165,15 +171,16 @@ async function verifyControls(){
     sample.deployed==='SCOUT RIFLE' && sample.changedLegacyResponses.length===0);
 }
 try {
-  const directOnly=process.argv.includes('--direct-old-tab');
+  const directOnly=process.argv.includes('--direct-old-tab')||releasedCS3;
   if(!directOnly)await verifyControls();
   const directContext=await openContext();
   served=old;
-  await openPage(directContext,'same active Swedish CS2 tab, ordinary reload before any CS3 visit','/fps/','deploy',true,'direct');
+  await openPage(directContext,releasedCS3?'released CS3 tab, ordinary reload into Experience':'same active Swedish CS2 tab, ordinary reload before any CS3 visit','/fps/','deploy',true,'direct');
   await directContext.close();
   const direct=report.samples.at(-1);
-  report.directReloadPass=direct.outcome==='PASS' && direct.beforeCutover?.language==='sv' &&
+  report.directReloadPass=direct.outcome==='PASS' && direct.beforeCutover?.language===oldLanguage &&
     direct.beforeCutover.savedVolume===.35 && direct.savedVolume===.35 && direct.gameVolume===.35 &&
+    (!releasedCS3||JSON.stringify(direct.savedBonusKeys)===JSON.stringify(['KeyU','KeyI','KeyO'])) &&
     direct.readyModule && direct.deployed==='SCOUT RIFLE' && direct.changedLegacyResponses.length===0;
   if(!report.directReloadPass || report.migrationPass===false)process.exitCode=1;
 } finally{

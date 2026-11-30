@@ -3,14 +3,21 @@
 import {AudioSystem as ExistingAudio} from './strike-kit-audio.mjs';
 import {firstShotTakes, shotSound, decoderLead} from './shot-audio.mjs';
 import {shotTiming} from './shot-timing.mjs';
+import {experienceCueTiming,impactSurface,menuClickFile,riposteCueUrl,softSurface,stepSurface} from './riposte-cues.mjs';
+
+const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const personal=event=>({...event,audioBus:'personal'});
+const announcement=event=>({...event,audioBus:'announcement'});
 
 const deployClips={tick:'ui/ui_tick.mp3',beep:'series/r_beep-1.mp3',go:'series/st_start.mp3'};
 export const RIPOSTE_AUDIO_FILES = Object.freeze([
   ...Object.values(deployClips),
   ...firstShotTakes.map(take => 'armes/'+take+'.mp3'),
+  ...Object.keys(experienceCueTiming).filter(name=>name.startsWith('armes/')&&name.endsWith('-1.mp3')),
   ...['flesh','metal','concrete','glass','wood'].map(s => `impacts/i_${s}-1.mp3`),
   'foley/f_pin.mp3','foley/s_slide_soft.mp3',
   ...['dry','draw','knife','knife_hit','throw','pickup'].map(s => `foley/f_${s}-1.mp3`),
+  ...Object.keys(experienceCueTiming).filter(name=>name!==menuClickFile&&!name.startsWith('armes/')),
 ]);
 
 export class AudioSystem extends ExistingAudio {
@@ -28,13 +35,13 @@ export class AudioSystem extends ExistingAudio {
     if(this.disposed)return;
     const filename=name.split('/').at(-1);
     try {
-      const response=await fetch(new URL('../../assets/fps/audio/riposte-'+filename,import.meta.url));
+      const response=await fetch(riposteCueUrl(name));
       if(!response.ok)throw Error('HTTP '+response.status);
       const bytes=await response.arrayBuffer();
       if(this.disposed)return;
       const buffer=await this.context.decodeAudioData(bytes);
       if(this.disposed)return;
-      const timing=shotTiming[filename.slice(0,-4)];
+      const timing=shotTiming[filename.slice(0,-4)] ?? experienceCueTiming[name];
       if(timing)this.reuseOffsets.set(name,decoderLead(buffer,timing));
       this.reuseBuffers.set(name,buffer);
       this.reuseStats.loaded++;
@@ -42,14 +49,20 @@ export class AudioSystem extends ExistingAudio {
       if(!this.disposed)this.errors.push('Riposte '+name+' · '+error.message);
     }
   }
+  prepareRiposteAudio() {
+    if (!this.initializeContext() || this.reuseLoad) return;
+    // Decode independently of the older media and keep one bounded queue.
+    const queue=RIPOSTE_AUDIO_FILES.values();
+    const worker=async()=>{for(const name of queue)await this.loadTake(name);};
+    this.reuseLoad=Promise.all([worker(),worker(),worker()]);
+  }
+  prepareFloorAudio() {
+    this.prepareRiposteAudio();
+    return super.prepareFloorAudio();
+  }
   async unlock() {
-    if(!await super.unlock()||this.disposed)return false;
-    if(!this.reuseLoad) {
-      // A small shared queue bounds peak decoder memory on mobile and on the Pi.
-      const queue=RIPOSTE_AUDIO_FILES.values();
-      const worker=async()=>{for(const name of queue)await this.loadTake(name);};
-      this.reuseLoad=Promise.all([worker(),worker(),worker()]);
-    }
+    this.prepareRiposteAudio();
+    if(!await super.unlock() || this.disposed)return false;
     await this.reuseLoad;
     return !this.disposed&&this.context.state==='running';
   }
@@ -80,41 +93,217 @@ export class AudioSystem extends ExistingAudio {
     if(this.reuseBuffers.has(chosen))this.lastTake.set(bank,chosen);
     return chosen;
   }
+  playTake(name,event,gain,delay=0,rate=1) {
+    const buffer=this.reuseBuffers.get(name);
+    if(!buffer){this.reuseStats.fallback++;return false;}
+    if(this.active.size>=94){this.stats.dropped++;return true;}
+    const source=this.context.createBufferSource(),channel=this.channel(event,gain,delay);
+    const offset=this.reuseOffsets.get(name)||0;
+    source.buffer=buffer;source.playbackRate.value=rate;
+    source.connect(channel.gain);
+    this.track(source,channel,(buffer.duration-offset)/rate+.005,offset);
+    this.reuseStats.played++;this.stats.played++;
+    return true;
+  }
+  distance(event) {
+    const position=event.position || event;
+    return Math.hypot((position.x||0)-this.listener.x,(position.y||0)-this.listener.y,(position.z||0)-this.listener.z);
+  }
+  step(event,surface,gain,rate) {
+    // Cartridge carpet has no donor equivalent and keeps its soft room cue.
+    if(surface==='carpet'){
+      this.sample('footstep_carpet_00'+(this.serial%3),event,gain,rate);
+      return;
+    }
+    const take=surface==='concrete'&&this.serial%2===0 ? 2 : 1;
+    if(!this.playTake(`foley/s_${surface}-${take}.mp3`,event,gain,0,rate)){
+      this.noise(event,.09,.5*gain,surface==='metal'?1400:800);
+    }
+  }
+  movement(event,rate) {
+    const own=event.actorId===this.listenerId;
+    if(!own&&this.distance(event)>28)return;
+    const floor=event.surface || this.world?.materialAt?.(event.x,event.z,event.y);
+    const surface=floor==='carpet' ? floor : stepSurface(floor);
+    if(event.type==='jump'){
+      this.playTake('foley/s_jump-1.mp3',event,.5,0,rate);
+      this.step(event,surface,.16,rate);
+    } else if(event.type==='land'){
+      this.playTake(softSurface(surface)?'foley/s_land_soft.mp3':'foley/s_land-1.mp3',event,.42,0,rate);
+      this.step(event,surface,.20,rate);
+    } else {
+      const gain=event.mode==='run' ? .40 : ['sneak','crouch'].includes(event.mode) ? .075 : .28;
+      this.step(event,surface,gain,rate);
+      if(own&&event.mode==='run')this.playTake('foley/s_gear-1.mp3',event,gain*.55,.015,rate);
+    }
+  }
+  damage(event,rate) {
+    if(event.actorId===this.game?.player?.id){
+      if(event.hp<=0)return; // The down event alone owns the lethal POV cue.
+      const own=personal(event),level=clamp((event.amount??30)/40,.6,1.5);
+      if(!this.playTake('foley/p_hurt-1.mp3',own,.75*level,0,rate)){
+        this.noise(own,.13,.38*level,500);
+        this.tone(own,100,.17,.35*level,'sine',45);
+      }
+      if(!this.flashVoice){
+        const cutoff=this.worldOutput().frequency,time=this.context.currentTime;
+        const previous=cutoff.value;
+        cutoff.cancelScheduledValues(time);
+        cutoff.setValueAtTime(previous,time);
+        cutoff.linearRampToValueAtTime(1400,time+.015);
+        cutoff.exponentialRampToValueAtTime(20000,time+.45);
+      }
+      return;
+    }
+    const distance=this.distance(event),mine=event.sourceId===this.game?.player?.id;
+    if(distance>45&&!mine)return;
+    const delay=mine?0:Math.min(distance/343,.4);
+    const heard=mine?personal(event):event;
+    const gain=mine?.45/(1+distance/35):.45;
+    const take=event.weapon==='knife'?'foley/f_knife_hit-1.mp3':'impacts/i_flesh-1.mp3';
+    if(!this.playTake(take,heard,gain,delay,rate))this.noise(heard,.06,gain*.5,1100,delay);
+    if(event.head)this.playTake('impacts/i_head-1.mp3',heard,gain*.75,delay,rate);
+  }
+  down(event,rate) {
+    if(event.actorId===this.game?.player?.id){
+      const own=personal(event);
+      if(!this.playTake('foley/p_down.mp3',own,.9)){
+        this.tone(own,110,.30,.60,'sine',32);
+        this.noise(own,.12,.38,700);
+      }
+      return;
+    }
+    const actor=this.game?.actors?.find(item=>item.id===event.actorId);
+    const body={...event,position:actor ? {x:actor.x,y:actor.y+.2,z:actor.z} : event.position};
+    const distance=this.distance(body);
+    if(distance>40)return;
+    const delay=.24+Math.min(distance/343,.12);
+    if(!this.playTake('impacts/b_fall-1.mp3',body,.8,delay,rate)){
+      this.tone(body,88,.18,.45,'sine',36,delay);
+      this.noise(body,.10,.36,520,delay);
+    }
+  }
+  confirm(event) {
+    if(event.actorId!==this.game?.player?.id || this.settings.combatSounds===false)return;
+    if(!event.lethal && event.time-(this.lastConfirm??-Infinity)<.065)return;
+    this.lastConfirm=event.time;
+    const own=personal(event);
+    this.duckFirstPerson(event.lethal?.25:.10,event.lethal?.30:.50);
+    // The donor's FlashKit hit waveform has separate terms. Use an original
+    // short low feedback on body hits and the donor's documented CC0 accents.
+    if(event.head)this.playTake('impacts/h_head-1.mp3',own,event.lethal?.38:.55);
+    if(event.lethal){
+      if(!this.playTake('impacts/h_kill-1.mp3',own,.78))this.tone(own,115,.24,.43,'sine',38);
+      this.tone(own,208,.07,.19,'triangle',84);
+    } else {
+      this.tone(own,event.head?680:470,.046,.18,'triangle',event.head?300:180);
+    }
+  }
+  explosion(event) {
+    const distance=this.distance(event),near=clamp(1-distance/40,0,1);
+    const delay=Math.min(distance/450,.2);
+    if(!this.playTake(distance<35?'impacts/x_near-2.mp3':'impacts/x_far-2.mp3',event,distance<35?.95:1.1,delay)){
+      this.noise(event,.50,.65,1800,delay);
+    }
+    if(distance<28)this.playTake('impacts/x_debris-1.mp3',event,.35+.3*near,delay+.35);
+    if(near>0)this.tone(event,62,.65,.52*near,'sine',24,delay);
+  }
+  result(event) {
+    if(event.reason==='detonation' && this.game?.bomb)this.explosion({...this.game.bomb,type:'he'});
+    if(event.type==='result'&&this.game?.phase==='match')return;
+    const own=announcement(event);
+    const player=this.game?.player;
+    const winner=event.winner;
+    const win=!!winner&&(winner===player?.id || (this.game?.state.mode!=='ffa'&&winner===player?.team));
+    const finish=winner&&winner!=='draw' ? (win?[196,294,392,494]:[165,131,110]) : [220,330];
+    this.noise(own,.28,.13,1800,.03);
+    this.tone(own,88,.72,.31,'sine',27,.36);
+    for(const [index,note] of finish.entries()){
+      this.tone(own,note,win?.94:.62,.07,'triangle',win?note:note*.84,.36+index*.036);
+    }
+  }
   play(e) {
-    let name, gain=.45, delay=0;
+    let name,gain=.45,delay=0;
     const shot=e.type==='shot'&&shotSound(e,this.listener,this.listenerId);
     if(shot) {
-      name=this.shotTake(shot.bank);
-      gain=shot.gain;
-      delay=shot.delay;
-    } else if(e.type==='shot'&&e.weapon==='knife'){name='foley/f_knife-1.mp3';gain=.35;}
-    else if(e.type==='slide'){
-      const position=e.position || e;
-      const remote=e.actorId!==this.listenerId;
-      if(remote && Math.hypot(position.x-this.listener.x,position.y-this.listener.y,position.z-this.listener.z)>30)return;
-      // Riposte deliberately uses the same dirt / sand / grass scrape on hard floors.
-      name='foley/s_slide_soft.mp3';gain=.5;
+      name=this.shotTake(shot.bank);gain=shot.gain;delay=shot.delay;
+    } else {
+      this.serial++;
+      const rate=1+((this.serial%7)-3)*.015;
+      switch(e.type){
+        case 'step': case 'jump': case 'land':
+          this.movement(e,rate);return;
+        case 'damage':
+          this.damage(e,rate);return;
+        case 'kill':
+          this.kitReloads.delete(e.actorId);
+          this.down(e,rate);return;
+        case 'combat-hit':
+          this.confirm(e);return;
+        case 'he': case 'rocket-explosion':
+          this.explosion(e);return;
+        case 'result': case 'match':
+          this.result(e);return;
+        case 'control-captured':
+          if(this.settings.combatSounds!==false)this.playTake(e.team===this.game?.player?.team ?
+            'series/st_capture.mp3':'series/st_lost.mp3',announcement(e),.42);
+          return;
+        case 'round':
+          this.playTake('series/st_ready.mp3',e,.33);return;
+        case 'shot':
+          if(e.weapon==='knife'){name='foley/f_knife-1.mp3';gain=.35;}
+          break;
+        case 'slide':
+          if(e.actorId!==this.listenerId&&this.distance(e)>30)return;
+          const slideRate=.95+.01*((e.serial || e.eventId || 5)%11);
+          if(!this.playTake('foley/s_slide_soft.mp3',e,.5,0,slideRate))this.noise(e,.65,.22,1100);
+          return;
+        case 'impact':
+          if(this.distance(e)>60)return;
+          name=`impacts/i_${impactSurface(e.surface)}-1.mp3`;gain=.28;
+          delay=Math.min(this.distance(e)/343,.4);
+          break;
+        case 'glass-break':
+          if(this.distance(e)<=60)this.playTake('impacts/o_break_glass-1.mp3',e,.42,
+            Math.min(this.distance(e)/343,.4),rate);
+          return;
+        case 'bounce': {
+          const floor=e.surface || this.world?.materialAt?.(e.x,e.z,e.y);
+          name=softSurface(stepSurface(floor))||floor==='carpet' ?
+            'impacts/n_bounce_soft-1.mp3':'impacts/n_bounce-1.mp3';
+          gain=.55*clamp(e.energy??.65,.3,1.2);
+          break;
+        }
+        case 'smoke':
+          this.noise(e,.08,.28,900);
+          this.noise(e,2.6,.19,3200,.04);
+          return;
+        case 'empty': name='foley/f_dry-1.mp3';gain=.4;break;
+        case 'switch': name='foley/f_draw-1.mp3';gain=.3;break;
+        case 'cartridge-latch': name='foley/f_pin.mp3';gain=.28;break;
+        case 'throw':
+          if(e.dropped)return;
+          name='foley/f_throw-1.mp3';gain=.35;break;
+        case 'pickup': name='foley/f_pickup-1.mp3';gain=.35;break;
+      }
     }
-    else if(e.type==='damage'){name=e.weapon==='knife'?'foley/f_knife_hit-1.mp3':'impacts/i_flesh-1.mp3';gain=.28;}
-    else if(e.type==='impact'){
-      const surface=/metal/.test(e.surface)?'metal':/glass|frost/.test(e.surface)?'glass':/wood/.test(e.surface)?'wood':'concrete';
-      name=`impacts/i_${surface}-1.mp3`;gain=.28;
-    }else if(e.type==='empty'){name='foley/f_dry-1.mp3';gain=.4;}
-    else if(e.type==='switch'){name='foley/f_draw-1.mp3';gain=.3;}
-    else if(e.type==='cartridge-latch'){name='foley/f_pin.mp3';gain=.28;}
-    else if(e.type==='throw'){name='foley/f_throw-1.mp3';gain=.35;}
-    else if(e.type==='pickup'){name='foley/f_pickup-1.mp3';gain=.35;}
-    const buffer=name&&this.reuseBuffers.get(name);
-    if(!buffer){if(name)this.reuseStats.fallback++;return super.play(e);}
-    if(this.active.size>=94){this.stats.dropped++;return;}
-    const source=this.context.createBufferSource(),channel=this.channel(e,gain,delay);
-    source.buffer=buffer;
-    if(e.type==='slide')source.playbackRate.value=.95+.01*((e.serial || e.eventId || 5)%11);
-    source.connect(channel.gain);
-    const offset=this.reuseOffsets.get(name)||0;
-    this.track(source,channel,(buffer.duration-offset)/(source.playbackRate?.value || 1)+.005,offset);
-    this.reuseStats.played++;this.stats.played++;
+    if(!name)return super.play(e);
+    const event=shot&&e.actorId===this.listenerId ? {...e,audioBus:'first-person'} : e;
+    if(!this.playTake(name,event,gain,delay)){
+      if(shot){
+        if(!e.suppressed)return super.play(e); // Existing authored firearm cold fallback.
+        this.noise(e,.075,gain*.50,1150,delay);
+        this.tone(e,112,.08,gain*.42,'triangle',44,delay);
+        return;
+      }
+      this.noise(e,.08,gain*.32,1500,delay); // Same event, no stale replay.
+      return;
+    }
     if(shot&&['p9','p12','cr4'].includes(e.weapon))this.kitStats.shots++;
+  }
+  reset() {
+    super.reset();
+    this.lastConfirm=-Infinity;
   }
   async dispose() {
     const closing=super.dispose();

@@ -229,7 +229,7 @@ export class NetworkRoom extends Room {
     const g=this.sim.game,p=g.world.anchors[a.team][a.index];
     Object.assign(a,{x:p.x,y:p.y||0,z:p.z,yaw:p.yaw||0,alive,lifeId:(a.lifeId||0)+1,money:g.config.startMoney,inventory:g.startInventory(a.team),
       armor:0,hp:g.config.health,weapon:a.team==='analysts'?'p9':'p12',lastWeapon:'knife',bot:null,action:null,
-      aimAmount:0,aiming:false,respawnAt:null,spawnProtectedUntil:0});
+      aimAmount:0,aiming:false,respawnAt:null,spawnProtectedUntil:0,hurtTime:-Infinity,hurtDirection:null});
   }
   fillVacancies(roundBoundary=false){
     if(this.classic&&['countdown','active'].includes(this.state.phase)&&!roundBoundary)return;

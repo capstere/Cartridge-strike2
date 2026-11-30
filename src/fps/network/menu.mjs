@@ -8,9 +8,8 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
   const menu=document.getElementById('menu');
   const query=new URLSearchParams(location.search),family=internet&&isFamilyRoomLink(location.search);
   menu.classList.add('network-menu');document.documentElement.classList.add('network-session-ui');
-  document.querySelector('#pause .eyebrow').textContent=en.matchContinues;document.querySelector('#pause h2').textContent=en.menu;
+  document.querySelector('#pause .eyebrow').textContent=en.matchContinues;document.querySelector('#pause-main h2').textContent=en.menu;
   document.querySelector('#scoreboard .small').textContent=en.scoreboardHint;
-  document.querySelector('.key-hints').textContent=en.bindings;
   for(const el of menu.querySelectorAll('.lb-left > .lb-block,.lb-launch,#character-picker,.mission-strip'))el.hidden=true;
   menu.querySelector('.eyebrow').textContent=internet?en.internetTitle:en.lanTitle;
   menu.querySelector('.lead').textContent=en.createHint;
@@ -36,6 +35,13 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
   }
   const $=id=>form.querySelector('#'+id);
   const code=$('network-code'),show=$('network-show-code');
+  const creationOnly=!family&&query.get('intent')==='create'&&!query.has('room');
+  if(creationOnly){
+    $('network-room').closest('label').hidden=true;
+    form.querySelector('[data-create="false"]').hidden=true;
+    form.querySelector('a').textContent='Back to With friends';
+    form.querySelector('a').href='./?screen=friends';
+  }
   if(family){
     show.onchange=()=>{code.type=show.checked?'text':'password';};
   }else{
@@ -92,7 +98,7 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
   form.querySelector('button[type=submit]').parentElement.append(cancelJoin);
   cancelJoin.onclick=()=>{cancelJoin.disabled=true;cancel();};
   form.onsubmit=async e=>{
-    e.preventDefault();const create=e.submitter?.dataset.create==='true';
+    e.preventDefault();const create=creationOnly||e.submitter?.dataset.create==='true';
     const roomId=$('network-room')?.value.trim();
     if(create && code.value.length < 6){code.required=true;code.reportValidity();reflectRoomAccess();return;}
     if(!family&&!create&&!roomId){status(en.requireRoom);return;}

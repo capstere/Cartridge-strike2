@@ -16,6 +16,7 @@ let accountRevision=0;
 const hasAccountService=()=>location.protocol==='https:'&&!location.hostname.endsWith('.github.io');
 function adoptAccount(data){
   const progression=data?.user?data.progression:null;
+  window.dispatchEvent(new CustomEvent('cs-profile-identity',{detail:{name:data?.user?.displayName||'Guest'}}));
   applyWardrobeEntitlements(progression?.unlockedOutfits);
   window.dispatchEvent(new CustomEvent('cs-wardrobe-progress',{detail:progression??null}));
   accountClass=data?.user?{profile:data.arsenal||null,entitlements:data.entitlements||BASE_ENTITLEMENTS}:null;

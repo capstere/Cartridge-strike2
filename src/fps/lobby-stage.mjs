@@ -3,6 +3,7 @@
 // Purely presentational — team/mode/character state stays owned by app.mjs.
 import {UI_EN} from './english-ui.mjs';
 import {MODE_GUIDES} from './match-presentation.mjs';
+import {soloSideSize} from './match-modes.mjs';
 import * as T from '../../vendor/three/three.module.js';
 import {getCharacterOverride} from './character-overrides.mjs?v=6.1.2';
 import {mountArsenal} from './arsenal-menu.mjs';
@@ -23,7 +24,7 @@ function syncTeam(){
   menu.dataset.side=team;
   const mode=$('game-mode').value;
   const free=mode==='ffa';
-  const sideCount=free?4:5;
+  const sideCount=soloSideSize(mode);
   document.querySelector('.solo-roster').hidden=free;
   $('solo-team-label').textContent=free?'Operator faction':'Team';
   document.querySelector('.lb-teams').setAttribute('aria-label',free?'Choose your operator faction':'Choose your team');

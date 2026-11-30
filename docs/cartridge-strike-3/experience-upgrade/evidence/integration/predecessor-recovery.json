@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-30T12:56:19.430347+00:00",
+  "previousRelease": "ea4467672af055c013380e7542be32cc1a32a27f",
+  "privateBackupId": "20261130T125619270612Z",
+  "backupVerification": "Verified private backup of account schema v5.",
+  "isolatedRestoreVerification": "Verified private restore of account schema v5.",
+  "familySettingsExactRoundTrip": true,
+  "privateFilesVerified": true,
+  "liveStateUnmodified": true,
+  "backupChecksumSHA256": "8bb5d7461c847d73b060dd109c6fec3e01b87568a1bfc0c413c2a77e0fa7e6b2"
+}

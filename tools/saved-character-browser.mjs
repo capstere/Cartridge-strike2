@@ -58,15 +58,22 @@ function inspectAppearance() {
 }
 
 const native = process.env.CHROMIUM_PATH;
+const headed = process.env.FPS_NETWORK_HEADED === '1';
 const browser = await chromium.launch({
   channel:native ? undefined : 'chromium',
   executablePath:native,
-  headless:process.env.FPS_NETWORK_HEADED !== '1',
-  args:native ? ['--ozone-platform=wayland','--use-angle=gl-egl','--disable-dev-shm-usage'] : []
+  headless:!headed,
+  args:native ? [headed?'--ozone-platform=wayland':'--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl',
+    '--enable-gpu','--disable-software-rasterizer','--disable-dev-shm-usage'] : []
 });
 try {
   const page = await browser.newPage({viewport:{width:1100,height:700}});
   const errors = [], writes = [];
+  await page.addInitScript(()=>{
+    if(!localStorage.getItem('cartridge-settings')){
+      localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0}));
+    }
+  });
   page.setDefaultTimeout(90000);
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
@@ -106,13 +113,26 @@ try {
     return {good,legacy,bad:await savePrivateCharacter({bytes,name:'Prior rig revision',sourceHash:'0'.repeat(64)})};
   }, sourceHash);
   const picker = page.locator('#player-character'), start = page.locator('#start');
+  const testMapRetry=process.env.FPS_CHARACTER_SKIP_MAP_RETRY!=='1';
   const ready = () => page.waitForFunction(()=>window.__fps && document.querySelector('#loading').hidden);
   async function select(id) {
     await picker.selectOption(id);
     await page.waitForURL(url=>(url.searchParams.get('avatar') || '')===id,{waitUntil:'commit'});
   }
   async function match() {
-    await page.waitForFunction(()=>window.__fps?.game.player && !document.querySelector('#hud').hidden && document.querySelector('#cs-loading').hidden);
+    const deploy=page.locator('#csl-deploy');
+    if(await deploy.count()) await deploy.click();
+    try {
+      await page.waitForFunction(()=>window.__fps?.game.player && !document.querySelector('#hud').hidden
+        && document.querySelector('#cs-loading').hidden,null,{timeout:45000});
+    } catch(error) {
+      const state=await page.evaluate(()=>({
+        match:window.__fps?.game.phase??null,
+        fatal:document.querySelector('#fatal').hidden?null:document.querySelector('#fatal pre').textContent,
+        loadingError:document.querySelector('#csl-error').hidden?null:document.querySelector('#csl-err-text').textContent
+      }));
+      throw Error('Saved operator launch failed '+JSON.stringify({state,errors}),{cause:error});
+    }
     await page.bringToFront();
     if (!await page.evaluate(()=>document.pointerLockElement?.id==='game')) await resumeDesktop(page);
     await page.waitForFunction(()=>__fps.modal===null && !__fps.game.state.paused);
@@ -128,7 +148,7 @@ try {
     assert.ok(result.thirdPerson && result.drawn>0 && result.matches && result.gloveColorMatches && result.otherOriginal,JSON.stringify(result));
     return result;
   }
-  await page.goto(origin+'/fps/?test&seed=42',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/fps/?screen=solo&test&seed=42',{waitUntil:'domcontentloaded'});
   await ready();
   assert.equal(await picker.locator('option[value="'+legacy+'"]').textContent(),'Åke <Lab> & Co.');
   assert.equal(await picker.locator('option[value="'+good+'"]').count(),1);
@@ -152,17 +172,17 @@ try {
   assert.match(await page.locator('#character-status').innerText(),/Saved Studio operator/);
 
   // A single controlled HTTP failure allows the normal Retry path to complete.
-  await page.route('**/levels/floor5-prepared.json*',route=>route.fulfill({status:503,body:'temporarily unavailable'}),{times:1});
-  await page.reload({waitUntil:'domcontentloaded'});
-  await start.click();
-  await page.locator('#csl-retry').click();
-  await page.locator('#csl-deploy').click();
+  if(testMapRetry){
+    await page.route('**/levels/floor5-prepared.json*',route=>route.fulfill({status:503,body:'temporarily unavailable'}),{times:1});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await start.click();
+    await page.locator('#csl-retry').click();
+  }else await start.click();
   await match();
   const first = await appearance('counterAnalysts');
   await back();
   await page.locator('.team-option[data-team=analysts]').click();
   await start.click();
-  await page.locator('#csl-deploy').click();
   await match();
   const replay = await appearance('analysts');
   await back();
@@ -175,7 +195,6 @@ try {
   await ready();
   assert.ok(await start.isEnabled());
   await start.click();
-  await page.locator('#csl-deploy').click();
   await match();
   assert.equal(await page.evaluate(()=>!!__fps.renderer.actorModel(__fps.game.player).userData.avatar?.privateDesign),false);
   await back();
@@ -186,5 +205,5 @@ try {
   assert.equal(await picker.locator('option[value="'+legacy+'"]').textContent(),'Åke <Lab> & Co.');
   assert.deepEqual(writes,[]);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({status:'PASS',first,replay,cancel:true,retry:true,incompatibleRecovery:true,writeRequests:writes.length}));
+  console.log(JSON.stringify({status:'PASS',first,replay,cancel:true,retry:testMapRetry,incompatibleRecovery:true,writeRequests:writes.length}));
 } finally {await browser.close();}

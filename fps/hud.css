@@ -441,3 +441,37 @@ html[data-hud=clean] #mobile-controls #mobile-utilities{background:#06090ef2!imp
 }
 #countdown-look { position:absolute; z-index:7; left:50%; top:74%; transform:translateX(-50%); pointer-events:auto; min-height:44px; padding:0 16px; background:#131e2aeb; color:white; border:1px solid #91a4b8; cursor:pointer }
 #hud.deploy-counting #crosshair { visibility:hidden }
+
+/* Pause and Options share a compact, centered frame. */
+html #pause .pause-card {
+  display:block; max-height:calc(100dvh - 20px)!important; width:min(100%,470px)!important;
+  padding:clamp(14px,4vw,30px)!important; overflow:auto!important; --h-ac:#81bfff;
+}
+html #pause .pause-card:has(#pause-options-view:not([hidden])) { width:min(100%,730px)!important }
+html #pause [hidden] { display:none!important }
+html #pause h2 { margin:0 0 6px; font:750 clamp(32px,6vw,55px)/1 var(--h-disp) }
+html #pause .pause-card p { color:#c2d4e8 }
+html #pause :is(#resume,#restart,#pause-options) { display:block; min-height:44px; width:100%; margin:8px 0 }
+html #pause #pause-options-back { min-height:44px; margin-bottom:10px }
+html #pause #pause-settings { max-height:none; padding:0; overflow:visible; border:0 }
+html #pause #pause-settings::before { content:none }
+
+html #damage-overlay { opacity:1; background:none; pointer-events:none }
+html #damage-overlay::before, html #damage-overlay::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+}
+html #damage-overlay::before {
+  opacity:var(--damage-hit,0);
+  background:radial-gradient(ellipse at center, transparent 39%, #b52227b0 82%, #ed3138 100%);
+}
+html #damage-overlay::after {
+  opacity:var(--damage-edge,0);
+  background:radial-gradient(ellipse at center, transparent 48%, #8e12203d 75%, #d80028d9 100%);
+}
+html :is(.replay-active,.replay-playing) #damage-overlay, html:has(#hud[hidden]) #damage-overlay { display:none }
+
+.options-categories { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px }
+.options-categories button {
+  min-height:44px; padding:0 12px; border:1px solid #557b9e; background:#162940; color:#eef6ff; font:inherit
+}
+.options-categories button:focus-visible { outline:2px solid #8fc6ff; outline-offset:2px }
