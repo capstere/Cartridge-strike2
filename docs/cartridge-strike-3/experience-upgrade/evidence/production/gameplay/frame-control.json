@@ -1,0 +1,217 @@
+{
+  "observed": "2026-11-30T16:46:14.022Z",
+  "publishedMain": "3bb067c4039f652a2325ef694f77f9412c792336",
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "ordinaryUrl": "https://capstere.github.io/Cartridge-strike2/fps/?screen=solo&seed=42",
+  "browser": "156.0.8078.79",
+  "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "environment": {
+    "browserMode": "headless Chromium with native V3D acceleration on Raspberry Pi",
+    "graphics": "low",
+    "cssViewport": [
+      960,
+      540
+    ],
+    "deviceScaleFactor": 0.75,
+    "mode": "Solo Endless",
+    "map": "Floor 5 Laboratory",
+    "class": "Assault"
+  },
+  "ordinaryMethod": "Two ordinary deployments in a fresh Chromium process and profile, with the production countdown and real bots. Between deployments the browser returned to Solo without reloading. Keyboard and mouse drove movement, Rush, slide, firing and reload. The probe read requestAnimationFrame, browser Long Tasks and the already-mounted game state. No screencast, audio MediaRecorder, test query flag, request interception or game-state mutation was used.",
+  "ordinaryRuns": [
+    {
+      "match": 1,
+      "frames": 240,
+      "rushPeak": 0.998,
+      "ammo": {
+        "start": 30,
+        "minimum": 29,
+        "end": 30
+      },
+      "largestFrameGaps": [
+        {
+          "fromMs": 658.9,
+          "gapMs": 3528.2,
+          "simBefore": 1.983,
+          "simAfter": 2.033
+        },
+        {
+          "fromMs": 4262.6,
+          "gapMs": 214.8,
+          "simBefore": 2.083,
+          "simAfter": 2.133
+        },
+        {
+          "fromMs": 6729.5,
+          "gapMs": 167.5,
+          "simBefore": 4.35,
+          "simAfter": 4.367
+        },
+        {
+          "fromMs": 4477.4,
+          "gapMs": 79.1,
+          "simBefore": 2.133,
+          "simAfter": 2.183
+        }
+      ],
+      "longestBrowserTasks": [
+        {
+          "fromMs": 659.6,
+          "durationMs": 3545
+        },
+        {
+          "fromMs": 6763.4,
+          "durationMs": 137
+        },
+        {
+          "fromMs": 4398,
+          "durationMs": 97
+        },
+        {
+          "fromMs": 6243.9,
+          "durationMs": 63
+        }
+      ],
+      "inputMarkers": [
+        {
+          "action": "walk",
+          "wallMs": 368,
+          "sim": 1.717
+        },
+        {
+          "action": "standing",
+          "wallMs": 4275.8,
+          "sim": 2.083
+        },
+        {
+          "action": "Rush",
+          "wallMs": 4496.1,
+          "sim": 2.133
+        },
+        {
+          "action": "slide",
+          "wallMs": 5209.3,
+          "sim": 2.833
+        },
+        {
+          "action": "shot",
+          "wallMs": 6938.4,
+          "sim": 4.417
+        },
+        {
+          "action": "reload",
+          "wallMs": 7349.7,
+          "sim": 4.8
+        }
+      ]
+    },
+    {
+      "match": 2,
+      "frames": 241,
+      "rushPeak": 0.995,
+      "ammo": {
+        "start": 30,
+        "minimum": 29,
+        "end": 30
+      },
+      "largestFrameGaps": [
+        {
+          "fromMs": 523.3,
+          "gapMs": 133.7,
+          "simBefore": 2,
+          "simAfter": 2.05
+        },
+        {
+          "fromMs": 657,
+          "gapMs": 83.5,
+          "simBefore": 2.05,
+          "simAfter": 2.1
+        },
+        {
+          "fromMs": 1203.2,
+          "gapMs": 77.9,
+          "simBefore": 2.5,
+          "simAfter": 2.55
+        },
+        {
+          "fromMs": 53.9,
+          "gapMs": 70.9,
+          "simBefore": 1.6,
+          "simAfter": 1.65
+        }
+      ],
+      "longestBrowserTasks": [
+        {
+          "fromMs": 525.8,
+          "durationMs": 151
+        },
+        {
+          "fromMs": 1148.4,
+          "durationMs": 74
+        },
+        {
+          "fromMs": 0.4,
+          "durationMs": 72
+        },
+        {
+          "fromMs": 913.9,
+          "durationMs": 70
+        }
+      ],
+      "inputMarkers": [
+        {
+          "action": "walk",
+          "wallMs": 412.2,
+          "sim": 1.9
+        },
+        {
+          "action": "standing",
+          "wallMs": 799.9,
+          "sim": 2.15
+        },
+        {
+          "action": "Rush",
+          "wallMs": 1039.5,
+          "sim": 2.35
+        },
+        {
+          "action": "slide",
+          "wallMs": 1807.3,
+          "sim": 3.033
+        },
+        {
+          "action": "shot",
+          "wallMs": 3531.2,
+          "sim": 4.733
+        },
+        {
+          "action": "reload",
+          "wallMs": 3904.5,
+          "sim": 5.117
+        }
+      ]
+    }
+  ],
+  "fixtureControl": {
+    "method": "Independent run of the same continuous test fixture without the compositor screencast or audio recorder. The game stepped on its running loop while requestAnimationFrame and simulation step times were sampled.",
+    "largestFrameGaps": [
+      {
+        "fromMs": 960.7,
+        "gapMs": 1781.9
+      },
+      {
+        "fromMs": 7006.9,
+        "gapMs": 942.7
+      },
+      {
+        "fromMs": 2783.9,
+        "gapMs": 150.9
+      },
+      {
+        "fromMs": 19663.8,
+        "gapMs": 144.3
+      }
+    ]
+  },
+  "limits": "The production probe confirms a first-match stall in the tested Pi/Chromium configuration and a smaller gap in the warmed match. It does not assign a cause, generalize to other clients or reproduce the replay transition on the ordinary route."
+}

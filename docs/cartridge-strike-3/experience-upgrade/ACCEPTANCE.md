@@ -63,6 +63,8 @@ Test the actual mounted route controller and browser journeys, not just URL pars
 
 Record one continuous first-person sequence: movement start/stop → Rush → slide → aim/fire after Rush → reload → received hit → low HP → recovery → death/respawn. Compare with the correctly identified reference version. Test with actual gameplay progressing throughout, not paused screenshots alone.
 
+The published build has a [continuous take with game audio, a timestamped receipt and the scoped Riposte comparison](evidence/production/gameplay/README.md).
+
 ## D. Audio and animation
 
 | ID | Required observation |
@@ -81,7 +83,7 @@ Record one continuous first-person sequence: movement start/stop → Rush → sl
 | --- | --- |
 | ASSET-01 | Current character plus at most two selected active assets have a documented keep/optimize/replace decision. Actual loading and matched repeated measurements support performance claims; screenshots support visual judgments. |
 | ASSET-02 | A replacement, if chosen, handles required motions, held equipment, first-/third-person consistency, previews, headshot/death presentation and canonical collision/hit alignment. |
-| ASSET-03 | An existing compatible saved private character survives reload/migration and still deploys. An incompatible record remains recoverable with clear feedback. No private content is silently deleted or uploaded. |
+| ASSET-03 | An existing compatible saved private character survives reload/migration and still deploys. An incompatible record remains recoverable with clear feedback. No private content is silently deleted or uploaded. [Published saved-character journey](evidence/production/saved-character/README.md). |
 | ASSET-04 | Future personal models have an identified adapter/descriptor for source, axes/scale, rig/clip mapping, anchors and appearance. A different supported rig does not require rewriting combat/network rules. Do not claim arbitrary new Meshy imports were implemented. |
 
 ## F. Integration and release

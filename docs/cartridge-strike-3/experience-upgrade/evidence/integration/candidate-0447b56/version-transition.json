@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30T14:06:52.927Z",
+  "transport": "pinned loopback TLS/WSS",
+  "oldSeatReached": true,
+  "previous": {
+    "build": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+    "protocol": 22
+  },
+  "wssAttemptsBeforeFreshLogin": 13,
+  "previousSessionStatus": 401,
+  "authenticatedPreviousBuild": {
+    "rejected": true,
+    "reason": "Incompatible protocolVersion"
+  },
+  "current": {
+    "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "protocol": 23
+  },
+  "freshBuildAdmitted": true,
+  "staleSeatResumed": false,
+  "status": "PASS"
+}

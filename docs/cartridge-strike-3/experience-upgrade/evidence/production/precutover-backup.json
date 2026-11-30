@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-11-30T14:53:09.887222+00:00",
+  "predecessor": "ea4467672af055c013380e7542be32cc1a32a27f",
+  "olderRecovery": "8307e91118dba4fdca964012d2b0c247a40221fd",
+  "backupId": "20261130T145309757104Z",
+  "schemaVersion": 5,
+  "backup": "Verified private backup of account schema v5.",
+  "isolatedRestore": "Verified private restore of account schema v5.",
+  "productionBuild": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+  "atSnapshot": {
+    "rooms": 0,
+    "players": 0
+  },
+  "accountBackupSHA256": "8bb5d7461c847d73b060dd109c6fec3e01b87568a1bfc0c413c2a77e0fa7e6b2",
+  "familyRoundTripExact": true,
+  "rootPrivateFiles": true
+}

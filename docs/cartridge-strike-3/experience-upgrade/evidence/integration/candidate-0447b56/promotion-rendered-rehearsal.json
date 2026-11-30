@@ -1,0 +1,160 @@
+{
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "origin": "https://127.0.0.1:33027",
+  "site": "https://127.0.0.1:32987/Cartridge-strike2/",
+  "date": "2026-11-30T14:40:43.173Z",
+  "checks": [
+    "Public Pages came up in English on normal and ordinary reload with the expected build and family link",
+    "Normal family gate opened the historic alias, Options returned to its same room, and the player left without changing room settings",
+    "The real touch stick moved the player into authoritative Rush, then released normally",
+    "The client reclaimed the same live seat and fired again after its isolated TCP tunnel was dropped",
+    "Second rendered client fired and reloaded through ordinary touch controls, with observed server state at the other client",
+    "Both clients left through the ordinary UI and returned to private admission"
+  ],
+  "sockets": [
+    {
+      "connections": 2,
+      "sent": 1604,
+      "received": 1618
+    },
+    {
+      "connections": 2,
+      "sent": 759,
+      "received": 668
+    }
+  ],
+  "errors": [],
+  "movement": {
+    "initial": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 27.4,
+      "z": 10.25,
+      "hp": 100,
+      "rush": 0,
+      "tick": 1557,
+      "connected": true,
+      "phase": "active"
+    },
+    "moved": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 25.887988586956617,
+      "z": 10.249999505882368,
+      "hp": 100,
+      "rush": 0.41787981718025274,
+      "tick": 1940,
+      "connected": true,
+      "phase": "active"
+    },
+    "released": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2012,
+      "connected": true,
+      "phase": "active"
+    }
+  },
+  "reconnect": {
+    "observedMs": 1309,
+    "resumed": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 2,
+      "ammo": 30,
+      "reserve": 119,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2347,
+      "connected": true,
+      "phase": "active"
+    },
+    "refired": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 2,
+      "ammo": 29,
+      "reserve": 119,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2401,
+      "connected": true,
+      "phase": "active"
+    }
+  },
+  "play": {
+    "before": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2012,
+      "connected": true,
+      "phase": "active"
+    },
+    "shot": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 29,
+      "reserve": 120,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2176,
+      "connected": true,
+      "phase": "active"
+    },
+    "reloaded": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 119,
+      "x": 25.670988586956632,
+      "z": 10.249999434967872,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2323,
+      "connected": true,
+      "phase": "active"
+    },
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "audioBefore": {
+      "played": 6,
+      "volume": 0.3,
+      "context": "running"
+    },
+    "audioAfter": {
+      "played": 12,
+      "volume": 0.3,
+      "context": "running"
+    }
+  },
+  "status": "PASS",
+  "scope": "Exact promotion runtime, isolated TLS authority and synthetic fixture credentials",
+  "stagedRevision": "de1e3c00ddc1befaba055fef3693361d2d0cc153"
+}

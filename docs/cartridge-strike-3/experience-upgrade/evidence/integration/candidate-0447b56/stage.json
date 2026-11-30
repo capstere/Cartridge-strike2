@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "revision": "0447b56fb5b6306547b2ddcd1f56e3d7dd662f44",
+  "utc": "2026-11-30T14:00:56.689571+00:00",
+  "contract": {
+    "protocolVersion": 23,
+    "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+    "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+    "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "tickRate": 60,
+    "patchMs": 50,
+    "mapId": "floor5-prepared",
+    "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+    "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  },
+  "publicFilesVerified": 775,
+  "manifestSHA256": "b992bce1127788c4efdafdec582665a4a76a5fae39132b13724b2bf8d9b6860d",
+  "operatorSHA256": "0fd442f77e839d43b3c2ff55cab9f0ff12318f4da62bafe5d4d50a9f4ed7b0b5",
+  "productionDuringStaging": "ea4467672af055c013380e7542be32cc1a32a27f",
+  "rootOwned": true
+}

@@ -1,0 +1,301 @@
+{
+  "revision": "0447b56fb5b6306547b2ddcd1f56e3d7dd662f44",
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "device": "Pi Chromium with native graphics and separately labeled touch-emulated pages",
+  "browser": "156.0.8078.79",
+  "scenes": [
+    {
+      "label": "wide-main",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "width": 1920,
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "scope": "main",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "wide-play",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "width": 1920,
+      "scrollHeight": 1080,
+      "clientHeight": 1080,
+      "scope": "play",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "regular-main",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "scrollHeight": 900,
+      "clientHeight": 900,
+      "scope": "main",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "regular-play",
+      "viewport": [
+        1440,
+        900
+      ],
+      "width": 1440,
+      "scrollHeight": 900,
+      "clientHeight": 900,
+      "scope": "play",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "zoom-layout-main",
+      "viewport": [
+        1093,
+        614
+      ],
+      "width": 1093,
+      "scrollHeight": 614,
+      "clientHeight": 614,
+      "scope": "main",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "zoom-layout-play",
+      "viewport": [
+        1093,
+        614
+      ],
+      "width": 1093,
+      "scrollHeight": 614,
+      "clientHeight": 614,
+      "scope": "play",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-main",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "main",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-play",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "play",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-loadout",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "classes",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-outfits",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "outfits",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-profile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "profile",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-options",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "options",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-with-friends",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "friends",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "desktop-solo",
+      "viewport": [
+        1366,
+        768
+      ],
+      "width": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "scope": "solo",
+      "coarse": false,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "portrait-main",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844,
+      "scope": "main",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "portrait-play",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844,
+      "scope": "play",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "portrait-solo",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390,
+      "scrollHeight": 1224,
+      "clientHeight": 844,
+      "scope": "solo",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "landscape-main",
+      "viewport": [
+        844,
+        390
+      ],
+      "width": 844,
+      "scrollHeight": 390,
+      "clientHeight": 390,
+      "scope": "main",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "landscape-play",
+      "viewport": [
+        844,
+        390
+      ],
+      "width": 844,
+      "scrollHeight": 390,
+      "clientHeight": 390,
+      "scope": "play",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    },
+    {
+      "label": "landscape-solo",
+      "viewport": [
+        844,
+        390
+      ],
+      "width": 844,
+      "scrollHeight": 390,
+      "clientHeight": 390,
+      "scope": "solo",
+      "coarse": true,
+      "visible": true,
+      "lang": "en"
+    }
+  ],
+  "errors": [],
+  "status": "PASS",
+  "navigation": {
+    "frames": 49,
+    "elapsedSeconds": 6.983,
+    "sha256": "efb5776fa7e5138e2c06aa68016337eab387b1b04206b52e907649dfe85e8202",
+    "observations": [
+      "Cold menu and normal mounted routes",
+      "Solo selected Scout and reached pointer-lock play on one Start",
+      "Compact Pause Options and Resume kept same Solo match",
+      "Portrait and landscape chose supported modes with an actual touch tap"
+    ]
+  }
+}

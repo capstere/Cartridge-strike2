@@ -1,0 +1,737 @@
+{
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "protocol": 23,
+  "platform": "linux",
+  "status": "PASS",
+  "capture": "Native Pi Chromium. CDP compositor timestamps and the same running game’s Web Audio master bus before limiter. Software recording, no physical speaker measurements.",
+  "cases": [
+    {
+      "case": "solo-desktop",
+      "touchEmulated": false,
+      "reducedFlash": false,
+      "peakWhitePixels": 291600,
+      "peakTotalPixels": 291600,
+      "peakAlpha": 1.0,
+      "distantPeerOpacity": null,
+      "frameCount": 84,
+      "maxCompositorGapSeconds": 3.6,
+      "playback": "solo-desktop.mp4",
+      "sha256": "c82793336c15539d1ead3a361c2d018b75b64fa0fb99a795741f402650d4ae1f",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "duration": "8.040000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "8.026333"
+        }
+      ],
+      "recordedVolumeDb": {
+        "preFlash": -34.5,
+        "aroundDetonation": -37.1
+      },
+      "recordedBurstAtSeconds": 0.8202,
+      "soundAndVision": {
+        "visual": [
+          {
+            "ms": 1796047332968.7,
+            "opacity": 1
+          },
+          {
+            "ms": 1796047338559.5,
+            "opacity": 0.970648
+          },
+          {
+            "ms": 1796047338597.1,
+            "opacity": 0.950867
+          },
+          {
+            "ms": 1796047338640.7,
+            "opacity": 0.920859
+          },
+          {
+            "ms": 1796047338681.4,
+            "opacity": 0.90062
+          },
+          {
+            "ms": 1796047338780.6,
+            "opacity": 0.869889
+          },
+          {
+            "ms": 1796047338838.8,
+            "opacity": 0.838685
+          },
+          {
+            "ms": 1796047338885.7,
+            "opacity": 0.806976
+          },
+          {
+            "ms": 1796047338925.4,
+            "opacity": 0.774723
+          },
+          {
+            "ms": 1796047338968.2,
+            "opacity": 0.752898
+          },
+          {
+            "ms": 1796047339023,
+            "opacity": 0.719641
+          },
+          {
+            "ms": 1796047339062.9,
+            "opacity": 0.685712
+          },
+          {
+            "ms": 1796047339103.7,
+            "opacity": 0.651047
+          },
+          {
+            "ms": 1796047339140.5,
+            "opacity": 0.627492
+          },
+          {
+            "ms": 1796047339179,
+            "opacity": 0.603552
+          },
+          {
+            "ms": 1796047339241.4,
+            "opacity": 0.566855
+          },
+          {
+            "ms": 1796047339283.3,
+            "opacity": 0.52911
+          },
+          {
+            "ms": 1796047339325.5,
+            "opacity": 0.490172
+          },
+          {
+            "ms": 1796047339393.6,
+            "opacity": 0.463463
+          },
+          {
+            "ms": 1796047339449.3,
+            "opacity": 0.422105
+          },
+          {
+            "ms": 1796047339490.6,
+            "opacity": 0.378929
+          },
+          {
+            "ms": 1796047339524.8,
+            "opacity": 0.34894
+          },
+          {
+            "ms": 1796047339561.4,
+            "opacity": 0.317802
+          },
+          {
+            "ms": 1796047339603.7,
+            "opacity": 0.268437
+          },
+          {
+            "ms": 1796047339658.4,
+            "opacity": 0.233258
+          },
+          {
+            "ms": 1796047339695.7,
+            "opacity": 0.17562
+          },
+          {
+            "ms": 1796047339736.9,
+            "opacity": 0.108901
+          },
+          {
+            "ms": 1796047339772.4,
+            "opacity": 0.0622344
+          },
+          {
+            "ms": 1796047339809,
+            "opacity": 0.0155677
+          },
+          {
+            "ms": 1796047339846.9,
+            "opacity": 0
+          }
+        ],
+        "bursts": [
+          {
+            "ms": 1796047332917.3,
+            "contextTime": 19.682666666666666,
+            "sim": 1.4999999999999996,
+            "voiceActive": true
+          }
+        ],
+        "ring": [
+          {
+            "ms": 1796047332923.2,
+            "contextTime": 19.690666666666665,
+            "sim": 1.4999999999999996,
+            "voiceActive": true
+          }
+        ],
+        "audioStartedMs": 1796047332139.6,
+        "firstVisualMinusBurstMs": 51.39990234375
+      }
+    },
+    {
+      "case": "solo-touch-reduced",
+      "touchEmulated": true,
+      "reducedFlash": true,
+      "peakWhitePixels": 0,
+      "peakTotalPixels": 185469,
+      "peakAlpha": 0.45,
+      "distantPeerOpacity": null,
+      "frameCount": 90,
+      "maxCompositorGapSeconds": 0.983,
+      "playback": "solo-touch-reduced.mp4",
+      "sha256": "d5efde2c09038241d629952dbe94184ae434b5b19da8b5e653393cb67d66de24",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "duration": "5.680000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "5.527333"
+        }
+      ],
+      "recordedVolumeDb": {
+        "preFlash": -34.1,
+        "aroundDetonation": -45.8
+      },
+      "recordedBurstAtSeconds": 1.2215,
+      "soundAndVision": {
+        "visual": [
+          {
+            "ms": 1796047366417.5,
+            "opacity": 0.45
+          },
+          {
+            "ms": 1796047369312.4,
+            "opacity": 0.441213
+          },
+          {
+            "ms": 1796047369350.6,
+            "opacity": 0.42789
+          },
+          {
+            "ms": 1796047369401.8,
+            "opacity": 0.418908
+          },
+          {
+            "ms": 1796047369449.1,
+            "opacity": 0.405279
+          },
+          {
+            "ms": 1796047369516.4,
+            "opacity": 0.39145
+          },
+          {
+            "ms": 1796047369560.6,
+            "opacity": 0.377408
+          },
+          {
+            "ms": 1796047369599.1,
+            "opacity": 0.367922
+          },
+          {
+            "ms": 1796047369639,
+            "opacity": 0.353491
+          },
+          {
+            "ms": 1796047369681,
+            "opacity": 0.34373
+          },
+          {
+            "ms": 1796047369733.7,
+            "opacity": 0.328859
+          },
+          {
+            "ms": 1796047369773.2,
+            "opacity": 0.313695
+          },
+          {
+            "ms": 1796047369817.5,
+            "opacity": 0.303409
+          },
+          {
+            "ms": 1796047369858.6,
+            "opacity": 0.287692
+          },
+          {
+            "ms": 1796047369898.6,
+            "opacity": 0.277007
+          },
+          {
+            "ms": 1796047369962,
+            "opacity": 0.260639
+          },
+          {
+            "ms": 1796047370000.6,
+            "opacity": 0.243817
+          },
+          {
+            "ms": 1796047370038.2,
+            "opacity": 0.232322
+          },
+          {
+            "ms": 1796047370078.3,
+            "opacity": 0.220577
+          },
+          {
+            "ms": 1796047370115.4,
+            "opacity": 0.202437
+          },
+          {
+            "ms": 1796047370168.1,
+            "opacity": 0.189947
+          },
+          {
+            "ms": 1796047370210,
+            "opacity": 0.170518
+          },
+          {
+            "ms": 1796047370246.1,
+            "opacity": 0.157023
+          },
+          {
+            "ms": 1796047370284.4,
+            "opacity": 0.135781
+          },
+          {
+            "ms": 1796047370326.1,
+            "opacity": 0.120797
+          },
+          {
+            "ms": 1796047370376.2,
+            "opacity": 0.104966
+          },
+          {
+            "ms": 1796047370419,
+            "opacity": 0.0790288
+          },
+          {
+            "ms": 1796047370456,
+            "opacity": 0.0595007
+          },
+          {
+            "ms": 1796047370494.7,
+            "opacity": 0.0385055
+          },
+          {
+            "ms": 1796047370536.9,
+            "opacity": 0.00700549
+          },
+          {
+            "ms": 1796047370594.3,
+            "opacity": 0
+          }
+        ],
+        "bursts": [
+          {
+            "ms": 1796047366371.9,
+            "contextTime": 20.192,
+            "sim": 1.6833333333333322,
+            "voiceActive": true
+          }
+        ],
+        "ring": [
+          {
+            "ms": 1796047366379.1,
+            "contextTime": 20.192,
+            "sim": 1.6833333333333322,
+            "voiceActive": true
+          }
+        ],
+        "audioStartedMs": 1796047365341.5,
+        "firstVisualMinusBurstMs": 45.60009765625
+      }
+    },
+    {
+      "case": "online-touch",
+      "touchEmulated": true,
+      "reducedFlash": false,
+      "peakWhitePixels": 185469,
+      "peakTotalPixels": 185469,
+      "peakAlpha": 1.0,
+      "distantPeerOpacity": 0,
+      "frameCount": 123,
+      "maxCompositorGapSeconds": 0.35,
+      "playback": "online-touch.mp4",
+      "sha256": "1182ec502e4895ce45985d9d8dbb7505b9a91d7721e060ea95542628140ea618",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "duration": "4.080000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "3.972000"
+        }
+      ],
+      "recordedVolumeDb": {
+        "preFlash": -60.1,
+        "aroundDetonation": -39.4
+      },
+      "recordedBurstAtSeconds": 0.9209,
+      "soundAndVision": {
+        "visual": [
+          {
+            "ms": 1796047408100.2,
+            "opacity": 1
+          },
+          {
+            "ms": 1796047409863.0999,
+            "opacity": 0.995368
+          },
+          {
+            "ms": 1796047409888.2,
+            "opacity": 0.980474
+          },
+          {
+            "ms": 1796047409915.5999,
+            "opacity": 0.967909
+          },
+          {
+            "ms": 1796047410071.2,
+            "opacity": 0.886192
+          },
+          {
+            "ms": 1796047410128.9,
+            "opacity": 0.859541
+          },
+          {
+            "ms": 1796047410145.0999,
+            "opacity": 0.828173
+          },
+          {
+            "ms": 1796047410170.4,
+            "opacity": 0.823424
+          },
+          {
+            "ms": 1796047410182.5999,
+            "opacity": 0.796287
+          },
+          {
+            "ms": 1796047410200.2,
+            "opacity": 0.782342
+          },
+          {
+            "ms": 1796047410216.9,
+            "opacity": 0.771553
+          },
+          {
+            "ms": 1796047410236.5,
+            "opacity": 0.761813
+          },
+          {
+            "ms": 1796047410254.5999,
+            "opacity": 0.750833
+          },
+          {
+            "ms": 1796047410274.2,
+            "opacity": 0.739849
+          },
+          {
+            "ms": 1796047410289,
+            "opacity": 0.730799
+          },
+          {
+            "ms": 1796047410352.5,
+            "opacity": 0.72123
+          },
+          {
+            "ms": 1796047410397.9,
+            "opacity": 0.6971
+          },
+          {
+            "ms": 1796047410416.7,
+            "opacity": 0.662688
+          },
+          {
+            "ms": 1796047410427.8,
+            "opacity": 0.656762
+          },
+          {
+            "ms": 1796047410441.3,
+            "opacity": 0.627492
+          },
+          {
+            "ms": 1796047410467.3,
+            "opacity": 0.620424
+          },
+          {
+            "ms": 1796047410488.3,
+            "opacity": 0.591283
+          },
+          {
+            "ms": 1796047410509.9,
+            "opacity": 0.579026
+          },
+          {
+            "ms": 1796047410534.4,
+            "opacity": 0.566657
+          },
+          {
+            "ms": 1796047410548,
+            "opacity": 0.554396
+          },
+          {
+            "ms": 1796047410605.9,
+            "opacity": 0.551012
+          },
+          {
+            "ms": 1796047410621.0999,
+            "opacity": 0.503294
+          },
+          {
+            "ms": 1796047410643.4,
+            "opacity": 0.491412
+          },
+          {
+            "ms": 1796047410656.7,
+            "opacity": 0.463463
+          },
+          {
+            "ms": 1796047410675.4,
+            "opacity": 0.452949
+          },
+          {
+            "ms": 1796047410692.3,
+            "opacity": 0.422105
+          },
+          {
+            "ms": 1796047410711.3,
+            "opacity": 0.413371
+          },
+          {
+            "ms": 1796047410736.0999,
+            "opacity": 0.38457
+          },
+          {
+            "ms": 1796047410758.5,
+            "opacity": 0.377248
+          },
+          {
+            "ms": 1796047410778.3,
+            "opacity": 0.362417
+          },
+          {
+            "ms": 1796047410858.4,
+            "opacity": 0.333527
+          },
+          {
+            "ms": 1796047410876.5,
+            "opacity": 0.285295
+          },
+          {
+            "ms": 1796047410891.5,
+            "opacity": 0.270858
+          },
+          {
+            "ms": 1796047410904.0999,
+            "opacity": 0.214798
+          },
+          {
+            "ms": 1796047410921.4,
+            "opacity": 0.198633
+          },
+          {
+            "ms": 1796047410938.5,
+            "opacity": 0.178722
+          },
+          {
+            "ms": 1796047410961.5999,
+            "opacity": 0.17562
+          },
+          {
+            "ms": 1796047410995.7,
+            "opacity": 0.135446
+          },
+          {
+            "ms": 1796047411010.5,
+            "opacity": 0.112121
+          },
+          {
+            "ms": 1796047411072.3,
+            "opacity": 0.108901
+          },
+          {
+            "ms": 1796047411087.8,
+            "opacity": 0.0155677
+          },
+          {
+            "ms": 1796047411114.9,
+            "opacity": 0
+          }
+        ],
+        "bursts": [
+          {
+            "ms": 1796047408115,
+            "contextTime": 26.88,
+            "sim": 27.089433333142342,
+            "voiceActive": true
+          }
+        ],
+        "ring": [
+          {
+            "ms": 1796047408129.5999,
+            "contextTime": 26.893333333333334,
+            "sim": 27.089433333142342,
+            "voiceActive": true
+          }
+        ],
+        "audioStartedMs": 1796047407328,
+        "firstVisualMinusBurstMs": -14.800048828125
+      }
+    },
+    {
+      "case": "online-desktop",
+      "touchEmulated": false,
+      "reducedFlash": false,
+      "peakWhitePixels": 291600,
+      "peakTotalPixels": 291600,
+      "peakAlpha": 1.0,
+      "distantPeerOpacity": 0,
+      "frameCount": 66,
+      "maxCompositorGapSeconds": 0.369,
+      "playback": "online-desktop.mp4",
+      "sha256": "d306269eba4e0b0c14877779bfd344caa744af3424bed5025bb9e57a29271d32",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "duration": "4.360000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "duration": "4.244333"
+        }
+      ],
+      "recordedVolumeDb": {
+        "preFlash": -60.4,
+        "aroundDetonation": -39.2
+      },
+      "recordedBurstAtSeconds": 0.89,
+      "soundAndVision": {
+        "visual": [
+          {
+            "ms": 1796047414915.3,
+            "opacity": 1
+          },
+          {
+            "ms": 1796047416725.7,
+            "opacity": 0.990257
+          },
+          {
+            "ms": 1796047416763.0999,
+            "opacity": 0.960779
+          },
+          {
+            "ms": 1796047416907.7,
+            "opacity": 0.85896
+          },
+          {
+            "ms": 1796047416991,
+            "opacity": 0.838685
+          },
+          {
+            "ms": 1796047417035.9,
+            "opacity": 0.806976
+          },
+          {
+            "ms": 1796047417083.8,
+            "opacity": 0.763844
+          },
+          {
+            "ms": 1796047417138.5999,
+            "opacity": 0.730799
+          },
+          {
+            "ms": 1796047417227.5999,
+            "opacity": 0.6971
+          },
+          {
+            "ms": 1796047417288.2,
+            "opacity": 0.627492
+          },
+          {
+            "ms": 1796047417323.7,
+            "opacity": 0.591429
+          },
+          {
+            "ms": 1796047417364.4,
+            "opacity": 0.554396
+          },
+          {
+            "ms": 1796047417449.7,
+            "opacity": 0.474251
+          },
+          {
+            "ms": 1796047417531.4,
+            "opacity": 0.422105
+          },
+          {
+            "ms": 1796047417579.4,
+            "opacity": 0.393545
+          },
+          {
+            "ms": 1796047417616.7,
+            "opacity": 0.333527
+          },
+          {
+            "ms": 1796047417692.2,
+            "opacity": 0.300273
+          },
+          {
+            "ms": 1796047417773.0999,
+            "opacity": 0.251112
+          },
+          {
+            "ms": 1796047417809,
+            "opacity": 0.19563
+          },
+          {
+            "ms": 1796047417840.7,
+            "opacity": 0.132224
+          },
+          {
+            "ms": 1796047417871,
+            "opacity": 0.0622344
+          },
+          {
+            "ms": 1796047417920.7,
+            "opacity": 0
+          }
+        ],
+        "bursts": [
+          {
+            "ms": 1796047414850.4,
+            "contextTime": 37.46933333333333,
+            "sim": 33.87056666647529,
+            "voiceActive": true
+          }
+        ],
+        "ring": [
+          {
+            "ms": 1796047414853.0999,
+            "contextTime": 37.472,
+            "sim": 33.87056666647529,
+            "voiceActive": true
+          }
+        ],
+        "audioStartedMs": 1796047414099.8,
+        "firstVisualMinusBurstMs": 64.900146484375
+      }
+    }
+  ]
+}

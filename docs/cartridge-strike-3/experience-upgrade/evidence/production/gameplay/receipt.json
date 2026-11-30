@@ -1,0 +1,815 @@
+{
+  "revision": "3bb067c4039f652a2325ef694f77f9412c792336",
+  "origin": "https://capstere.github.io/Cartridge-strike2",
+  "browser": "156.0.8078.79",
+  "mode": "Endless",
+  "map": "Floor 5 Laboratory",
+  "markers": [
+    {
+      "label": "standing",
+      "sim": 1.1666666666666674,
+      "x": 36.9236,
+      "z": 14.27635,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.14817731310543286,
+      "weaponRoll": 0,
+      "edge": 0,
+      "renderedFrames": 113,
+      "videoSeconds": 0.032
+    },
+    {
+      "label": "moving",
+      "sim": 1.7499999999999987,
+      "x": 36.9236,
+      "z": 14.766350000000003,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.1523510428847265,
+      "weaponRoll": 0.008326903687093486,
+      "edge": 0,
+      "renderedFrames": 155,
+      "videoSeconds": 0.593
+    },
+    {
+      "label": "stopped",
+      "sim": 1.9833333333333312,
+      "x": 36.9236,
+      "z": 15.676350000000006,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.15025267077209659,
+      "weaponRoll": 0,
+      "edge": 0,
+      "renderedFrames": 171,
+      "videoSeconds": 0.842
+    },
+    {
+      "label": "Rush",
+      "sim": 2.466666666666663,
+      "x": 36.9236,
+      "z": 16.54435,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.7693068177450324,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.354183986413265,
+      "weaponRoll": 0.5011240150948805,
+      "edge": 0,
+      "renderedFrames": 205,
+      "videoSeconds": 3.283
+    },
+    {
+      "label": "slide",
+      "sim": 2.833333333333328,
+      "x": 36.9236,
+      "z": 19.01428317002857,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.6889538486479735,
+      "sliding": true,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.34215458699381907,
+      "weaponRoll": 0.5459078380585352,
+      "edge": 0,
+      "renderedFrames": 235,
+      "videoSeconds": 3.651
+    },
+    {
+      "label": "second Rush",
+      "sim": 3.733333333333325,
+      "x": 36.9236,
+      "z": 23.160216686125896,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.7693068177450324,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.3505443487650181,
+      "weaponRoll": 0.606726013611115,
+      "edge": 0,
+      "renderedFrames": 303,
+      "videoSeconds": 4.603
+    },
+    {
+      "label": "ADS after Rush",
+      "sim": 3.9333333333333242,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.10753685455156388,
+      "sliding": false,
+      "aim": 0.6069427486549259,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.14628996678099346,
+      "weaponRoll": 0.013218542356549427,
+      "edge": 0,
+      "renderedFrames": 315,
+      "videoSeconds": 4.839
+    },
+    {
+      "label": "one accepted shot",
+      "sim": 4.133333333333324,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.011915423124664207,
+      "sliding": false,
+      "aim": 0.9760646779251788,
+      "ammo": 29,
+      "weapon": "ar47",
+      "weaponY": -0.1368569436359423,
+      "weaponRoll": 1.1216693433905556e-05,
+      "edge": 0,
+      "renderedFrames": 325,
+      "videoSeconds": 5.124
+    },
+    {
+      "label": "reloading",
+      "sim": 4.29999999999999,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0.0019050348236034275,
+      "sliding": false,
+      "aim": 0.19313668436244008,
+      "ammo": 29,
+      "weapon": "ar47",
+      "weaponY": -0.14868830827117144,
+      "weaponRoll": 1.5675083914658054e-05,
+      "edge": 0,
+      "renderedFrames": 337,
+      "videoSeconds": 5.285
+    },
+    {
+      "label": "reload complete",
+      "sim": 6.516666666666649,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 6.436721092332299e-15,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.15170226924000146,
+      "weaponRoll": -5.491508442274435e-22,
+      "edge": 0,
+      "renderedFrames": 511,
+      "videoSeconds": 8.313
+    },
+    {
+      "label": "first received hit",
+      "sim": 6.766666666666648,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 84.05,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 1.9464444637004578e-16,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.1517041444445198,
+      "weaponRoll": -6.703901781698425e-24,
+      "edge": 3.846216250341358e-05,
+      "renderedFrames": 527,
+      "videoSeconds": 8.577
+    },
+    {
+      "label": "low HP with red edge",
+      "sim": 8.166666666666652,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 36.19999999999999,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 5.985082918164676e-25,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.14868196454161003,
+      "weaponRoll": -1.1460022333848816e-34,
+      "edge": 0.20476833844202103,
+      "renderedFrames": 637,
+      "videoSeconds": 10.017
+    },
+    {
+      "label": "still injured before the healing delay ends",
+      "sim": 12.333333333333526,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 36.19999999999999,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 2.7812417985581584e-50,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.14871765658988226,
+      "weaponRoll": -6.128430851035512e-67,
+      "edge": 0.20476833844202103,
+      "renderedFrames": 1009,
+      "videoSeconds": 14.183
+    },
+    {
+      "label": "healing",
+      "sim": 12.56666666666687,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 36.94999999999999,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 1.0610750699517146e-51,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.14885410690741332,
+      "weaponRoll": -9.446791111692345e-69,
+      "edge": 0.1992102558304142,
+      "renderedFrames": 1031,
+      "videoSeconds": 14.418
+    },
+    {
+      "label": "full recovery and clear screen",
+      "sim": 13.983333333333608,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 100,
+      "armor": 0,
+      "life": 1,
+      "deaths": 0,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 2.586093531326907e-60,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.15106891037669706,
+      "weaponRoll": -9.271092684042316e-80,
+      "edge": 0,
+      "renderedFrames": 1153,
+      "videoSeconds": 15.837
+    },
+    {
+      "label": "eliminated",
+      "sim": 17.45000000000029,
+      "x": 36.9236,
+      "z": 23.268716686125895,
+      "hp": 0,
+      "armor": 0,
+      "life": 1,
+      "deaths": 1,
+      "alive": false,
+      "rush": 0,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.15058269669564697,
+      "weaponRoll": -5.955614278992721e-106,
+      "edge": 0.3636600000000001,
+      "renderedFrames": 1453,
+      "videoSeconds": 19.296
+    },
+    {
+      "label": "respawned",
+      "sim": 20.433333333333454,
+      "x": -20.541,
+      "z": -30.03999,
+      "hp": 100,
+      "armor": 60,
+      "life": 2,
+      "deaths": 1,
+      "alive": true,
+      "rush": 0,
+      "sliding": false,
+      "aim": 0,
+      "ammo": 30,
+      "weapon": "ar47",
+      "weaponY": -0.3580260283810056,
+      "weaponRoll": 0,
+      "edge": 0,
+      "renderedFrames": 1683,
+      "videoSeconds": 22.455
+    }
+  ],
+  "pageErrors": [],
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "status": "PASS",
+  "capture": {
+    "sourceFrames": 403,
+    "sourceFrameMedianGapMs": 50.0,
+    "sourceFrameMaxGapMs": 1916.6,
+    "sourceGapsAbove100Ms": 7,
+    "sourceGapsAbove250Ms": 3,
+    "worstIntervals": [
+      {
+        "fromSeconds": 0.883,
+        "lengthMs": 1916.6
+      },
+      {
+        "fromSeconds": 19.266,
+        "lengthMs": 966.6
+      },
+      {
+        "fromSeconds": 7.033,
+        "lengthMs": 816.6
+      },
+      {
+        "fromSeconds": 2.8,
+        "lengthMs": 183.3
+      },
+      {
+        "fromSeconds": 4.533,
+        "lengthMs": 150.0
+      }
+    ],
+    "audioRecorderStartedAfterFirstFrameMs": 28.7,
+    "encoded": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 576,
+          "height": 324,
+          "avg_frame_rate": "20/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "23.150000",
+        "size": "401757"
+      }
+    },
+    "audioPeakDbFS": -10.5,
+    "sha256": {
+      "continuous-gameplay.mp4": "cdeacffccf9cf9f1741fc7e4794f944f1c68501b62e0ba2ef3939e736ebd0882",
+      "rendered-sequence.jpg": "f4a0fb540fb38c78632dc0f0ef254f55db8a359e58594886bc3ff74a683cee76"
+    }
+  },
+  "gameplayEvents": [
+    {
+      "type": "slide",
+      "sim": 2.8166666666666615,
+      "actor": "analysts-0",
+      "own": true,
+      "videoSeconds": 3.637
+    },
+    {
+      "type": "shot",
+      "sim": 3.983333333333324,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "ar47",
+      "videoSeconds": 4.872
+    },
+    {
+      "type": "reload",
+      "sim": 4.19999999999999,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "ar47",
+      "videoSeconds": 5.2
+    },
+    {
+      "type": "shot",
+      "sim": 6.633333333333315,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 8.413
+    },
+    {
+      "type": "damage",
+      "sim": 6.633333333333315,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 84.05,
+      "videoSeconds": 8.415
+    },
+    {
+      "type": "shot",
+      "sim": 7.133333333333313,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 8.94
+    },
+    {
+      "type": "damage",
+      "sim": 7.133333333333313,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 68.1,
+      "videoSeconds": 8.941
+    },
+    {
+      "type": "shot",
+      "sim": 7.599999999999978,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 9.402
+    },
+    {
+      "type": "damage",
+      "sim": 7.599999999999978,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 52.14999999999999,
+      "videoSeconds": 9.402
+    },
+    {
+      "type": "shot",
+      "sim": 8.04999999999998,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 9.848
+    },
+    {
+      "type": "damage",
+      "sim": 8.04999999999998,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 36.19999999999999,
+      "videoSeconds": 9.848
+    },
+    {
+      "type": "shot",
+      "sim": 14.516666666666968,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 16.357
+    },
+    {
+      "type": "damage",
+      "sim": 14.516666666666968,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 84.05,
+      "videoSeconds": 16.357
+    },
+    {
+      "type": "shot",
+      "sim": 14.933333333333655,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 16.786
+    },
+    {
+      "type": "damage",
+      "sim": 14.933333333333655,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 68.1,
+      "videoSeconds": 16.786
+    },
+    {
+      "type": "shot",
+      "sim": 15.43333333333368,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 17.269
+    },
+    {
+      "type": "damage",
+      "sim": 15.43333333333368,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 52.14999999999999,
+      "videoSeconds": 17.27
+    },
+    {
+      "type": "shot",
+      "sim": 15.933333333333705,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 17.782
+    },
+    {
+      "type": "damage",
+      "sim": 15.933333333333705,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 36.19999999999999,
+      "videoSeconds": 17.782
+    },
+    {
+      "type": "shot",
+      "sim": 16.383333333333685,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 18.247
+    },
+    {
+      "type": "damage",
+      "sim": 16.383333333333685,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 20.249999999999986,
+      "videoSeconds": 18.247
+    },
+    {
+      "type": "shot",
+      "sim": 16.850000000000325,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 18.694
+    },
+    {
+      "type": "damage",
+      "sim": 16.850000000000325,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 4.299999999999985,
+      "videoSeconds": 18.695
+    },
+    {
+      "type": "shot",
+      "sim": 17.366666666666962,
+      "actor": "counterAnalysts-0",
+      "own": false,
+      "weapon": "p12",
+      "videoSeconds": 19.211
+    },
+    {
+      "type": "damage",
+      "sim": 17.366666666666962,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 0,
+      "videoSeconds": 19.211
+    },
+    {
+      "type": "kill",
+      "sim": 17.366666666666962,
+      "actor": "analysts-0",
+      "own": true,
+      "weapon": "p12",
+      "hp": 0,
+      "videoSeconds": 19.212
+    },
+    {
+      "type": "respawn",
+      "sim": 20.383333333333457,
+      "actor": "analysts-0",
+      "own": true,
+      "videoSeconds": 22.371
+    }
+  ],
+  "audioCueStarts": [
+    {
+      "sim": 1.6666666666666656,
+      "take": "foley/s_gear-1.mp3",
+      "delay": 0.015000000000000568,
+      "videoSeconds": 0.512
+    },
+    {
+      "sim": 2.833333333333328,
+      "take": "foley/s_slide_soft.mp3",
+      "delay": 0,
+      "videoSeconds": 3.639
+    },
+    {
+      "sim": 3.9999999999999907,
+      "take": "armes/g_ak_pov-1.mp3",
+      "delay": 0,
+      "videoSeconds": 4.886
+    },
+    {
+      "sim": 4.7499999999999885,
+      "take": "magout_rifle-2",
+      "delay": 0,
+      "videoSeconds": 5.703
+    },
+    {
+      "sim": 5.999999999999984,
+      "take": "magin_rifle-2",
+      "delay": 0,
+      "videoSeconds": 6.958
+    },
+    {
+      "sim": 6.633333333333315,
+      "take": "armes/g_pistol_near-1.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 8.419
+    },
+    {
+      "sim": 6.633333333333315,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 8.419
+    },
+    {
+      "sim": 7.14999999999998,
+      "take": "armes/g_pistol_near-2.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 8.942
+    },
+    {
+      "sim": 7.14999999999998,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 8.943
+    },
+    {
+      "sim": 7.616666666666645,
+      "take": "armes/g_pistol_near-1.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 9.404
+    },
+    {
+      "sim": 7.616666666666645,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 9.405
+    },
+    {
+      "sim": 8.04999999999998,
+      "take": "armes/g_pistol_near-2.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 9.849
+    },
+    {
+      "sim": 8.04999999999998,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 9.849
+    },
+    {
+      "sim": 14.516666666666968,
+      "take": "armes/g_pistol_near-1.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 16.359
+    },
+    {
+      "sim": 14.516666666666968,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 16.359
+    },
+    {
+      "sim": 14.950000000000323,
+      "take": "armes/g_pistol_near-2.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 16.788
+    },
+    {
+      "sim": 14.950000000000323,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 16.788
+    },
+    {
+      "sim": 15.43333333333368,
+      "take": "armes/g_pistol_near-1.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 17.271
+    },
+    {
+      "sim": 15.43333333333368,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 17.271
+    },
+    {
+      "sim": 15.933333333333705,
+      "take": "armes/g_pistol_near-2.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 17.783
+    },
+    {
+      "sim": 15.933333333333705,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 17.783
+    },
+    {
+      "sim": 16.40000000000035,
+      "take": "armes/g_pistol_near-1.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 18.253
+    },
+    {
+      "sim": 16.40000000000035,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 18.254
+    },
+    {
+      "sim": 16.850000000000325,
+      "take": "armes/g_pistol_near-2.mp3",
+      "delay": 0.007430914405034628,
+      "videoSeconds": 18.696
+    },
+    {
+      "sim": 16.850000000000325,
+      "take": "foley/p_hurt-1.mp3",
+      "delay": 0,
+      "videoSeconds": 18.696
+    },
+    {
+      "sim": 17.366666666666962,
+      "take": "foley/p_down.mp3",
+      "delay": 0,
+      "videoSeconds": 19.224
+    }
+  ],
+  "audioCueCount": 33
+}

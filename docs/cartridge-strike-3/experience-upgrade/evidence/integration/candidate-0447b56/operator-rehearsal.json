@@ -1,0 +1,98 @@
+{
+  "candidate": "0447b56fb5b6306547b2ddcd1f56e3d7dd662f44",
+  "operatorSha256": "0fd442f77e839d43b3c2ff55cab9f0ff12318f4da62bafe5d4d50a9f4ed7b0b5",
+  "previous": "ea4467672af055c013380e7542be32cc1a32a27f",
+  "gameUid": 65534,
+  "previousBuild": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+  "occupiedActivationRefused": true,
+  "activate": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 117,
+    "movementMetres": [
+      0.21,
+      0.21
+    ],
+    "ammoAfterFire": [
+      29,
+      29
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      1,
+      1
+    ],
+    "consentedLeaves": 2
+  },
+  "candidateBuild": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "rollback": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 117,
+    "movementMetres": [
+      0.21,
+      0.21
+    ],
+    "ammoAfterFire": [
+      29,
+      29
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      1,
+      1
+    ],
+    "consentedLeaves": 2
+  },
+  "accountSchema": 5,
+  "preservedAccounts": 1,
+  "familyMapPreserved": "meltem",
+  "status": "PASS",
+  "publicVerifyFailure": true,
+  "operatorInterrupted": true,
+  "liveSeatPreservedOnResume": true,
+  "verifiedRecovery": true,
+  "finalBuild": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+  "finalRooms": 0,
+  "productionReleaseAndServiceIdsStable": true,
+  "verifiedConnectorFences": 4,
+  "observedProbeUids": [
+    65534,
+    65534,
+    65534
+  ]
+}

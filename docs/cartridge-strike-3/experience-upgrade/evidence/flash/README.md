@@ -22,3 +22,12 @@ The later protocol 23 build `28160d4f84e94a6ba557086345cb37a7a8ee3cf616eb95eb5ba
 - [Event, compositor and audio recording receipt](with-audio/capture.json)
 
 Reproduce the parallel audio and compositor capture with `CS3X_FLASH_CAPTURE_AUDIO=1 node tools/experience-flash-browser.mjs`. The driver reports the version, simulation and capture clocks, the affected player and the other player's rendered exposure. The separate PCM test checks the magnitude of the Reduced flash reduction without mixing in unrelated match sounds.
+
+## Exact candidate recapture
+
+Candidate `0447b56fb5b6306547b2ddcd1f56e3d7dd662f44`, build `6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e`, repeated all four scenarios. The three full exposures were completely white. Reduced flash peaked at .45 and preserved the scene. Both distant peers remained at zero opacity, and each affected player triggered one blast and one ringing voice.
+
+- [Before, peak, recovery and recovered frames](with-audio-0447/recovery-sequence.jpg)
+- [Solo desktop](with-audio-0447/solo-desktop.mp4) · [Multiplayer desktop](with-audio-0447/online-desktop.mp4)
+- [Multiplayer emulated touch](with-audio-0447/online-touch.mp4) · [Solo emulated touch with Reduced flash](with-audio-0447/solo-touch-reduced.mp4)
+- [Exact candidate recording timestamps and digests](with-audio-0447/capture.json)

@@ -1,0 +1,118 @@
+{
+  "revision": "0447b56fb5b6306547b2ddcd1f56e3d7dd662f44",
+  "sourceSha256": "f13bc04af3888884ab740475a2dab06f736411f06159bd344299ce130f458d72",
+  "contract": {
+    "protocolVersion": 23,
+    "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+    "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+    "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "tickRate": 60,
+    "patchMs": 50,
+    "mapId": "floor5-prepared",
+    "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+    "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cores": 4
+  },
+  "hardware": "NOT RUN",
+  "transport": {
+    "configuredRttMs": 0,
+    "jitterMs": 0,
+    "loss": "NOT RUN: ordered WebSocket delay, no packet dropping"
+  },
+  "elapsedSeconds": 1800.26015099,
+  "sampleCount": 350,
+  "updates": 106858,
+  "joins": 20,
+  "reconnects": 30,
+  "distinctSessionIds": 30,
+  "matchIdAtEnd": 52,
+  "combatRespawns": 2706,
+  "finalClientsShots": [
+    2429,
+    2556,
+    3530,
+    3538,
+    4539,
+    4477,
+    5504,
+    5509,
+    8138,
+    5420
+  ],
+  "finalClientsHits": [
+    2306,
+    2336,
+    2105,
+    2121,
+    1751,
+    1804,
+    1810,
+    1973,
+    1480,
+    770
+  ],
+  "emptyRoomsAfterLastLeave": 0,
+  "maxObservedInput": 2,
+  "maxHistory": 64,
+  "maxClientPending": 17,
+  "serverMetrics": {
+    "invalid": 0,
+    "maxQueue": 12,
+    "coalesced": 31751,
+    "ticks": 107192,
+    "events": 194335,
+    "reconnects": 30,
+    "drops": 30,
+    "backpressure": 0
+  },
+  "wholeRunExecutionMs": {
+    "n": 106858,
+    "p50": 0.46852100011892617,
+    "p95": 1.0269559998996556,
+    "p99": 1.8629579998087138,
+    "max": 5.260353999998188,
+    "above33": 0,
+    "above50": 0,
+    "above100": 0
+  },
+  "wholeRunIntervalMs": {
+    "n": 106858,
+    "p50": 16.273100999882445,
+    "p95": 17.5287169998046,
+    "p99": 32.60761900013313,
+    "max": 231.90962199983187,
+    "above33": 568,
+    "above50": 336,
+    "above100": 223
+  },
+  "eventLoopMs": {
+    "n": 171753,
+    "p50": 10.215423,
+    "p95": 11.165695,
+    "p99": 11.575295,
+    "max": 227.803135
+  },
+  "serverCpuPercentOfOneCore": 10.100821367400808,
+  "retainedHeapBytes": {
+    "firstSixPeak": 72176880,
+    "lastSixPeak": 74822016
+  },
+  "finalMemoryBytes": {
+    "rss": 269201408,
+    "heapTotal": 149254144,
+    "heapUsed": 74625208,
+    "external": 6364852,
+    "arrayBuffers": 472433
+  },
+  "perPlayerOutboundBytesPerSecond": 45593.49839236426,
+  "perPlayerInboundBytesPerSecond": 628.5803190042869,
+  "hostedRunId": 46432991950,
+  "artifactId": 15387259426,
+  "archiveDigest": "sha256:06e114f47d4752ae1dfe59fdb7c51c65a1e2b297d3fea47392d9952211742bd6"
+}
