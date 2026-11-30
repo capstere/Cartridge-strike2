@@ -1,0 +1,143 @@
+{
+  "path": "loopback",
+  "publicEntry": "loopback HTTPS at the Pages project subpath",
+  "pilotEntry": "pinned loopback TLS/WSS",
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "protocol": 23,
+  "date": "2026-11-30T13:59:49.610Z",
+  "physicalPhone": false,
+  "viewports": [
+    {
+      "width": 844,
+      "height": 390
+    },
+    {
+      "width": 800,
+      "height": 450
+    }
+  ],
+  "navigation": [
+    {
+      "surface": "public",
+      "visit": "cold",
+      "elapsedMs": 6126,
+      "lang": "en",
+      "resources": 250,
+      "cacheHits": 0
+    },
+    {
+      "surface": "public",
+      "visit": "cached",
+      "elapsedMs": 4881,
+      "lang": "en",
+      "resources": 250,
+      "cacheHits": 247
+    },
+    {
+      "surface": "private",
+      "visit": "cold",
+      "elapsedMs": 2320,
+      "lang": "en",
+      "resources": 250,
+      "cacheHits": 0
+    },
+    {
+      "surface": "private",
+      "visit": "cached",
+      "elapsedMs": 1845,
+      "lang": "en",
+      "resources": 250,
+      "cacheHits": 0
+    }
+  ],
+  "players": [
+    {
+      "number": 1,
+      "engine": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "authenticated": {
+        "status": 200,
+        "cache": "private, no-store",
+        "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e"
+      }
+    },
+    {
+      "number": 2,
+      "engine": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "authenticated": {
+        "status": 200,
+        "cache": "private, no-store",
+        "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e"
+      }
+    }
+  ],
+  "manifestSha256": "b992bce1127788c4efdafdec582665a4a76a5fae39132b13724b2bf8d9b6860d",
+  "chromium": "156.0.8078.79",
+  "publicBuild": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "unauthenticated": 401,
+  "roomOptionsKeptBothSeats": true,
+  "room": {
+    "initial": {
+      "actor": "counterAnalysts-0",
+      "connected": true,
+      "life": 3,
+      "epoch": 1,
+      "ammo": 30,
+      "map": "compact-arena",
+      "tick": 2821,
+      "match": 1,
+      "phase": "active"
+    },
+    "fired": {
+      "actor": "counterAnalysts-0",
+      "connected": true,
+      "life": 3,
+      "epoch": 1,
+      "ammo": 29,
+      "map": "compact-arena",
+      "tick": 3045,
+      "match": 1,
+      "phase": "active"
+    },
+    "resumed": {
+      "actor": "counterAnalysts-0",
+      "connected": true,
+      "life": 3,
+      "epoch": 2,
+      "ammo": 29,
+      "map": "compact-arena",
+      "tick": 3083,
+      "match": 1,
+      "phase": "active"
+    },
+    "refired": {
+      "actor": "counterAnalysts-0",
+      "connected": true,
+      "life": 3,
+      "epoch": 2,
+      "ammo": 28,
+      "map": "compact-arena",
+      "tick": 3125,
+      "match": 1,
+      "phase": "active"
+    },
+    "observedReconnectMs": 388,
+    "ws": [
+      {
+        "connections": 2,
+        "sent": 1164,
+        "received": 1440
+      },
+      {
+        "connections": 2,
+        "sent": 277,
+        "received": 517
+      }
+    ]
+  },
+  "forfeitResults": true,
+  "idle": {
+    "rooms": 0,
+    "players": 0
+  },
+  "status": "PASS"
+}
