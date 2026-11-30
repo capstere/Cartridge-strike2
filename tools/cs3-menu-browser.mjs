@@ -53,6 +53,7 @@ async function run(input) {
     assert.equal(await route(),'main');
     assert.ok(await page.locator('.cs-rotate').isHidden());
     await go('options');
+    await press(page.locator('#menu-settings [data-options-category="audio"]'));
     const music = page.getByRole('button',{name:'Mute menu music'});
     await press(music);
     assert.equal(await page.getByRole('button',{name:'Enable menu music'}).getAttribute('aria-pressed'),'false');
