@@ -1,0 +1,164 @@
+{
+  "origin": "https://127.0.0.1:41235",
+  "contract": {
+    "protocolVersion": 23,
+    "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+    "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+    "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "tickRate": 60,
+    "patchMs": 50,
+    "mapId": "floor5-prepared",
+    "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+    "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  },
+  "utc": "2026-11-30T14:38:02.561Z",
+  "transport": "two official SDK clients connecting over HTTPS/WSS",
+  "positions": [
+    {
+      "x": 9.723202915986716,
+      "y": 0,
+      "z": 3.5453316120911733,
+      "height": 1.7
+    },
+    {
+      "x": 21.624371471037396,
+      "y": 0,
+      "z": 3.5002456498859,
+      "height": 1.7
+    },
+    {
+      "x": 27.287859064244486,
+      "y": 0,
+      "z": 7.667328816772777,
+      "height": 1.7
+    }
+  ],
+  "hit": {
+    "victim": {
+      "time": 5.499999999999986,
+      "hp": 82,
+      "armor": 0,
+      "hurtTime": 5.499999999999986,
+      "life": 2,
+      "alive": true
+    },
+    "distance": 2.5851046458788525
+  },
+  "recovery": {
+    "pausedVictim": true,
+    "delayed": true,
+    "intermediate": [
+      {
+        "victim": {
+          "time": 10.016666666666744,
+          "hp": 82.75,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.016666666666744,
+          "hp": 82.75,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 10.016666666666744,
+          "hp": 82.75,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.016666666666744,
+          "hp": 82.75,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.066666666666746,
+          "hp": 85,
+          "armor": 0,
+          "hurtTime": 5.499999999999986,
+          "life": 2,
+          "alive": true
+        }
+      }
+    ],
+    "final": [
+      {
+        "time": 10.416666666666764,
+        "hp": 100,
+        "armor": 0,
+        "hurtTime": 5.499999999999986,
+        "life": 2,
+        "alive": true
+      },
+      {
+        "time": 10.416666666666764,
+        "hp": 100,
+        "armor": 0,
+        "hurtTime": 5.499999999999986,
+        "life": 2,
+        "alive": true
+      }
+    ]
+  },
+  "status": "PASS",
+  "scope": "Exact promotion runtime, isolated TLS authority and synthetic fixture credentials",
+  "stagedRevision": "de1e3c00ddc1befaba055fef3693361d2d0cc153"
+}
