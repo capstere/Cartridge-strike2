@@ -777,6 +777,7 @@ function loadingControllerFrame(){
  raf=requestAnimationFrame(loadingControllerFrame);
 }
 function frame(now){try{
+ checkTouchOrientation();
  pollMenuController();
  if(networkMode&&(!renderer||!grenadeAssist||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view))){
   presentReplay(null);lastFrame=now;raf=requestAnimationFrame(frame);return;
@@ -891,7 +892,18 @@ function interruptOrientation(){
 }
 window.addEventListener('orientationchange',interruptOrientation);
 screen.orientation?.addEventListener?.('change',interruptOrientation);
-matchMedia('(orientation: portrait)').addEventListener('change',interruptOrientation);
+const touchPortrait=matchMedia('(orientation: portrait)');
+const portraitViewport=()=>innerHeight>innerWidth;
+let wasTouchPortrait=portraitViewport();
+function checkTouchOrientation(){
+ const portrait=portraitViewport();
+ if(wasTouchPortrait===portrait)return;
+ wasTouchPortrait=portrait;
+ interruptOrientation();
+}
+touchPortrait.addEventListener('change',checkTouchOrientation);
+window.addEventListener('resize',checkTouchOrientation);
+window.visualViewport?.addEventListener('resize',checkTouchOrientation);
 function syncClassLoadout(){
  const select=$('loadout'),kit=selectedArsenal(team);
  let option=select.querySelector('option[value="class"]');
