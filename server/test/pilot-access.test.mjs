@@ -69,6 +69,7 @@ test('pilot login, protected assets, room admission and upgrades follow the acti
   assert.equal((await get('/')).status,503);
   assert.equal((await get('/health', {})).status,200);
   await writeFile(file, origin);
+  assert.equal((await get('/play/fps/')).headers.location,'https://capstere.github.io/Cartridge-strike2/fps/');
   const entry = await get('/fps/');
   assert.equal(entry.status,200);
   assert.match(entry.body,/name="invite"/);
@@ -138,6 +139,45 @@ test('pilot login, protected assets, room admission and upgrades follow the acti
   assert.equal((await get(asset,{...authorized, Host:'replacement.example.test',Origin:'https://replacement.example.test'})).status,401);
   await rm(file);
   assert.equal((await get('/',authorized)).status,503);
+});
+
+test('private entry carries only a fixed public menu through failed and successful admission', async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'cs3-menu-return-'));
+  const server=await createLocalServer({port:0,publicOrigin:origin,pilotInvite:invite,
+    familyPassword:randomBytes(24).toString('hex'),familyStateFile:join(dir,'family.json')});
+  t.after(async()=>{await server.close();await rm(dir,{recursive:true,force:true});});
+  const path='/room/JESPERS-ROOM',pages='https://capstere.github.io/Cartridge-strike2/fps/';
+  const get=path=>request(server.url+path,'GET',forwarded);
+  const post=(fields,action,peer='127.0.0.1')=>request(server.url+action,'POST',
+    {...forwarded,Origin:origin,'CF-Connecting-IP':peer,'Content-Type':'application/x-www-form-urlencoded'},new URLSearchParams(fields).toString());
+  function action(page){return page.body.match(/method="post" action="([^"]+)"/)[1].replaceAll('&amp;','&');}
+  function back(page){return page.body.match(/id="pilot-menu-back" href="([^"]+)"/)?.[1];}
+  assert.equal(back(await get(path)),'/play/fps/');
+  assert.equal(back(await get(path+'?return=https://example.invalid/')),'/play/fps/');
+  const fromPages=await get(path+'?return=pages');
+  assert.equal(back(fromPages),pages);
+  assert.equal(action(fromPages),'/pilot/session?family=JESPERS-ROOM&return=pages');
+  assert.match((await get('/join?return=pages')).body,/class="account-back" href="https:\/\/capstere.github.io\/Cartridge-strike2\/fps\/"/);
+  const fields={invite:'incorrect',family:'JESPERS-ROOM',return:'pages'};
+  const rejected=await post(fields,action(fromPages));
+  assert.equal(rejected.status,403);assert.equal(back(rejected),pages);
+  assert.match(rejected.body,/name="return" value="pages"/);
+  let throttled;
+  for(let i=0;i<32;i++){
+    throttled=await post(fields,action(fromPages));
+    if(throttled.status===429)break;
+  }
+  assert.equal(throttled.status,429);assert.equal(back(throttled),pages);
+  assert.equal(action(throttled),action(fromPages));
+  assert.match(throttled.body,/name="family" value="JESPERS-ROOM"/);
+  assert.match(throttled.body,/name="return" value="pages"/);
+  const retry=Object.fromEntries([...throttled.body.matchAll(/type="hidden" name="([^"]+)" value="([^"]+)"/g)].map(([,name,value])=>[name,value]));
+  const admitted=await post({...retry,invite},action(throttled),'192.0.2.1');
+  assert.equal(admitted.headers.location,'/fps/?network=internet&family=JESPERS-ROOM&return=pages');
+  const cookie=admitted.headers['set-cookie'][0].split(';')[0];
+  const remembered=await request(server.url+path+'?return=pages','GET',{...forwarded,Cookie:cookie});
+  assert.equal(remembered.headers.location,admitted.headers.location);
+  assert.equal((await get('/play/fps/')).status,200);
 });
 
 test('shared room survives login, and a restarted or revoked authority rejects old cookies', async t=>{

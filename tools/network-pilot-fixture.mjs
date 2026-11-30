@@ -9,7 +9,17 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import '../server/register-shared.mjs';
 import {configFromEnv} from '../server/access.mjs';
+import {seedAccount} from '../server/test/account-fixture.mjs';
 const {createLocalServer}=await import('../server/local-server.mjs');
+
+export async function signInFixtureAccount(page,{username,password},touch=false) {
+  const form=page.locator('[data-account-profile] form:visible');
+  await form.getByLabel('Username',{exact:true}).fill(username);
+  await form.getByLabel('Password',{exact:true}).fill(password);
+  const submit=form.getByRole('button',{name:'Sign in',exact:true});
+  if(touch)await submit.tap();
+  else await submit.click();
+}
 
 export async function startPilotFixture({testMatch, familyRoom=false, publicListing=false, host='pilot.example.test', startAuthority=createLocalServer}={}){
   const dir=await mkdtemp(join(tmpdir(),'cs2-pilot-tls-'));
@@ -90,6 +100,7 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
     const start=()=>startAuthority({...config,port:0,testMatch});
     authority=await start();
     return {origin,invite,familyPassword,close,get authority(){return authority;},
+      seedAccount:credentials=>seedAccount(config.accountDb,origin,credentials),
       setReachable(value){
         reachable=value;
         if(!reachable)for(const socket of sockets)socket.destroy();

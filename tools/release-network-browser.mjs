@@ -56,7 +56,7 @@ async function loadSite(page){
   await page.goto(site.url,{waitUntil:'domcontentloaded'});
   await page.locator('button[data-go=play]').click();
   await page.locator('button[data-go=friends]').click();
-  await page.getByRole('link',{name:/quick join/i}).first().waitFor();
+  await page.locator('[data-panel=friends]').getByRole('link',{name:/Family room/}).waitFor();
   assert.equal(new URL(page.url()).pathname,'/Cartridge-strike2/fps/');
   const familyLink=await page.locator('a[data-family-link]').first().getAttribute('href');
   assert.equal(new URL(familyLink,page.url()).pathname,'/room/JESPERS-ROOM');
@@ -200,7 +200,8 @@ try{
   await guest.page.locator('[data-mobile-action=pause]').tap();
   await guest.page.locator('#restart').tap();await guest.page.locator('#network-name').waitFor();
   await host.page.locator('#online-room[data-phase=results] #room-leave').tap();
-  await host.page.locator('#network-name').waitFor();
+  await host.page.locator('#menu[data-screen=main] #home-title').waitFor();
+  await host.page.getByRole('link',{name:'Family play',exact:true}).tap();
   evidence.forfeitResults=true;
   await joinRoom(host,'Returning host');await snap(host.page,'returned-room');
   await host.page.locator('#room-leave').tap();

@@ -218,9 +218,20 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
           if (focus) form.querySelector('input').focus();
         };
         const tabs = actions(...['login','register','recover'].map(action => {
-          const b = button(forms[action][0],() => select(action,true)); b.dataset.action = action; return b;
+          const control = button(forms[action][0],() => select(action,true));
+          control.dataset.action = action;
+          if (action === 'register' && !data.features?.registrationOpen) {
+            control.disabled = true;
+            control.setAttribute('aria-describedby','registration-note');
+          }
+          return control;
         }));
-        select('login',false); view.append(tabs,pane);
+        select('login',false); view.append(tabs);
+        if (!data.features?.registrationOpen) {
+          const note = element('p','New account creation is paused.','account-registration-note');
+          note.id = 'registration-note'; view.append(note);
+        }
+        view.append(pane);
         if (cancel) view.append(actions(button('Cancel',cancel)));
         remembered(); return;
       }

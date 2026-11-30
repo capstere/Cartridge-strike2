@@ -20,7 +20,12 @@ import {applyNetworkWorld,createPredictedWorld} from '../../../shared/multiplaye
 const {Client,Predict}=globalThis.Colyseus;
 // Capture the SDK-owned pending room so a timeout/cancel also closes its socket.
 class SessionClient extends Client {
-  createRoom(...args){const room=super.createRoom(...args);room.reconnection.enabled=false;this.owner.joiningRoom=room;return room;}
+  createRoom(...args){
+    // A seat response may already be queued when the caller cancels its fetch.
+    if(this.owner.joinAbort.signal.aborted)throw Error('Join cancelled.');
+    const room=super.createRoom(...args);
+    room.reconnection.enabled=false;this.owner.joiningRoom=room;return room;
+  }
 }
 const wait=async(predicate,timeout=15000)=>{
   const end=performance.now()+timeout;
@@ -252,7 +257,7 @@ export class NetworkSession {
     const pending=family===FAMILY_ROOM_ALIAS?client.joinOrCreate(FAMILY_ROOM_ALIAS,{code,name,team,contract}):
       create?client.create(ROOM_TYPE,options):client.joinById(roomId,options);
     let expired=false;
-    const timeout=new Promise((_,reject)=>{this.joinTimer=setTimeout(()=>{expired=true;this.joinAbort.abort();this.joiningRoom?.leave(false).catch(()=>{});reject(Error('Connection timeout.'));},10000);});
+    const timeout=new Promise((_,reject)=>{this.joinTimer=setTimeout(()=>{expired=true;this.joinAbort.abort();this.joiningRoom?.leave().catch(()=>{});reject(Error('Connection timeout.'));},10000);});
     let room;
     try{room=await Promise.race([pending.then(room=>{if(expired||this.closed){room.leave();throw Error('Join cancelled.');}return room;}),timeout]);}
     finally{clearTimeout(this.joinTimer);this.joinTimer=null;}

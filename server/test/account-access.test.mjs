@@ -9,6 +9,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {createLocalServer} from '../local-server.mjs';
+import {seedAccount} from './account-fixture.mjs';
 import {WebSocket} from 'ws';
 import {CONTRACT} from '../../shared/multiplayer/build.mjs';
 import {FAMILY_ROOM_ALIAS} from '../../shared/multiplayer/family-room.mjs';
@@ -40,6 +41,13 @@ function browser(url,address) {
   });
   return {send,jar,headers};
 }
+async function signInExisting(local,client,credentials) {
+  const {username,password}=credentials;
+  const {recoveryCode}=await seedAccount(local.config.accountDb,origin,credentials);
+  const response=await client.send('/api/account/login',{username,password});
+  assert.equal(response.status,200);
+  return {profile:response.json(),recoveryCode};
+}
 test('real HTTPS-origin account lifecycle survives process replacement and separates room access',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'cs3-account-'));
   const opts={port:0,publicOrigin:origin,pilotInvite:randomBytes(32).toString('hex'),accountDb:join(dir,'accounts.sqlite')};
@@ -48,7 +56,7 @@ test('real HTTPS-origin account lifecycle survives process replacement and separ
   let b=browser(server.url);
   const password=randomBytes(24).toString('hex'),secondPassword=randomBytes(24).toString('hex');
   const user={username:'player_one',displayName:'Player One',password};
-  assert.deepEqual((await b.send('/api/account')).json().features,{publicMatches:false});
+  assert.deepEqual((await b.send('/api/account')).json().features,{publicMatches:false,registrationOpen:false});
   assert.equal((await b.send('/api/account')).json().user,null);
   assert.equal((await b.send('/play/fps/?screen=solo')).status,200);
   assert.equal((await b.send('/play/shared/multiplayer/rules.mjs')).status,200);
@@ -60,14 +68,17 @@ test('real HTTPS-origin account lifecycle survives process replacement and separ
   assert.equal((await b.send('/api/account/arsenal',{profile:arsenal})).status,401);
   assert.equal((await b.send('/api/room/public-join',{room:'example'})).status,404);
   assert.equal((await b.send('/api/room/publish',{room:'example',enabled:true})).status,404);
-  const registered=await b.send('/api/account/register',user);
-  assert.equal(registered.status,200);
-  assert.deepEqual(registered.json().entitlements,{playerLevel:1,weaponLevels:{}});
+  const paused=await b.send('/api/account/register',user);
+  assert.equal(paused.status,403);
+  assert.match(paused.json().error,/creation is paused/i);
+  assert(!b.jar.has('__Host-cs3_account'));
+  const {profile,recoveryCode:code}=await signInExisting(server,b,user);
+  assert.deepEqual(profile.entitlements,{playerLevel:1,weaponLevels:{}});
   assert.equal((await b.send('/api/account/arsenal',{profile:arsenal,entitlements:{playerLevel:30}})).status,400);
   assert.deepEqual((await b.send('/api/account/arsenal',{profile:arsenal})).json().arsenal,arsenal);
   assert.equal((await b.send('/api/account/arsenal',{profile:{...arsenal,selected:'custom-5'}})).status,400);
-  assert.deepEqual((await b.send('/api/account')).json().arsenal,arsenal);const code=registered.json().recoveryCode;
-  assert.equal(code.length,27);assert.equal(registered.json().user.username,user.username);
+  assert.deepEqual((await b.send('/api/account')).json().arsenal,arsenal);
+  assert.equal(code.length,27);assert.equal(profile.user.username,user.username);
   assert.equal((await b.send('/shared/multiplayer/rules.mjs')).status,401);
   assert.equal((await b.send('/api/account/profile',{displayName:'New Player'})).json().user.displayName,'New Player');
   assert.equal((await b.send('/api/account/logout',{})).json().user,null);
@@ -105,8 +116,7 @@ test('two live private-room clients use old and new admission with isolated host
     const socket=await sdk.consumeSeatReservation(reservation.json());
     sockets.push(socket);return ready(socket);
   }
-  const account=await host.send('/api/account/register',{username:'room_host',displayName:'Host',password:randomBytes(24).toString('hex')});
-  assert.equal(account.status,200);
+  await signInExisting(local,host,{username:'room_host',displayName:'Host',password:randomBytes(24).toString('hex')});
   const a=await connect(host,route,{...options,code:opts.familyPassword});
   await until(()=>a.state.ownerId===a.sessionId,'server assigned host');
   const invite=await host.send('/api/room/invites',{room:a.roomId});
@@ -173,7 +183,7 @@ test('concurrent room-local match one, rematch and sign-out resolve to distinct 
   t.after(async()=>{for(const socket of sockets)if(socket.connection.isOpen)await socket.leave();await local.close();await rm(dir,{recursive:true,force:true});});
   await host.send('/pilot/session',new URLSearchParams({invite:local.config.pilotInvite}),{'Content-Type':'application/x-www-form-urlencoded'});
   const password=randomBytes(24).toString('hex');
-  assert.equal((await host.send('/api/account/register',{username:'match_user',password})).status,200);
+  await signInExisting(local,host,{username:'match_user',password});
   async function newMatch(){
     const response=await host.send('/matchmake/create/private-fps',{...options,fillBots:true,analystsBots:1,counterAnalystsBots:1});
     assert.equal(response.status,200);
@@ -212,9 +222,9 @@ test('explicit public host consent, scoped admission, reports, removal, blocks a
   t.after(async()=>{for(const room of sockets)if(room.connection.isOpen)await room.leave();await local.close();await rm(dir,{recursive:true,force:true});});
   const host=browser(local.url,'192.0.2.1'),guest=browser(local.url,'192.0.2.2'),friend=browser(local.url,'192.0.2.3');
   const signedOut=browser(local.url,'192.0.2.4');
-  assert.deepEqual((await signedOut.send('/api/account')).json().features,{publicMatches:true});
+  assert.deepEqual((await signedOut.send('/api/account')).json().features,{publicMatches:true,registrationOpen:false});
   const creds=name=>({username:name,password:randomBytes(20).toString('hex'),displayName:name});
-  for(const [b,name] of [[host,'public_host'],[guest,'public_guest'],[friend,'public_friend']])assert.equal((await b.send('/api/account/register',creds(name))).status,200);
+  for(const [b,name] of [[host,'public_host'],[guest,'public_guest'],[friend,'public_friend']])await signInExisting(local,b,creds(name));
   await host.send('/pilot/session',new URLSearchParams({invite:config.pilotInvite}),{'Content-Type':'application/x-www-form-urlencoded'});
   async function connect(browser,path,body){
     const reserved=await browser.send(path,body);assert.equal(reserved.status,200);
@@ -328,7 +338,7 @@ test('authoritative kills across a full rejoin and a grace reconnect credit one 
   t.after(async()=>{for(const peer of peers)if(peer.connection.isOpen)await peer.leave();await local.close();await rm(dir,{recursive:true,force:true});});
   const host=browser(local.url,'192.0.2.11'),player=browser(local.url,'192.0.2.12');
   for(const b of [host,player])await b.send('/pilot/session',new URLSearchParams({invite:local.config.pilotInvite}),{'Content-Type':'application/x-www-form-urlencoded'});
-  assert.equal((await player.send('/api/account/register',{username:'return_player',password:randomBytes(20).toString('hex')})).status,200);
+  await signInExisting(local,player,{username:'return_player',password:randomBytes(20).toString('hex')});
   async function connect(b,path,team){
     const response=await b.send(path,{...options,fillBots:false,team});
     assert.equal(response.status,200);
@@ -377,7 +387,7 @@ test('an authoritative result survives a locked WAL writer, isolated backup and 
   let b=browser(local.url);
   const password=randomBytes(20).toString('hex');
   await b.send('/pilot/session',new URLSearchParams({invite:config.pilotInvite}),{'Content-Type':'application/x-www-form-urlencoded'});
-  assert.equal((await b.send('/api/account/register',{username:'durable_result',password})).status,200);
+  await signInExisting(local,b,{username:'durable_result',password});
   const reservation=await b.send('/matchmake/create/private-fps',{...options,fillBots:true,analystsBots:1,counterAnalystsBots:1});
   const room=await ready(await new Client(local.url,{headers:b.headers()}).consumeSeatReservation(reservation.json()));
   const command=(kind,extras={})=>room.send('match',{kind,matchId:room.state.matchId,controlEpoch:own(room).controlEpoch,...extras});
@@ -429,7 +439,7 @@ test('signed SDK shots earn private kill, headshot and assist receipts and persi
   async function connectPeer(user,team,roomId){
     const b=browser(local.url,'192.0.2.'+(peers.length+15));
     await b.send('/pilot/session',new URLSearchParams({invite:config.pilotInvite}),{'Content-Type':'application/x-www-form-urlencoded'});
-    if(user)assert.equal((await b.send('/api/account/register',{username:user,password:randomBytes(20).toString('hex')})).status,200);
+    if(user)await signInExisting(local,b,{username:user,password:randomBytes(20).toString('hex')});
     const held=await b.send(roomId?'/matchmake/joinById/'+roomId:'/matchmake/create/private-fps',{...options,team,fillBots:false});
     assert.equal(held.status,200);
     const room=await new Client(local.url,{headers:b.headers()}).consumeSeatReservation(held.json());

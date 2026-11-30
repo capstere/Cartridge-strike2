@@ -5,7 +5,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
-import {startPilotFixture} from './network-pilot-fixture.mjs';
+import {signInFixtureAccount,startPilotFixture} from './network-pilot-fixture.mjs';
 const fixture = await startPilotFixture({familyRoom:true,publicListing:true});
 const browsers = [], errors = [], outside = new Set();
 const report = {scenarios:[], qrPixelDecode:false};
@@ -42,16 +42,11 @@ try {
   const host = await page(false);
   await host.goto(fixture.origin+'/profile');
   const account = host.locator('[data-account-profile]'), form = account.locator('form:visible');
-  await account.getByRole('button',{name:'Create account',exact:true}).click();
   let password = secret();
-  await form.getByLabel('Username').fill(username);
-  await form.getByLabel('Display name').fill('Test operator');
-  await form.getByLabel('Password').fill(password);
-  await form.getByRole('button',{name:'Create account'}).click();
-  await account.getByRole('heading',{name:'Save your recovery code'}).waitFor();
-  const firstRecovery = await account.getByLabel('Your recovery code').inputValue();
-  assert(firstRecovery.length>=24,'a one-use recovery code is displayed');
-  await account.getByRole('button',{name:'I saved my code'}).click();
+  const credentials = {username,password,displayName:'Test operator'};
+  const {recoveryCode:firstRecovery} = await fixture.seedAccount(credentials);
+  assert(await account.getByRole('button',{name:'Create account',exact:true}).isDisabled());
+  await signInFixtureAccount(host,credentials);
   await account.getByRole('heading',{name:'Test operator'}).waitFor();
   assert.equal(await host.evaluate(()=>document.cookie),'');
   const denied = await host.evaluate(async () => (await fetch('/src/fps/network/session.mjs',{cache:'no-store'})).status);
@@ -73,7 +68,7 @@ try {
   await form.getByRole('button',{name:'Sign in'}).click();
   await account.getByRole('heading',{name:'Test operator'}).waitFor();
   await screenshot(host,'profile');
-  report.scenarios.push('Registered, recovered, signed out and signed in through the standalone profile. Account alone denied private assets.');
+  report.scenarios.push('Registration was disabled. An existing account signed in, recovered its password, signed out and signed back in through the standalone profile. Account alone denied private assets.');
   await host.goto(fixture.origin+'/room/JESPERS-ROOM');
   await host.locator('input[name=invite]').fill(fixture.invite);
   await host.locator('button[type=submit]').click();
@@ -112,6 +107,7 @@ try {
   await screenshot(guest,'joined-room');
   report.scenarios.push('One legacy host and a fresh touch player reached the same live family lobby. The invite granted room access only.');
   await guest.locator('#room-leave').tap();
+  await guest.locator('[data-panel=main]').waitFor();
   await guest.goto(fixture.origin+'/room/JESPERS-ROOM');
   await guest.waitForFunction(()=>document.querySelector('#network-code')?.required===false);
   await guest.locator('#network-name').fill('Returning guest'); await guest.locator('[data-create=false]').tap();
@@ -140,6 +136,7 @@ try {
   // Public access is explicitly enabled only in this isolated fixture. The host
   // must publish a separate empty room; its private family room never appears.
   await host.locator('#room-leave').click();
+  await host.locator('[data-panel=main]').waitFor();
   await host.goto(fixture.origin+'/fps/?network=internet');
   await host.locator('#network-name').fill('Open match host');
   // Account passwords allow base64url. Private room codes accept letters, digits and hyphens.
@@ -165,13 +162,9 @@ try {
   await host.getByText('Share this link with a friend.',{exact:false}).waitFor();
   await guest.goto(publicLink);
   const guestAccount=guest.locator('[data-account-profile]');
-  await guestAccount.getByRole('button',{name:'Create account',exact:true}).tap();
-  const guestForm=guestAccount.locator('form:visible');
-  await guestForm.getByLabel('Username').fill('guest_'+randomBytes(5).toString('hex'));
-  await guestForm.getByLabel('Display name').fill('Public touch player');
-  await guestForm.getByLabel('Password').fill(secret());
-  await guestForm.getByRole('button',{name:'Create account'}).tap();
-  await guestAccount.getByRole('button',{name:'I saved my code'}).tap();
+  const publicGuest = {username:'guest_'+randomBytes(5).toString('hex'),displayName:'Public touch player',password:secret()};
+  await fixture.seedAccount(publicGuest);
+  await signInFixtureAccount(guest,publicGuest,true);
   await guestAccount.getByRole('heading',{name:'Public matches'}).waitFor();
   await guestAccount.getByRole('button',{name:'Join match'}).waitFor();
   assert.equal(await guestAccount.getByRole('button',{name:'Join match'}).count(),1,'only the published room is visible');

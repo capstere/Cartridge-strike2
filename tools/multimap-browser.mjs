@@ -528,13 +528,18 @@ try {
     await acknowledge(floor);
     result.damagedMapRejected=true; result.retryMap=room.state.mapId;
   }
+  if (audible && spec.reference) {
+    // Capture the disposed owners before the new menu document replaces the probe.
+    await page.evaluate(()=>addEventListener('pagehide',()=>{
+      sessionStorage.setItem('test-departed-map-audio',JSON.stringify(mapProbe.audio));
+    },{once:true}));
+  }
   await page.locator('#room-leave').click();
-  if (spec.family) await rememberedFamilyForm(page);
-  else await page.locator('#network-code').waitFor();
+  await page.locator('#menu[data-screen=main] #home-title').waitFor();
   for(const p of peers) await p.pages()[0].evaluate(()=>mapPeerRoom.leave());
   await until(()=>fixture.authority.rooms.size===0,'All sockets and simulation released');
   if(audible&&spec.reference){
-    result.audio=await page.evaluate(()=>mapProbe.audio);
+    result.audio=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test-departed-map-audio')));
     assert.ok(result.audio.peakBytes>0&&result.audio.peakVoices>0);
     assert.deepEqual(result.audio.decodeErrors,[]);
     assert.ok(result.audio.closed.length>0);

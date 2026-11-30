@@ -8,7 +8,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 const [root,action]=process.argv.slice(2);
 const lines=createInterface({input:process.stdin})[Symbol.asyncIterator]();
-const {origin,invite,familyPassword}=JSON.parse((await lines.next()).value);
+const {origin,invite,familyPassword,account}=JSON.parse((await lines.next()).value);
 assert.equal(new URL(origin).protocol,'https:');
 const req=createRequire(join(root,'server/package.json'));
 globalThis.WebSocket=req('ws');
@@ -26,10 +26,14 @@ try{
   const cookie=res.headers.getSetCookie().find(c=>c.startsWith('__Host-cs2_pilot=')).split(';')[0];
   const client=new Client(origin,{headers:{Origin:origin,Cookie:cookie}});
   if(action==='write'){
-    const username='drill_'+randomBytes(5).toString('hex');
-    const result=await fetch(origin+'/api/account/register',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Cookie:cookie},
-      body:JSON.stringify({username,displayName:'Release drill',password:randomBytes(24).toString('base64url')}),signal:AbortSignal.timeout(15000)});
-    assert(result.ok);await result.arrayBuffer();
+    const headers={Origin:origin,'Content-Type':'application/json',Cookie:cookie};
+    const login=await fetch(origin+'/api/account/login',{method:'POST',headers,
+      body:JSON.stringify(account),signal:AbortSignal.timeout(15000)});
+    assert(login.ok);await login.arrayBuffer();
+    const accountCookie=login.headers.getSetCookie().find(c=>c.startsWith('__Host-cs3_account=')).split(';')[0];
+    const changed=await fetch(origin+'/api/account/profile',{method:'POST',headers:{...headers,Cookie:cookie+'; '+accountCookie},
+      body:JSON.stringify({displayName:'Release drill verified'}),signal:AbortSignal.timeout(15000)});
+    assert(changed.ok);assert.equal((await changed.json()).user.displayName,'Release drill verified');
     room=await client.joinOrCreate('JESPERS-ROOM',{name:'Drill host',code:familyPassword,contract:CONTRACT});
   }else{
     assert.equal(action,'hold');

@@ -73,14 +73,27 @@
   color: var(--opt-text);
   font-size: 14px;
 }
-.options-layout .options-page .setting :is(select,input[type="range"]) {
+.options-layout .options-page .setting input[type="range"] {
   width: min(57%, 232px);
   max-width: 100%;
   min-width: 0;
   min-height: 44px;
   accent-color: var(--opt-accent);
 }
-#menu .options-layout .options-page .setting select { max-width: min(57%,232px) !important }
+.options-layout .setting:has(select) { flex-wrap: wrap }
+.options-layout .setting select, #menu .options-layout .setting select {
+  box-sizing: border-box;
+  width: auto !important;
+  min-width: min(100%, 12rem);
+  max-width: 100% !important;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--opt-text);
+  background: var(--opt-surface);
+  font: 500 16px/1.2 "Barlow", var(--cs-font, system-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
 .options-layout .setting input[type="checkbox"] {
   flex: 0 0 24px;
   block-size: 24px;
@@ -128,6 +141,5 @@
     grid-column: 1/-1;
     width: 100%;
   }
-  .options-layout .setting select { font-size: 16px }
-  #menu .options-layout .options-page .setting select { max-width: 100% !important }
+  .options-layout .setting select, #menu .options-layout .setting select { width: 100% !important }
 }

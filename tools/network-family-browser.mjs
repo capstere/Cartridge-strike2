@@ -296,7 +296,7 @@ try {
   for (const selector of botControls) assert.equal(await desktop.page.locator(selector).inputValue(), '0');
   await share(desktop);
   await press(desktop, desktop.page.locator('#room-leave'));
-  await rememberedFamilyForm(desktop.page);
+  await desktop.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await revisit(desktop, true);
   const finished = await verifyEmpty();
   for (const {exceptions, ws, codesInUrls} of clients) {

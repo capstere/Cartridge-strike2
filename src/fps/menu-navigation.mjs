@@ -4,7 +4,7 @@ import {CONTRACT} from '../../shared/multiplayer/build.mjs';
 import {accountChanged, accountGame, accountRequest, mountAccountProfile} from './account-profile.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
 import {loadSoloManifest, resolveSoloSelection, soloCatalog, soloMapURL} from './solo-maps.mjs';
-import {FAMILY_ROOM_PATH} from '../../shared/multiplayer/family-room.mjs';
+import {FAMILY_ROOM_PATH,roomMenuPath} from '../../shared/multiplayer/family-room.mjs';
 import {createFullscreenController} from './fullscreen.mjs';
 
 const routes = ['main', 'play', 'friends', 'solo', 'maps', 'classes', 'outfits', 'profile', 'options', 'news'];
@@ -29,7 +29,7 @@ export function parentScreenURL(address, screen) {
   url.searchParams.delete('screen');
   const returnTo = url.searchParams.get('return');
   const accountReturn = screen === 'profile' && url.pathname === '/play/fps/' && returnTo !== 'profile' && routes.includes(returnTo);
-  if (screen === 'profile') url.searchParams.delete('return');
+  if (screen === 'profile' && !url.searchParams.has('network')) url.searchParams.delete('return');
   const dest = initialScreen(url) === 'network' ? 'network' : accountReturn ? returnTo : parentRoute[screen] || 'main';
   if (dest !== 'network') url.searchParams.set('screen', dest);
   return url;
@@ -41,6 +41,22 @@ function mountMenu() {
   const setup = menu.querySelectorAll('[data-panel="setup"]');
   const panels = menu.querySelectorAll('.route-panel');
   const back = document.getElementById('route-back');
+  const internet = query.get('network') === 'internet';
+  const roomMain = roomMenuPath(query.get('return'));
+  if (internet) {
+    const brand = menu.querySelector('.lb-brand');
+    brand.href = roomMain;
+    brand.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+      event.preventDefault(); exitRoom();
+    });
+    const fatalBack = document.getElementById('fatal-menu-back');
+    if (fatalBack) { fatalBack.href = roomMain; fatalBack.hidden = false; }
+  }
+  function exitRoom() {
+    // When the game has mounted, it finishes a consented leave before navigating.
+    if (document.dispatchEvent(new Event('cs-exit-private-room', {cancelable:true}))) location.replace(roomMain);
+  }
   const fullscreen = createFullscreenController(document);
   const fullscreenButton = document.getElementById('menu-fullscreen');
   const guest = document.getElementById('guest-account');
@@ -107,6 +123,7 @@ function mountMenu() {
     for (const panel of setup) panel.hidden = name !== 'solo' && name !== 'network';
     document.getElementById('solo-rules').hidden = name !== 'solo';
     back.hidden = name === 'main';
+    back.textContent = internet && name === 'network' ? '← Back to menu' : '← Back';
     if (['solo','network'].includes(name)) document.getElementById('setup-title').textContent = name === 'network' ? 'Private multiplayer' : 'Solo match';
     if (focus) {
       const restored = document.getElementById(restore);
@@ -129,7 +146,7 @@ function mountMenu() {
     const state = history.state?.csMenu || {name:screen};
     const leaveNetwork = screen === 'network' && !['options','profile','classes','outfits'].includes(name);
     if (leaveNetwork) {
-      const url = new URL('./', location.href);
+      const url = new URL(internet ? roomMain : './', location.href);
       url.searchParams.set('screen',name);
       location.assign(url);
       return;
@@ -145,6 +162,7 @@ function mountMenu() {
 
   function previous() {
     if (screen === 'main') return;
+    if (internet && screen === 'network') { exitRoom(); return; }
     const current = history.state?.csMenu;
     if (current?.name === screen && current.parent) {
       // This entry was created directly from its recorded opener. Tab and peer
@@ -273,11 +291,14 @@ function mountMenu() {
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) ||
     /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(location.hostname) || location.hostname.endsWith('.local');
   const production = location.hostname === 'cs2.capstere.com' || location.pathname.startsWith('/play/fps/') || query.get('network') === 'internet';
-  if (production) {
-    for (const link of menu.querySelectorAll('[data-family-link]')) link.href = FAMILY_ROOM_PATH;
-    menu.querySelector('[data-join-code]').href = '/join';
-    menu.querySelector('[data-private-link]').href = '/fps/?network=internet&intent=create';
-  }
+  // Set real link targets only once the serving origin is known. A newly
+  // painted Pi menu must never send a fast click or a new tab to another host.
+  const roomOrigin = production ? location.origin : new URL(accountGame).origin;
+  const fromPublicMenu = !production || query.get('return') === 'pages';
+  const returnMarker = fromPublicMenu ? '?return=pages' : '';
+  for (const link of menu.querySelectorAll('[data-family-link]')) link.href = roomOrigin + FAMILY_ROOM_PATH + returnMarker;
+  menu.querySelector('[data-join-code]').href = roomOrigin + '/join' + returnMarker;
+  menu.querySelector('[data-private-link]').href = roomOrigin + '/fps/?network=internet&intent=create' + (fromPublicMenu ? '&return=pages' : '');
   menu.querySelector('[data-lan-link]').hidden = !local || production;
   fullscreenButton.hidden = !fullscreen.supported;
   fullscreenButton.onclick = () => fullscreen.toggle();

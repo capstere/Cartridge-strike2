@@ -65,7 +65,7 @@ export function displaySettingsMarkup(settings) {
 
 export function describeGraphics(panel,renderer,settings) {
  const ao=panel.querySelector('[data-setting=ambientOcclusion]');
- const reason=settings.graphics==='low'?'Low quality uses direct rendering.':renderer?.neutralLighting?'This map uses neutral lighting.':
+ const reason=settings.graphics==='low'?'Low quality reduces resolution and shadows and uses direct rendering.':renderer?.neutralLighting?'This map uses neutral lighting.':
    renderer && !renderer.visualDepth?.supported?'This device lacks the required color-buffer support.':'';
  ao.disabled=!!reason;
  panel.querySelector('[data-quality-help]').textContent=(reason?'Ambient occlusion is unavailable here. '+reason:

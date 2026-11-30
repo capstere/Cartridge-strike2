@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
-import {startPilotFixture} from './network-pilot-fixture.mjs';
+import {signInFixtureAccount,startPilotFixture} from './network-pilot-fixture.mjs';
 import {challenges} from '../server/progression.mjs';
 import {EARNED_OUTFITS} from '../src/fps/operator-outfits.mjs';
 
@@ -20,10 +20,11 @@ try{
     args:[...fixture.args,...(path?['--ozone-platform=wayland','--disable-dev-shm-usage']:[]),'--use-gl=angle','--use-angle='+(process.env.FPS_NETWORK_ANGLE||(process.platform==='darwin'?'metal':'swiftshader'))]});
   const context=await browser.newContext({viewport:{width:1000,height:720}}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(90000);
-  await page.goto(fixture.origin+'/profile');await page.locator('[data-action=register]').click();
-  await page.locator('[name=username]').fill(user);await page.locator('[name=displayName]').fill('Wardrobe Pilot');
-  await page.locator('[name=password]').fill(randomBytes(20).toString('hex'));await page.locator('form button[type=submit]').click();
-  await page.getByRole('button',{name:'I saved my code'}).click();
+  const credentials={username:user,displayName:'Wardrobe Pilot',password:randomBytes(20).toString('hex')};
+  await fixture.seedAccount(credentials);
+  await page.goto(fixture.origin+'/profile');
+  await signInFixtureAccount(page,credentials);
+  await page.getByRole('heading',{name:credentials.displayName,exact:true}).waitFor();
   await page.goto(fixture.origin);await page.locator('[name=invite]').fill(fixture.invite);
   await page.locator('button[type=submit]').click();await page.waitForURL(url=>url.searchParams.get('network')==='internet');
   const open=async()=>{
