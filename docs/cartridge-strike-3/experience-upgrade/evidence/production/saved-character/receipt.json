@@ -1,0 +1,62 @@
+{
+  "origin": "https://capstere.github.io/Cartridge-strike2",
+  "checks": [
+    "Ordinary same-profile reload retained and loaded the selected compatible saved design before fault injection",
+    "Cancel during the held original rig download kept the selection and prevented late launch",
+    "Controlled map 503 exposed the real Retry action; a single Retry deployed the same saved character and class"
+  ],
+  "release": {
+    "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "protocol": 23,
+    "moduleSHA256": "8df6abbdf56e458f44378458162d3dcaf296c0478c2162bc205d7df02bb5ee0d"
+  },
+  "retryError": "Error: The level file could not be loaded. Reload to try again.",
+  "captureRecovery": 1,
+  "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "status": "PASS",
+  "first": {
+    "team": "counterAnalysts",
+    "drawn": 10,
+    "hands": 2,
+    "sleeves": 2,
+    "matches": true,
+    "gloveColorMatches": true,
+    "thirdPerson": true,
+    "otherOriginal": true
+  },
+  "replay": {
+    "team": "analysts",
+    "drawn": 10,
+    "hands": 2,
+    "sleeves": 2,
+    "matches": true,
+    "gloveColorMatches": true,
+    "thirdPerson": true,
+    "otherOriginal": true
+  },
+  "cancel": true,
+  "retry": true,
+  "incompatibleRecovery": true,
+  "writeRequests": 0,
+  "pageErrors": [],
+  "browser": "156.0.8078.79",
+  "observed": "2026-11-30T16:33:02.080Z",
+  "fixtureSHA256": "e330e17a8093ebe448b10bb5bc58814410cc55ffd30d993e731d82692b5100d3",
+  "publishedMain": "3bb067c4039f652a2325ef694f77f9412c792336",
+  "browserTestQuery": false,
+  "ordinaryReloadBeforeFaultInjection": true,
+  "fixture": "Generated compatible regression GLB saved in isolated Pages IndexedDB",
+  "originalRigSHA256": "780a0473bc7202fae47647986918dede4598286c3e2ec95ac03710aa8d00405c",
+  "consoleMessageCounts": {
+    "Failed to load resource: the server responded with a status of 404 ()": 1,
+    "THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.": 180,
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)": 1,
+    "Error: The level file could not be loaded. Reload to try again.\n    at selectedLevel (https://capstere.github.io/Cartridge-strike2/src/fps/app.mjs?asset=e1d7d8d0a388b465:178:26)\n    at async https://capstere.github.io/Cartridge-strike2/src/fps/app.mjs?asset=e1d7d8d0a388b465:1103:22": 1
+  },
+  "captures": {
+    "analysts.jpg": "d27e72a9a6fd0f106bd286338d20f0cb12e1af1566e6bd43c2bec08fc389b172",
+    "cancel-return.jpg": "b1267ac96b8dbdfa90a9ee3c1d7a03635f51dc95e5360f32dd80035924131b23",
+    "counter-analysts.jpg": "662ad0fa57feca19046f3eb3efecea5f408ff26d7ffb87c14553cd52e64d1067",
+    "retry-visible.jpg": "4c153b9c7fe02d087041e5cfb630d730117be8b08a02a498619c77a46f48ed4c"
+  }
+}

@@ -16,3 +16,5 @@ GitHub [PR #79](https://github.com/capstere/Cartridge-strike2/pull/79) merged as
 The Pi retains verified CS3 recovery revision `ea4467672af055c013380e7542be32cc1a32a27f` and the older CS2 release. The fresh schema-v5 backup and isolated restore verified the account data and the family settings round trip. Use the existing pinned manager to recover at an idle census. [Protected backup receipt](precutover-backup.json) · [Recovery guide](../../../BACKUP_AND_ROLLBACK.md)
 
 The Windows and macOS results are hosted browser runs. The Pi rendered with native graphics and emulated touch. Physical Windows/Mac/phone feel and physical speaker or display latency remain unmeasured. [Hosted receipts](../integration/candidate-0447b56/hosted-browser.json) · [Exact flash recordings](../flash/README.md#exact-candidate-recapture)
+
+The post-release follow-up on the published runtime adds the [saved private-character journey](saved-character/README.md) and the [continuous gameplay capture with sound and Riposte comparison](gameplay/README.md).
