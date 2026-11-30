@@ -2,7 +2,7 @@ name: FPS regression
 
 on:
   pull_request:
-    branches: [main, develop/cartridge-strike-3]
+    branches: [main, develop/cartridge-strike-3, develop/cs3-experience-upgrade]
   push:
     branches: [main]
   workflow_dispatch:

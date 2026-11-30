@@ -1,7 +1,7 @@
 name: Release distributions
 on:
   pull_request:
-    branches: [develop/cartridge-strike-3, main]
+    branches: [develop/cartridge-strike-3, main, develop/cs3-experience-upgrade]
   push:
     branches: [main]
 permissions:
