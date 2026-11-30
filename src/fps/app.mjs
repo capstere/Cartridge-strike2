@@ -361,7 +361,10 @@ function settingsPanel(target){
    for(const help of document.querySelectorAll('[data-touch-help]'))help.textContent=touchHelp(settings);
    if(key==='mobileAutoFire'){mobile.setAutoFire(settings.mobileAutoFire);tactical.syncTrigger();resetAutoAim();}
    saveSettings();
-   if(key==='touchMode')settingsPanel(target);
+   if(key==='touchMode'){
+     settingsPanel(target);
+     panel.querySelector('[data-setting="touchMode"]').focus({preventScroll:true});
+   }
  };
  layoutOptions(panel,{
    touch:mobile.enabled || mobile.touchCapable && settings.touchMode==='auto',controller:gamepad.active,
