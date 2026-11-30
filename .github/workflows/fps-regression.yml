@@ -153,7 +153,7 @@ jobs:
           retention-days: 3
   operator-wardrobe:
     if: github.event_name != 'push'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -201,7 +201,7 @@ jobs:
           retention-days: 3
 
   node-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Preserve the existing offline/visual/mobile gates. Full two-scene gameplay
     # has its own GPU-backed job below; software-runner FPS is not a game gate.
     timeout-minutes: 32
@@ -353,12 +353,13 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
+            runner: ubuntu-24.04
             mobile: chromium
           - os: windows-latest
             mobile: chromium
           - os: macos-15
             mobile: webkit
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     timeout-minutes: 12
     steps:
       - name: Keep committed bytes for compatibility hashes on Windows

@@ -21,7 +21,7 @@ export async function signInFixtureAccount(page,{username,password},touch=false)
   else await submit.click();
 }
 
-export async function startPilotFixture({testMatch, familyRoom=false, publicListing=false, host='pilot.example.test', startAuthority=createLocalServer}={}){
+export async function startPilotFixture({testMatch, familyRoom=false, publicListing=false, host='pilot.example.test', standardHttpsPort=false, startAuthority=createLocalServer}={}){
   const dir=await mkdtemp(join(tmpdir(),'cs2-pilot-tls-'));
   const certPath=join(dir,'cert.pem'),keyPath=join(dir,'key.pem');
   let edge,authority;
@@ -92,7 +92,11 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
       up.on('error',()=>client.destroy());up.end();
     });
     await new Promise((resolve,reject)=>{edge.once('error',reject);edge.listen(0,'127.0.0.1',resolve);});
-    const origin='https://'+host+':'+edge.address().port;
+    // A canonical hostname can be tested on its standard HTTPS port while the
+    // browser still sends every connection to this disposable loopback listener.
+    const port=edge.address().port;
+    const origin='https://'+host+(standardHttpsPort?'':':'+port);
+    const resolveHost=standardHttpsPort?'MAP '+host+':443 127.0.0.1:'+port+', MAP * ~NOTFOUND':'MAP '+host+' 127.0.0.1';
     const invite=randomBytes(32).toString('base64url');
     const familyPassword=familyRoom?randomBytes(24).toString('base64url'):undefined;
     const familyStateFile=familyRoom?join(dir,'family-settings.json'):undefined;
@@ -106,6 +110,6 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
         if(!reachable)for(const socket of sockets)socket.destroy();
       },
       async restart(){await stopAuthority();authority=await start();},
-      args:['--host-resolver-rules=MAP '+host+' 127.0.0.1','--no-proxy-server','--ignore-certificate-errors-spki-list='+pin]};
+      args:['--host-resolver-rules='+resolveHost,'--no-proxy-server','--ignore-certificate-errors-spki-list='+pin]};
   }catch(error){await close();throw error;}
 }

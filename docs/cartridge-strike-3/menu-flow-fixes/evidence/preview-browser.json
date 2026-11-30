@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "origin": "https://duplicate-darwin-seo-browse.trycloudflare.com",
+  "build": "e8ef7986919012392600e7276618dc11335270da485c9c06593f9c99b37aca59",
+  "family": "https://duplicate-darwin-seo-browse.trycloudflare.com/room/JESPERS-ROOM",
+  "browser": "156.0.8078.79",
+  "viewport": [
+    320,
+    740
+  ],
+  "input": "emulated touch on Pi Chromium",
+  "graphicsHelp": "Ambient occlusion is unavailable here. Low quality reduces resolution and shadows and uses direct rendering. Dynamic resolution adjusts the render buffer during play. Sun rays and animated grass are unavailable in this renderer.",
+  "signedIn": true,
+  "disabledRegistration": true,
+  "hostAfterOptions": true,
+  "classAfterOptions": "assault",
+  "connectionClosed": true,
+  "returnedSignedIn": true,
+  "errors": []
+}

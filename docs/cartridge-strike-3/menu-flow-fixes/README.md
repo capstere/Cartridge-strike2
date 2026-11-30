@@ -18,3 +18,5 @@ This follow-up to [PR #80](https://github.com/capstere/Cartridge-strike2/pull/80
 - After review, use the [existing operator release process](../../../deploy/online/README.md). The [separate first-match investigation](../menu-account-polish/PI_FIRST_MATCH.md) remains open.
 
 At 390 × 844, after the entrance animation, the top of Class moved from 1,024 to 170 CSS pixels and Start from 1,182 to 250. Both controls passed center hit tests without scrolling. [Before](evidence/portrait-before.jpg) · [After](evidence/portrait-after.jpg)
+
+The immutable preview export is from `36451b660893c65db61a9919848f1a015e71996e`, protocol 23, build `e8ef7986919012392600e7276618dc11335270da485c9c06593f9c99b37aca59`. A fresh client on its public HTTPS origin signed in with an existing preview account, entered the protected room, selected a class, kept host through Options and returned to Main. One WSS opened and closed. [Public browser receipt](evidence/preview-browser.json) · [320 px Video settings](evidence/video-320.jpg) · [PR #81](https://github.com/capstere/Cartridge-strike2/pull/81)

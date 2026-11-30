@@ -1,6 +1,7 @@
 // Native or hosted Chromium against an isolated authority and test accounts.
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
+import {request} from 'node:http';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
@@ -8,7 +9,7 @@ import {CONTRACT} from '../shared/multiplayer/build.mjs';
 import {defaultArsenal} from '../src/fps/arsenal.mjs';
 import {startPilotFixture} from './network-pilot-fixture.mjs';
 
-const fixture=await startPilotFixture({familyRoom:true});
+const fixture=await startPilotFixture({familyRoom:true,host:'cs2.capstere.com',standardHttpsPort:true});
 const output=process.env.CS3_POLISH_EVIDENCE || 'test-results/menu-account-polish';
 const native=process.env.CHROMIUM_PATH;
 const angle=process.env.FPS_NETWORK_ANGLE || (process.platform==='darwin'?'metal':'swiftshader');
@@ -25,6 +26,19 @@ const ready=page=>page.locator('#loading').waitFor({state:'hidden'});
 const click=(page,selector,mobile)=>page.locator(selector).first()[mobile?'tap':'click']();
 const route=(page,name,mobile)=>click(page,`[data-go="${name}"]:visible`,mobile);
 const screenshot=(page,name)=>page.screenshot({path:join(output,name+'.jpg'),type:'jpeg',quality:80});
+// Mirror the fixture edge's Host and HTTPS forwarding without contacting live sites.
+function fixtureRequest(path,{method='GET',headers={},body}={}){
+  return new Promise((resolve,reject)=>{
+    const req=request(fixture.authority.url+path,{method,headers:{...headers,
+      host:new URL(fixture.origin).host,'x-forwarded-proto':'https','cf-connecting-ip':'127.0.0.1'}},response=>{
+      const chunks=[];
+      response.on('data',chunk=>chunks.push(chunk));
+      response.on('end',()=>resolve({status:response.statusCode,headers:response.headers,body:Buffer.concat(chunks)}));
+      response.on('error',reject);
+    });
+    req.on('error',reject);req.end(body);
+  });
+}
 async function account(page,action,body){
   return page.evaluate(async({action,body})=>{
     const response=await fetch('/api/account'+(action?'/'+action:''),body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -233,9 +247,8 @@ async function familyGates(page,mobile){
   let responseStatus;
   await page.route(match,async route=>{
     const req=route.request(),headers=await req.allHeaders();
-    const response=await fetch(fixture.authority.url+new URL(req.url()).pathname,{method:'POST',
-      headers:{...headers,Host:new URL(fixture.origin).host,'X-Forwarded-Proto':'https'},body:req.postData()});
-    const body=await response.text();
+    const response=await fixtureRequest(new URL(req.url()).pathname,{method:'POST',headers,body:req.postData()});
+    const body=response.body;
     responseStatus=response.status;
     await released;
     await route.fulfill({status:response.status,contentType:'application/json',body}).catch(()=>{});
@@ -272,25 +285,24 @@ async function pagesReturn(){
   const pages='https://capstere.github.io/Cartridge-strike2/';
   const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1024,height:720}});
   try{
-    // Mirror this candidate at its real Pages path. Only the canonical family
-    // entry is redirected to our disposable Pi authority; production receives no credentials.
+    await context.route(url=>['http:','https:'].includes(url.protocol)&&url.origin!==fixture.origin&&!url.href.startsWith(pages),route=>{
+      report.errors.push('Unexpected request outside the isolated Pages and Pi pair');
+      return route.abort();
+    });
+    // Serve candidate files at the Pages URL. Chromium resolves the canonical Pi
+    // host exclusively to the fixture's TLS port, including the first popup request.
     await context.route(pages+'**',async route=>{
       const relative=route.request().url().slice(pages.length);
-      const response=await fetch(fixture.authority.url+'/play/'+relative,{headers:{
-        Host:new URL(fixture.origin).host,'X-Forwarded-Proto':'https'
-      }});
-      await route.fulfill({status:response.status,contentType:response.headers.get('content-type')||'application/octet-stream',
-        body:Buffer.from(await response.arrayBuffer())});
-    });
-    await context.route('https://cs2.capstere.com/room/**',async route=>{
-      const destination=new URL(route.request().url());
-      assert.equal(destination.searchParams.get('return'),'pages');
-      await route.fulfill({status:302,headers:{location:fixture.origin+destination.pathname+destination.search}});
+      const response=await fixtureRequest('/play/'+relative);
+      await route.fulfill({status:response.status,contentType:response.headers['content-type']||'application/octet-stream',body:response.body});
     });
     const main=await context.newPage();
     await coldMenu(main,pages+'fps/');await waitScreen(main,'main');
     const [separate]=await Promise.all([context.waitForEvent('page'),
       main.getByRole('link',{name:'Family play',exact:true}).click({modifiers:['ControlOrMeta']})]);
+    await separate.locator('[name=invite]').waitFor();
+    assert.equal(new URL(separate.url()).origin,fixture.origin);
+    assert.equal(new URL(separate.url()).searchParams.get('return'),'pages');
     await separate.locator('[name=invite]').fill(fixture.invite);
     await separate.locator('button[type=submit]').click();
     await separate.locator('#network-code').waitFor();
