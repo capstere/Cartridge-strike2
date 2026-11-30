@@ -225,7 +225,7 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
   #menu .home-copy h1 { margin-bottom: 17px; font-size: clamp(48px, 13vw, 78px) }
   #menu .sub-panel { padding-inline: 2px }
   #menu.lobby:not([hidden]):is([data-screen=solo],[data-screen=network]) {
-    grid-template-rows: auto auto auto auto; overflow: auto;
+    grid-template-rows: repeat(4,max-content); overflow: auto;
   }
   #menu[data-screen=solo] .lb-right, #menu[data-screen=network] .lb-right { grid-column: 1; grid-row: 2; padding-top: 12px }
   #menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left { grid-row: 3; overflow: visible; padding-top: 2px }

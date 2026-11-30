@@ -51,6 +51,50 @@ async function waitForGame(page){
   await page.waitForFunction(()=>window.__fps?.game.player?.alive&&__fps.game.phase==='active');
   if(await page.locator('#cs-loading').count()) await page.locator('#cs-loading').waitFor({state:'hidden'});
 }
+async function startAudioCapture(page){
+  await page.evaluate(async()=>{
+    const system=__fps.audio;
+    const {context,master}=system;
+    if(context?.state!=='running')throw Error('The ordinary match audio graph must already be active');
+    const mix=context.createMediaStreamDestination();
+    master.connect(mix);
+    const now=()=>performance.timeOrigin+performance.now();
+    const overlay=document.querySelector('#flash-overlay');
+    const receipt={visual:[],bursts:[],ring:[]};
+    const observer=new MutationObserver(()=>receipt.visual.push({ms:now(),opacity:Number(overlay.style.opacity)}));
+    observer.observe(overlay,{attributeFilter:['style']});
+    const wrap=(method,events)=>{
+      const original=system[method];
+      system[method]=function(event){
+        const at={ms:now(),contextTime:context.currentTime,sim:__fps.game.state.time};
+        const result=original.call(this,event);
+        events.push({...at,voiceActive:!!system.flashVoice});
+        return result;
+      };
+      return()=>{system[method]=original;};
+    };
+    const restoreBang=wrap('flashBang',receipt.bursts);
+    const restoreHearing=wrap('flashHearing',receipt.ring);
+    const recorder=new MediaRecorder(mix.stream,{mimeType:'audio/webm;codecs=opus'});
+    const chunks=[];
+    recorder.ondataavailable=event=>chunks.push(event.data);
+    const started=new Promise(resolve=>recorder.onstart=()=>{receipt.audioStartedMs=now();resolve();});
+    const stopped=new Promise(resolve=>recorder.onstop=()=>{
+      receipt.audioStoppedMs=now();
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+      reader.readAsDataURL(new Blob(chunks,{type:recorder.mimeType}));
+    });
+    window.endFlashRecording=async()=>{
+      observer.disconnect();restoreHearing();restoreBang();recorder.stop();
+      const audio=await stopped;
+      master.disconnect(mix);
+      return {receipt,audio};
+    };
+    recorder.start();
+    await started;
+  });
+}
 async function record(target,trigger,bystander){
   const {page,label,reduced,touch,errors}=target;
   const root=join(evidence,label);await mkdir(root,{recursive:true});
@@ -68,7 +112,9 @@ async function record(target,trigger,bystander){
   report.cases.push(result);
   await page.screenshot({path:join(root,'before.png')});
   await cdp.send('Page.startScreencast',{format:'png',maxWidth:640,maxHeight:360,everyNthFrame:1});
-  await page.waitForTimeout(250);
+  const captureAudio=process.env.CS3X_FLASH_CAPTURE_AUDIO==='1';
+  if(captureAudio)await startAudioCapture(page);
+  await page.waitForTimeout(captureAudio?400:250);
   await trigger();
   const peak=reduced?.45:1;
   await page.waitForFunction(expect=>Math.abs(Number(document.querySelector('#flash-overlay').style.opacity)-expect)<.0001,peak);
@@ -99,6 +145,17 @@ async function record(target,trigger,bystander){
   assert(result.recovery.every((row,i,all)=>i===0||row.opacity<=all[i-1].opacity+.0001),'recovery must not ramp back up');
   await page.screenshot({path:join(root,'recovered.png')});
   await cdp.send('Page.stopScreencast');await Promise.all(writes);
+  if(captureAudio){
+    const {audio,receipt}=await page.evaluate(()=>endFlashRecording());
+    assert.equal(receipt.bursts.length,1,'The real rendered player hears the flash exactly once');
+    assert.equal(receipt.ring.length,1,'The real rendered player enters the hearing path exactly once');
+    assert(receipt.ring[0].voiceActive,'The live flash starts the ringing voice');
+    const first=receipt.visual.find(frame=>frame.opacity>0);
+    assert(first,'Rendered whiteout onset was observed');
+    result.audio={...receipt,visual:receipt.visual.filter((frame,index,all)=>index===0||frame.opacity!==all[index-1].opacity),
+      firstVisualMinusBurstMs:first.ms-receipt.bursts[0].ms};
+    await writeFile(join(root,'mix.webm'),Buffer.from(audio,'base64'));
+  }
   result.seconds=Number(process.hrtime.bigint()-count)/1e9;
   assert(frames.length>=12);
   assert.deepEqual(errors,[]);

@@ -1387,7 +1387,7 @@
     {
       "path": "fps/index.html",
       "bytes": 52981,
-      "sha256": "c261b79708ed241770808941f9771da9ef6d5b3c30cadcd2d0c5c877d1c0ca14"
+      "sha256": "8708f437843f46bbcaed85332e70e23d96075847c70c0e17b5878de06bdca950"
     },
     {
       "path": "fps/lobby.css",
@@ -1421,8 +1421,8 @@
     },
     {
       "path": "fps/routes.css",
-      "bytes": 21978,
-      "sha256": "a32bef02a3a272dc724bb6524397c673836ef6cfb18048e5842d0166e5f88b2c"
+      "bytes": 21980,
+      "sha256": "dd90c77fa020ecea25212e6cc71d551db4dea644d40fab0ed09f197c08ed68ff"
     },
     {
       "path": "fps/style.css",
@@ -2727,7 +2727,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "6cf81d3331e08b05ddaf4b661683fa49c47fe5f4460d8588001817698be0d982"
+      "sha256": "8df6abbdf56e458f44378458162d3dcaf296c0478c2162bc205d7df02bb5ee0d"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2747,7 +2747,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "3cef52f758ad3e7cfb16ab77cbad498077261e3846674a5a826d2f87424a61d9"
+      "sha256": "c354e8223061e48cd6eac4347333b38cb513e588dcf7927b15dbe0db27424edd"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3161,8 +3161,8 @@
     },
     {
       "path": "src/fps/lobby-stage.mjs",
-      "bytes": 14221,
-      "sha256": "16368f775e238f0ede2de2738c12edaa6e840e667ba114ec4ed73d621b25d5e6"
+      "bytes": 14230,
+      "sha256": "14c257e09bd74c87679ac26b67e04238537779d5563470b4cc4676fbf6d633f7"
     },
     {
       "path": "src/fps/match-flow.mjs",
@@ -3885,7 +3885,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82323022,
+  "bytes": 82323033,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

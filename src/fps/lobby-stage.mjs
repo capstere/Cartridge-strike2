@@ -22,6 +22,8 @@ const ACCENT={analysts:0x3d8bff,counterAnalysts:0xe8a33d};
 function syncTeam(){
   const sel=document.querySelector('.lobby .team-option.selected'),team=sel?.dataset.team||'analysts';
   menu.dataset.side=team;
+  stage?.setTeam(team);
+  if(menu.classList.contains('network-menu'))return;
   const mode=$('game-mode').value;
   const free=mode==='ffa';
   const sideCount=soloSideSize(mode);
@@ -32,8 +34,7 @@ function syncTeam(){
   $('roster-analysts').textContent=team==='analysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
   $('roster-counter').textContent=team==='counterAnalysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
   $('lb-team-name').textContent=sel?.querySelector('strong')?.textContent||'Analysts';
-  if(!menu.classList.contains('network-menu'))$('lb-objective').textContent=MODE_GUIDES[mode]||MODE_GUIDES.classic;
-  stage?.setTeam(team);
+  $('lb-objective').textContent=MODE_GUIDES[mode]||MODE_GUIDES.classic;
 }
 menu.addEventListener('cs-team-selected',syncTeam);
 
