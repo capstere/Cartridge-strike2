@@ -32,7 +32,7 @@ export const roomScope=room=>room.familyRoom?FAMILY_ROOM_ALIAS:room.roomId;
 export const destination=scope=>'/fps/?network=internet&'+(scope===FAMILY_ROOM_ALIAS?'family=':'room=')+encodeURIComponent(scope);
 
 function joinPage(res,head,fromPages=false){
-  const back=fromPages?'https://capstere.github.io/Cartridge-strike2/fps/?screen=friends':'/fps/?screen=friends';
+  const back=fromPages?'https://capstere.github.io/Cartridge-strike2/fps/?screen=friends':'/play/fps/?screen=friends';
   const nonce=randomBytes(16).toString('base64');
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer',
     'Content-Security-Policy':"default-src 'none'; connect-src 'self'; script-src 'nonce-"+nonce+"' 'self'; style-src 'self'; media-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});

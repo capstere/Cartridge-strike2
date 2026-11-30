@@ -1,6 +1,6 @@
 // The optional account/profile routes adapt Riposte's 09j-compte account flow.
 // Account and room credentials travel in separate server-managed cookies.
-const portal = 'https://cs2.capstere.com/profile';
+export const accountGame = 'https://cs2.capstere.com/play/fps/';
 const fields = {
   username: ['Username', 'text', 'username'],
   displayName: ['Display name', 'text', 'nickname'],
@@ -50,7 +50,11 @@ export async function accountRequest(path, body, signal) {
   if (!response.ok) throw Error(result.error || 'The request failed. Try again.');
   return result;
 }
-export function mountAccountProfile(root) {
+export function accountChanged(data) {
+  const {user,arsenal,entitlements,progression} = data;
+  window.dispatchEvent(new CustomEvent('cs-account-changed',{detail:{user,arsenal,entitlements,progression}}));
+}
+export function mountAccountProfile(root, {cancel, authenticated, identity} = {}) {
   let generation = 0;
   const reset = () => { generation++; root.replaceChildren(); };
   function open() {
@@ -72,7 +76,8 @@ export function mountAccountProfile(root) {
     const message = text => { if (valid()) notice.textContent = text; };
     function unavailable(reason) {
       view.replaceChildren(element('h2','Local guest'), element('p','Your controls and saved characters stay in this browser.'));
-      if (location.origin !== new URL(portal).origin) view.append(link('Open online profile',portal));
+      if (location.origin !== new URL(accountGame).origin) view.append(link('Sign in on the game server',accountGame+'?screen=profile'));
+      if (cancel) view.append(actions(button('Cancel',cancel)));
       if (reason) { view.append(button('Retry',open)); message(reason); }
     }
     async function mutate(path, payload, form) {
@@ -83,15 +88,19 @@ export function mountAccountProfile(root) {
       message('Saving…');
       try {
         const result = await accountRequest(path,payload);
+        accountChanged(result);
         if (!valid()) return;
+        const signingIn = !data.user && !!result.user;
         data = result;
-        window.dispatchEvent(new CustomEvent('cs-account-changed',{detail:{user:result.user,arsenal:result.arsenal,entitlements:result.entitlements,progression:result.progression}}));
         render();
         if (result.recoveryCode) {
           const code = result.recoveryCode;
           delete result.recoveryCode;
-          showCode(code);
-        } else if (!followShared()) message(path.endsWith('/logout') ? 'Signed out on this device.' : 'Saved.');
+          showCode(code,signingIn);
+        } else if (!followShared()) {
+          if (signingIn && authenticated) authenticated();
+          else message(path.endsWith('/logout') ? 'Signed out on this device.' : 'Saved.');
+        }
       } catch (error) { message(error.message || 'Connection unavailable. Try again.'); }
       finally { busy = false; if (submitted) submitted.disabled = false; }
     }
@@ -119,7 +128,7 @@ export function mountAccountProfile(root) {
       });
       return form;
     }
-    function showCode(code) {
+    function showCode(code, signingIn) {
       const input = element('input'), label = element('label','Your recovery code');
       input.readOnly = true; input.value = code;
       label.append(input);
@@ -127,7 +136,10 @@ export function mountAccountProfile(root) {
         actions(button('Copy code',async () => {
           try { await navigator.clipboard.writeText(code); message('Recovery code copied.'); }
           catch { input.focus(); input.select(); message('Select and copy your recovery code.'); }
-        }),button('I saved my code',() => { render(); followShared(); },true)));
+        }),button('I saved my code',() => {
+          render();
+          if (!followShared() && signingIn) authenticated?.();
+        },true)));
       message(''); input.focus();
     }
     function remembered() {
@@ -194,10 +206,11 @@ export function mountAccountProfile(root) {
       }).catch(e=>{ if (list.isConnected) message(e.message); });
     }
     function render() {
-      window.dispatchEvent(new CustomEvent('cs-profile-identity',{detail:{name:data.user?.displayName||'Guest'}}));
+      identity?.(data.user);
       view.replaceChildren(); message('');
       if (!data.user) {
-        view.append(element('h2','Local guest'),element('p','Sign in to save multiplayer results across devices. You can also play as a guest.'));
+        if (!cancel) view.append(element('h2','Local guest'));
+        view.append(element('p','Use your account loadout in Solo and save multiplayer results. You can also play as a guest.'));
         const pane = element('div');
         const select = (action,focus) => {
           const form = makeForm(action); pane.replaceChildren(form);
@@ -207,7 +220,9 @@ export function mountAccountProfile(root) {
         const tabs = actions(...['login','register','recover'].map(action => {
           const b = button(forms[action][0],() => select(action,true)); b.dataset.action = action; return b;
         }));
-        select('login',false); view.append(tabs,pane); remembered(); return;
+        select('login',false); view.append(tabs,pane);
+        if (cancel) view.append(actions(button('Cancel',cancel)));
+        remembered(); return;
       }
       view.append(element('h2',data.user.displayName),element('p','Signed in as '+data.user.username));
       const stats = element('dl',undefined,'account-stats');

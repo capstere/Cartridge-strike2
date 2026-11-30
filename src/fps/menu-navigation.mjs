@@ -1,7 +1,7 @@
 // Screen history and keyboard focus adapted from Riposte 09e-menus uiGo/uiBack
 // and 09ea-liste lmStep. Copyright (c) 2026 BenDBSS. See licenses/riposte-MIT.txt.
 import {CONTRACT} from '../../shared/multiplayer/build.mjs';
-import {mountAccountProfile} from './account-profile.mjs';
+import {accountChanged, accountGame, accountRequest, mountAccountProfile} from './account-profile.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
 import {loadSoloManifest, resolveSoloSelection, soloCatalog, soloMapURL} from './solo-maps.mjs';
 import {FAMILY_ROOM_PATH} from '../../shared/multiplayer/family-room.mjs';
@@ -9,7 +9,7 @@ import {createFullscreenController} from './fullscreen.mjs';
 
 const routes = ['main', 'play', 'friends', 'solo', 'maps', 'classes', 'outfits', 'profile', 'options', 'news'];
 const loadout = name => name === 'classes' || name === 'outfits';
-const peers = (a,b) => loadout(a) && loadout(b) || ['profile','options'].includes(a) && ['profile','options'].includes(b);
+const peers = (a,b) => loadout(a) && loadout(b);
 const parentRoute = {play:'main', friends:'play', solo:'play', maps:'solo', classes:'main', outfits:'main', profile:'main', options:'main', news:'main'};
 
 export function initialScreen(url) {
@@ -27,7 +27,10 @@ export function initialScreen(url) {
 export function parentScreenURL(address, screen) {
   const url = new URL(address);
   url.searchParams.delete('screen');
-  const dest = initialScreen(url) === 'network' ? 'network' : parentRoute[screen] || 'main';
+  const returnTo = url.searchParams.get('return');
+  const accountReturn = screen === 'profile' && url.pathname === '/play/fps/' && returnTo !== 'profile' && routes.includes(returnTo);
+  if (screen === 'profile') url.searchParams.delete('return');
+  const dest = initialScreen(url) === 'network' ? 'network' : accountReturn ? returnTo : parentRoute[screen] || 'main';
   if (dest !== 'network') url.searchParams.set('screen', dest);
   return url;
 }
@@ -38,16 +41,57 @@ function mountMenu() {
   const setup = menu.querySelectorAll('[data-panel="setup"]');
   const panels = menu.querySelectorAll('.route-panel');
   const back = document.getElementById('route-back');
-  const drawer = document.getElementById('mm-settings');
   const fullscreen = createFullscreenController(document);
   const fullscreenButton = document.getElementById('menu-fullscreen');
-  const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'));
-  function displayIdentity(name='Guest') {
-    menu.querySelector('[data-profile-name]').textContent=name;
-    menu.querySelector('.profile-avatar').textContent=name.charAt(0).toUpperCase();
+  const guest = document.getElementById('guest-account');
+  const accountMenu = document.getElementById('account-menu');
+  const accountSummary = document.getElementById('account-summary');
+  const accountExit = document.getElementById('account-sign-out');
+  const accountStatus = document.getElementById('account-menu-status');
+  const accountLink = document.getElementById('account-server-sign-in');
+  const profileTitle = document.getElementById('profile-title');
+  const fromPages = location.hostname.endsWith('.github.io');
+  const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'), {cancel:previous, authenticated:previous, identity:displayIdentity});
+  function displayIdentity(user) {
+    guest.hidden = !!user;
+    accountMenu.hidden = !user;
+    if (!user) accountMenu.open = false;
+    menu.querySelector('[data-profile-name]').textContent = user?.displayName || '';
+    profileTitle.textContent = user ? 'Player profile' : 'Sign in';
   }
-  window.addEventListener('cs-profile-identity',event=>displayIdentity(event.detail.name));
-  window.addEventListener('cs-account-changed',event=>displayIdentity(event.detail.user?.displayName));
+  window.addEventListener('cs-profile-identity',event=>displayIdentity(event.detail.user));
+  window.addEventListener('cs-account-changed',event=>displayIdentity(event.detail.user));
+  if (fromPages) {
+    document.getElementById('account-sign-in').hidden = true;
+    accountLink.hidden = false;
+    accountLink.href = accountGame+'?screen=profile';
+    accountLink.addEventListener('click', () => {
+      const url = new URL(accountGame);
+      url.searchParams.set('screen','profile');
+      url.searchParams.set('return',screen === 'profile' ? 'main' : screen);
+      if (screen === 'solo' || screen === 'maps') {
+        const level = new URL(location.href).searchParams.get('level');
+        if (level && level !== 'preview' && /^[a-z0-9-]{1,48}$/.test(level)) url.searchParams.set('level',level);
+        url.searchParams.set('team',menu.dataset.side);
+        url.searchParams.set('mode',mode.value);
+        url.searchParams.set('seed',document.getElementById('seed').value);
+      }
+      accountLink.href = url;
+    });
+  }
+  accountExit.onclick = async () => {
+    accountExit.disabled = true;
+    accountStatus.textContent = '';
+    try {
+      accountChanged(await accountRequest('/api/account/logout',{}));
+      if (screen === 'profile') profile.open();
+      else document.getElementById('account-sign-in').focus();
+    } catch (error) { accountStatus.textContent = error.message; }
+    finally { accountExit.disabled = false; }
+  };
+  document.addEventListener('click',event=>{
+    if (accountMenu.open && !accountMenu.contains(event.target)) accountMenu.open = false;
+  });
 
   menu.querySelector('[data-news-build]').textContent = 'Cartridge-Strike 3 · Build '+CONTRACT.buildHash.slice(0,12);
   let screen;
@@ -56,17 +100,19 @@ function mountMenu() {
   function show(name, focus = true, restore = '') {
     if (screen === 'profile' && name !== screen) profile.reset();
     screen = name;
+    accountMenu.open = false;
     if (name === 'profile') profile.open();
     menu.dataset.screen = name;
     for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
     for (const panel of setup) panel.hidden = name !== 'solo' && name !== 'network';
-    drawer.hidden = name !== 'options';
-    drawer.open = !drawer.hidden;
+    document.getElementById('solo-rules').hidden = name !== 'solo';
     back.hidden = name === 'main';
     if (['solo','network'].includes(name)) document.getElementById('setup-title').textContent = name === 'network' ? 'Private multiplayer' : 'Solo match';
     if (focus) {
-      const target = document.getElementById(restore) || menu.querySelector('.route-panel:not([hidden]) h1') ||
-        (name === 'options' ? drawer.querySelector('summary') : document.getElementById('setup-title'));
+      const restored = document.getElementById(restore);
+      const accountOpener = restored?.id === 'account-sign-in' && guest.hidden ? accountSummary :
+        restored?.closest('#account-menu') ? accountSummary : restored;
+      const target = accountOpener || menu.querySelector('.route-panel:not([hidden]) h1') || document.getElementById('setup-title');
       target?.focus({preventScroll:true});
     }
     menu.dispatchEvent(new CustomEvent('cs-menu-screen', {detail:{screen:name}}));
@@ -121,10 +167,6 @@ function mountMenu() {
     if (opener && !opener.disabled) go(opener.dataset.go, opener, opener.dataset.focus);
   });
   back.onclick = previous;
-  drawer.querySelector('summary').addEventListener('click', event => {
-    event.preventDefault();
-    if (screen === 'options') previous();
-  });
   const mode = document.getElementById('game-mode');
   const loading = document.getElementById('loading');
   const mapList = document.getElementById('solo-map-list');
@@ -230,13 +272,13 @@ function mountMenu() {
 
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) ||
     /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(location.hostname) || location.hostname.endsWith('.local');
-  const production = location.hostname === 'cs2.capstere.com' || query.get('network') === 'internet';
+  const production = location.hostname === 'cs2.capstere.com' || location.pathname.startsWith('/play/fps/') || query.get('network') === 'internet';
   if (production) {
     for (const link of menu.querySelectorAll('[data-family-link]')) link.href = FAMILY_ROOM_PATH;
     menu.querySelector('[data-join-code]').href = '/join';
-    menu.querySelector('[data-private-link]').href = '?network=internet&intent=create';
+    menu.querySelector('[data-private-link]').href = '/fps/?network=internet&intent=create';
   }
-  menu.querySelector('[data-lan-link]').hidden = !local;
+  menu.querySelector('[data-lan-link]').hidden = !local || production;
   fullscreenButton.hidden = !fullscreen.supported;
   fullscreenButton.onclick = () => fullscreen.toggle();
   document.addEventListener('fullscreenchange', () => {
@@ -247,6 +289,10 @@ function mountMenu() {
   });
   addEventListener('keydown', event => {
     if (menu.hidden || menu.inert || event.defaultPrevented || event.repeat) return;
+    if (event.key === 'Escape' && accountMenu.open) {
+      event.preventDefault(); event.stopImmediatePropagation(); accountMenu.open=false; accountSummary.focus();
+      return;
+    }
     if (event.key === 'Escape' && screen !== 'main' && !document.querySelector('dialog[open]')) {
       event.preventDefault(); event.stopImmediatePropagation(); document.dispatchEvent(new Event('cs-menu-back-sound')); previous();
       return;

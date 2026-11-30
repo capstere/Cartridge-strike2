@@ -110,6 +110,7 @@ async function boot(browser,mobile){
       assert.equal(await page.locator('#grenade-danger').isVisible(),false,'Pause clears danger');
       assert.equal(await page.locator('#grenade-preview-note').isVisible(),false,'Pause clears guide');
       await page.locator('#pause-options').click();
+      if (mobile) await page.locator('#pause-settings [data-options-category=game]').tap();
       await page.locator('#pause [data-setting=grenadeGuide]').uncheck();
       await page.locator('#pause [data-setting=grenadeWarning]').uncheck();
       await page.locator('#pause-options-back').click();

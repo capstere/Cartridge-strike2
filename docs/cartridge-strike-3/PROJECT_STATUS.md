@@ -1,8 +1,10 @@
 # Persistent project status
 
-## Current follow-up — Experience upgrade
+## Current follow-up — Menu, account and lobby polish
 
-On 30 November 2026 Jesper confirmed the follow-up decisions. The [implementation plan](experience-upgrade/PLAN.md) and [acceptance matrix](experience-upgrade/ACCEPTANCE.md) are prepared on `develop/cs3-experience-upgrade`; implementation has not started. Track CS3X-00–CS3X-06 in [experience-upgrade/STATUS.md](experience-upgrade/STATUS.md). The original CS3-00–CS3-12 table below remains the historical November 28 release record.
+The owner requested the menu, account and lobby follow-up on `cs3/menu-account-polish`. The [candidate record](menu-account-polish/README.md) covers implementation, preview and verification. The [separate Pi profile](menu-account-polish/PI_FIRST_MATCH.md) records the first-match stall and the rejected prototypes.
+
+The Experience upgrade is published. Its exact production identity, follow-up evidence and recovery revision are in [Experience status](experience-upgrade/STATUS.md). The original CS3 record follows.
 
 ## Original CS3 program
 

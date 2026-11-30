@@ -81,6 +81,7 @@ try {
   await host.locator('#network-code').fill(fixture.familyPassword);
   await host.locator('[data-create=false]').click();
   const invite = host.locator('#room-invitation');
+  await host.locator('#room-invite-tools > summary').click();
   await host.locator('#room-invite').click();
   await invite.getByRole('button',{name:'Create invitation'}).click();
   await invite.locator('canvas').waitFor();
@@ -103,6 +104,7 @@ try {
   await guest.locator('#network-name').fill('Touch guest');
   await guest.locator('[data-create=false]').tap();
   await guest.locator('#room-ready').waitFor(); await host.locator('#room-roster').getByText('Touch guest',{exact:false}).waitFor();
+  await guest.locator('#room-invite-tools > summary').tap();
   assert(await guest.locator('#room-invite').isHidden());
   const cookies = await guest.context().cookies();
   assert(cookies.some(c=>c.name==='__Host-cs3_room' && c.secure && c.httpOnly));
@@ -149,6 +151,7 @@ try {
   await dialog.getByRole('button',{name:'List this room publicly'}).click();
   await dialog.getByRole('button',{name:'Make room private'}).waitFor();
   await dialog.getByRole('button',{name:'Close'}).click();
+  await host.locator('#room-invite-tools > summary').click();
   await host.locator('#room-invite').waitFor({state:'hidden'});
   await host.locator('.room-eyebrow').filter({hasText:'Public match'}).waitFor();
   // Exercise the manual copy path to inspect the real link without using the OS clipboard or share sheet.
@@ -178,6 +181,7 @@ try {
   await guest.locator('#room-ready').waitFor();
   await host.locator('#room-roster').getByText('Public touch player',{exact:false}).waitFor();
   await guest.locator('.room-eyebrow').filter({hasText:'Public match'}).waitFor();
+  await guest.locator('#room-invite-tools > summary').tap();
   await guest.getByRole('button',{name:'Share public match'}).waitFor();
   await guest.locator('#room-public-tools').tap();
   const peerDialog=guest.getByRole('dialog');

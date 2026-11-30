@@ -127,6 +127,7 @@ const equip = (page,id) => page.evaluate(id=>{
     assert.notEqual(first,second,'Touch weapon selector cycles inventory');
     await page.locator('[data-mobile-action=pause]').tap();
     await page.locator('#pause-options').tap();
+    await page.locator('#pause-settings [data-options-category=controls]').tap();
     assert.ok(await page.locator('#pause [data-setting=mobileAimAssist]').isVisible());
     await page.locator('#pause [data-setting=mobileAimAssist]').uncheck();
     await page.locator('#pause-options-back').tap();

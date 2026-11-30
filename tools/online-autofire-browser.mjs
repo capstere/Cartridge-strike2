@@ -50,7 +50,10 @@ async function join(page,{mode,roomId,team,touch=false}){
 async function setAuto(page,value){
   if(await page.locator('#pause').isHidden())await page.locator('[data-mobile-action=pause]').tap();
   await page.locator('#pause-options').click();
-  const toggle=page.locator('#pause-settings [data-setting=mobileAutoFire]');
+  const options=page.locator('#pause-settings');
+  const controls=options.locator('[data-options-category=controls]');
+  if(await controls.isVisible())await controls.tap();
+  const toggle=options.locator('[data-setting=mobileAutoFire]');
   assert(await toggle.isVisible());assert(await toggle.isEnabled());
   assert(await page.locator('#pause-settings [data-mobile-fire-note]').isVisible());
   await toggle.setChecked(value);

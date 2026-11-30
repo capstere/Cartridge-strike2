@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "buildHash": "3b48533b89cb4a51cdef066bd7ba6e25cbc6c52096bbf0a13847d65b97e8efd6",
+  "physicalMobile": false,
+  "transport": "isolated HTTPS/WSS",
+  "checks": [
+    "Desktop host and touch guest see the same Floor 5 defaults",
+    "Asymmetric bot counts, Team Deathmatch limits and rapid independent resident changes replicate",
+    "Floor 5 Classic uses the selected round limit",
+    "Compact shows the Team Deathmatch settings and retains its custom limits",
+    "Touch host takes over, starts the selected match and retains choices after rematch",
+    "Family choices survive a server restart and both catalogued map transitions"
+  ],
+  "viewports": {
+    "desktop-floor5-classic.jpg": {
+      "width": 1200,
+      "height": 1020
+    },
+    "mobile-compact-tdm.jpg": {
+      "width": 430,
+      "height": 932
+    },
+    "mobile-compact-host.jpg": {
+      "width": 430,
+      "height": 932
+    }
+  },
+  "time": "2026-11-30T17:46:22.691Z",
+  "browser": "156.0.8078.79"
+}

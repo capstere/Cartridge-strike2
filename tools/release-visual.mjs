@@ -105,14 +105,20 @@ try {
   await open('options');
   const settings = page.locator('#menu-settings');
   const sections = [
-    ['sound','volume','Sound'], ['display','graphics','Display'],
-    ['touch','touchMode','Touch and aim'], ['look','zoomSensitivity','Touch and aim'],
-    ['help',null,'Touch and aim']
+    ['sound','audio','volume'], ['display','video','graphics'],
+    ['touch','controls','touchMode'], ['look','controls','zoomSensitivity'],
+    ['help','controls',null], ['accessibility','accessibility','reducedFlash']
   ];
-  for (const [id,key,label] of sections) {
-    const focus = settings.locator(key?'[data-setting="'+key+'"]':'[data-touch-help]');
+  for (const [id,category,key] of sections) {
+    const active = settings.locator(`[data-options-page=${category}]`);
+    if (!await active.isVisible()) {
+      const all = settings.locator('[data-options-all]');
+      if (await all.isVisible()) await all.tap();
+      await settings.locator(`[data-options-category=${category}]`).tap();
+    }
+    const focus = active.locator(key?`[data-setting=${key}]`:'[data-touch-help]');
     await focus.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-    await photograph(id,settings.getByRole('group',{name:label,exact:true}));
+    await photograph(id,active);
   }
   await back(); await open('play'); await open('solo');
   await page.locator('[data-value="endless"]').tap();

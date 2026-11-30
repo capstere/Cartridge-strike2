@@ -53,6 +53,7 @@ async function run(input) {
     assert.equal(await route(),'main');
     assert.ok(await page.locator('.cs-rotate').isHidden());
     await go('options');
+    await press(page.locator('#menu-settings [data-options-category="audio"]'));
     const music = page.getByRole('button',{name:'Mute menu music'});
     await press(music);
     assert.equal(await page.getByRole('button',{name:'Enable menu music'}).getAttribute('aria-pressed'),'false');
@@ -68,11 +69,13 @@ async function run(input) {
     await go('profile'); await page.getByRole('heading',{name:'Local guest'}).waitFor();
     await back(); await page.locator('#home-title').waitFor();
     await go('options'); assert.equal(await route(),'options');
-    assert.equal(await page.locator('#mm-settings').evaluate(el => el.open),true);
+    await page.getByRole('heading',{name:'Options',exact:true}).waitFor();
     assert.ok(await page.locator('#seed').isHidden());
-    await press(page.getByText('Advanced',{exact:true}));
-    await page.locator('#seed').waitFor();
     await back(); await page.locator('#home-title').waitFor();
+    await go('play'); await go('solo');
+    await press(page.locator('#solo-rules > summary'));
+    await page.locator('#seed').waitFor();
+    await back(); await back(); await page.locator('#home-title').waitFor();
     await go('news'); await page.getByRole('heading',{name:'Classes, Rush and new match modes'}).waitFor();
     assert.match(await page.locator('[data-news-build]').innerText(),/Build [a-f0-9]{12}$/);
     await page.getByRole('heading',{name:'New match menus'}).waitFor(); await snap('news');

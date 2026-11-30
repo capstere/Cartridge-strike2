@@ -112,8 +112,9 @@ async function inspectButtons(page, center=true){
    assert.equal(await page.evaluate(()=>__fps.mobile.state.sneak),false,'Closing drawer cannot leave held input stuck');
 
    await page.locator('[data-mobile-action=pause]').tap();await draw(page);
-   assert.ok(await page.locator('#pause .focus-session-summary').isVisible(),'Statistics remain available in pause');
    await page.locator('#pause-options').tap();
+   await page.locator('#pause-settings [data-options-category=game]').tap();await draw(page);
+   assert.ok(await page.locator('#pause .focus-session-summary').isVisible(),'Statistics remain available in pause Options');
    const selector=page.locator('#pause [data-setting=hudMode]');
    await selector.selectOption('full');
    assert.equal(await page.evaluate(()=>document.querySelector('[data-mobile-action=buy]')===window.__buyButton),true,'Full mode reuses same listener-bearing button');

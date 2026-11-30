@@ -72,13 +72,19 @@ async function enter(client, {remembered = false} = {}) {
   assert(!new URL(client.page.url()).searchParams.has('test'), 'Use the normal rendered online entry');
   assert(await client.page.locator('#fatal').isHidden());
 }
+async function matchSettings(client) {
+  const panel = control(client, 'match-settings');
+  if (!await panel.evaluate(element => element.open)) await press(client, panel.locator('summary'));
+}
 async function select(client, field, value) {
+  if (Object.hasOwn(identifiers, field)) await matchSettings(client);
   const widget = control(client, field);
   await widget.selectOption(String(value));
   await until(() => room()?.state[field] === value, 'Authority accepted ' + field + ' = ' + value);
   await until(async () => await widget.inputValue() === String(value), 'Lobby reflects confirmed ' + field);
 }
 async function displayed(client, expected, editable) {
+  await matchSettings(client);
   for (const [field, value] of Object.entries(expected)) {
     const widget = control(client, field);
     await widget.waitFor();
@@ -131,6 +137,17 @@ try {
   await enter(desktop);
   mobile = await open('Kim', true);
   await enter(mobile);
+  for (const [name, client] of [['desktop', desktop], ['mobile', mobile]]) {
+    const {page} = client;
+    assert(await control(client, 'match-settings').evaluate(panel => !panel.open));
+    assert(await control(client, 'invite-tools').evaluate(panel => !panel.open));
+    assert(await control(client, 'class').isVisible());
+    assert(await control(client, 'current-mode').isVisible());
+    assert(await control(client, 'ready').isVisible());
+    assert.equal(await control(client, 'start').isVisible(), client === desktop);
+    assert(await page.locator('#online-room').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await page.screenshot({path:join(output, name + '-waiting-room.jpg'), quality:88});
+  }
   const defaults = {tdmMinutes:10, tdmKills:50, analystsBots:5, counterAnalystsBots:5};
   await displayed(desktop, defaults, true);
   await displayed(mobile, defaults, false);

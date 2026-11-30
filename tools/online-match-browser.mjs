@@ -188,6 +188,7 @@ try{
  await friend.locator('#room-rematch').tap();await friend.locator('#room-start').waitFor({state:'visible'});assert(await friend.locator('#room-start').isDisabled());
  // Native sharing can finish after a disconnect/leave. Late completion is harmless.
  await friend.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:()=>new Promise((resolve,reject)=>{window.rejectPendingShare=reject;})}));
+ await friend.locator('#room-invite-tools > summary').tap();
  await friend.locator('#room-share').tap();await friend.locator('#room-leave').tap();
  await friend.evaluate(()=>window.rejectPendingShare(Error('share cancelled after departure')));await delay(50);
  await until(()=>fixture.authority.rooms.size===0,'room cleanup');assert.deepEqual(errors,[]);
