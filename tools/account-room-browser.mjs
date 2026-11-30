@@ -107,6 +107,7 @@ try {
   await screenshot(guest,'joined-room');
   report.scenarios.push('One legacy host and a fresh touch player reached the same live family lobby. The invite granted room access only.');
   await guest.locator('#room-leave').tap();
+  await guest.locator('#menu[data-screen=main] #home-title').waitFor();
   await guest.locator('[data-panel=main]').waitFor();
   await guest.goto(fixture.origin+'/room/JESPERS-ROOM');
   await guest.waitForFunction(()=>document.querySelector('#network-code')?.required===false);
@@ -136,6 +137,7 @@ try {
   // Public access is explicitly enabled only in this isolated fixture. The host
   // must publish a separate empty room; its private family room never appears.
   await host.locator('#room-leave').click();
+  await host.locator('#menu[data-screen=main] #home-title').waitFor();
   await host.locator('[data-panel=main]').waitFor();
   await host.goto(fixture.origin+'/fps/?network=internet');
   await host.locator('#network-name').fill('Open match host');

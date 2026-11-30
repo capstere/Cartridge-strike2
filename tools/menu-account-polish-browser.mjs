@@ -9,7 +9,7 @@ import {CONTRACT} from '../shared/multiplayer/build.mjs';
 import {defaultArsenal} from '../src/fps/arsenal.mjs';
 import {startPilotFixture} from './network-pilot-fixture.mjs';
 
-const fixture=await startPilotFixture({familyRoom:true,host:'cs2.capstere.com',standardHttpsPort:true});
+const fixture=await startPilotFixture({familyRoom:true,host:'cs2.capstere.com',mirrorPages:true});
 const output=process.env.CS3_POLISH_EVIDENCE || 'test-results/menu-account-polish';
 const native=process.env.CHROMIUM_PATH;
 const angle=process.env.FPS_NETWORK_ANGLE || (process.platform==='darwin'?'metal':'swiftshader');
@@ -289,13 +289,8 @@ async function pagesReturn(){
       report.errors.push('Unexpected request outside the isolated Pages and Pi pair');
       return route.abort();
     });
-    // Serve candidate files at the Pages URL. Chromium resolves the canonical Pi
-    // host exclusively to the fixture's TLS port, including the first popup request.
-    await context.route(pages+'**',async route=>{
-      const relative=route.request().url().slice(pages.length);
-      const response=await fixtureRequest('/play/'+relative);
-      await route.fulfill({status:response.status,contentType:response.headers['content-type']||'application/octet-stream',body:response.body});
-    });
+    // Both canonical hostnames resolve to independent origins on the fixture's TLS edge.
+    context.setDefaultTimeout(65000);
     const main=await context.newPage();
     await coldMenu(main,pages+'fps/');await waitScreen(main,'main');
     const [separate]=await Promise.all([context.waitForEvent('page'),
@@ -369,6 +364,7 @@ try{
   const deadline=Date.now()+15000;
   while(fixture.authority.rooms.size && Date.now()<deadline)await new Promise(r=>setTimeout(r,75));
   assert.equal(fixture.authority.rooms.size,0,'Leave released both clients and removed the room');
+  await desktop.context().close();await mobile.context().close();
   await pagesReturn();
   report.family={surfaces:['desktop','emulated portrait touch'],backFromInvite:true,backFromInvalidInvite:true,backFromInvalidPassword:true,backFromTransportFailure:true,cancelPendingReservation:true,signedInAfterLeave:true,remainingRooms:0};
   assert.deepEqual(report.errors,[]);

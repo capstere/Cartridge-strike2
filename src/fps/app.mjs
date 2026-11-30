@@ -48,6 +48,7 @@ const networkMode=internetMode||['local','lan'].includes(networkTransport);
 const familyRoomLink=isFamilyRoomLink(location.search);
 import {networkMap} from '../../shared/multiplayer/maps.mjs';
 import {sha256} from '../../shared/sha256.mjs';
+let NetworkSession;
 let networkSession=null,networkUi=null,onlineRoomUi=null,networkJoinGeneration=0;
 import {accessText as accessEnglish} from '../../shared/multiplayer/access-english.mjs';
 import {connectionFailure, connectionMessage, MapLoadError} from './network/connection.mjs';
@@ -572,8 +573,6 @@ async function joinNetwork(options){
  const previous=networkSession;networkSession=null;await previous?.dispose();
  if(generation!==networkJoinGeneration)throw Error('Join cancelled.');
  clearInput();audio.reset();renderer?.resetTransient();combatHud.reset();recoil.reset();
- const {NetworkSession}=await import('./network/session.mjs');
- if(generation!==networkJoinGeneration)throw Error('Join cancelled.');
  const session=new NetworkSession(null,{outfitId:currentOutfit().id,loadWorld:loadRoomWorld,onCombatAudio(event,serverTime){
   if(networkSession!==session || game!==session.view)return false;
   if(replayFrame||session.replay?.frame)return true;
@@ -1145,8 +1144,11 @@ try{
  await preparePrivateCharacter();
  if(networkMode){
   game=new Game(null);game.network=true;
-  const {networkMenu}=await import('./network/menu.mjs');
-  networkUi=networkMenu(joinNetwork,()=>audio.unlock(),internetMode,internetMode?leaveInternetRoom:newMatch);
+  // Load the private client while the entry is authorized. If the invite expires
+  // on the form, matchmaking can then report 401 and offer the ordinary sign-in.
+  const [menuModule,sessionModule]=await Promise.all([import('./network/menu.mjs'),import('./network/session.mjs')]);
+  NetworkSession=sessionModule.NetworkSession;
+  networkUi=menuModule.networkMenu(joinNetwork,()=>audio.unlock(),internetMode,internetMode?leaveInternetRoom:newMatch);
  }else{
   const levelProject=await selectedLevel();loadingStage('renderer');world=createWorld({levelProject});nameWorld();
   if(levelProject){
