@@ -55,6 +55,7 @@ async function setAuto(page,value){
   assert(await page.locator('#pause-settings [data-mobile-fire-note]').isVisible());
   await toggle.setChecked(value);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')).mobileAutoFire),value);
+  await page.locator('#pause-options-back').tap();
   await page.locator('#resume').tap();
   await page.waitForFunction(()=>__fps.modal===null&&__fps.network.enabled);
 }

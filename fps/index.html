@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Cartridge-Strike 3</title>
-  <link rel="manifest" crossorigin="use-credentials" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#07090d"><link rel="stylesheet" href="style.css?asset=deb5f649b51b6571">
+  <link rel="manifest" crossorigin="use-credentials" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#07090d"><link rel="stylesheet" href="style.css?asset=7452e4cf038a0c5c">
   <link rel="stylesheet" href="focus-hud.css?asset=3903bef280f0a401">
   <link rel="stylesheet" href="../ui/cs-theme.css?asset=adfcfef760cf3b6b">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="type.css?asset=ac608a62bf65c455">
@@ -93,11 +93,11 @@
   "../furniture-editor/wall-mounts.mjs": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../furniture-editor/wall-mounts.mjs?v=5.8.0": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../shared/multiplayer/access-english.mjs": "../shared/multiplayer/access-english.mjs?asset=d260c29c40767623",
-  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=754af33b514343b1",
+  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=9331f66e20cc82b0",
   "../shared/multiplayer/collision-contract.mjs": "../shared/multiplayer/collision-contract.mjs?asset=3df890db42aab83e",
   "../shared/multiplayer/family-room.mjs": "../shared/multiplayer/family-room.mjs?asset=cbbd5407dfcfb853",
   "../shared/multiplayer/input.mjs": "../shared/multiplayer/input.mjs?asset=f3ba8fc9aca4f865",
-  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=d0dad8f8f81255ca",
+  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=74c15afce56f2ed0",
   "../shared/multiplayer/maps.mjs": "../shared/multiplayer/maps.mjs?asset=f470de327e30edab",
   "../shared/multiplayer/protocol.mjs": "../shared/multiplayer/protocol.mjs?asset=38835ea83f7f095e",
   "../shared/multiplayer/replay.mjs": "../shared/multiplayer/replay.mjs?asset=e9b420f7a8faa9c4",
@@ -113,7 +113,7 @@
   "../src/fps/action-visuals.mjs?v=6.1.2": "../src/fps/action-visuals.mjs?asset=3978f4e7fc097652",
   "../src/fps/actor-occlusion.mjs": "../src/fps/actor-occlusion.mjs?asset=db572c0238a05d3c",
   "../src/fps/adaptive-resolution.mjs": "../src/fps/adaptive-resolution.mjs?asset=15742f0305f6a9a7",
-  "../src/fps/app.mjs": "../src/fps/app.mjs?asset=acb372d0c5562073",
+  "../src/fps/app.mjs": "../src/fps/app.mjs?asset=e1d7d8d0a388b465",
   "../src/fps/appearance-package.mjs": "../src/fps/appearance-package.mjs?asset=04c3e0c4db8f1b32",
   "../src/fps/arsenal-menu.mjs": "../src/fps/arsenal-menu.mjs?asset=d9c158e5d3a66d5b",
   "../src/fps/arsenal-preview.mjs": "../src/fps/arsenal-preview.mjs?asset=e51369f2e322a1ab",
@@ -192,7 +192,7 @@
   "../src/fps/living-floor-art.mjs": "../src/fps/living-floor-art.mjs?asset=47eb28b8b7057b7c",
   "../src/fps/living-floor-plan.mjs": "../src/fps/living-floor-plan.mjs?asset=a661a978ce20f924",
   "../src/fps/living-floor-scene.mjs": "../src/fps/living-floor-scene.mjs?asset=38662126d1790b78",
-  "../src/fps/lobby-stage.mjs": "../src/fps/lobby-stage.mjs?asset=306ecf1bf9994010",
+  "../src/fps/lobby-stage.mjs": "../src/fps/lobby-stage.mjs?asset=16368f775e238f0e",
   "../src/fps/match-flow.mjs": "../src/fps/match-flow.mjs?asset=8eedff985d33f277",
   "../src/fps/match-modes.mjs": "../src/fps/match-modes.mjs?asset=855072e13161bca5",
   "../src/fps/match-presentation.mjs": "../src/fps/match-presentation.mjs?asset=b7a705768ec20343",
@@ -358,7 +358,7 @@
       <h1 id="friends-title" tabindex="-1">With friends</h1>
       <div class="route-cards">
         <a class="route-card image-floor" href="https://cs2.capstere.com/room/JESPERS-ROOM" data-family-link><strong>Family room</strong><span>Join with the family password or remembered access.</span></a>
-        <a class="route-card" href="https://cs2.capstere.com/join" data-join-code><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
+        <a class="route-card" href="https://cs2.capstere.com/join?return=pages" data-join-code><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
         <a class="route-card image-arena" href="https://cs2.capstere.com/fps/?network=internet&amp;intent=create" data-private-link><strong>Create room</strong><span>Host a private match for friends.</span></a>
         <a class="route-card" href="?network=local" data-lan-link><strong>LAN server</strong><span>Play on this local server.</span></a>
       </div>
@@ -441,7 +441,7 @@
       </div>
       <a hidden class="local-network-link" href="?network=local">LAN multiplayer · up to 5v5</a>
       <div class="lb-launch">
-        <button id="start" class="primary" onclick="this.dataset.launchRequested='1'"><span class="lb-start-k">Enter</span><span class="lb-start-t">Start match</span><span class="lb-start-a" aria-hidden="true">→</span></button>
+        <button id="start" class="primary" disabled onclick="this.dataset.launchRequested='1'"><span class="lb-start-k">Enter</span><span class="lb-start-t">Start match</span><span class="lb-start-a" aria-hidden="true">→</span></button>
       </div>
     </section>
 
@@ -554,8 +554,8 @@
   <script type="module" src="../src/fps/menu-interactions.mjs?asset=24e1cabf03f793fa"></script>
   <script type="module" src="../src/fps/menu-navigation.mjs?asset=e3981ba58797e2ad"></script>
   <script type="module" async src="../src/fps/match-flow.mjs?asset=8eedff985d33f277"></script>
-  <script type="module" src="../src/fps/app.mjs?asset=acb372d0c5562073"></script>
-  <script type="module" src="../src/fps/lobby-stage.mjs?asset=306ecf1bf9994010"></script>
+  <script type="module" src="../src/fps/app.mjs?asset=e1d7d8d0a388b465"></script>
+  <script type="module" src="../src/fps/lobby-stage.mjs?asset=16368f775e238f0e"></script>
   <script type="module" src="../ui/cs-mobile.mjs?asset=ca3297bd161a81dd"></script>
   <script type="module" src="../src/fps/hud-shell.mjs?asset=1995b7b423fa1a4d"></script>
 </body></html>

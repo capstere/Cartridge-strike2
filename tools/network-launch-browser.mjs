@@ -86,7 +86,9 @@ try{
  });});
  await a.keyboard.press('r');assert(await a.evaluate(()=>__reloadHudSeen),'real reload displays its HUD state');
  await until(()=>player.inventory.primary.ammo===30,'real reload finishes on authority');
- await a.keyboard.press('Escape');await a.locator('#fullscreen-toggle').click();await a.waitForFunction(()=>!!document.fullscreenElement);
+ await a.keyboard.press('Escape');await a.locator('#pause-options').click();
+ await a.locator('#fullscreen-toggle').click();await a.waitForFunction(()=>!!document.fullscreenElement);
+ await a.locator('#pause-options-back').click();
  await a.locator('#resume').click();await a.waitForFunction(()=>document.pointerLockElement?.id==='game'&&document.querySelector('#pause').hidden);
  const fullscreenZ=player.z;await a.keyboard.down('s');await until(()=>Math.abs(player.z-fullscreenZ)>.1,'keyboard input also works after explicit fullscreen');await a.keyboard.up('s');
  await a.keyboard.press('Escape');await a.locator('#restart').click();await a.locator('#network-code').waitFor();

@@ -242,10 +242,10 @@ export async function createLocalServer(options={}) {
           if(entry&&readMethod(req.method)&&(!access.authenticated&&!scoped||redirect)){
             const query=new URL(req.url,'http://local').searchParams;
             const familyEntry=familyLink||!!family&&query.get('family')===FAMILY_ROOM_ALIAS;
-            const room=query.get('room');
-            if(!access.authenticated&&!scoped)return showInvite(res,false,room,familyEntry);
+            const room=query.get('room'),creating=query.get('intent')==='create';
+            if(!access.authenticated&&!scoped)return showInvite(res,false,room,familyEntry,creating);
             if(!access.authenticated&&scoped&&!room&&!familyEntry)return redirectLobby(res,ctx.rooms[0],ctx.rooms[0]===FAMILY_ROOM_ALIAS);
-            return redirectLobby(res,room,familyEntry);
+            return redirectLobby(res,room,familyEntry,creating);
           }
           if(!access.authenticated&&!scoped)return rejectHttp(res,401,'Pilot invite required.');
           if(path==='/health')return rejectHttp(res,404,'Unknown route.');

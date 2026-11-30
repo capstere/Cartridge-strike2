@@ -103,9 +103,10 @@ function makeStage(){
   turntable.add(weaponSocket);
   turntable.userData.weaponSocket = weaponSocket;
   turntable.userData.marker = new T.Object3D();
+  const previewWeapon=()=>$('solo-class').selectedOptions[0]?.dataset.primary||'smg';
   // Use the same world model, grip and support-hand solver as a live actor.
   function poseArmed(operator,time) {
-    const id = $('loadout').selectedOptions[0]?.dataset.primary || $('loadout').value || 'smg';
+    const id = previewWeapon();
     if (turntable.userData.weaponModel?.userData.id !== id) {
       weaponSocket.clear();
       const weapon = makeWeapon(id,{viewmodel:false});
@@ -137,7 +138,7 @@ function makeStage(){
   tileCamera.lookAt(0,.88,0);
   function drawNextPortrait() {
     if (menu.dataset.screen !== 'outfits' || !avatar) return;
-    const weapon = $('loadout').selectedOptions[0]?.dataset.primary || $('loadout').value || 'smg';
+    const weapon = previewWeapon();
     if (thumbnailTeam !== team || thumbnailWeapon !== weapon) {
       thumbnailTeam = team;
       thumbnailWeapon = weapon;

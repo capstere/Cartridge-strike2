@@ -184,6 +184,7 @@ try {
   await p.locator('#pause-settings [data-setting=touchRun]').selectOption('stick');
   await p.locator('#pause-settings [data-setting=touchQuickShot]').uncheck();
   await snap('power-saving-settings');
+  await p.locator('#pause-options-back').click();
   await press(p.locator('#resume'));result.powerSaving=await profileWindow();
   assert(result.ordinary.updates>=115&&result.powerSaving.updates>=115);
   assert(result.ordinary.draws>=115&&result.powerSaving.draws<result.powerSaving.updates);

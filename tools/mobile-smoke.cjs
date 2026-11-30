@@ -64,7 +64,7 @@ async function openOriginal(browser, mobile, mode = 'classic') {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: argumentsChrome });
+  const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_PATH, headless:true, args:argumentsChrome });
   try {
     // The mobile browser is intentionally missing Pointer Lock.
     const { context: mobileCtx, page, state } = await openOriginal(browser, true);
@@ -79,9 +79,11 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), false,
       'Riposte-style auto-trigger should hide the manual fire button by default');
     await page.locator('[data-mobile-action=pause]').tap();
+    await page.locator('#pause-options').tap();
     const autoSetting = page.locator('#pause [data-setting=mobileAutoFire]');
     assert.equal(await autoSetting.isChecked(), true, 'Auto-fire setting defaults to enabled');
     await autoSetting.uncheck();
+    await page.locator('#pause-options-back').tap();
     await page.locator('#resume').tap();
     assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), true,
       'Manual fire button must return when mobile auto-fire is disabled');

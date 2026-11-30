@@ -126,8 +126,10 @@ const equip = (page,id) => page.evaluate(id=>{
     const second=await page.evaluate(()=>__fps.game.player.weapon);
     assert.notEqual(first,second,'Touch weapon selector cycles inventory');
     await page.locator('[data-mobile-action=pause]').tap();
+    await page.locator('#pause-options').tap();
     assert.ok(await page.locator('#pause [data-setting=mobileAimAssist]').isVisible());
     await page.locator('#pause [data-setting=mobileAimAssist]').uncheck();
+    await page.locator('#pause-options-back').tap();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')).mobileAimAssist),false);
     await page.locator('#resume').tap();
     assert.equal(await page.locator('#fatal').isVisible(),false);assert.deepEqual(errors,[]);
