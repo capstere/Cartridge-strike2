@@ -1,20 +1,13 @@
 import {installLobbyController} from './gamepad-controls.mjs';
 import {soundLevels} from './sound-levels.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
+import {MODE_GUIDES} from './match-presentation.mjs';
 import {createFullscreenController} from './fullscreen.mjs';
 // CARTRIDGE-STRIKE // lobby theme + lobby → loading → match flow (presentation layer).
 // Lifecycle:  lobby-ready (DOM interactive) → engine-ready (app.mjs hides #loading after
 // world, renderer and assets resolve) → match-ready (app.mjs start() ran, #hud shown).
-// Start match is always clickable. If the engine isn't ready yet, the click is held here and
-// the player confirms a loadout once the world and its assets are ready.
-// Ready screen adapted from Riposte 09e-menus.js renderDeploy. Copyright 2026 BenDBSS.
-// CS3 starts the match only after a player gesture. See licenses/riposte-MIT.txt.
-const mapBriefs = {
-  'floor5-prepared':'Laboratory corridors connect the transit lift, test chambers and offices.',
-  'meltem':'Fight through the whitewashed village, from the stepped terraces to the waterfront.',
-  'embruns':'Follow the quays and pier lanes between cranes, moorings and fishing boats.',
-  'tephra':'Use the field station and service lanes for cover beneath the active volcano.'
-};
+// Start captures the validated setup and user's gesture. A cold world consumes
+// that same request when ready; cancellation drops it.
 const $ = id => document.getElementById(id);
 const html = document.documentElement;
 const fullscreen = createFullscreenController(document);
@@ -57,7 +50,7 @@ function syncButton() {
   musicBtn.querySelector('span').textContent = music.wanted ? UI_EN.musicOn : UI_EN.musicOff;
 }
 function addMusicButton() {
-  const tools = document.querySelector('.lb-tools'); if (!tools) return;
+  const tools = document.querySelector('.options-display'); if (!tools) return;
   musicBtn = document.createElement('button');
   musicBtn.type = 'button'; musicBtn.className = 'lb-icon cs-music';
   musicBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="cs-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="cs-x" d="M16 9l5 6M21 9l-5 6"/></svg><span></span>';
@@ -85,13 +78,6 @@ function buildOverlay() {
       <p class="csl-team"><span class="csl-shield" id="csl-shield"></span><span><small>TEAM</small><strong id="csl-team"></strong></span></p>
       <p class="csl-brief" id="csl-brief"></p>
     </div>
-    <section id="csl-ready" aria-labelledby="csl-title" hidden>
-      <p id="csl-location"></p>
-      <h2 id="csl-title">Choose your class</h2>
-      <label for="csl-choice">Deployment loadout</label><select id="csl-choice"></select>
-      <p id="csl-kit"></p>
-      <button type="button" id="csl-deploy">Deploy</button>
-    </section>
     <footer class="csl-foot">
       <p class="csl-tip"><b>TIPS</b><span id="csl-tip"></span></p>
       <div class="csl-status" aria-live="polite"><span id="csl-status">Preparing</span><i class="csl-bar" aria-hidden="true"><i></i></i></div>
@@ -102,10 +88,8 @@ function buildOverlay() {
       <button type="button" class="csl-cancel" id="csl-cancel">Cancel · return to lobby</button>
     </footer>`;
   document.body.append(el);
-  for (const id of ['ready', 'location', 'choice', 'kit', 'deploy', 'map', 'mode', 'team', 'shield', 'brief', 'tip', 'status', 'error', 'err-title', 'err-text', 'retry', 'back', 'cancel']) ui[id.replace(/-(\w)/, (_, c) => c.toUpperCase())] = $('csl-' + id);
+  for (const id of ['map', 'mode', 'team', 'shield', 'brief', 'tip', 'status', 'error', 'err-title', 'err-text', 'retry', 'back', 'cancel']) ui[id.replace(/-(\w)/, (_, c) => c.toUpperCase())] = $('csl-' + id);
   ui.root = el;
-  ui.choice.onchange = () => { ui.kit.textContent = ui.choice.selectedOptions[0]?.dataset.brief || ''; };
-  ui.deploy.onclick = () => flow.deploy();
   ui.retry.onclick = () => flow.retry();
   ui.back.onclick = ui.cancel.onclick = () => flow.toLobby();
 }
@@ -119,23 +103,25 @@ const flow = {
     const team = document.querySelector('.team-option.selected')?.dataset.team || menu.dataset.side || 'analysts';
     const modeSel = $('game-mode');
     return {
-      team, teamName: team === 'counterAnalysts' ? 'Counter Analysts' : 'Analysts',
+      team, modeId:modeSel.value, teamName: team === 'counterAnalysts' ? 'Counter Analysts' : 'Analysts',
       mode: UI_EN.modes[modeSel.value]?.name || UI_EN.modes.classic.name,
       map: selectedMapName(new URLSearchParams(location.search), engineNote.dataset.mapName),
-      brief: mapBriefs[new URLSearchParams(location.search).get('level') || 'floor5-prepared'] || $('mode-description').textContent,
+      brief: MODE_GUIDES[modeSel.value] || MODE_GUIDES.classic,
     };
   },
-  begin(fullscreenRequested = false) {
+  begin() {
     if (this.active) return;                    // duplicate clicks / Enter presses
     clearTimeout(this.exitTimer);
     this.active = true; this.failed = false; this.attempt++;
     const s = this.snapshot();
+    this.request={};
+    startBtn.dispatchEvent(new CustomEvent('cs-solo-config',{detail:this.request}));
     html.dataset.csLoadTeam = s.team;
     ui.root.classList.toggle('csl-floor5', ['floor5-prepared','classic-floor5',null].includes(new URLSearchParams(location.search).get('level')));
     ui.map.textContent = s.map; ui.mode.textContent = s.mode.toUpperCase();
+    ui.team.closest('.csl-team').hidden = s.modeId === 'ffa';
     ui.team.textContent = s.teamName; ui.shield.textContent = s.team === 'counterAnalysts' ? 'CA' : 'A';
     ui.brief.textContent = s.brief; ui.tip.textContent = mapTip;
-    ui.ready.hidden = true; ui.root.setAttribute('aria-labelledby','csl-map'); html.classList.remove('cs-deploy-ready');
     ui.error.hidden = true; ui.cancel.hidden = false; ui.root.classList.remove('is-error', 'is-out');
     ui.root.hidden = false; html.classList.add('cs-loading-open');
     menu.inert = true;
@@ -146,10 +132,10 @@ const flow = {
     this.slowTimer = setTimeout(() => { if (this.active && !engineReady()) setStatus(`${engineText()} · taking longer than usual`); }, Math.min(20, limit / 2) * 1000);
     clearTimeout(this.hardTimer);
     this.hardTimer = setTimeout(() => { if (this.active && !this.failed && !engineReady()) this.fail('The map is taking too long to load. Check your connection and retry.'); }, limit * 1000);
-    this.status(fullscreenRequested);
+    this.status();
   },
-  status(fullscreenRequested = false) {
-    if (!this.active || this.failed || !ui.ready.hidden) return;
+  status() {
+    if (!this.active || this.failed) return;
     if (engineFailed()) return this.fail();
     if (!engineReady()) {
       ui.map.textContent = this.snapshot().map;
@@ -159,36 +145,16 @@ const flow = {
     if (document.hidden) { setStatus(UI_EN.loading.waiting); return; }
     if (startBtn.disabled) return this.fail($('character-status').textContent);
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
-    const choices = {items:[], selected:''};
-    startBtn.dispatchEvent(new CustomEvent('cs-deployment-choices', {detail:choices}));
-    ui.choice.replaceChildren();
-    for (const {value,label,brief} of choices.items) {
-      const option = new Option(label,value);
-      option.dataset.brief = brief;
-      ui.choice.add(option);
-    }
-    if (!ui.choice.length) return this.fail('No deployment loadout is available.');
-    ui.choice.value = choices.selected;
-    ui.choice.onchange();
-    ui.location.textContent = ui.map.textContent+' · '+ui.team.textContent;
-    ui.root.setAttribute('aria-labelledby','csl-title');
-    ui.ready.hidden = false;
-    html.classList.add('cs-deploy-ready');
-    ui.deploy.focus();
-  },
-  deploy() {
-    if (!this.active || this.failed || ui.ready.hidden || document.hidden || !engineReady()) return;
-    if (startBtn.disabled || engineFailed()) return this.fail($('character-status').textContent);
-    const fullscreenRequested = fullscreen.resume();
-    startBtn.dispatchEvent(new CustomEvent('cs-start-match', {
-      detail:{fullscreenRequested, loadoutChoice:ui.choice.value}
-    }));
+    if (!this.request.kit) startBtn.dispatchEvent(new CustomEvent('cs-solo-config',{detail:this.request}));
+    if (!this.request.kit) return this.fail('No class is available for this match.');
+    const launch = this.request;
+    this.request = null;
+    startBtn.dispatchEvent(new CustomEvent('cs-start-match', {detail:launch}));
     if (menu.hidden && !$('hud').hidden) this.done();
     else this.fail('The match could not start. Try again.');
   },
   done() {
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
-    html.classList.remove('cs-deploy-ready');
     ui.root.classList.add('is-out');
     this.exitTimer = setTimeout(() => { ui.root.hidden = true; ui.root.classList.remove('is-out'); html.classList.remove('cs-loading-open'); }, 420);
     menu.inert = false;
@@ -196,7 +162,7 @@ const flow = {
   },
   fail(msg) {
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer); this.failed = true;
-    ui.ready.hidden = true; ui.root.setAttribute('aria-labelledby','csl-map'); html.classList.remove('cs-deploy-ready');
+    startBtn.dispatchEvent(new Event('cs-start-cancel'));
     const detail = msg || (fatalBox.querySelector('pre')?.textContent || '').split('\n')[0] || 'A game asset could not be loaded.';
     ui.errText.textContent = /WebGL context/i.test(detail)
       ? 'WebGL 2 could not start. Turn on hardware acceleration or try another browser.'
@@ -215,13 +181,14 @@ const flow = {
       location.reload();
       return;
     }
-    const fullscreenRequested = fullscreen.resume(); // Retry is another direct user gesture.
-    this.active = false; this.begin(fullscreenRequested);
+    startBtn.dispatchEvent(new Event('cs-start-gesture'));
+    this.active = false; this.begin();
   },
   toLobby() {
     fullscreen.exit();
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
-    this.active = false; this.failed = false;
+    this.active = false; this.failed = false; this.request = null;
+    startBtn.dispatchEvent(new Event('cs-start-cancel'));
     ui.root.hidden = true; html.classList.remove('cs-loading-open','cs-deploy-ready');
     menu.inert = false;
     music.sync(); (startBtn.disabled ? $('player-character') : startBtn).focus();
@@ -234,9 +201,10 @@ const setStatus = t => { if (ui.status) ui.status.textContent = t; };
 function intercept(e) {
   if (!e.target.closest || !e.target.closest('#start')) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  startBtn.dispatchEvent(new Event('cs-deploy-gesture'));
-  const fullscreenRequested = !startBtn.disabled && !flow.active && fullscreen.start();
-  flow.begin(fullscreenRequested);
+  if (!startBtn.disabled && !flow.active) {
+    startBtn.dispatchEvent(new Event('cs-start-gesture'));
+    flow.begin();
+  }
 }
 function init() {
   const options = [...menu.querySelectorAll('.team-option')];

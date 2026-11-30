@@ -203,7 +203,7 @@ function showDeployment(now){
  const needsTouchAudio=mobile.enabled && during && audio.volume>0 && audio.context?.state!=='running';
  const gestureLabel=needsTouchAudio?'Enable match audio':'Enable mouse look';
  if(mouseLookButton.textContent!==gestureLabel)mouseLookButton.textContent=gestureLabel;
- showMouseLook(needsTouchAudio || !!(during || active && state && !testMode) && !mobile.enabled && !gamepad.active && document.pointerLockElement!==$('game'));
+ showMouseLook(needsTouchAudio || !!(during || active && !testMode) && !mobile.enabled && !gamepad.active && document.pointerLockElement!==$('game'));
 }
 let firePress=null,crouchPress=false;
 function recordFirePress(){
@@ -839,21 +839,53 @@ function deploymentOptions() {
  const selected=current&&settings.useArsenal!==false?'equipped':classic?'standard':settings.loadout;
  return {items,selected:items.some(item=>item.value===selected)?selected:items[0].value};
 }
-$('start').addEventListener('cs-deployment-choices',event=>Object.assign(event.detail,deploymentOptions()));
+const soloClass = $('solo-class');
+const soloClassChoices = settings.soloClassChoices && typeof settings.soloClassChoices === 'object' ? settings.soloClassChoices : {};
+settings.soloClassChoices = soloClassChoices;
+function syncSoloClass() {
+ const {items,selected}=deploymentOptions();
+ soloClass.replaceChildren(...items.map(item=>new Option(item.label,item.value)));
+ const saved=soloClassChoices[settings.mode];
+ soloClass.value=items.some(item=>item.value===saved)?saved:selected;
+ soloClass.disabled=false;
+ $('solo-class-description').textContent=items.find(item=>item.value===soloClass.value)?.brief||'';
+}
+soloClass.onchange=()=>{
+ soloClassChoices[settings.mode]=soloClass.value;
+ syncSoloClass();
+ saveSettings();
+};
+let pendingSoloMouse=false;
+$('start').addEventListener('cs-start-gesture',()=>{
+ audio?.unlock();
+ if(mobile.enabled||gamepad.active){mobile.attemptLandscape();return;}
+ if(document.pointerLockElement===$('game'))return;
+ pendingSoloMouse=true;
+ try {
+   $('game').requestPointerLock()?.catch(()=>{pendingSoloMouse=false;});
+ } catch {pendingSoloMouse=false;}
+});
+$('start').addEventListener('cs-start-cancel',()=>{
+ pendingSoloMouse=false;
+ unlockMouse();
+});
+$('start').addEventListener('cs-solo-config',event=>{
+ const choice=deploymentOptions().items.find(item=>item.value===soloClass.value);
+ if(choice) Object.assign(event.detail,{mode:settings.mode,side:team,kit:choice.config,choice:choice.value});
+});
 function launchMatch(event){
  if(networkMode || modal!=='menu' || !audio || !$('loading').hidden || characterSelectionFailed || !$('fatal').hidden)return;
- mobile.attemptLandscape();
- const choice=deploymentOptions().items.find(item=>item.value===event.detail?.loadoutChoice);
- if(!choice)return;
- start(document.querySelector('.team-option.selected').dataset.team,{...choice.config,deploymentSeconds:testMode?0:MATCH_DEFAULTS.countdownSeconds});
- if(!mobile.enabled && !gamepad.active && navigator.userActivation && !navigator.userActivation.isActive && !event?.detail?.fullscreenRequested){
-   showPause();$('pause').querySelector('p:not(.eyebrow)').textContent='Match ready. Select Resume to begin.';
-   $('resume').focus();return;
+ const {mode,side,kit}=event.detail||{};
+ if(!kit||mode!==settings.mode||side!==team)return;
+ start(side,{...kit, mode, deploymentSeconds:testMode?0:MATCH_DEFAULTS.countdownSeconds});
+ if(navigator.userActivation?.isActive){
+   audio.unlock();
+   if(!pendingSoloMouse&&document.pointerLockElement!==$('game'))requestMouse();
  }
- audio.unlock();requestMouse();
+ // A refused browser capture is recoverable with the in-game Enable mouse look
+ // action. World preparation never consumes a second launch command.
 }
 $('start').addEventListener('cs-start-match',launchMatch);
-$('start').addEventListener('cs-deploy-gesture',()=>audio?.unlock());
 $('mobile-controls').addEventListener('pointerdown',()=>{
  if(holdingDeployment() && audio?.volume>0 && audio.context?.state!=='running')audio.unlock();
 },{capture:true});
@@ -872,14 +904,15 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='Tab'){board=false;$('scoreboard').hidden=true;}});
 window.addEventListener('mousemove',e=>{if(document.pointerLockElement!==$('game')||modal||teamRadioOpen||!game.player?.alive)return;const k=settings.sensitivity*tactical.lookScale(false,yaw,pitch);yaw-=e.movementX*k;const before=pitch;pitch=Math.max(-1.49,Math.min(1.49,pitch-e.movementY*k*(settings.invertLookY?-1:1)));recoil.counter(pitch-before);});
 document.addEventListener('mousedown',e=>{if(replayFrame&&e.button===0&&document.pointerLockElement===$('game')){skipReplay();e.preventDefault();return;}if(e.target!==$('game')||e.button!==0||modal||teamRadioOpen)return;if(document.pointerLockElement!==$('game')){resume();return;}if(holdingDeployment())return;if(!fire)recordFirePress();fire=true;});window.addEventListener('mouseup',e=>{if(e.button===0)fire=false;});window.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('pointerlockerror',()=>{if(!mobile.enabled&&!modal){showPause();$('pause').querySelector('p:not(.eyebrow)').textContent='Mouse capture failed. Open the game in its own tab and select Resume again.';}});
+document.addEventListener('pointerlockerror',()=>{if(pendingSoloMouse){pendingSoloMouse=false;return;}if(!mobile.enabled&&!modal){showPause();$('pause').querySelector('p:not(.eyebrow)').textContent='Mouse capture failed. Open the game in its own tab and select Resume again.';}});
 window.addEventListener('offline',()=>networkSession?.interruptConnection());
-document.addEventListener('pointerlockchange',()=>{if(mobile.enabled)return;if(document.pointerLockElement=== $('game')&&modal){unlockMouse();return;}if(document.pointerLockElement!==$('game')){clearInput();if(!modal&&game.player?.alive)showPause();}});window.addEventListener('blur',()=>{deployment.suspend();clearInput();if(!modal)showPause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){deployment.suspend();clearInput();if(!modal)showPause();}});
+document.addEventListener('pointerlockchange',()=>{if(mobile.enabled)return;if(document.pointerLockElement=== $('game')){const awaitingLoad=modal==='menu'&&pendingSoloMouse;pendingSoloMouse=false;if(modal&&!awaitingLoad){unlockMouse();return;}}if(document.pointerLockElement!==$('game')){pendingSoloMouse=false;clearInput();if(!modal&&game.player?.alive)showPause();}});window.addEventListener('blur',()=>{deployment.suspend();clearInput();if(!modal)showPause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){deployment.suspend();clearInput();if(!modal)showPause();}});
 
 function updateMode(){
  settings.mode=$('game-mode').value;
  $('loadout-row').hidden=settings.mode==='classic';
  $('mode-description').textContent=MODE_GUIDES[settings.mode]||MODE_GUIDES.classic;
+ syncSoloClass();
  saveSettings();
 }
 // A viewport rotation can cover the game with the portrait prompt without blur.
@@ -907,10 +940,10 @@ $('loadout').onchange=()=>{
  if(!settings.useArsenal)settings.loadout=$('loadout').value;
  saveSettings();
 };
-$('menu').addEventListener('cs-class-equipped',()=>{settings.useArsenal=true;syncClassLoadout();saveSettings();});
-$('menu').addEventListener('cs-team-selected',syncClassLoadout);
-$('menu').addEventListener('cs-class-identity',syncClassLoadout);
-const arsenalAccountReady=refreshArsenalAccount().then(syncClassLoadout);
+$('menu').addEventListener('cs-class-equipped',()=>{settings.useArsenal=true;syncClassLoadout();if(soloClassChoices[settings.mode]) delete soloClassChoices[settings.mode];syncSoloClass();saveSettings();});
+$('menu').addEventListener('cs-team-selected',()=>{syncClassLoadout();syncSoloClass();});
+$('menu').addEventListener('cs-class-identity',()=>{syncClassLoadout();syncSoloClass();});
+const arsenalAccountReady=refreshArsenalAccount().then(()=>{syncClassLoadout();syncSoloClass();});
 $('radio-options').innerHTML=RADIO.map((r,i)=>`<div><kbd>${i+1}</kbd><span>${r.text}<small>${r.label}</small></span></div>`).join('');updateMode();
 
 const characterQuery=new URLSearchParams(location.search);
@@ -930,7 +963,6 @@ try{
   if(levelProject){
    document.title=GAME_NAME+' · '+$('loading').dataset.mapName;
    document.querySelector('.intro .eyebrow').textContent=(new URLSearchParams(location.search).get('level')==='preview'?'PRIVATE PREVIEW / ':'PUBLISHED MAP / ')+$('loading').dataset.mapName;
-   document.querySelector('.intro .lead').textContent='Five-a-side match on this map.';
   }
   game=new Game(world);renderer=new Renderer($('game'),world,settings);audio.world=world;
   loadingStage('assets');

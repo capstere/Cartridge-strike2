@@ -2,6 +2,7 @@
 // private-character install as the match) on a lit stage over the live level.
 // Purely presentational — team/mode/character state stays owned by app.mjs.
 import {UI_EN} from './english-ui.mjs';
+import {MODE_GUIDES} from './match-presentation.mjs';
 import * as T from '../../vendor/three/three.module.js';
 import {getCharacterOverride} from './character-overrides.mjs?v=6.1.2';
 import {mountArsenal} from './arsenal-menu.mjs';
@@ -20,10 +21,17 @@ const ACCENT={analysts:0x3d8bff,counterAnalysts:0xe8a33d};
 function syncTeam(){
   const sel=document.querySelector('.lobby .team-option.selected'),team=sel?.dataset.team||'analysts';
   menu.dataset.side=team;
-  $('roster-analysts').textContent=team==='analysts'?'You + 4 bots':'5 bots';
-  $('roster-counter').textContent=team==='counterAnalysts'?'You + 4 bots':'5 bots';
+  const mode=$('game-mode').value;
+  const free=mode==='ffa';
+  const sideCount=free?4:5;
+  document.querySelector('.solo-roster').hidden=free;
+  $('solo-team-label').textContent=free?'Operator faction':'Team';
+  document.querySelector('.lb-teams').setAttribute('aria-label',free?'Choose your operator faction':'Choose your team');
+  $('solo-format').textContent=free?`1 player · ${sideCount*2-1} opponents`:`${sideCount} vs ${sideCount}`;
+  $('roster-analysts').textContent=team==='analysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
+  $('roster-counter').textContent=team==='counterAnalysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
   $('lb-team-name').textContent=sel?.querySelector('strong')?.textContent||'Analysts';
-  if(!menu.classList.contains('network-menu'))$('lb-objective').textContent=sel?.querySelector('em')?.textContent||'';
+  if(!menu.classList.contains('network-menu'))$('lb-objective').textContent=MODE_GUIDES[mode]||MODE_GUIDES.classic;
   stage?.setTeam(team);
 }
 menu.addEventListener('cs-team-selected',syncTeam);
@@ -45,8 +53,8 @@ function syncSeg(){
     b.setAttribute('aria-checked',String(b.dataset.value===modeSelect.value));
   }
 }
-menu.addEventListener('cs-solo-selection',syncSeg);
-modeSelect.addEventListener('change',syncSeg);buildSeg();setTimeout(syncSeg,0);
+menu.addEventListener('cs-solo-selection',()=>{syncSeg();syncTeam();});
+modeSelect.addEventListener('change',()=>{syncSeg();syncTeam();});buildSeg();setTimeout(syncSeg,0);
 
 const charSelect=$('player-character');
 function syncOperator(){const o=charSelect.selectedOptions[0];$('lb-op-name').textContent=(o?.dataset.name||o?.textContent||UI_EN.defaultOperator);}
@@ -168,10 +176,11 @@ function makeStage(){
   }
   function resize(){
     const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-    let centreX = menu.dataset.screen === 'main' ? (w/h > 1.1 ? .72 : .63)*w
+    let centreX = menu.dataset.screen === 'main' ? (w/h > 1.1 ? .68 : .64)*w
       : (w <= 760 ? .5 : w <= 1100 ? .66 : .535)*w;
     let centreY = h/2;
-    camera.zoom = 1;
+    camera.zoom = menu.dataset.screen === 'main' ? (w/h>1.1?.82:.59) : 1;
+    if (menu.dataset.screen === 'main' && w/h<=1.1) centreY=h*.34;
     if (menu.dataset.screen === 'outfits') {
       const region = document.querySelector('.wardrobe-stage').getBoundingClientRect();
       if (region.width && region.height) {
@@ -192,7 +201,7 @@ function makeStage(){
   // Render loop runs only while the lobby is visible; fully stopped during loading/gameplay.
   let running=false;
   const loadingOpen=()=>document.documentElement.classList.contains('cs-loading-open');
-  const visible=()=>['main','solo','outfits'].includes(menu.dataset.screen);
+  const visible=()=>['main','outfits'].includes(menu.dataset.screen);
   function wake(){if(running||menu.hidden||document.hidden||loadingOpen()||!visible())return;running=true;last=performance.now();requestAnimationFrame(frame);}
   new MutationObserver(wake).observe(menu,{attributes:true,attributeFilter:['hidden','data-screen']});
   new MutationObserver(wake).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

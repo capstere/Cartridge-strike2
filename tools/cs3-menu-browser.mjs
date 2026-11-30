@@ -52,12 +52,14 @@ async function run(input) {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await route(),'main');
     assert.ok(await page.locator('.cs-rotate').isHidden());
+    await go('options');
     const music = page.getByRole('button',{name:'Mute menu music'});
     await press(music);
     assert.equal(await page.getByRole('button',{name:'Enable menu music'}).getAttribute('aria-pressed'),'false');
     assert.equal(await page.evaluate(() => localStorage.getItem('cs-lobby-music')),'off');
+    await back(); await page.locator('#home-title').waitFor();
     await go('play'); assert.equal(await route(),'play');
-    assert.equal(await page.getByRole('button',{name:/Public matches/}).isEnabled(),false);
+    assert.equal(await page.getByRole('button',{name:/Public matches/}).count(),0);
     await go('friends'); assert.equal(await route(),'friends');
     assert.equal(new URL(await page.locator('[data-panel="friends"] [data-family-link]').getAttribute('href'),page.url()).pathname,'/room/JESPERS-ROOM');
     await back(); await page.locator('#play-title').waitFor();
@@ -67,6 +69,8 @@ async function run(input) {
     await back(); await page.locator('#home-title').waitFor();
     await go('options'); assert.equal(await route(),'options');
     assert.equal(await page.locator('#mm-settings').evaluate(el => el.open),true);
+    assert.ok(await page.locator('#seed').isHidden());
+    await press(page.getByText('Advanced',{exact:true}));
     await page.locator('#seed').waitFor();
     await back(); await page.locator('#home-title').waitFor();
     await go('news'); await page.getByRole('heading',{name:'Classes, Rush and new match modes'}).waitFor();
@@ -99,11 +103,11 @@ async function run(input) {
     async function playMatch(label, picture) {
       progress('entering '+picture);
       await press(page.locator('#start'));
-      await press(page.locator('#csl-deploy'));
+
       await page.locator('#hud').waitFor({timeout:120000});
       await page.locator('#cs-loading').waitFor({state:'hidden',timeout:120000});
       progress(picture+' playable');
-      if (!touch && !(await page.locator('#pause').isHidden())) await press(page.locator('#resume'));
+      assert.ok(await page.locator('#pause').isHidden(),'ordinary Start opens no Resume prompt');
       assert.match(await page.locator('#round-label').textContent(), label);
       await snap(picture);
       if (await page.locator('#pause').isHidden()) {

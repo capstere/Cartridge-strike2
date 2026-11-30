@@ -105,7 +105,7 @@ async function openPage(context,label,path,verify,forceHTML,reload=false) {
       await retainCS2Settings(page);
     }else if(verify==='deploy'){
       await page.waitForFunction(()=>!!window.__csFlow||document.querySelector('#fatal:not([hidden])'),null,{timeout:120000});
-      sample.readyModule=await page.locator('#csl-ready').count()===1;
+      sample.readyModule=await page.locator('#solo-class').count()===1;
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')||'{}'));
       sample.savedGraphics=saved.graphics;sample.savedVolume=saved.volume;
       if(reload==='direct'){
@@ -118,9 +118,10 @@ async function openPage(context,label,path,verify,forceHTML,reload=false) {
       await page.getByRole('button',{name:'Play',exact:true}).first().tap();
       await page.locator('[data-go=solo]:visible').first().tap();
       await page.locator('#lb-mode-seg [data-value=endless]').tap();
-      await page.locator('#start').tap();await page.locator('#csl-choice').selectOption('scout',{timeout:120000});
+      await page.locator('#solo-class').selectOption('scout',{timeout:120000});
       assert(await page.locator('#hud').isHidden());
-      await page.locator('#csl-deploy').tap();
+      await page.locator('#start').tap();
+      assert.equal(await page.locator('#csl-deploy').count(),0);
       await page.waitForFunction(()=>/scout rifle/i.test(document.getElementById('weapon-name').textContent)&&!document.getElementById('hud').hidden,null,{timeout:120000});
       sample.deployed=await page.locator('#weapon-name').innerText();
       sample.cacheStorage=await page.evaluate(async()=>{

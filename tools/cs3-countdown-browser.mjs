@@ -34,7 +34,11 @@ const marks=['5','4','3','2','1','Move out!'];
 
 function observe(){
  const chunks=new WeakMap(),buffers=new WeakMap();
- const trace={loaded:[],sounds:[],stages:[],fade:[]};window.countdownReceipt=trace;
+ const trace={loaded:[],sounds:[],stages:[],fade:[],soloLaunches:[]};window.countdownReceipt=trace;
+ addEventListener('cs-start-match',event=>{
+  const {choice,mode}=event.detail;
+  trace.soloLaunches.push({choice,mode});
+ },true);
  const arrayBuffer=Response.prototype.arrayBuffer;
  Response.prototype.arrayBuffer=async function(...args){
   const bytes=await arrayBuffer.apply(this,args);
@@ -185,11 +189,13 @@ async function solo(){
  const {page,context}=await open(true);
  try{
   await page.locator('[data-go=solo]:visible').tap();
+  await page.locator('#solo-class').selectOption('assault');
   await page.locator('#start').tap();
-  await page.locator('#csl-deploy').tap();
   await page.locator('#hud').waitFor({timeout:120000});
   page.setDefaultTimeout(12000);
   await stage(page,'5');await shot(page,'solo-five');
+  assert(await page.locator('#pause').isHidden(),'Start reaches the live countdown without a Resume step');
+  assert.equal(await page.locator('#csl-deploy, #csl-choice').count(),0);
   const headingBefore=await mapFingerprint(page);await turnTouch(page);
   await page.locator('[data-mobile-action=fire]').tap();
   assert(await page.locator('#buy').isHidden());
@@ -198,6 +204,7 @@ async function solo(){
   await stage(page,'Move out!');await shot(page,'solo-release');
   await page.locator('#deployment-countdown').waitFor({state:'hidden'});
   const trace=await page.evaluate(()=>window.countdownReceipt);
+  assert.deepEqual(trace.soloLaunches,[{choice:'assault',mode:'classic'}]);
   verify(trace,'0:15',true);
   if(await page.locator('[data-mobile-action=buy]').isHidden())await page.locator('#mobile-more').tap();
   await page.locator('[data-mobile-action=buy]').tap();
