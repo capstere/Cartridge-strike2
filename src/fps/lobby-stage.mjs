@@ -22,6 +22,8 @@ const ACCENT={analysts:0x3d8bff,counterAnalysts:0xe8a33d};
 function syncTeam(){
   const sel=document.querySelector('.lobby .team-option.selected'),team=sel?.dataset.team||'analysts';
   menu.dataset.side=team;
+  stage?.setTeam(team);
+  if(menu.classList.contains('network-menu'))return;
   const mode=$('game-mode').value;
   const free=mode==='ffa';
   const sideCount=soloSideSize(mode);
@@ -32,8 +34,7 @@ function syncTeam(){
   $('roster-analysts').textContent=team==='analysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
   $('roster-counter').textContent=team==='counterAnalysts'?`You + ${sideCount-1} bots`:`${sideCount} bots`;
   $('lb-team-name').textContent=sel?.querySelector('strong')?.textContent||'Analysts';
-  if(!menu.classList.contains('network-menu'))$('lb-objective').textContent=MODE_GUIDES[mode]||MODE_GUIDES.classic;
-  stage?.setTeam(team);
+  $('lb-objective').textContent=MODE_GUIDES[mode]||MODE_GUIDES.classic;
 }
 menu.addEventListener('cs-team-selected',syncTeam);
 
@@ -103,9 +104,10 @@ function makeStage(){
   turntable.add(weaponSocket);
   turntable.userData.weaponSocket = weaponSocket;
   turntable.userData.marker = new T.Object3D();
+  const previewWeapon=()=>$('solo-class').selectedOptions[0]?.dataset.primary||'smg';
   // Use the same world model, grip and support-hand solver as a live actor.
   function poseArmed(operator,time) {
-    const id = $('loadout').selectedOptions[0]?.dataset.primary || $('loadout').value || 'smg';
+    const id = previewWeapon();
     if (turntable.userData.weaponModel?.userData.id !== id) {
       weaponSocket.clear();
       const weapon = makeWeapon(id,{viewmodel:false});
@@ -137,7 +139,7 @@ function makeStage(){
   tileCamera.lookAt(0,.88,0);
   function drawNextPortrait() {
     if (menu.dataset.screen !== 'outfits' || !avatar) return;
-    const weapon = $('loadout').selectedOptions[0]?.dataset.primary || $('loadout').value || 'smg';
+    const weapon = previewWeapon();
     if (thumbnailTeam !== team || thumbnailWeapon !== weapon) {
       thumbnailTeam = team;
       thumbnailWeapon = weapon;

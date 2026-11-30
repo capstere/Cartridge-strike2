@@ -1,0 +1,28 @@
+{
+  "build": "dc06083c8fcdcdeefe6d1e615d7aa70764ebd0a1abe0ea92c23659b33ab650fd",
+  "status": "PASS",
+  "first": {
+    "team": "counterAnalysts",
+    "drawn": 10,
+    "hands": 2,
+    "sleeves": 2,
+    "matches": true,
+    "gloveColorMatches": true,
+    "thirdPerson": true,
+    "otherOriginal": true
+  },
+  "replay": {
+    "team": "analysts",
+    "drawn": 10,
+    "hands": 2,
+    "sleeves": 2,
+    "matches": true,
+    "gloveColorMatches": true,
+    "thirdPerson": true,
+    "otherOriginal": true
+  },
+  "cancel": true,
+  "retry": false,
+  "incompatibleRecovery": true,
+  "writeRequests": 0
+}

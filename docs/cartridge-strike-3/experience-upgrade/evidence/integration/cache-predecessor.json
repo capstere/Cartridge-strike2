@@ -1,0 +1,91 @@
+{
+  "oldBuild": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+  "oldHTML": "8ebdefe189ca502585ab5cae4fda4e2b402d8fec2721824faacb1bed121b8035",
+  "candidateBuild": "aa0ac3aef9f984656adb1ff28db503e30afc83619bfd8776aa5cf3e754e4eca1",
+  "candidateHTML": "d50d60277d23d351a4619de36305d4e8a7e2e4076d42c6dc4cac41673f3984ca",
+  "started": "2026-11-30T13:22:28.704Z",
+  "browser": "156.0.8078.79",
+  "platform": "linux",
+  "angle": "gl-egl",
+  "headed": false,
+  "cache": "public, max-age=600",
+  "samples": [
+    {
+      "label": "released CS3 tab, ordinary reload into Experience",
+      "trace": [
+        {
+          "path": "/fps/",
+          "type": "Document",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        },
+        {
+          "path": "/fps/match-loading.css?asset=70c892858f5abc49",
+          "type": "Stylesheet",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        },
+        {
+          "path": "/fps/routes.css?asset=b690ac45f53e289f",
+          "type": "Stylesheet",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        },
+        {
+          "path": "/src/fps/match-flow.mjs?asset=8eedff985d33f277",
+          "type": "Script",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        },
+        {
+          "path": "/src/fps/menu-navigation.mjs?asset=e3981ba58797e2ad",
+          "type": "Script",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        },
+        {
+          "path": "/src/fps/app.mjs?asset=e1d7d8d0a388b465",
+          "type": "Script",
+          "servedBy": "CS3",
+          "fromDiskCache": false
+        }
+      ],
+      "errors": [],
+      "beforeCutover": {
+        "language": "en",
+        "start": "EnterStart match→",
+        "visible": true,
+        "soloChooser": true,
+        "path": "/fps/",
+        "savedVolume": 0.35,
+        "responses": {
+          "cs2": 231,
+          "cs3": 0
+        }
+      },
+      "initialLanguage": "en",
+      "language": "en",
+      "readyModule": true,
+      "savedGraphics": "low",
+      "savedVolume": 0.35,
+      "savedBonusKeys": [
+        "KeyU",
+        "KeyI",
+        "KeyO"
+      ],
+      "gameVolume": 0.35,
+      "deployed": "SCOUT RIFLE",
+      "cacheStorage": [
+        "/fps/offline.html"
+      ],
+      "outcome": "PASS",
+      "changedLegacyResponses": [],
+      "received": {
+        "cs2": 194,
+        "cs3": 45
+      }
+    }
+  ],
+  "directReloadPass": true,
+  "finished": "2026-11-30T13:23:06.387Z"
+}

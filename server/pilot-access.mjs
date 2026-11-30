@@ -86,16 +86,17 @@ export function pilotAccess(config, limiter) {
       // Only trim the edges: the generated code remains exact and case-sensitive.
       const invite = form.get('invite')?.trim();
       const family = familyEnabled && form.get('family') === FAMILY_ROOM_ALIAS;
-      if (![...form.keys()].every(k=>['invite','room','family'].includes(k)) ||
-          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 ||
+      const creating = form.get('intent') === 'create';
+      if (![...form.keys()].every(k=>['invite','room','family','intent'].includes(k)) ||
+          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 || form.getAll('intent').length>1 || (form.has('intent')&&!creating) ||
           !invite || !timingSafeEqual(inviteHash, digest(invite))) {
-        showInvite(res, true, form.get('room'), family);
+        showInvite(res, true, form.get('room'), family, creating);
         return;
       }
       const data = Math.floor(Date.now()/1000 + SESSION_SECONDS) + '.' + randomBytes(12).toString('base64url');
       res.setHeader('Set-Cookie', COOKIE + '=' + data + '.' + sign(origin, data) +
         '; Path=/; Max-Age=' + SESSION_SECONDS + '; HttpOnly; Secure; SameSite=Strict');
-      redirectLobby(res, form.get('room'), family);
+      redirectLobby(res, form.get('room'), family, creating);
     },
   };
 }
@@ -107,16 +108,16 @@ export function localMonitor(req, port) {
 }
 
 const safeRoom=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,32}$/.test(value)?value:'';
-export function redirectLobby(res, room, family = false) {
-  const destination = family ? '&family=' + FAMILY_ROOM_ALIAS : safeRoom(room) ? '&room=' + safeRoom(room) : '';
+export function redirectLobby(res, room, family = false, creating = false) {
+  const destination = family ? '&family=' + FAMILY_ROOM_ALIAS : safeRoom(room) ? '&room=' + safeRoom(room) : creating ? '&intent=create' : '';
   res.writeHead(303, {Location: publicLobby + destination});
   res.end();
 }
 
-export function showInvite(res, wrong = false, room, family = false) {
+export function showInvite(res, wrong = false, room, family = false, creating = false) {
   const nonce = randomBytes(16).toString('base64');
   const destination = family ? '<input type="hidden" name="family" value="' + FAMILY_ROOM_ALIAS + '">' :
-    safeRoom(room) ? '<input type="hidden" name="room" value="' + safeRoom(room) + '">' : '';
+    safeRoom(room) ? '<input type="hidden" name="room" value="' + safeRoom(room) + '">' : creating ? '<input type="hidden" name="intent" value="create">' : '';
   res.writeHead(wrong ? 403 : 200, {
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "' 'self'; style-src 'unsafe-inline'; media-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",

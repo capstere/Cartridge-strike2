@@ -65,6 +65,11 @@ try{
   await page.locator('#solo-class').selectOption('scout');
   await page.locator('#start').click();
   await page.locator('#cs-loading').waitFor({state:'hidden',timeout:120000});
+  assert.deepEqual(await page.locator('#damage-overlay').evaluate(effect=>[
+    getComputedStyle(effect).boxShadow,
+    Number(getComputedStyle(effect,'::before').opacity),
+    Number(getComputedStyle(effect,'::after').opacity)
+  ]),['none',0,0],'A full-health spawn cannot have a persistent red edge.');
   await page.waitForFunction(()=>/scout rifle/i.test(document.querySelector('#weapon-name').textContent)&&
     document.pointerLockElement===document.querySelector('#game'),null,{timeout:60000});
   assert(await page.locator('#pause').isHidden());

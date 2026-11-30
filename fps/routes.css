@@ -179,7 +179,7 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu [data-profile-name] { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 #menu .lb-foot { display: flex; gap: 16px; padding-inline: 0 }
 #menu .lb-foot > span { margin-right: auto }
-#menu .footer-link, #menu .lb-foot a { display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; padding: 0 2px; text-transform: none; letter-spacing: .03em; font: 550 14px var(--lb-body); color: #c3d8ec }
+#menu .footer-link, #menu .lb-foot a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; padding: 0 2px; text-transform: none; letter-spacing: .03em; font: 550 14px var(--lb-body); color: #c3d8ec }
 #menu .footer-link:hover, #menu .lb-foot a:hover { color: #fff }
 #menu .home-panel { margin-inline: clamp(14px, 6vw, 92px) }
 #menu .home-nav { gap: 8px }
@@ -225,7 +225,7 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
   #menu .home-copy h1 { margin-bottom: 17px; font-size: clamp(48px, 13vw, 78px) }
   #menu .sub-panel { padding-inline: 2px }
   #menu.lobby:not([hidden]):is([data-screen=solo],[data-screen=network]) {
-    grid-template-rows: auto auto auto auto; overflow: auto;
+    grid-template-rows: repeat(4,max-content); overflow: auto;
   }
   #menu[data-screen=solo] .lb-right, #menu[data-screen=network] .lb-right { grid-column: 1; grid-row: 2; padding-top: 12px }
   #menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left { grid-row: 3; overflow: visible; padding-top: 2px }

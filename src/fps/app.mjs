@@ -915,7 +915,11 @@ const soloClassChoices = settings.soloClassChoices && typeof settings.soloClassC
 settings.soloClassChoices = soloClassChoices;
 function syncSoloClass() {
  const {items,selected}=deploymentOptions();
- soloClass.replaceChildren(...items.map(item=>new Option(item.label,item.value)));
+ soloClass.replaceChildren(...items.map(item=>{
+   const option=new Option(item.label,item.value);
+   option.dataset.primary=item.config.arsenalClass?.primary.id??item.config.loadout??(team==='analysts'?'p9':'p12');
+   return option;
+ }));
  const saved=soloClassChoices[settings.mode];
  soloClass.value=items.some(item=>item.value===saved)?saved:selected;
  soloClass.disabled=false;
@@ -927,7 +931,7 @@ soloClass.onchange=()=>{
  saveSettings();
 };
 let pendingSoloMouse=false;
-$('start').addEventListener('cs-start-gesture',()=>{
+function startSoloCapture(){
  audio?.unlock();
  if(mobile.enabled||gamepad.active){mobile.attemptLandscape();return;}
  // Keep pointer access to Cancel while a map or private rig is still loading.
@@ -936,7 +940,9 @@ $('start').addEventListener('cs-start-gesture',()=>{
  try {
    $('game').requestPointerLock()?.catch(()=>{pendingSoloMouse=false;});
  } catch {pendingSoloMouse=false;}
-});
+}
+$('start').addEventListener('cs-start-gesture',startSoloCapture);
+$('start').addEventListener('click',startSoloCapture);
 $('start').addEventListener('cs-start-cancel',()=>{
  pendingSoloMouse=false;
  unlockMouse();
@@ -1078,6 +1084,7 @@ $('menu').addEventListener('cs-class-equipped',()=>{settings.useArsenal=true;syn
 $('menu').addEventListener('cs-team-selected',()=>{syncClassLoadout();syncSoloClass();});
 $('menu').addEventListener('cs-class-identity',()=>{syncClassLoadout();syncSoloClass();});
 const arsenalAccountReady=refreshArsenalAccount().then(()=>{syncClassLoadout();syncSoloClass();});
+$('start').disabled=networkMode;
 $('radio-options').innerHTML=RADIO.map((r,i)=>`<div><kbd>${i+1}</kbd><span>${r.text}<small>${r.label}</small></span></div>`).join('');updateMode();
 
 const characterQuery=new URLSearchParams(location.search);

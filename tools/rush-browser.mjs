@@ -247,7 +247,9 @@ async function play(touch) {
    await capture(profile+'-return',true);
    if(touch){
      await page.locator('[data-mobile-action=pause]').tap();
+     await page.locator('#pause-options').click();
      await page.locator('#pause [data-setting=hudMode]').selectOption('full');
+     await page.locator('#pause-options-back').click();
      await page.locator('#resume').tap();await steps(3,60);
      await page.locator('#mobile-more').tap();await page.locator('[data-utility=inspect]').tap();await steps(5,60);
      assert(await page.evaluate(()=>__fps.renderer.inspectUntil>__fps.game.state.time),'Full Solo inspect via touch');

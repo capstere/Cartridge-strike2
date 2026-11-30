@@ -43,6 +43,13 @@ try {
   const fontStylesheet = /\/fps\/type\.css(?:\?|$)/;
   await page.route(fontStylesheet, route => { fontRequest = route; }, { times:1 });
   await page.goto(origin + '/fps/?test&level=synthetic-demo', { waitUntil: 'commit' });
+  await start.waitFor();
+  assert(await start.isDisabled(),'The normal Start cannot consume the gesture before input is wired.');
+  await page.waitForFunction(()=>document.querySelector('#start').disabled);
+  assert.ok(pendingEngine);
+  const manifestRequest = page.waitForRequest('**/levels/manifest.json', { timeout: 120000 });
+  await pendingEngine.continue();
+  await manifestRequest;
   await start.click();
   assert.equal(await start.getAttribute('data-launch-requested'), '1');
   await pendingController.continue();
@@ -59,10 +66,6 @@ try {
   assert.ok(await page.evaluate(() => __csFlow.music.track.paused));
   await cancel.click();
   await fontRequest.abort();
-  assert.ok(pendingEngine);
-  const manifestRequest = page.waitForRequest('**/levels/manifest.json', { timeout: 120000 });
-  await pendingEngine.continue();
-  await manifestRequest;
   assert.ok(await page.locator('#cs-loading').isHidden());
   await page.waitForFunction(() => !__csFlow.music.track.paused);
   assert.equal(await soloClass.inputValue(),'standard');

@@ -1386,8 +1386,8 @@
     },
     {
       "path": "fps/index.html",
-      "bytes": 52959,
-      "sha256": "9aa21f87ec3d051e6dae50559602ce8408134d66516e4fa6409184c0fb9f01f8"
+      "bytes": 52981,
+      "sha256": "8708f437843f46bbcaed85332e70e23d96075847c70c0e17b5878de06bdca950"
     },
     {
       "path": "fps/lobby.css",
@@ -1421,13 +1421,13 @@
     },
     {
       "path": "fps/routes.css",
-      "bytes": 21956,
-      "sha256": "b690ac45f53e289f81cd8a544ee9a971c5cf94f44dbc199aa0f5227f241f1f98"
+      "bytes": 21980,
+      "sha256": "dd90c77fa020ecea25212e6cc71d551db4dea644d40fab0ed09f197c08ed68ff"
     },
     {
       "path": "fps/style.css",
-      "bytes": 29996,
-      "sha256": "deb5f649b51b6571d3f71f14ef3ab6c9e627ad05dc2da7f7eaa2d86e26637cd8"
+      "bytes": 29940,
+      "sha256": "7452e4cf038a0c5c7261bff4d8a83c622f04d96836027dd60cc67b2aacca6565"
     },
     {
       "path": "fps/sw.js",
@@ -2727,7 +2727,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "754af33b514343b1084f6ba296dc539434d7126c99d250e88157f339b84129b8"
+      "sha256": "8df6abbdf56e458f44378458162d3dcaf296c0478c2162bc205d7df02bb5ee0d"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2747,7 +2747,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "d0dad8f8f81255caf3241ef88547b2935e33504cfccd46cd73724fdeaca2f9c3"
+      "sha256": "c354e8223061e48cd6eac4347333b38cb513e588dcf7927b15dbe0db27424edd"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2821,8 +2821,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 83295,
-      "sha256": "acb372d0c55620731f1e0f18e9a18204d554df779319fce8404c2c69e7c970ae"
+      "bytes": 83580,
+      "sha256": "e1d7d8d0a388b4657b26feb6ba3f8f2401535695deba0285c0441e9baa0ad6ca"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3161,8 +3161,8 @@
     },
     {
       "path": "src/fps/lobby-stage.mjs",
-      "bytes": 14263,
-      "sha256": "306ecf1bf99940106541de3235dd48b15c9c98e30e011b8a90778585a678c060"
+      "bytes": 14230,
+      "sha256": "14c257e09bd74c87679ac26b67e04238537779d5563470b4cc4676fbf6d633f7"
     },
     {
       "path": "src/fps/match-flow.mjs",
@@ -3885,7 +3885,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82322791,
+  "bytes": 82323033,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",
