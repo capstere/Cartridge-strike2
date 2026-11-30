@@ -93,13 +93,29 @@ try{
  phase('Checking pause and reconnect');await tap(9);await p.waitForFunction(()=>__fps.modal==='pause');await tap(9);await p.waitForFunction(()=>!__fps.modal);
  await p.evaluate(()=>{testPad.connected=false;});await frames();await hold(7,1);await p.evaluate(()=>{testPad.connected=true;});await frames();
  const reconnected=await state();assert.equal(reconnected.ammo,shot.ammo);await hold(7,0);
- // Hold the complete app graph before and after Retry. Only the real lobby module can read this pad.
- let waitedForApp=false;
- await p.route('**/src/fps/app.mjs*',()=>{waitedForApp=true;});
+ // Cold Start must wait for the input listeners. Then hold the actual map
+ // manifest before and after Retry while the lobby handles controller input.
+ let engineRequest,manifestRequests=0,notifyManifest;
+ const nextManifest=()=>new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>reject(Error('The stopped load did not request the map manifest')),30000);
+   timeout.unref();
+   notifyManifest=()=>{clearTimeout(timeout);resolve();};
+ });
+ await p.route('**/src/fps/app.mjs*',route=>{engineRequest=route;},{times:1});
+ await p.route('**/levels/manifest.json',()=>{manifestRequests++;notifyManifest?.();});
  await p.goto(base+'/fps/?test=1&level=synthetic-demo&loadTimeout=3',{waitUntil:'commit'});
  await p.waitForFunction(()=>!!window.__csFlow&&window.testPolls>=2);
  assert.equal(await p.evaluate(()=>!!window.__fps),false);
  const start=p.locator('#start');
+ assert(await start.isDisabled());
+ await tap(0);
+ assert(await p.locator('#cs-loading').isHidden());
+ assert(engineRequest,'The app module was held while testing cold Start');
+ const firstManifest=nextManifest();
+ await engineRequest.continue();
+ await firstManifest;
+ await p.waitForFunction(()=>!document.querySelector('#start').disabled);
+ assert.equal(manifestRequests,1);
  const openLoading=async()=>{await start.focus();await tap(0);await p.locator('#csl-cancel').waitFor({timeout:2000});};
  phase('Checking controller Cancel before the renderer is ready');
  await openLoading();await tap(13);
@@ -111,9 +127,11 @@ try{
  await p.locator('#cs-loading').waitFor({state:'hidden',timeout:3000});
  await openLoading();await p.locator('#csl-retry').waitFor({timeout:9000});
  assert.equal(await p.evaluate(()=>document.activeElement.id),'csl-retry');
- assert(waitedForApp,'The engine module itself was held');
  const reloaded=p.waitForEvent('framenavigated',f=>f===p.mainFrame());
+ const retriedManifest=nextManifest();
  await hold(0,1);await reloaded;await p.waitForFunction(()=>!!window.__csFlow?.flow.active&&window.testPolls>=2);
+ await retriedManifest;
+ assert.equal(manifestRequests,2,'Retry reloads the stalled map manifest');
  await tap(1);await p.locator('#cs-loading').waitFor({state:'hidden',timeout:3000});
  assert.deepEqual(await p.evaluate(()=>testSoloLaunches),[]);
  const loadingActions=['Cancel with A','Cancel with B','Back after timeout','Retry with A returns to loading'];

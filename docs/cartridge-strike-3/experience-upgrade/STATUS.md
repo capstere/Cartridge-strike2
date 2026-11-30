@@ -1,6 +1,6 @@
 # Experience upgrade — current status
 
-**30 November 2026. Integrated preview available on the Pi LAN. Release qualification continues.**
+**30 November 2026. All seven packages implemented. Integrated preview is playable on the Pi LAN. Release qualification continues.**
 
 - Integration branch: `develop/cs3-experience-upgrade`.
 - Reviewed base/main: `090fd3d0757649831c4659b694bd9772452fd9d3`.
@@ -11,13 +11,13 @@
 
 | Package | State | Next action / evidence |
 | --- | --- | --- |
-| CS3X-00 Foundation | IMPLEMENTED | [PR #74](https://github.com/capstere/Cartridge-strike2/pull/74). Hosted distribution, Windows Chromium LAN and macOS WebKit LAN passed. The Mac gameplay job timed out on the baseline touch orientation transition. Only the failed job was rerun. [Run 46419125774](https://github.com/capstere/Cartridge-strike2/actions/runs/46419125774). |
-| CS3X-01 Visible menu slice | IMPLEMENTED | [PR #75](https://github.com/capstere/Cartridge-strike2/pull/75). Desktop V3D displayed the new Main and truthful FFA setup. The integrated head reached Solo through one Start with pointer lock. Update the English journey on the published PR to exercise the new Loadout and closed Locked slots. |
-| CS3X-02 Complete flows | IMPLEMENTED | Compact Pause and contextual Options, loadout tabs, locked slots, profile identity, room classes and blue admission. Independent review found Back/cold Retry, touch rotation, dialog Escape and asset policy issues. Follow-up commits address them. Final mounted seat and admission checks remain. |
-| CS3X-03 Controls and health | IN PROGRESS | Versioned Shift/Ctrl/C/X, authoritative health, HP-based feedback and source-to-runtime hooks integrated. The new mandatory Riposte flash grenade scope is being implemented. Record real Solo and two-client desktop/touch whiteout, recovery and Reduced flash. |
-| CS3X-04 Sound and motion | IN PROGRESS | Donor menu click, motion and combat cues integrated. [Event matrix](AUDIO.md). Flash detonation/ring alignment and joint rendered evidence remain. |
-| CS3X-05 Models | IMPLEMENTED | 36 focused tests and six native V3D runs. Ten warmed operators prepared in a median 84.3 ms versus 175.3 ms, with identical paired Floor 5 pixels. Saved rig parsed and was selected in-browser. Final normal rendered private-character deployment remains. [Model evidence](models/README.md). |
-| CS3X-06 Review and release | IN PROGRESS | [Integrated preview and protected predecessor backup](evidence/integration/README.md). Fulfill flash, final review, hosted regression/distribution and both mandated soaks. Keep the working Pi release active through qualification. |
+| CS3X-00 Foundation | IMPLEMENTED | [PR #74](https://github.com/capstere/Cartridge-strike2/pull/74) and baseline receipt. Its final fixes are in the integrated branch. Hosted Windows Chromium and macOS WebKit LAN passed on `32877a2`. Exact candidate and promotion checks remain. |
+| CS3X-01 Visible menu slice | IMPLEMENTED | [PR #75](https://github.com/capstere/Cartridge-strike2/pull/75). Native Pi and hosted Windows Chromium reached the selected class in Solo after one Start with pointer lock. The driver also exercised 30 Profile/Options cycles, menu routes and nested Pause. |
+| CS3X-02 Complete flows | IMPLEMENTED | Compact Pause, contextual Options, Loadout tabs, collapsed locked slots, blue private admission and server-validated lobby classes. Independent review prompted fixes to Back/cold Retry, touch rotation, Escape and asset policy. Native release journey passed English navigation and ordinary touch interaction on build `28160d4f`. |
+| CS3X-03 Controls and health | IMPLEMENTED | Live Pi keyboard Rush, slide, C crouch and X sneak passed with real damage and health recovery. Authoritative flash uses protocol 23. Three complete whiteouts and a Reduced flash comparison are recorded from Solo and multiplayer. [Flash evidence](evidence/flash/README.md). |
+| CS3X-04 Sound and motion | IMPLEMENTED | Donor menu, motion and combat cues with native menu activations and browser PCM checks. The reused flash transient and ring are timed separately from the whiteout, as in Riposte. [Event and audio evidence](AUDIO.md). |
+| CS3X-05 Models | IMPLEMENTED | 36 focused tests and six native V3D runs. Median preparation for ten warmed operators was 84.3 ms versus 175.3 ms, with identical paired Floor 5 pixels. The saved-rig fixture survived ordinary reload and deployed for both factions. [Model evidence](models/README.md). |
+| CS3X-06 Review and release | IN PROGRESS | [Candidate PR #77](https://github.com/capstere/Cartridge-strike2/pull/77). Native checks, isolated restore, immutable staging and both predecessor cache migrations are recorded. The exact candidate still needs all required hosted regression/distribution jobs and its 30-minute soak. Separate promotion and live checks follow. [Integration evidence](evidence/integration/README.md). |
 
 ## Preparation review
 
@@ -35,4 +35,6 @@ The lead owns HTML, routes, shared patterns, `app.mjs`, CI and generated manifes
 
 The menu emits explicit route and Solo setup state. The app captures validated Solo configuration on Start; one launch flow owns cancellation, retry and real capture recovery. Shared keyboard definitions feed runtime and settings. Health and audio enter the render/simulation loop through their existing authority and event boundaries.
 
-Current next step: integrate the shared donor flash curve and audio into the all-package candidate, regenerate the new protocol identity and record real layered frames. Finish the focused PR checks while preserving `ea446767` in production. The LAN preview on port 18638 predates the flash addition.
+The last published candidate `32877a2f218a92c60ba7c3ab2c41219b17f22f46` introduced protocol 23 build `aa0ac3aef9f984656adb1ff28db503e30afc83619bfd8776aa5cf3e754e4eca1` on the [Pi LAN preview](http://192.168.1.127:18643/fps/). Its [hosted regression](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228232) exposed outdated controller cold-load and nested Pause fixtures. The [distribution run](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228019) found a mobile footer tap failure. The fixes are in build `28160d4f84e94a6ba557086345cb37a7a8ee3cf616eb95eb5badd1670211f91b`. The native English journey passed on that build before publication. The [prior soak](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228110) is tied to `32877a2`.
+
+Current next step: publish the corrected candidate to PR #77 and qualify that exact revision. Stage the reviewed bytes before merging and run promotion gates on the integrated development head. Physical Windows/macOS/phone input and speaker timing remain unmeasured. Production stays on `ea4467672af055c013380e7542be32cc1a32a27f` until promotion and safe-cutover gates pass.

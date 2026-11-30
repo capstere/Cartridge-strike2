@@ -1,0 +1,492 @@
+{
+  "browser": "156.0.8078.79",
+  "sampleRate": 48000,
+  "rows": [
+    {
+      "weapon": "cr4",
+      "distance": 0,
+      "bank": "g_rifle_pov",
+      "starts": [
+        {
+          "name": "armes/g_rifle_pov-1.mp3",
+          "time": 0,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_rifle_pov-2.mp3",
+          "time": 1,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 0.3125,
+      "peak": 0.49536949396133423,
+      "secondPeak": 0.48679736256599426,
+      "errors": []
+    },
+    {
+      "weapon": "cr4",
+      "distance": 8,
+      "bank": "g_rifle_near",
+      "starts": [
+        {
+          "name": "armes/g_rifle_near-1.mp3",
+          "time": 0.023323615160349854,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_rifle_near-2.mp3",
+          "time": 1.0233236151603498,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 29.854166666666668,
+      "peak": 0.07531839609146118,
+      "secondPeak": 0.05992690101265907,
+      "errors": []
+    },
+    {
+      "weapon": "cr4",
+      "distance": 48,
+      "bank": "g_far_rifle",
+      "starts": [
+        {
+          "name": "armes/g_far_rifle-1.mp3",
+          "time": 0.13994169096209913,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_far_rifle-2.mp3",
+          "time": 1.1399416909620992,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 146.3125,
+      "peak": 0.01057555340230465,
+      "secondPeak": 0.01312237698584795,
+      "errors": []
+    },
+    {
+      "weapon": "p9",
+      "distance": 0,
+      "bank": "g_glock_pov",
+      "starts": [
+        {
+          "name": "armes/g_glock_pov-1.mp3",
+          "time": 0,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_glock_pov-2.mp3",
+          "time": 1,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 0.16666666666666666,
+      "peak": 0.5377821326255798,
+      "secondPeak": 0.5024547576904297,
+      "errors": []
+    },
+    {
+      "weapon": "p9",
+      "distance": 8,
+      "bank": "g_glock_near",
+      "starts": [
+        {
+          "name": "armes/g_glock_near-1.mp3",
+          "time": 0.023323615160349854,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_glock_near-2.mp3",
+          "time": 1.0233236151603498,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 30.666666666666668,
+      "peak": 0.08066393435001373,
+      "secondPeak": 0.08649513125419617,
+      "errors": []
+    },
+    {
+      "weapon": "p9",
+      "distance": 48,
+      "bank": "g_far_pistol",
+      "starts": [
+        {
+          "name": "armes/g_far_pistol-1.mp3",
+          "time": 0.13994169096209913,
+          "offset": 0,
+          "channels": 1
+        },
+        {
+          "name": "armes/g_far_pistol-2.mp3",
+          "time": 1.1399416909620992,
+          "offset": 0,
+          "channels": 1
+        }
+      ],
+      "firstPcmMs": 147.625,
+      "peak": 0.013913623988628387,
+      "secondPeak": 0.013254311867058277,
+      "errors": []
+    }
+  ],
+  "latch": {
+    "latch": true,
+    "sources": 1,
+    "firstPcmMs": 5.708333333333333,
+    "peak": 0.26511749625205994,
+    "errors": []
+  },
+  "flash": [
+    {
+      "label": "near",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.00907155415837893,
+      "late": 0.0006145582271617982,
+      "tail": 0,
+      "transient": 0.12534180690564015,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "rear",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.009034463605447983,
+      "late": 0.0006138993926288961,
+      "tail": 0,
+      "transient": 0.09464527908960571,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "reduced",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.0007506898363807211,
+      "late": 0.000002660483730052108,
+      "tail": 0,
+      "transient": 0.05900775557635267,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "wall",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.0029036974259331575,
+      "late": 1.0097997360656224e-7,
+      "tail": 0,
+      "transient": 0.030791905886503376,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "far",
+      "ringStarted": false,
+      "frequency": 3112,
+      "early": 0.00004772078241595524,
+      "late": 1.7247233769648024e-7,
+      "tail": 0,
+      "transient": 0.012297096241766708,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.044445694426866814
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3944456944268668
+        },
+        {
+          "take": "sine",
+          "start": 0.044445694426866814
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "reset",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0,
+      "late": 0,
+      "tail": 0,
+      "transient": 0,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "muted",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0,
+      "late": 0,
+      "tail": 0,
+      "transient": 0,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "spectator",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0.00011000369210398985,
+      "late": 0.000006651171883008931,
+      "tail": 0,
+      "transient": 0.1253418069722193,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "newLife",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0.00011000368157305316,
+      "late": 0.000006651171883008931,
+      "tail": 0,
+      "transient": 0.12534180691625832,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "worldTone": {
+    "before": 0.12084997594796208,
+    "exposed": 0.0012022848290927134,
+    "recovered": 0.12084997594796208
+  },
+  "cancelled": {
+    "cancelled": true,
+    "silence": true,
+    "remaining": 0
+  }
+}

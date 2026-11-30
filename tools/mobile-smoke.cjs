@@ -151,7 +151,9 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     // Re-enable auto-fire, verify actual semi-auto repeated shots from a
     // visible target, and ensure empty sights release the trigger immediately.
     await page.locator('[data-mobile-action=pause]').tap();
+    await page.locator('#pause-options').tap();
     await autoSetting.check();
+    await page.locator('#pause-options-back').tap();
     await page.locator('#resume').tap();
     assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), false,
       'Auto-fire setting should hide manual trigger again');

@@ -179,7 +179,7 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu [data-profile-name] { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 #menu .lb-foot { display: flex; gap: 16px; padding-inline: 0 }
 #menu .lb-foot > span { margin-right: auto }
-#menu .footer-link, #menu .lb-foot a { display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; padding: 0 2px; text-transform: none; letter-spacing: .03em; font: 550 14px var(--lb-body); color: #c3d8ec }
+#menu .footer-link, #menu .lb-foot a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; padding: 0 2px; text-transform: none; letter-spacing: .03em; font: 550 14px var(--lb-body); color: #c3d8ec }
 #menu .footer-link:hover, #menu .lb-foot a:hover { color: #fff }
 #menu .home-panel { margin-inline: clamp(14px, 6vw, 92px) }
 #menu .home-nav { gap: 8px }

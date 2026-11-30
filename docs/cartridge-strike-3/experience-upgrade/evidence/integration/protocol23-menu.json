@@ -1,0 +1,16 @@
+{
+  "build": "dc06083c8fcdcdeefe6d1e615d7aa70764ebd0a1abe0ea92c23659b33ab650fd",
+  "protocol": 23,
+  "browser": "156.0.8078.79",
+  "platform": "linux",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "errors": [],
+  "observations": [
+    "Thirty Profile and Options cycles returned to one semantic parent.",
+    "Loadout, mode summary, map focus, single Start with Scout and pointer lock, and Pause Options returned through mounted routes."
+  ],
+  "status": "PASS"
+}

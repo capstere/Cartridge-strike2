@@ -235,12 +235,28 @@ try {
   assert(await android.page.locator('#room-mode').isHidden());
   assert(await android.page.locator('#room-start').isHidden());
   const waiting = await waitForHealth(s => s.rooms === 1 && s.players === 2 && s.matches[0].phase === 'waiting', 'Both players share one waiting room');
+  const host = iphone.page, ready = host.locator('#room-ready');
+  await press(iphone, ready);
+  await host.getByRole('button', {name: 'Unready', exact: true}).waitFor();
+  const roster = await host.locator('#room-roster').innerText();
+  const connections = [iphone.ws.connections, android.ws.connections];
+  const options = host.locator('#room-local-options');
+  await press(iphone, options);
+  await host.locator('#room-options-view').getByRole('heading', {name: 'Options', exact: true}).waitFor();
+  await snap(iphone, 'room-options', host.locator('#room-options-back'));
+  await press(iphone, host.locator('#room-options-back'));
+  await host.getByRole('button', {name: 'Unready', exact: true}).waitFor();
+  assert.equal(await host.locator('#room-roster').innerText(), roster);
+  assert.equal(await mode.inputValue(), 'classic');
+  assert(await mode.isVisible(), 'Options Back preserves the owner seat');
+  await waitForHealth(s => s.rooms === 1 && s.players === 2 && s.matches[0].phase === 'waiting', 'Options Back retains both waiting seats');
+  assert.deepEqual([iphone.ws.connections, android.ws.connections], connections, 'Options Back does not reconnect either player');
   for (const client of [iphone, android]) {
     const {width, height} = client.page.viewportSize();
     await client.page.setViewportSize({width: height, height: width});
     await snap(client, 'waiting-landscape', client.page.locator('#room-roster'));
-    await press(client, client.page.locator('#room-ready'));
   }
+  await press(android, android.page.locator('#room-ready'));
   await press(iphone, iphone.page.locator('#room-start'));
   for (const client of [iphone, android]) await waitForActiveHud(client.page);
   const active = await waitForHealth(s => s.rooms === 1 && s.players === 2 && s.matches[0].phase === 'active' && s.matches[0].tick > 0, 'Real match began');
@@ -289,7 +305,7 @@ try {
     clients: clients.map(({id, engine, version, renderer, touch, touchCapabilities, viewports, ws}) =>
       ({id, engine, version, renderer, touch, touchCapabilities, viewports, ws})),
     emptyWindows: {before, departed, restarted, finished}, waitingPlayers: waiting.players, activeTick: active.matches[0].tick,
-    authorityProcesses: authorityStarts, restoredSettings: {mode: 'classic', fillBots: false},
+    authorityProcesses: authorityStarts, restoredSettings: {mode: 'classic', fillBots: false}, optionsPreservedWaitingRoom: true,
     inviteRejection: 403, passwordRejection: 403, sameProfileRevisit: ['iphone-webkit', 'desktop-chromium']};
   await writeFile(join(out, 'result.json'), JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result));
