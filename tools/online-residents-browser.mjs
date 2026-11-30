@@ -78,6 +78,7 @@ async function openRoom(desktop,mobile,mode){
   await desktop.locator('#room-start').waitFor();
   const room=[...local.rooms].find(r=>r.state.mode===mode);
   room.sim.game.config.botFire=false;
+  await desktop.locator('#room-match-settings > summary').click();
   await desktop.locator('#room-zombies').selectOption('on');
   // Each lobby action submits both values. Wait until the first setting was
   // adopted before changing the second, as the room UI renders server state.

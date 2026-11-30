@@ -27,7 +27,7 @@ try{
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert.equal(await screen('main').locator('.home-nav button').count(),3);
   for(let i=0;i<30;i++){
-    await page.getByRole('button',{name:'Profile',exact:true}).click();
+    await page.getByRole('button',{name:'Sign in',exact:true}).click();
     await screen('profile').waitFor();
     await page.keyboard.press('Escape');
     await screen('main').waitFor();
@@ -36,7 +36,7 @@ try{
     await back.click();
     await screen('main').waitFor();
   }
-  report.observations.push('Thirty Profile and Options cycles returned to one semantic parent.');
+  report.observations.push('Thirty Sign in and Options cycles returned to one semantic parent.');
   await screen('main').getByRole('button',{name:'Loadout',exact:true}).click();
   await screen('classes').getByRole('button',{name:'Outfits',exact:true}).click();
   await screen('outfits').getByRole('button',{name:'Classes',exact:true}).click();

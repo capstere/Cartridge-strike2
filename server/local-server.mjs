@@ -218,6 +218,7 @@ export async function createLocalServer(options={}) {
     try{
       const path=req.url.split('?')[0];
       const admission=path.startsWith('/matchmake/');
+      const playPath=accounts&&path.startsWith('/play/')?path.slice('/play'.length):null;
       const localHealth=pilot&&localMonitor(req,httpServer.address().port);
       let ctx,pilotAuthorized=false;
       if(!localHealth){
@@ -233,6 +234,22 @@ export async function createLocalServer(options={}) {
           if(req.method==='POST'&&req.url==='/pilot/session'){
             const denied=await pilot.login(req,res,access.origin,!!family);
             if(denied)rejectHttp(res,...denied);
+            return;
+          }
+          if(playPath){
+            if(!readMethod(req.method))return rejectHttp(res,405,'Method not allowed.');
+            if(req.headers['transfer-encoding']||Number(req.headers['content-length'])>0)return rejectHttp(res,400,'Unexpected request body.');
+            const file=playPath.endsWith('/')?playPath+'index.html':playPath;
+            if(!publicFiles.has(file))return rejectHttp(res,404,'Unknown route.');
+            if(file==='/fps/index.html'&&new URL(req.url,'http://local').searchParams.has('network')){
+              return rejectHttp(res,404,'Open private multiplayer from With friends.');
+            }
+            // Only the existing public distribution is available under this alias.
+            // The private entry, API routes, reservations and sockets keep their own gates.
+            const original=req.url;
+            req.url=req.url.slice('/play'.length);
+            try{for(const handler of handlers)handler.call(httpServer,req,res);}
+            finally{req.url=original;}
             return;
           }
           const familyLink=!!family&&path===FAMILY_ROOM_PATH;

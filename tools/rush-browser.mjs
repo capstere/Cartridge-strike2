@@ -248,6 +248,8 @@ async function play(touch) {
    if(touch){
      await page.locator('[data-mobile-action=pause]').tap();
      await page.locator('#pause-options').click();
+     const gameCategory=page.locator('#pause-settings [data-options-category=game]');
+     if (await gameCategory.isVisible()) await gameCategory.tap();
      await page.locator('#pause [data-setting=hudMode]').selectOption('full');
      await page.locator('#pause-options-back').click();
      await page.locator('#resume').tap();await steps(3,60);

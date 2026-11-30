@@ -72,29 +72,3 @@ export function describeGraphics(panel,renderer,settings) {
    'Standard quality supports contact shading on compatible maps and devices.')+
    ' Dynamic resolution adjusts the render buffer during play. Sun rays and animated grass are unavailable in this renderer.';
 }
-
-export function groupControlSettings(panel) {
- const groups=[
-   ['Sound',['volume','menuMusicVolume','announcementVolume','combatSounds','radioVoice']],
-   ['Display',['graphics','powerSaving','ambientOcclusion','dynamicResolution','fieldOfView','reducedMotion','reducedFlash']],
-   ['Touch and aim',['touchMode','touchStick','touchRun','mobileAutoFire','mobileAimAssist','touchDoubleAim','touchQuickShot','sensitivity','touchLookSensitivity','zoomSensitivity','invertLookY']],
- ];
- for(const [legendText,keys] of groups){
-   const group=document.createElement('fieldset'),legend=document.createElement('legend');
-   group.className='control-settings-group';legend.textContent=legendText;group.append(legend);
-   for(const key of keys){
-     const label=panel.querySelector('[data-setting="'+key+'"]')?.closest('label');
-     if(label)group.append(label);
-   }
-   if(legendText==='Display')group.append(panel.querySelector('[data-quality-help]'));
-   if(legendText==='Touch and aim'){
-     for(const selector of ['[data-mobile-fire-note]','[data-layout-edit]','[data-look-reset]','[data-touch-help]']){
-       const el=panel.querySelector(selector);if(el)group.append(el);
-     }
-     const pad=document.createElement('p');pad.className='setting-note';
-     pad.textContent='Gamepad: move with the left stick, look with the right, press L3 to run, B to crouch, LT to aim and RT to fire. Start pauses. Use the D-pad and A to navigate menus. Bonus buttons follow the bindings above.';
-     group.append(pad);
-   }
-   panel.append(group);
- }
-}

@@ -80,6 +80,8 @@ async function openOriginal(browser, mobile, mode = 'classic') {
       'Riposte-style auto-trigger should hide the manual fire button by default');
     await page.locator('[data-mobile-action=pause]').tap();
     await page.locator('#pause-options').tap();
+    const controlsCategory = page.locator('#pause-settings [data-options-category=controls]');
+    await controlsCategory.tap();
     const autoSetting = page.locator('#pause [data-setting=mobileAutoFire]');
     assert.equal(await autoSetting.isChecked(), true, 'Auto-fire setting defaults to enabled');
     await autoSetting.uncheck();
@@ -152,6 +154,7 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     // visible target, and ensure empty sights release the trigger immediately.
     await page.locator('[data-mobile-action=pause]').tap();
     await page.locator('#pause-options').tap();
+    if (await controlsCategory.isVisible()) await controlsCategory.tap();
     await autoSetting.check();
     await page.locator('#pause-options-back').tap();
     await page.locator('#resume').tap();

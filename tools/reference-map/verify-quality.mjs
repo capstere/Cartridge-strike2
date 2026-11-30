@@ -26,6 +26,7 @@ try{
     if(index){
       if(await page.locator('#pause').isHidden())await page.keyboard.press('Escape');
       await page.locator('#pause-options').click();
+      await page.locator('#pause-settings [data-options-category=video]').click();
       await page.locator('#pause-settings').getByRole('combobox',{name:'Graphics'}).selectOption(quality);
       await page.locator('#pause-options-back').click();
       await page.locator('#resume').click();

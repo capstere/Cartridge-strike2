@@ -1,5 +1,9 @@
 # Cartridge-Strike 3 development
 
+## Cartridge-Strike 3 menu follow-up
+
+See the [menu, account and lobby candidate](docs/cartridge-strike-3/menu-account-polish/README.md) for the active branch, preview and verification. The [Experience status](docs/cartridge-strike-3/experience-upgrade/STATUS.md) records production and recovery.
+
 Cartridge-Strike 3 is live on GitHub Pages and the existing Pi. All 13 packages are verified. [Production receipt](docs/cartridge-strike-3/evidence/release/production/README.md) · [Project status](docs/cartridge-strike-3/PROJECT_STATUS.md) · [CS2 recovery](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 
 ## Earlier development checkpoints

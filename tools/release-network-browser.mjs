@@ -170,6 +170,7 @@ try{
   await joinRoom(host,'Release host');
   const mode=host.page.locator('#room-mode');
   await mode.selectOption('classic');
+  await host.page.locator('#room-match-settings > summary').tap();
   await host.page.locator('#room-rules').filter({hasText:'Classic'}).waitFor();
   await host.page.locator('#room-map').selectOption('compact-arena');
   await host.page.locator('#room-map-name').filter({hasText:'Compact Arena'}).waitFor();

@@ -1,0 +1,133 @@
+.options-layout {
+  --opt-accent: #83bdff;
+  --opt-text: #edf5ff;
+  --opt-line: #55799b73;
+  --opt-surface: #10243a;
+  display: grid;
+  grid-template-columns: minmax(125px, 158px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 3vw, 26px);
+  color: var(--opt-text);
+  font-family: "Barlow", var(--cs-font, system-ui);
+  scroll-margin-top: 8px;
+}
+.options-layout .options-categories {
+  display: grid;
+  position: sticky;
+  top: 0;
+  gap: 5px;
+  margin: 0;
+  z-index: 1;
+}
+.options-layout .options-categories button,
+.options-layout .options-pages button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--opt-line);
+  border-radius: 3px;
+  background: var(--opt-surface);
+  color: var(--opt-text);
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.options-layout .options-categories button[aria-current="page"] {
+  border-color: var(--opt-accent);
+  background: #224566;
+  box-shadow: inset 3px 0 var(--opt-accent);
+}
+.options-layout :is(button,select,input):focus-visible {
+  outline: 2px solid var(--opt-accent);
+  outline-offset: 2px;
+}
+.options-layout .options-title {
+  margin: 0 0 10px;
+  font-family: "Barlow Condensed", var(--cs-font, system-ui);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.12;
+}
+.options-layout .options-all { display: none }
+.options-layout .options-group {
+  border: 1px solid var(--opt-line);
+  border-radius: 4px;
+  margin: 0 0 14px;
+  padding: 4px 12px 10px;
+  min-inline-size: 0;
+}
+.options-layout .options-group legend {
+  padding: 0 6px;
+  color: #b8d8fe;
+  font-size: 14px;
+  font-weight: 700;
+}
+.options-layout .setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid #55799b38;
+  color: var(--opt-text);
+  font-size: 14px;
+}
+.options-layout .options-page .setting :is(select,input[type="range"]) {
+  width: min(57%, 232px);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--opt-accent);
+}
+#menu .options-layout .options-page .setting select { max-width: min(57%,232px) !important }
+.options-layout .setting input[type="checkbox"] {
+  flex: 0 0 24px;
+  block-size: 24px;
+  inline-size: 24px;
+  margin-inline: 6px 0;
+  accent-color: var(--opt-accent);
+}
+.options-layout .setting output {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  color: #b7d7fa;
+}
+.options-layout .setting-note {
+  margin: 7px 0 12px;
+  max-width: 56ch;
+  color: #b4c9df;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.options-layout .setting-note:empty { display: none }
+.options-layout .options-pages button { margin: 7px 6px 7px 0 }
+
+@media (max-width: 700px), (pointer: coarse) {
+  .options-layout { display: block }
+  .options-layout .options-categories { position: static }
+  .options-layout .options-categories button {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .options-layout .options-categories button::after { content: '›'; font-size: 21px }
+  .options-layout[data-options-picker="true"] .options-pages,
+  .options-layout[data-options-picker="false"] .options-categories { display: none }
+  .options-layout .options-all { display: inline-block; margin: 0 0 14px }
+  .options-layout .options-group { padding-inline: 8px }
+  .options-layout .setting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px 10px;
+    padding: 10px 0;
+  }
+  .options-layout .setting:has(input[type="checkbox"]) input { justify-self: end }
+  .options-layout .options-page .setting :is(select,input[type="range"]) {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .options-layout .setting select { font-size: 16px }
+  #menu .options-layout .options-page .setting select { max-width: 100% !important }
+}

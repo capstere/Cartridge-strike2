@@ -24,11 +24,22 @@ try {
     if(output)await writeFile(join(output,'mobile-progress.json'),JSON.stringify({phase:label,...result},null,2)+'\n');
   };
   const press=locator=>locator.tap(),go=id=>press(p.locator('[data-go="'+id+'"]:visible').first());
+  const category=async(id,root='#menu-settings')=>{
+    const panel=p.locator(root),page=panel.locator(`[data-options-page=${id}]`);
+    await panel.locator('[data-options-category=game]').waitFor({state:'attached'});
+    if(await page.isVisible())return;
+    const all=panel.locator('[data-options-all]');
+    if(await all.isVisible())await press(all);
+    await press(panel.locator(`[data-options-category=${id}]`));
+    await page.waitFor();
+    assert.equal(await panel.locator('[data-options-page]:visible').count(),1);
+  };
   const set=(name,value)=>p.locator('#menu-settings [data-setting="'+name+'"]').selectOption(value);
   const snap=async name=>{if(output)await p.screenshot({path:join(output,name+'.jpg'),type:'jpeg',quality:80});};
   await p.goto(origin+'/fps/?test=1&realtime=1',{waitUntil:'domcontentloaded'});
   await phase('Options opened');
   await go('options');
+  await category('audio');
   async function range(key,steps){
     const input=p.locator('#menu-settings [data-setting="'+key+'"]');
     await input.focus();await input.press('Home');
@@ -41,7 +52,10 @@ try {
   assert(Math.abs(trackBefore-.2)<.001&&Math.abs(trackAfter-.2)<.001);
   await p.waitForFunction(()=>!!window.__fps?.settings && document.querySelector('#loading').hidden);
   await snap('sound-settings');
-  await range('fieldOfView',22);await range('zoomSensitivity',11);
+  await category('video');await range('fieldOfView',22);
+  await category('controls');await range('zoomSensitivity',11);
+  assert.equal(await p.locator('#menu-settings [data-options-page=controls] legend').first().textContent(),'Touch');
+  assert(await p.locator('#menu-settings [data-setting=volume]').isHidden());
   await p.locator('#menu-settings [data-setting=invertLookY]').check();
   await set('touchStick','fixed');await set('touchRun','button');await set('touchMode','on');
   await p.locator('#menu-settings [data-setting=touchQuickShot]').check();
@@ -57,7 +71,8 @@ try {
   await editor.locator('textarea').fill(JSON.stringify(profile));await press(editor.locator('[data-import]'));
   await snap('touch-layout');await press(editor.getByRole('button',{name:'Save layout'}));
   await phase('Reloading saved layout');
-  await p.reload();await p.locator('#menu-settings [data-setting=touchMode]').waitFor();
+  await p.reload();await category('controls');
+  await p.locator('#menu-settings [data-setting=touchMode]').waitFor();
   assert.equal(await p.locator('#menu-settings [data-setting=touchRun]').inputValue(),'button');
   assert.equal(await p.locator('#menu-settings [data-setting=touchStick]').inputValue(),'fixed');
   assert(await p.locator('#menu-settings [data-setting=touchQuickShot]').isChecked());
@@ -179,11 +194,13 @@ try {
   result.ordinary=await profileWindow();
   await press(p.locator('[data-mobile-action=pause]'));
   await press(p.locator('#pause-options'));
+  await category('video','#pause-settings');
   await p.locator('#pause-settings [data-setting=powerSaving]').check();
+  await snap('power-saving-settings');
+  await category('controls','#pause-settings');
   await p.locator('#pause-settings [data-setting=touchStick]').selectOption('floating');
   await p.locator('#pause-settings [data-setting=touchRun]').selectOption('stick');
   await p.locator('#pause-settings [data-setting=touchQuickShot]').uncheck();
-  await snap('power-saving-settings');
   await p.locator('#pause-options-back').click();
   await press(p.locator('#resume'));result.powerSaving=await profileWindow();
   assert(result.ordinary.updates>=115&&result.powerSaving.updates>=115);

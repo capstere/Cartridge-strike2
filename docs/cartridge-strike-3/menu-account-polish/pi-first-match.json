@@ -1,0 +1,585 @@
+{
+  "measuredUtc": "2026-11-30T17:24:00Z to 2026-11-30T17:31:00Z",
+  "main": "35ce5529dc9ac7e5d0e83b300f4cf4c5184e7d10",
+  "publishedBuild": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "url": "https://capstere.github.io/Cartridge-strike2/fps/?screen=solo&seed=42",
+  "system": "Raspberry Pi 5 Model B Rev 1.1, 16 GiB",
+  "browser": "156.0.8078.79",
+  "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "settings": {
+    "mode": "Solo Endless",
+    "map": "Floor 5 Laboratory",
+    "seed": 42,
+    "class": "Assault",
+    "graphics": "low",
+    "viewport": [
+      960,
+      540
+    ],
+    "deviceScaleFactor": 0.75
+  },
+  "method": "New Chromium process and profile per run except the same-browser warm control. Kept standard deployment countdown, real bots, trusted keyboard and mouse input, and the continuously running game. No screencast or audio recording. The main comparison runs locally substitute only the same published render.mjs request, with the unmodified file for the baseline. Browser CPU sampling and WebGL timing wrappers ran in separate attribution probes. All other requests reached the published site normally.",
+  "profile": {
+    "cold": {
+      "samples": 211,
+      "durationMs": 11018.7,
+      "p50GapMs": 28.5,
+      "p95GapMs": 71.8,
+      "p99GapMs": 168.2,
+      "maxGapMs": 3672.5,
+      "gapsOver250Ms": 1,
+      "largestGap": {
+        "startMs": 610.6,
+        "fromSimulationSeconds": 1.967,
+        "toSimulationSeconds": 2.017
+      },
+      "longestLongTaskMs": 3689,
+      "rushPeak": 0.9853,
+      "ammo": [
+        30,
+        29,
+        30
+      ],
+      "pageErrors": 0,
+      "httpErrors": 0
+    },
+    "warm": {
+      "samples": 246,
+      "durationMs": 7457.5,
+      "p50GapMs": 23.8,
+      "p95GapMs": 62.3,
+      "p99GapMs": 78.5,
+      "maxGapMs": 143.3,
+      "gapsOver250Ms": 0,
+      "largestGap": {
+        "startMs": 414.4,
+        "fromSimulationSeconds": 2,
+        "toSimulationSeconds": 2.05
+      },
+      "longestLongTaskMs": 140,
+      "rushPeak": 0.9959,
+      "ammo": [
+        30,
+        29,
+        30
+      ],
+      "pageErrors": 0,
+      "httpErrors": 0
+    },
+    "samplingIntervalMicroseconds": 997,
+    "weightedMsAtBlockingCall": 3072.3,
+    "callStack": [
+      "getProgramInfoLog",
+      "onFirstUse",
+      "WebGLProgram.getUniforms",
+      "setProgram",
+      "WebGLRenderer.renderBufferDirect",
+      "renderObject",
+      "renderObjects",
+      "renderTransmissionPass",
+      "WebGLRenderer.render",
+      "Renderer.renderer.render",
+      "Renderer.render",
+      "frame"
+    ],
+    "rawSampleSha256": "56d6f5a1ae0d61cdd33b4c8290c097550ec1f4c3f578b42909a5b80a2578a785"
+  },
+  "materialTiming": {
+    "samples": 208,
+    "durationMs": 10719.5,
+    "p50GapMs": 29,
+    "p95GapMs": 66.8,
+    "p99GapMs": 158.9,
+    "maxGapMs": 3600,
+    "gapsOver250Ms": 1,
+    "largestGap": {
+      "startMs": 782.8,
+      "fromSimulationSeconds": 1.983,
+      "toSimulationSeconds": 2.033
+    },
+    "longestLongTaskMs": 3585,
+    "rushPeak": 0.9787,
+    "ammo": [
+      30,
+      29,
+      30
+    ],
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "gpuAtLargestGap": {
+      "nativeCallsOver30Ms": 36,
+      "offscreenCallsOver30Ms": 35,
+      "totalOffscreenCallMs": 3159.2,
+      "target": {
+        "samples": 4,
+        "width": 648,
+        "height": 365,
+        "color": "srgb-linear",
+        "targetType": 1016
+      },
+      "exampleDrawables": [
+        "floor5-cell-I04/-2,-2",
+        "MeshStandardMaterial",
+        "floor5-metal",
+        "floor5-wall",
+        "floor5-paintedMetal",
+        "floor5-carpet",
+        "floor5-ceiling",
+        "room-static-batch",
+        "room-static-batch",
+        "MeshBasicMaterial"
+      ],
+      "slowCalls": [
+        {
+          "milliseconds": 59.3,
+          "name": "floor5-cell-I04/-2,-2",
+          "parent": "floor5-cell-I04/-2,-2",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 102.6,
+          "name": "MeshStandardMaterial",
+          "parent": "",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 49.4,
+          "name": "floor5-metal",
+          "parent": "",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 103.7,
+          "name": "floor5-wall",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 108.6,
+          "name": "floor5-paintedMetal",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 104.6,
+          "name": "floor5-carpet",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 117.2,
+          "name": "floor5-ceiling",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 113,
+          "name": "room-static-batch",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 99,
+          "name": "room-static-batch",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 57.2,
+          "name": "MeshBasicMaterial",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 49.3,
+          "name": "glass-shards-bounded",
+          "parent": "destructible-glass",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 59.4,
+          "name": "BakedMaterial",
+          "parent": "SmartRigArmature",
+          "skinned": true,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 115.9,
+          "name": "Material_0",
+          "parent": "SmartRigArmature",
+          "skinned": true,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 118,
+          "name": "desktop-0",
+          "parent": "floor5-cell-I04/-2,-2",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 115.9,
+          "name": "v11.3-far",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 81.9,
+          "name": "Mirror",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 97,
+          "name": "Mirror",
+          "parent": "floor5-cell-I06/-2,0",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 48.2,
+          "name": "Housing_Porcelain",
+          "parent": "",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 92.6,
+          "name": "Housing_Porcelain",
+          "parent": "floor5-cell-I01/-5,-2",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 56.3,
+          "name": "Interactive_whiteboard",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 113.6,
+          "name": "Infinity80_FrontModules_PhotoTexture",
+          "parent": "",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 95.2,
+          "name": "Infinity80_FrontModules_PhotoTexture",
+          "parent": "floor5-cell-I01/-5,-2",
+          "skinned": false,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 51,
+          "name": "TEJP-0004",
+          "parent": "",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 97.6,
+          "name": "environment-solid",
+          "parent": "environment-facade/-3,-4",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 54.9,
+          "name": "environment-card",
+          "parent": "environment-I12/-3,-4",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 68,
+          "name": "business_suit_man",
+          "parent": "",
+          "skinned": true,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 116.9,
+          "name": "doors-panel",
+          "parent": "source-aperture-doors",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 116.9,
+          "name": "doors-hardware",
+          "parent": "source-aperture-doors",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 119.7,
+          "name": "hair",
+          "parent": "Armature",
+          "skinned": true,
+          "side": 2,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 61.2,
+          "name": "eyes",
+          "parent": "Armature",
+          "skinned": true,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 64.4,
+          "name": "face-skin",
+          "parent": "SuperHero_Male",
+          "skinned": true,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 123.6,
+          "name": "jacket-fabric",
+          "parent": "SuperHero_Male",
+          "skinned": true,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 121.8,
+          "name": "gloves-leather",
+          "parent": "SuperHero_Male",
+          "skinned": true,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 54.6,
+          "name": "magazine",
+          "parent": "magazine",
+          "skinned": false,
+          "side": 0,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 150.7,
+          "name": "glass",
+          "parent": "BYGG-D-0001-frosted",
+          "skinned": false,
+          "side": 1,
+          "offscreen": true
+        },
+        {
+          "milliseconds": 110.7,
+          "name": "glass",
+          "parent": "BYGG-D-0001-frosted",
+          "skinned": false,
+          "side": 2,
+          "offscreen": false
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "samples": 208,
+    "durationMs": 11077,
+    "p50GapMs": 29.9,
+    "p95GapMs": 63.3,
+    "p99GapMs": 120.3,
+    "maxGapMs": 3896.3,
+    "gapsOver250Ms": 1,
+    "largestGap": {
+      "startMs": 803.5,
+      "fromSimulationSeconds": 1.967,
+      "toSimulationSeconds": 2.017
+    },
+    "longestLongTaskMs": 3881,
+    "rushPeak": 0.9744,
+    "ammo": [
+      30,
+      29,
+      30
+    ],
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "navigationToMenuReadyMs": 15729,
+    "startToInputReadyMs": 11754
+  },
+  "compileLinear": {
+    "samples": 246,
+    "durationMs": 9387.1,
+    "p50GapMs": 23.4,
+    "p95GapMs": 64.2,
+    "p99GapMs": 160.1,
+    "maxGapMs": 1991.3,
+    "gapsOver250Ms": 1,
+    "largestGap": {
+      "startMs": 735.8,
+      "fromSimulationSeconds": 2,
+      "toSimulationSeconds": 2.05
+    },
+    "longestLongTaskMs": 2008,
+    "rushPeak": 0.9984,
+    "ammo": [
+      30,
+      29,
+      30
+    ],
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "navigationToMenuReadyMs": 18484,
+    "startToInputReadyMs": 12087
+  },
+  "compileLinearAndUniforms": {
+    "samples": 211,
+    "durationMs": 9058.2,
+    "p50GapMs": 29,
+    "p95GapMs": 60.1,
+    "p99GapMs": 113.8,
+    "maxGapMs": 1917.4,
+    "gapsOver250Ms": 1,
+    "largestGap": {
+      "startMs": 764.7,
+      "fromSimulationSeconds": 1.983,
+      "toSimulationSeconds": 2.033
+    },
+    "longestLongTaskMs": 1901,
+    "rushPeak": 0.9744,
+    "ammo": [
+      30,
+      29,
+      30
+    ],
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "navigationToMenuReadyMs": 18714,
+    "startToInputReadyMs": 11847
+  },
+  "sourceSha256": {
+    "baseline": "ab566c356d66979570594d23a2ee0137d1484a4afd8580fa307f311c2a8b0bff",
+    "compileLinear": "ee9295afef727bf0a4b5702911b00903a02c450025ec45cdbfe219b8fdf38e84",
+    "compileLinearAndUniforms": "a94986d6992d6d282e163603057ad47be7c2f1c38ad1bcd5ecdefa329357b02e"
+  },
+  "outcome": "The first use of cold shader variants in the glass transmission pass blocks the browser main thread while Three queries the program info log and initializes uniforms. Neutral-lit world startup only warms the default canvas. Both prototypes reduce but do not resolve the cold live pause and delay menu readiness. Exclude both from release until remaining exact variants are staged and verified. Normal desktop Pi-only observation. Mobile and hardware beyond this Pi were not tested.",
+  "remainingSlowCalls": {
+    "samples": 224,
+    "durationMs": 9269.6,
+    "p50GapMs": 25.5,
+    "p95GapMs": 67.5,
+    "p99GapMs": 149.8,
+    "maxGapMs": 1852.7,
+    "gapsOver250Ms": 1,
+    "largestGap": {
+      "startMs": 718.8,
+      "fromSimulationSeconds": 1.967,
+      "toSimulationSeconds": 2.017
+    },
+    "longestLongTaskMs": 1870,
+    "rushPeak": 0.9972,
+    "ammo": [
+      30,
+      29,
+      30
+    ],
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "navigationToMenuReadyMs": 18238,
+    "startToInputReadyMs": 11890,
+    "gpuAtLargestGap": {
+      "nativeCallsOver30Ms": 4,
+      "offscreenCallsOver30Ms": 3,
+      "totalOffscreenCallMs": 1550.4,
+      "target": {
+        "samples": 4,
+        "width": 648,
+        "height": 365,
+        "color": "srgb-linear",
+        "targetType": 1016
+      },
+      "exampleDrawables": [
+        "BakedMaterial",
+        "Material_0",
+        "glass"
+      ],
+      "slowCalls": [
+        {
+          "milliseconds": 530.3,
+          "name": "BakedMaterial",
+          "parent": "SmartRigArmature",
+          "skinned": true,
+          "side": 2,
+          "offscreen": true,
+          "shaderKey": "physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,1,1,0,0,1,0,0,0,0,0,0,2,0,0,0,0,33,133154,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}"
+        },
+        {
+          "milliseconds": 120.1,
+          "name": "Material_0",
+          "parent": "SmartRigArmature",
+          "skinned": true,
+          "side": 2,
+          "offscreen": true,
+          "shaderKey": "physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,uv,uv,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,1,1,0,0,1,0,0,0,0,0,0,2,0,0,0,0,161,133154,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}"
+        },
+        {
+          "milliseconds": 900,
+          "name": "glass",
+          "parent": "BYGG-D-0001-frosted",
+          "skinned": false,
+          "side": 1,
+          "offscreen": true,
+          "shaderKey": "physical,STANDARD,,PHYSICAL,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,1,1,0,0,1,0,0,0,0,0,0,2,0,0,0,0,33,167938,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}"
+        },
+        {
+          "milliseconds": 104.5,
+          "name": "glass",
+          "parent": "BYGG-D-0001-frosted",
+          "skinned": false,
+          "side": 2,
+          "offscreen": false,
+          "shaderKey": "physical,STANDARD,,PHYSICAL,,highp,srgb,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,false,false,0,,1,1,0,0,1,0,0,0,0,0,0,2,4,0,0,0,33,165890,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}"
+        }
+      ]
+    }
+  }
+}

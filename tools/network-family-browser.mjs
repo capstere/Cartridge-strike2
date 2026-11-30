@@ -196,12 +196,15 @@ async function share(client) {
     document.documentElement.dataset.testSharedLink = url;
     throw new DOMException('Cancelled', 'AbortError');
   }}));
+  const inviteTool = page.locator('#room-invite-tools > summary');
+  await press(client, inviteTool);
   await press(client, page.locator('#room-share'));
   const copy = page.locator('#room-link');
   await copy.waitFor();
   assert.equal(await copy.inputValue(), link);
   assert.equal(await page.locator('html').getAttribute('data-test-shared-link'), link);
   await snap(client, 'share', copy);
+  await press(client, inviteTool);
 }
 
 try {
@@ -217,6 +220,7 @@ try {
   const mode = iphone.page.locator('#room-mode');
   const botControls = ['#room-analysts-bots', '#room-counter-analysts-bots'];
   await mode.selectOption('classic');
+  await press(iphone, iphone.page.locator('#room-match-settings > summary'));
   await iphone.page.locator('#room-rules').filter({hasText: 'Classic'}).waitFor();
   for (const selector of botControls) await iphone.page.locator(selector).selectOption('0');
 
@@ -247,6 +251,8 @@ try {
   await press(iphone, host.locator('#room-options-back'));
   await host.getByRole('button', {name: 'Unready', exact: true}).waitFor();
   assert.equal(await host.locator('#room-roster').innerText(), roster);
+  assert(await host.locator('#room-local-options').evaluate(button => button === document.activeElement), 'Options Back restores focus');
+  assert(await host.locator('#room-match-settings').evaluate(panel => panel.open), 'Options Back keeps Match settings open');
   assert.equal(await mode.inputValue(), 'classic');
   assert(await mode.isVisible(), 'Options Back preserves the owner seat');
   await waitForHealth(s => s.rooms === 1 && s.players === 2 && s.matches[0].phase === 'waiting', 'Options Back retains both waiting seats');

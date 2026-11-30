@@ -50,6 +50,12 @@ test('real HTTPS-origin account lifecycle survives process replacement and separ
   const user={username:'player_one',displayName:'Player One',password};
   assert.deepEqual((await b.send('/api/account')).json().features,{publicMatches:false});
   assert.equal((await b.send('/api/account')).json().user,null);
+  assert.equal((await b.send('/play/fps/?screen=solo')).status,200);
+  assert.equal((await b.send('/play/shared/multiplayer/rules.mjs')).status,200);
+  assert.equal((await b.send('/play/fps/?network=internet')).status,404);
+  assert.equal((await b.send('/play/server/account-store.mjs')).status,404);
+  assert.equal((await b.send('/play/matchmake/create/private-fps',{})).status,405);
+  assert.equal((await b.send('/matchmake/create/private-fps',{})).status,401);
   const arsenal={...defaultArsenal(),selected:'raider'};
   assert.equal((await b.send('/api/account/arsenal',{profile:arsenal})).status,401);
   assert.equal((await b.send('/api/room/public-join',{room:'example'})).status,404);

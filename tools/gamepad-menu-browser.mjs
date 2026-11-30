@@ -41,6 +41,9 @@ try{
  // Set initial focus as a keyboard player can, then activate with A. Normal route handles the action.
  const go=async name=>{await p.locator('[data-go="'+name+'"]:visible').first().focus();await tap(0);};
  phase('Checking Options and Back');await go('options');await p.locator('#menu[data-screen=options]').waitFor();
+ await p.locator('#menu-settings [data-options-category=controls]').focus();await tap(0);
+ assert.equal(await p.locator('#menu-settings [data-options-page=controls] legend').first().textContent(),'Controller');
+ assert(await p.locator('#menu-settings [data-setting=graphics]').isHidden());
  const autoFire=p.locator('#menu-settings [data-setting=mobileAutoFire]'),touchMode=p.locator('#menu-settings [data-setting=touchMode]');
  assert.equal(await autoFire.count(),0);
  await touchMode.selectOption('on');assert.equal(await autoFire.count(),1);

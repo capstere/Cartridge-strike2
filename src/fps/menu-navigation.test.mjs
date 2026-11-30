@@ -29,6 +29,16 @@ test('private entry survives its options round trip', () => {
   }
 });
 
+test('an account entry returns to an allowed game screen and preserves the Solo selection', () => {
+  const target = 'https://example.test/play/fps/?screen=profile&return=';
+  const back = parentScreenURL(target+'solo&level=compact-arena&team=counterAnalysts', 'profile');
+  assert.equal(initialScreen(back),'solo');
+  assert.equal(back.searchParams.get('level'),'compact-arena');
+  assert.equal(back.searchParams.get('team'),'counterAnalysts');
+  assert.equal(back.searchParams.has('return'),false);
+  assert.equal(initialScreen(parentScreenURL(target+'//example.invalid','profile')),'main');
+});
+
 test('map names use the supplied identity, including saved player names verbatim', () => {
   assert.equal(selectedMapName(url('').searchParams), 'Floor 5 Laboratory');
   assert.equal(selectedMapName(url('?level=synthetic-demo').searchParams), 'Training fixture');

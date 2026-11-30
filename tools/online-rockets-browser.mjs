@@ -42,6 +42,8 @@ async function create(desktop,mobile,mode){
   await mobile.locator('#network-room').fill(room.roomId);
   await mobile.locator('[data-create=false]').tap();
   await mobile.locator('#room-ready').waitFor();
+  await desktop.locator('#room-match-settings > summary').click();
+  await mobile.locator('#room-match-settings > summary').tap();
   assert.equal(await mobile.locator('#room-friendly-fire-status').textContent(),'Friendly fire · Off');
   assert(await mobile.locator('#room-friendly-fire-label').isHidden());
   const difficulty=desktop.locator('#room-bot-difficulty');
@@ -137,6 +139,8 @@ async function fireTouch(page){
 async function setTouchHud(page,mode){
   await page.keyboard.press('Escape');
   await page.locator('#pause-options').tap();
+  const category=page.locator('#pause-settings [data-options-category=game]');
+  if(await category.isVisible())await category.tap();
   await page.locator('#pause [data-setting=hudMode]').selectOption(mode);
   await page.locator('#pause-options-back').tap();
   await page.locator('#resume').tap();

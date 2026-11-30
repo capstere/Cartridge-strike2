@@ -56,8 +56,7 @@
 html.touch-fps #menu .lb-foot { display: flex }
 #menu .lb-foot, #menu .lb-foot a { color: #a6b6c5 }
 #menu .lb-foot { grid-column: 1/-1; grid-row: 3; justify-content: flex-end; align-items: center; padding: 5px max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) }
-#menu[data-screen=options] .lb-drawer[open] { position: relative !important; grid-column: 1/-1; grid-row: 2; inset: auto; width: min(100%,750px); max-width: 100%; height: 100%; min-height: 0; transform: none; display: block; margin-inline: auto; padding: 18px 22px; overflow: auto; box-sizing: border-box; background: #101821f5 }
-#menu[data-screen=options] .lb-drawer summary { min-height: 44px }
+#menu #mm-settings { width: min(100%,860px); padding: clamp(15px,3vw,28px); border: 1px solid #55799b55; background: #101d2bef }
 #menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left, #menu[data-screen=solo] .lb-right { min-height: 0; overflow-y: auto }
 #menu[data-screen=solo] .lb-launch { position: sticky; bottom: 0; z-index: 3; padding-block: 5px; background: linear-gradient(0deg,#0b121bf5 58%,transparent) }
 #menu[data-screen=solo] .lb-left { scroll-padding-bottom: 75px }
@@ -174,8 +173,24 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu .lb-brand { font-size: 16px; letter-spacing: .08em }
 #menu .lb-mark { width: 18px; height: 18px; margin-inline: 4px }
 #menu .lb-tools { gap: 4px }
-#menu .cs-profile { display: flex; align-items: center; gap: 8px; min-height: 44px; background: #101c2aed }
-#menu .profile-avatar { display: grid; place-items: center; width: 26px; height: 26px; background: #254c73; color: #e3f1ff; font-weight: 750 }
+#menu .account-tools { position: relative; z-index: 4; color: #bdd1e6; font: 600 14px var(--lb-body) }
+#guest-account { display: flex; align-items: center; gap: 5px; padding-inline: 10px 2px; border: 1px solid #6795c248; background: #101c2ae8 }
+#menu .account-tools :is(button,a,summary) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #add5ff; font: inherit; text-decoration: none; cursor: pointer }
+#menu .account-tools :is(button,a,summary):hover { color: #fff; background: #28486a }
+#menu .account-tools :is(button,a,summary):focus-visible { outline: 2px solid #83bdff; outline-offset: 2px }
+#menu #account-summary { border: 1px solid #6795c26e; background: #11243a; list-style: none }
+#menu #account-menu { border: 0; padding: 0 }
+#account-summary::-webkit-details-marker { display: none }
+#menu .account-menu-actions { position: absolute; top: calc(100% + 5px); right: 0; min-width: min(180px,80vw); display: grid; padding: 4px; border: 1px solid #55799b; background: #11243a; box-shadow: 0 10px 24px #0009 }
+#account-menu-status { margin: 0; padding: 6px 10px; overflow-wrap: anywhere }
+#account-menu-status:empty { display: none }
+@media (max-width: 520px) {
+  #menu .lb-bar { gap: 7px; flex-wrap: nowrap }
+  #menu .lb-brand { min-width: 0; font-size: 13px; letter-spacing: .045em }
+  #menu .lb-brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #menu .route-back { white-space: nowrap; padding-inline: 8px }
+  #menu .account-tools { flex: 0 0 auto; font-size: 13px }
+}
 #menu [data-profile-name] { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 #menu .lb-foot { display: flex; gap: 16px; padding-inline: 0 }
 #menu .lb-foot > span { margin-right: auto }
@@ -205,12 +220,19 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu .solo-class-field > div { display:flex; gap:8px; margin-top:4px }
 #menu .solo-class-field select { background:#102034; color:#fff; border:1px solid #53769a; min-height:44px; padding: 0 7px; flex:1; min-width:0 }
 #menu .solo-class-field p { font-weight:400; margin:5px 0 0; color:#bcd1e6 }
+#menu .solo-rules { border: 1px solid #53769a8c; padding-inline: 12px; background: #11243aea; color:#deedfa }
+#menu .solo-rules > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height:44px; font: 650 16px var(--lb-display); cursor: pointer }
+#menu .solo-rules > summary::after { content: '+'; color: #9acbff }
+#menu .solo-rules[open] > summary::after { content: '−' }
+#menu .solo-rules .setting { min-height: 44px; color: inherit }
+#menu .solo-rules .setting-note { margin-block: 0 8px; color:#bcd1e6 }
 #menu[data-screen=solo] #start { min-height: 50px; height: auto; box-shadow: none; clip-path: none; background:#78b6ff }
 #menu .solo-roster div + div dt { color:#edc274 }
 #menu .solo-roster[hidden], #menu[data-screen=network] .solo-class-field { display:none }
 #menu[data-screen=outfits] .wardrobe-grid { height:calc(100% - 110px) }
 #menu #locked-class-slots > summary { cursor:pointer; padding-block:9px; color:#c8e0f5 }
 #menu .options-display { display:flex; justify-content:flex-end; padding:0 0 8px }
+#menu .options-display .cs-music span { display:inline }
 #menu .options-advanced { border-block: 1px solid #324b62; margin:0 0 8px }
 #menu :is(.loadout-tabs button,.solo-class-field button,.footer-link):focus-visible { outline: 2px solid #8fc6ff; outline-offset: 2px }
 @media (min-width: 761px) {
