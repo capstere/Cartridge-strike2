@@ -17,7 +17,15 @@ try {
   page = await browser.newPage({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    window.soloLaunches = [];
+    addEventListener('cs-start-match', event => {
+      const {choice,mode,side} = event.detail;
+      soloLaunches.push({choice,mode,side});
+    }, true);
+  });
   const start = page.locator('#start');
+  const soloClass = page.locator('#solo-class');
   const cancel = page.locator('#csl-cancel');
   const retry = page.locator('#csl-retry');
   let pendingController;
@@ -35,6 +43,13 @@ try {
   const fontStylesheet = /\/fps\/type\.css(?:\?|$)/;
   await page.route(fontStylesheet, route => { fontRequest = route; }, { times:1 });
   await page.goto(origin + '/fps/?test&level=synthetic-demo', { waitUntil: 'commit' });
+  await start.waitFor();
+  assert(await start.isDisabled(),'The normal Start cannot consume the gesture before input is wired.');
+  await page.waitForFunction(()=>document.querySelector('#start').disabled);
+  assert.ok(pendingEngine);
+  const manifestRequest = page.waitForRequest('**/levels/manifest.json', { timeout: 120000 });
+  await pendingEngine.continue();
+  await manifestRequest;
   await start.click();
   assert.equal(await start.getAttribute('data-launch-requested'), '1');
   await pendingController.continue();
@@ -51,12 +66,16 @@ try {
   assert.ok(await page.evaluate(() => __csFlow.music.track.paused));
   await cancel.click();
   await fontRequest.abort();
-  assert.ok(pendingEngine);
-  const manifestRequest = page.waitForRequest('**/levels/manifest.json', { timeout: 120000 });
-  await pendingEngine.continue();
-  await manifestRequest;
   assert.ok(await page.locator('#cs-loading').isHidden());
   await page.waitForFunction(() => !__csFlow.music.track.paused);
+  assert.equal(await soloClass.inputValue(),'standard');
+  await soloClass.selectOption('scout');
+  await start.tap();
+  await cancel.tap();
+  assert.equal(await page.evaluate(() => document.activeElement.id),'start');
+  assert.equal(await soloClass.inputValue(),'scout');
+  assert.deepEqual(await page.evaluate(() => soloLaunches),[]);
+  assert.ok(await page.locator('#hud').isHidden());
   // Shorten only the deliberate timeout scenario. Cancel and keyboard journeys
   // above use the same timing as production, even on a slow software renderer.
   await page.evaluate(() => {
@@ -73,6 +92,7 @@ try {
   assert.equal(await page.locator('#csl-err-text').textContent(), timeout);
   await page.locator('#csl-back').click();
   assert.ok(await page.locator('#fatal').isHidden());
+  assert.equal(await soloClass.inputValue(),'scout');
   await start.click();
   assert.match(await page.locator('#csl-err-text').textContent(), /map (list|manifest)/i);
   holdManifest = false;
@@ -83,25 +103,19 @@ try {
     history.replaceState(null, '', url);
   });
   await retry.click();
-  await page.locator('#csl-deploy').waitFor({timeout:240000});
-  assert.ok(await page.locator('#hud').isHidden());
-  assert.equal(await page.evaluate(()=>__fps.game.player==null),true);
-  assert.equal(await page.locator('#csl-choice').inputValue(),'standard');
-  await page.locator('#csl-choice').selectOption('assault');
-  await page.locator('#csl-cancel').tap();
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'start');
-  await start.tap();
-  assert.equal(await page.locator('#csl-choice').inputValue(),'standard');
-  await page.locator('#csl-choice').selectOption('scout');
-  await page.locator('#csl-deploy').tap();
   await page.waitForFunction(() => window.__csFlow?.flow.failed ||
     (window.__fps?.game.player && !document.getElementById('hud').hidden),
     null, { polling: 200, timeout: 240000 });
   assert.ok(await page.evaluate(() => !__csFlow.flow.failed), await page.locator('#csl-err-text').textContent());
+  await page.locator('#cs-loading').waitFor({state:'hidden'});
+  assert.ok(await page.locator('#pause').isHidden());
+  assert.deepEqual(await page.evaluate(() => soloLaunches),[{choice:'scout',mode:'classic',side:'counterAnalysts'}]);
+  assert.equal(await page.locator('#csl-deploy, #csl-choice').count(),0);
   await page.evaluate(() => __fps.stopFrameLoop());
   assert.equal(await page.evaluate(() => __fps.game.team), 'counterAnalysts');
   assert.equal(await page.evaluate(() => __fps.game.player.arsenalClass.id),'scout');
   assert.equal(await page.evaluate(() => __fps.game.actors.length), 10);
+  assert.equal(await page.evaluate(() => __fps.game.player.inventory.primary),null,'Classic still requires a primary purchase');
   assert.ok(await page.evaluate(() => __csFlow.music.track.paused));
   await page.evaluate(() => __fps.showBuy());
   await page.locator('[data-item=armor]').tap();
@@ -148,14 +162,17 @@ try {
   await page.locator('#play-title').waitFor();
   await page.locator('[data-go=solo]:visible').tap();
   await page.locator('#setup-title').waitFor();
+  assert.equal(await soloClass.inputValue(),'scout');
   await start.tap();
-  await page.locator('#csl-deploy').tap();
   await page.locator('#hud').waitFor({timeout:120000});
   await page.locator('#cs-loading').waitFor({state:'hidden',timeout:120000});
+  assert.ok(await page.locator('#pause').isHidden());
+  assert.equal(await page.evaluate(() => soloLaunches.length),2);
+  assert.equal(await page.evaluate(() => __fps.game.player.arsenalClass.id),'scout');
   assert.match(await page.locator('#round-label').textContent(), /round 1/i);
   assert.deepEqual(await page.evaluate(() => __fps.game.state.score), {analysts:0,counterAnalysts:0});
   assert.deepEqual(errors, []);
-  console.log('PASS: delayed launch, cancellation, duplicate Enter, timeout, late failure, retry, team, lobby audio, English match result, post-match return and repeat');
+  console.log('PASS: single-Start Solo with preselected class, delayed launch, cancellation, duplicate Enter, timeout, late failure, retry, Classic purchases, lobby audio, English match result and post-match return');
 } catch (error) {
   if (page && !page.isClosed()) {
     console.error(await page.evaluate(() => ({

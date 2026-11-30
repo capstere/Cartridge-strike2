@@ -1,5 +1,13 @@
 # Lead Codex assignment — Cartridge-Strike 3
 
+## Current follow-up: Experience upgrade, 30 November 2026
+
+Jesper has resolved the menu, control, regeneration and model-direction decisions for the next assignment. Start with [experience-upgrade/README.md](experience-upgrade/README.md), follow [PLAN.md](experience-upgrade/PLAN.md) and [ACCEPTANCE.md](experience-upgrade/ACCEPTANCE.md), and resume from [STATUS.md](experience-upgrade/STATUS.md) on `develop/cs3-experience-upgrade`. The plan preparation does not implement or deploy the upgrade. The owner's kickoff supplies the execution/release instruction.
+
+The original thirteen packages below are completed release history. Retain their architecture, evidence and recovery value; do not restart CS3-00 or follow old intermediate statements that say CS2 is still active. Current production must be checked independently.
+
+## Original CS3 release and archived handover
+
 
 All 13 development packages are VERIFIED. [Production release #72](https://github.com/capstere/Cartridge-strike2/pull/72) promoted the tested tree. The Pi runs revision `ea4467672af055c013380e7542be32cc1a32a27f`, protocol 22. The retained previous release is CS2 `8307e91118dba4fdca964012d2b0c247a40221fd`. Read the [production receipt](evidence/release/production/README.md) for live public and private verification, measured limits and the CS2 recovery route. No implementation package remains open.
 
@@ -36,3 +44,4 @@ The branch chain preserves overlapping generated contracts and their individual 
 All important decisions and baseline evidence are in this directory. Historical root HANDOVER remains valid for CS2 recovery. If user asks generic historical handover without explicit CS3 approval, respect gate.
 
 For this revision, start with the [source inventory](SOURCE_REVIEW.md), the [16 screenshot states](UI_UX_SPECIFICATION.md) and the [five timed recordings](RECORDING_REVIEW.md). Fetch the recorded main revision independently of the prep ref. Use V4 for long-gun Rush and V1 for countdown/near-wall pose. Keep the evidence outside game assets. Verify every listed dependency is VERIFIED before opening a task. The first implementation deliverable after authorization is the CS3-00 baseline and restore receipt.
+

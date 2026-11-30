@@ -1,0 +1,95 @@
+[
+  {
+    "label": "desktop",
+    "name": "main",
+    "viewport": [
+      1366,
+      768
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "desktop",
+    "name": "play",
+    "viewport": [
+      1366,
+      768
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "desktop",
+    "name": "solo",
+    "viewport": [
+      1366,
+      768
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "desktop",
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "errors": [],
+    "pointerLock": "game"
+  },
+  {
+    "label": "desktop",
+    "name": "playable",
+    "viewport": [
+      1366,
+      768
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "desktop",
+    "name": "pause",
+    "viewport": [
+      1366,
+      768
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "portrait",
+    "name": "main",
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "portrait",
+    "name": "play",
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "portrait",
+    "name": "solo",
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "156.0.8078.79"
+  },
+  {
+    "label": "portrait",
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "errors": [],
+    "pointerLock": null
+  },
+  {
+    "label": "portrait",
+    "name": "playable",
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "156.0.8078.79"
+  }
+]

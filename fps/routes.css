@@ -4,50 +4,50 @@
 #menu .lb-bar { grid-row: 1; padding-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right)) }
 #menu .lb-tools { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px }
 #menu .cs-quick, #menu .route-back, #menu #menu-fullscreen { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border: 1px solid #afc0d135; border-radius: 2px; background: #111921dd; color: #f4f6f7; font: 600 15px var(--lb-display); text-decoration: none; cursor: pointer }
-#menu .cs-quick { color: #f6cc80 }
-#menu .route-panel :is(a,button):focus-visible, #menu :is(.lb-icon,.route-back,.cs-quick,.map-tile,.lb-brand):focus-visible { outline: 3px solid #f6c464; outline-offset: 3px }
+#menu .cs-quick { color: #b4d9ff }
+#menu .route-panel :is(a,button):focus-visible, #menu :is(.lb-icon,.route-back,.cs-quick,.map-tile,.lb-brand):focus-visible { outline: 3px solid #7fbfff; outline-offset: 3px }
 #menu .route-panel h1:focus, #setup-title:focus { outline: none }
 #menu[data-screen=outfits] [data-panel=outfits] { pointer-events: none }
 #menu[data-screen=outfits] .route-details { pointer-events: auto }
-#menu .home-panel { align-self: stretch; display: flex; align-items: center; padding: 20px clamp(24px,7vw,110px); pointer-events: none }
-.home-copy { width: min(39vw,420px); pointer-events: auto }
-.home-copy h1 { margin: 0 0 25px; color: #f4f5ed; font: 800 clamp(55px,7.8vw,140px)/.78 var(--lb-display); text-transform: uppercase; letter-spacing: -.045em; text-shadow: 0 3px 32px #06090a }
+#menu .home-panel { align-self: stretch; display: flex; align-items: center; pointer-events: none }
+.home-copy { width: min(43vw,390px); pointer-events: auto }
+.home-copy h1 { margin: 0 0 25px; color: #f4f5ed; font: 800 clamp(49px,7vw,104px)/.85 var(--lb-display); text-transform: uppercase; letter-spacing: -.045em; text-shadow: 0 3px 32px #06090a }
 .home-copy h1 span { color: #b8c7d1 }
-.home-copy h1 em { display: inline-block; margin-left: .12em; color: #edb34d; font-style: normal }
+.home-copy h1 em { display: inline-block; margin-left: .12em; color: #73b1ff; font-style: normal }
 .home-nav { display: grid; gap: 2px }
 #menu .home-nav button { min-height: 44px; text-align: left; border: 0; border-bottom: 1px solid #b4c5d129; color: #e0e9ed; border-radius: 0; padding: 6px 14px; font: 600 clamp(18px,2.2vw,32px)/1.05 var(--lb-display); background: linear-gradient(90deg,#0e1722e0,transparent); cursor: pointer }
-#menu .home-nav .home-play, #menu .route-action { display: flex; align-items: center; justify-content: space-between; background: #f0bc5e; border-color: #f0bc5e; color: #10161c; font-weight: 750 }
+#menu .home-nav .home-play, #menu .route-action { display: flex; align-items: center; justify-content: space-between; background: #76b5ff; border-color: #76b5ff; color: #10161c; font-weight: 750 }
 #menu .home-nav button:hover { color: #fff; background: #253747eb }
-#menu .home-nav .home-play:hover, #menu .route-action:hover { background:#ffcf77; color:#10161c }
+#menu .home-nav .home-play:hover, #menu .route-action:hover { background:#a0cbff; color:#10161c }
 #menu .home-nav button span { font: 400 24px var(--lb-body) }
 #menu[data-screen=main] .lb-grade { background: linear-gradient(90deg,#071018ed 7%,#0c1724a8 52%,#172c41a8), url('../assets/fps/maps/floor5-prepared.jpg') center / cover; backdrop-filter: none }
 #menu[data-screen=main] .lb-grade::after { background: linear-gradient(0deg,#080f16ed,transparent 47%,#0d182177) }
 #menu[data-screen=main] #lobby-stage.is-ready { opacity: 1 !important }
 #menu:not([data-screen=main]):not([data-screen=outfits]):not([data-screen=solo]) #lobby-stage { visibility: hidden }
-#menu .sub-panel { padding: clamp(20px,5vh,60px) clamp(22px,5vw,80px) 22px; color: #edf1f2 }
-#menu .sub-panel h1, #menu #setup-title { margin: 0 0 18px; font: 750 clamp(36px,5vw,70px)/.95 var(--lb-display); letter-spacing: -.025em }
+#menu .sub-panel { padding: clamp(16px,5vh,48px) 16px 18px; color: #edf1f2 }
+#menu .sub-panel h1, #menu #setup-title { margin: 0 0 18px; font: 750 clamp(32px,4.4vw,58px)/.98 var(--lb-display); letter-spacing: -.025em }
 .route-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 14px; max-width: 1080px }
 #menu .route-card, #menu .map-tile, #menu .route-details { border: 1px solid #b7c7ce45; border-radius: 3px; background-color: #131e28; color: #f3f5f6; text-align: left }
 #menu .route-card, #menu .map-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-width: 0; padding: 18px; background-position: center; background-size: cover; cursor: pointer; text-decoration: none }
-#menu .route-card { min-height: clamp(140px,29vh,260px); gap: 5px; text-shadow: 0 1px 6px #000b }
+#menu .route-card { min-height: clamp(118px,24vh,220px); gap: 5px; text-shadow: 0 1px 6px #000b }
 #menu .route-card strong, #menu .map-tile strong { font: 700 clamp(23px,2.8vw,40px)/1 var(--lb-display) }
 #menu .route-card span, #menu .route-details p { margin: 4px 0; font: 400 15px/1.45 var(--lb-body) }
 #menu .route-card:disabled { opacity: .74; cursor: default }
-#menu .route-card[aria-pressed=true] { border: 2px solid #e8ad4e }
-#menu .route-card[aria-pressed=true]::after { content: 'Selected'; color: #ffe0a5; font: 650 14px var(--lb-display) }
+#menu .route-card[aria-pressed=true] { border: 2px solid #76b5ff }
+#menu .route-card[aria-pressed=true]::after { content: 'Selected'; color: #b8daff; font: 650 14px var(--lb-display) }
 #menu .image-floor { background-image: linear-gradient(0deg,#111922 2%,#142637d4 50%,#13212f33),url('../assets/fps/maps/floor5-prepared.jpg') }
 #menu .image-arena { background-image: linear-gradient(0deg,#151b22 2%,#1a2934d4 50%,#13212f33),url('../assets/fps/maps/compact-arena.jpg') }
 #menu .map-art { background-image: linear-gradient(0deg,#111922 2%,#142637d4 50%,#13212f33),var(--cs-map-art) }
-#menu #solo-map-notice { color:#ffce7e; line-height:1.45 }
-#menu :is(a,button).route-card:not(:disabled):hover, #menu .map-tile:hover { border-color: #e8ba65 }
+#menu #solo-map-notice { color:#b8daff; line-height:1.45 }
+#menu :is(a,button).route-card:not(:disabled):hover, #menu .map-tile:hover { border-color: #76b5ff }
 #menu .route-details { max-width: 580px; padding: 22px; background: #101921ed }
 #menu .route-details h2 { margin: 8px 0; font: 700 32px var(--lb-display) }
-#menu .route-details time { color: #e2ba73; font: 600 14px var(--lb-body) }
+#menu .route-details time { color: #a6cbef; font: 600 14px var(--lb-body) }
 #menu .route-action { min-height: 44px; margin: 15px 0; padding: 10px 18px; border: 0; border-radius: 2px; cursor: pointer; font: 650 18px var(--lb-display) }
 #menu .map-tile { min-height: 93px; position: relative; width: 100% }
 #menu .map-tile strong { font-size: 25px }
 #menu .map-tile i { position: absolute; top: 8px; right: 11px; font-style: normal }
-#menu .map-tile span, #menu .solo-roster dt { color: #eec474; font: 600 13px var(--lb-display) }
+#menu .map-tile span, #menu .solo-roster dt { color: #a6cbef; font: 600 13px var(--lb-display) }
 #menu .solo-roster { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px }
 #menu .solo-roster div { padding: 7px 9px; border-left: 2px solid #69a3d5; background: #101923d6 }
 #menu .solo-roster div + div { border-color: #deac65 }
@@ -55,7 +55,7 @@
 #menu[data-screen=network] :is(.solo-roster,.map-tile) { display: none }
 html.touch-fps #menu .lb-foot { display: flex }
 #menu .lb-foot, #menu .lb-foot a { color: #a6b6c5 }
-#menu .lb-foot { grid-column: 1/-1; grid-row: 3; justify-content: flex-end; padding: 5px max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) }
+#menu .lb-foot { grid-column: 1/-1; grid-row: 3; justify-content: flex-end; align-items: center; padding: 5px max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) }
 #menu[data-screen=options] .lb-drawer[open] { position: relative !important; grid-column: 1/-1; grid-row: 2; inset: auto; width: min(100%,750px); max-width: 100%; height: 100%; min-height: 0; transform: none; display: block; margin-inline: auto; padding: 18px 22px; overflow: auto; box-sizing: border-box; background: #101821f5 }
 #menu[data-screen=options] .lb-drawer summary { min-height: 44px }
 #menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left, #menu[data-screen=solo] .lb-right { min-height: 0; overflow-y: auto }
@@ -98,7 +98,7 @@ html.touch-fps #menu .lb-foot { display: flex }
 }
 /* Ring diameter is 1.15 × the base stick, matching the Rush entry threshold. */
 html #mobile-controls .mobile-stick.active::after { content: ''; position: absolute; inset: -7.5%; border-radius: 50%; border: 2px dashed #c4d5df8a; border-bottom-color: transparent; pointer-events: none }
-html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid; border-color: #ffd36c; border-bottom-color: transparent; box-shadow: 0 -3px 12px #e1a73b65 }
+html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid; border-color: #83bdff; border-bottom-color: transparent; box-shadow: 0 -3px 12px #4b92f365 }
 
 #menu[data-screen=outfits] .wardrobe-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:12px; height:calc(100% - 64px); min-height:140px }
 #menu[data-screen=outfits] .wardrobe-stage { position:relative; border:1px solid #b6c6d644 }
@@ -109,8 +109,8 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu [data-outfit-choices], #menu [data-outfit-challenges] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; padding:0; margin:0 }
 #menu [data-outfit] { display:grid; text-align:left; padding:10px; color:#eef2f4; background:#202a33; border:1px solid #6c7883; min-height:50px }
 #menu [data-outfit] strong { font:700 19px var(--lb-display) }
-#menu [data-outfit][aria-pressed=true] { border-color:#f5bf64; box-shadow:inset 3px 0 #f5bf64 }
-#menu [data-outfit][aria-pressed=true]::after { content:'Selected';color:#ffcc78 }
+#menu [data-outfit][aria-pressed=true] { border-color:#75b5ff; box-shadow:inset 3px 0 #75b5ff }
+#menu [data-outfit][aria-pressed=true]::after { content:'Selected';color:#b1d5ff }
 #menu .wardrobe-list h2 {font:700 18px var(--lb-display);margin:12px 0 5px}
 #menu [data-outfit-challenges] li {list-style:none;padding:7px;color:#bbc2c6;border:1px solid #505965}
 @media(max-width:580px){#menu [data-outfit-choices],#menu [data-outfit-challenges]{grid-template-columns:1fr}#menu .wardrobe-turn span{display:none}}
@@ -132,10 +132,10 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu .arsenal-workshop { display:grid;grid-template-columns:minmax(155px,1fr) minmax(250px,2.2fr);gap:clamp(10px,2vw,30px);min-height:0;max-width:1120px;flex:1;color:#f4f1e6 }
 #menu .arsenal-slots,#menu .arsenal-detail { overflow:auto;overscroll-behavior:contain;min-width:0;padding:6px;pointer-events:auto }
 #menu .arsenal-detail { background:#0e1924ea;padding:clamp(10px,2vw,23px) }
-#menu .arsenal-slots h2,#menu .arsenal-detail h3 { color:#e6ba66;font:700 16px var(--lb-display);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 }
+#menu .arsenal-slots h2,#menu .arsenal-detail h3 { color:#a2cbf6;font:700 16px var(--lb-display);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 }
 #menu .arsenal-slots button,#menu .arsenal-rack button,#menu .arsenal-actions button,#menu .arsenal-rotate button { min-height:44px;color:#f4f4ed;background:#101d28;border:1px solid #70818b;text-align:left;padding:6px 10px }
 #menu .arsenal-slots button { width:100%;display:grid;gap:2px;margin-bottom:4px }
-#menu .arsenal-slots button[aria-pressed=true],#menu .arsenal-rack button[aria-pressed=true] { border:2px solid #e5b655;background:#302b20 }
+#menu .arsenal-slots button[aria-pressed=true],#menu .arsenal-rack button[aria-pressed=true] { border:2px solid #79b8ff;background:#1b3451 }
 #menu .arsenal-slots small { color:#d3dbe0 }
 #menu .arsenal-detail h2 { font:700 clamp(22px,3vw,38px) var(--lb-display);margin:0 }
 #menu .arsenal-detail p { margin:6px 0 10px }
@@ -151,9 +151,109 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu [data-class-editor] label { display:grid;gap:3px }
 #menu [data-class-editor] input,#menu [data-class-editor] select { width:100%;box-sizing:border-box;min-height:44px;color:#f4f4ed;background:#172735;border:1px solid #778a97;padding:4px }
 #menu .arsenal-actions { display:flex;align-items:center;gap:8px;flex-wrap:wrap }
-#menu .arsenal-actions [data-class-equip] { background:#e8bc64;color:#111921;font-weight:bold }
+#menu .arsenal-actions [data-class-equip] { background:#79b8ff;color:#111921;font-weight:bold }
 @media(max-width:600px) and (orientation:portrait) {
   #menu .arsenal-workshop { display:block;overflow:auto }
   #menu .arsenal-slots { max-height:170px;margin-bottom:8px }
   #menu .arsenal-detail { overflow:visible }
 }
+
+
+/* The menu document shares a centered two-column grid, with one scroll
+   surface on compact displays and independent editing panes on desktop. */
+#menu.lobby:not([hidden]) {
+  --shell-width: 1160px;
+  --shell-gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  box-sizing: border-box;
+  padding-inline: max(var(--shell-gutter), calc((100% - var(--shell-width)) / 2));
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(12px, 3vw, 42px);
+}
+#menu .lb-bar { min-height: 64px; padding: 7px 0; gap: 12px; background: none }
+#menu .lb-brand { font-size: 16px; letter-spacing: .08em }
+#menu .lb-mark { width: 18px; height: 18px; margin-inline: 4px }
+#menu .lb-tools { gap: 4px }
+#menu .cs-profile { display: flex; align-items: center; gap: 8px; min-height: 44px; background: #101c2aed }
+#menu .profile-avatar { display: grid; place-items: center; width: 26px; height: 26px; background: #254c73; color: #e3f1ff; font-weight: 750 }
+#menu [data-profile-name] { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#menu .lb-foot { display: flex; gap: 16px; padding-inline: 0 }
+#menu .lb-foot > span { margin-right: auto }
+#menu .footer-link, #menu .lb-foot a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; padding: 0 2px; text-transform: none; letter-spacing: .03em; font: 550 14px var(--lb-body); color: #c3d8ec }
+#menu .footer-link:hover, #menu .lb-foot a:hover { color: #fff }
+#menu .home-panel { margin-inline: clamp(14px, 6vw, 92px) }
+#menu .home-nav { gap: 8px }
+#menu .home-nav button { border: 1px solid #95b4d34d; background:#111e2bed; min-height: 52px }
+#menu .home-nav .home-play { border-color: #76b5ff }
+#menu[data-screen=main] .lb-grade { background: linear-gradient(90deg,#08111de3 0%,#0b1623ad 47%,#0e1c2a70 100%), url('../assets/fps/maps/floor5-prepared.jpg') center / cover }
+#menu[data-screen=main] .lb-grade::after { background: linear-gradient(0deg,#080f16e3,transparent 54%,#0d1821ad) }
+#menu .sub-panel { width: min(100%, 1000px); justify-self: center; box-sizing: border-box }
+#menu [data-panel=news], #menu [data-panel=profile] { width: min(100%, 720px) }
+#menu .route-cards { max-width: none }
+#menu .route-details { max-width: none; margin: 0 0 12px }
+#menu .loadout-tabs { display: flex; gap: 8px; margin: 0 0 12px; pointer-events: auto }
+#menu .loadout-tabs button, #menu .solo-class-field button {
+  border: 1px solid #53769a; padding: 0 14px; min-height: 44px; background: #152538; color: #e7f2ff; font-weight: 650;
+}
+#menu .loadout-tabs [aria-current=page] { border-color: #83c1ff; background: #264b71; box-shadow: inset 0 -2px #83c1ff }
+#menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left { grid-column: 1; grid-row: 2; padding: 16px 4px 0 }
+#menu[data-screen=solo] .lb-right, #menu[data-screen=network] .lb-right { grid-column: 2; grid-row: 2; padding: 16px 4px 0 }
+#menu[data-screen=solo] .lb-left, #menu[data-screen=solo] .lb-right { align-self: stretch; gap: 12px; justify-content: start }
+#menu[data-screen=solo] .lb-teams .lb-tinfo :is(small, em) { display: none }
+#menu[data-screen=solo] .lb-seg button small { display: none }
+#menu .solo-class-field { color:#dcecff; margin: 6px 0; font-weight:650 }
+#menu .solo-class-field > div { display:flex; gap:8px; margin-top:4px }
+#menu .solo-class-field select { background:#102034; color:#fff; border:1px solid #53769a; min-height:44px; padding: 0 7px; flex:1; min-width:0 }
+#menu .solo-class-field p { font-weight:400; margin:5px 0 0; color:#bcd1e6 }
+#menu[data-screen=solo] #start { min-height: 50px; height: auto; box-shadow: none; clip-path: none; background:#78b6ff }
+#menu .solo-roster div + div dt { color:#edc274 }
+#menu .solo-roster[hidden], #menu[data-screen=network] .solo-class-field { display:none }
+#menu[data-screen=outfits] .wardrobe-grid { height:calc(100% - 110px) }
+#menu #locked-class-slots > summary { cursor:pointer; padding-block:9px; color:#c8e0f5 }
+#menu .options-display { display:flex; justify-content:flex-end; padding:0 0 8px }
+#menu .options-advanced { border-block: 1px solid #324b62; margin:0 0 8px }
+#menu :is(.loadout-tabs button,.solo-class-field button,.footer-link):focus-visible { outline: 2px solid #8fc6ff; outline-offset: 2px }
+@media (min-width: 761px) {
+  #menu .route-cards:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #menu.lobby:not([hidden]) { grid-template-columns: minmax(0,1fr); column-gap:0; overflow:hidden }
+  #menu .lb-bar { min-height: 52px }
+  #menu .lb-brand { font-size: 13px }
+  #menu .home-panel { padding: 0 0 5vh; margin-inline: 0 }
+  #menu .home-copy { width: min(100%,380px) }
+  #menu .home-copy h1 { margin-bottom: 17px; font-size: clamp(48px, 13vw, 78px) }
+  #menu .sub-panel { padding-inline: 2px }
+  #menu.lobby:not([hidden]):is([data-screen=solo],[data-screen=network]) {
+    grid-template-rows: repeat(4,max-content); overflow: auto;
+  }
+  #menu[data-screen=solo] .lb-right, #menu[data-screen=network] .lb-right { grid-column: 1; grid-row: 2; padding-top: 12px }
+  #menu[data-screen=solo] .lb-left, #menu[data-screen=network] .lb-left { grid-row: 3; overflow: visible; padding-top: 2px }
+  #menu[data-screen=solo] .lb-right { gap: 8px }
+  #menu[data-screen=outfits] .wardrobe-grid { grid-template-columns: minmax(92px,1fr) minmax(0,2fr); min-height: 175px }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #menu .lb-bar { min-height: 45px; padding-block:1px }
+  #menu .lb-foot { min-height: 36px; padding-block:0 }
+  #menu .lb-foot :is(button,a) { min-height:44px }
+  #menu .home-panel { margin-inline: 12px }
+  #menu .home-copy { display:block; width:min(44vw,330px) }
+  #menu .home-copy h1 { margin-bottom:12px; font-size:clamp(38px,7vw,67px) }
+  #menu .home-nav { gap:4px }
+  #menu .home-nav button { min-height:44px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #menu #lobby-stage { transition:none }
+}
+#menu[data-screen=solo] #lobby-stage { visibility: hidden }
+#menu[data-screen=solo] .lb-grade { backdrop-filter: none; background: #0a1320eb }
+#menu[data-screen=solo] :is(#loadout-row,#mode-description) { display: none !important }
+#menu[data-screen=solo] .team-option { min-height: 50px; padding: 8px; display: flex; align-items:center; gap:8px }
+#menu[data-screen=solo] .team-icon { width: 31px; height: 33px; flex: 0 0 31px }
+#menu[data-screen=solo] .lb-tinfo strong { font-size: clamp(14px,1.9vw,23px) }
+#menu[data-screen=solo] .lb-seg button { min-height: 45px; padding: 7px 12px }
+#menu[data-screen=solo] .lb-launch { position: static; margin-top: 0; padding: 0; background: none }
+#menu[data-screen=solo] .lb-left { padding-bottom: 8px }
+#menu[data-screen=solo] .lb-intro { margin: 0 }
+#menu[data-screen=solo] .lb-plate { box-shadow: none }
+#menu[data-screen=solo] .lb-lead:empty { display:none }

@@ -86,16 +86,17 @@ export function pilotAccess(config, limiter) {
       // Only trim the edges: the generated code remains exact and case-sensitive.
       const invite = form.get('invite')?.trim();
       const family = familyEnabled && form.get('family') === FAMILY_ROOM_ALIAS;
-      if (![...form.keys()].every(k=>['invite','room','family'].includes(k)) ||
-          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 ||
+      const creating = form.get('intent') === 'create';
+      if (![...form.keys()].every(k=>['invite','room','family','intent'].includes(k)) ||
+          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 || form.getAll('intent').length>1 || (form.has('intent')&&!creating) ||
           !invite || !timingSafeEqual(inviteHash, digest(invite))) {
-        showInvite(res, true, form.get('room'), family);
+        showInvite(res, true, form.get('room'), family, creating);
         return;
       }
       const data = Math.floor(Date.now()/1000 + SESSION_SECONDS) + '.' + randomBytes(12).toString('base64url');
       res.setHeader('Set-Cookie', COOKIE + '=' + data + '.' + sign(origin, data) +
         '; Path=/; Max-Age=' + SESSION_SECONDS + '; HttpOnly; Secure; SameSite=Strict');
-      redirectLobby(res, form.get('room'), family);
+      redirectLobby(res, form.get('room'), family, creating);
     },
   };
 }
@@ -107,35 +108,35 @@ export function localMonitor(req, port) {
 }
 
 const safeRoom=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,32}$/.test(value)?value:'';
-export function redirectLobby(res, room, family = false) {
-  const destination = family ? '&family=' + FAMILY_ROOM_ALIAS : safeRoom(room) ? '&room=' + safeRoom(room) : '';
+export function redirectLobby(res, room, family = false, creating = false) {
+  const destination = family ? '&family=' + FAMILY_ROOM_ALIAS : safeRoom(room) ? '&room=' + safeRoom(room) : creating ? '&intent=create' : '';
   res.writeHead(303, {Location: publicLobby + destination});
   res.end();
 }
 
-export function showInvite(res, wrong = false, room, family = false) {
+export function showInvite(res, wrong = false, room, family = false, creating = false) {
   const nonce = randomBytes(16).toString('base64');
   const destination = family ? '<input type="hidden" name="family" value="' + FAMILY_ROOM_ALIAS + '">' :
-    safeRoom(room) ? '<input type="hidden" name="room" value="' + safeRoom(room) + '">' : '';
+    safeRoom(room) ? '<input type="hidden" name="room" value="' + safeRoom(room) + '">' : creating ? '<input type="hidden" name="intent" value="create">' : '';
   res.writeHead(wrong ? 403 : 200, {
     'Content-Type': 'text/html; charset=utf-8',
-    'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "' 'self'; style-src 'unsafe-inline'; media-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   });
   res.end(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartridge-Strike 3 · Private multiplayer</title><style>
+<title>Cartridge-Strike 3 · Private multiplayer</title><script type="module" src="/src/fps/menu-interactions.mjs"></script><style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,4vw,40px);
-  background:linear-gradient(125deg,#10181d,#202f33 58%,#182023);color:#edf2ee;font:1rem/1.45 system-ui,sans-serif}
-main{width:min(100%,28rem);padding:clamp(20px,5vw,38px);background:#122026;border:1px solid #56696d;border-top:4px solid #e7b560}
+  background:linear-gradient(125deg,#0c1521,#18283f 58%,#111d2b);color:#edf2ee;font:1rem/1.45 system-ui,sans-serif}
+main{width:min(100%,28rem);padding:clamp(20px,5vw,38px);background:#111e2c;border:1px solid #37516c;border-top:4px solid #77b7ff}
 h1{margin:0 0 .4em;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
 p{margin:0 0 1.25rem;color:#cedad9}label{display:block;font-weight:600}
 input,button{width:100%;min-height:44px;padding:.7rem .85rem;font:inherit;border-radius:3px}
 input{margin:.35rem 0;color:#fff;background:#0d181c;border:1px solid #8b9ea0}
-button{margin-top:1.15rem;background:#f0bf67;color:#192127;border:1px solid #f7ce89;font-weight:750;cursor:pointer}
+button{margin-top:1.15rem;background:#80bdff;color:#192127;border:1px solid #abd4ff;font-weight:750;cursor:pointer}
 :is(input,button):focus-visible{outline:3px solid #a5e4fa;outline-offset:3px}
 .show-code{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:400}.show-code input{width:1.15rem;height:1.15rem;min-height:0}
-small{display:block;color:#bdcccb}p[role=alert]{padding:.65rem .8rem;border-left:3px solid #f0bf67;background:#302c22;color:#ffdfaa}
-</style><main aria-labelledby="entry-title"><h1 id="entry-title">${family ? FAMILY_ROOM_ALIAS : en.gameTitle}</h1><p>${en.pilotIntro}</p>
+small{display:block;color:#bdcccb}p[role=alert]{padding:.65rem .8rem;border-left:3px solid #ff8598;background:#392129;color:#ffcad3}
+</style><main data-menu-interactions aria-labelledby="entry-title"><h1 id="entry-title">${family ? FAMILY_ROOM_ALIAS : en.gameTitle}</h1><p>${en.pilotIntro}</p>
 ${wrong ? `<p role="alert">${en.wrongInvite}</p>` : ''}<form method="post" action="/pilot/session">
 ${destination}<label>${en.inviteLabel}<input id="pilot-invite" type="password" name="invite" maxlength="160" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-describedby="invite-help" required></label>
 <label class="show-code"><input id="show-invite" type="checkbox">${en.showInvite}</label>

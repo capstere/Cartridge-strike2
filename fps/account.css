@@ -1,16 +1,16 @@
 .account-page, body:has(> main > form input[name=code]) {
   margin: 0; background: #0e1720; color: #edf2f4; color-scheme: dark;
-  font: 16px/1.5 system-ui, sans-serif;
+  font: 16px/1.5 var(--cs-font, system-ui), sans-serif;
 }
 .account-page main, body:has(> main > form input[name=code]) main {
   box-sizing: border-box; max-width: 760px; margin: auto;
   padding: clamp(18px,6vw,56px) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left));
 }
 .account-page h1 { margin: .45em 0; font-size: clamp(38px,7vw,65px); line-height: 1.03; letter-spacing: -.036em }
-.account-back, .account-box a { color: #ffce77 }
+.account-back, .account-box a { color: #8fc4ff }
 .account-box {
   box-sizing: border-box; max-width: 690px; padding: clamp(15px,3vw,25px);
-  background: #121f29; color: #eaf0f2; border: 1px solid #475660; border-radius: 3px;
+  background: #121f29; color: #eaf0f2; border: 1px solid #3d5a77; border-radius: 3px;
   font: 16px/1.45 var(--lb-body, system-ui, sans-serif);
 }
 .account-box + .route-details { margin-top: 12px }
@@ -28,9 +28,9 @@
   padding:8px 13px; border:1px solid #6f808b; border-radius:3px; font:600 15px/1.2 system-ui,sans-serif;
   color:#ecf1f3; background:#253340; cursor:pointer;
 }
-.account-box .account-primary, body:has(> main > form input[name=code]) button { background:#f0bc5e; color:#15191d; border-color:#f0bc5e }
-.account-box :is(button,input,a,summary):focus-visible, .room-invitation :focus-visible { outline:3px solid #ffca69; outline-offset:2px }
-.account-box [role=status] { color:#ffdc99 }
+.account-box .account-primary, body:has(> main > form input[name=code]) button { background:#82bfff; color:#15191d; border-color:#82bfff }
+.account-box :is(button,input,a,summary):focus-visible, .room-invitation :focus-visible { outline:3px solid #a4d3ff; outline-offset:2px }
+.account-box [role=status] { color:#cbe5ff }
 .account-box [role=status]:empty { margin:0 }
 .account-box details { padding:8px 0; border-top:1px solid #475660 }
 .account-box summary { display:list-item; cursor:pointer; min-height:36px; padding-top:6px; font-weight:600 }

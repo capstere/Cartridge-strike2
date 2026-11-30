@@ -53,6 +53,7 @@ async function open(touch){
   });
   await page.goto(server.url+'/',{waitUntil:'domcontentloaded'});
   if(!touch && process.env.CS3_BONUS_RELOAD_CAPTURE==='1'){
+    await page.locator('[data-panel=main] [data-go=classes]').click();
     await page.locator('[data-go=outfits]:visible').click();
     await page.locator('[data-outfit='+coldOutfit+']').click();
     assert.equal(await page.locator('[data-outfit='+coldOutfit+']').getAttribute('aria-pressed'),'true');

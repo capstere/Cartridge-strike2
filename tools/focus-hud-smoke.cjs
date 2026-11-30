@@ -26,7 +26,7 @@ async function boot(browser,mobile){
  assert.equal(await page.locator('#fatal').isVisible(),false);
  await page.evaluate(()=>{window.requestAnimationFrame=()=>0;});
  await page.locator('#start').click();
- await page.locator('#csl-deploy').click();
+ if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
  await page.evaluate(()=>{
    __fps.start('analysts',{mode:'endless',firefight:false,wanderers:false,botFire:false});
    const g=__fps.game;
@@ -113,6 +113,7 @@ async function inspectButtons(page, center=true){
 
    await page.locator('[data-mobile-action=pause]').tap();await draw(page);
    assert.ok(await page.locator('#pause .focus-session-summary').isVisible(),'Statistics remain available in pause');
+   await page.locator('#pause-options').tap();
    const selector=page.locator('#pause [data-setting=hudMode]');
    await selector.selectOption('full');
    assert.equal(await page.evaluate(()=>document.querySelector('[data-mobile-action=buy]')===window.__buyButton),true,'Full mode reuses same listener-bearing button');
@@ -120,6 +121,7 @@ async function inspectButtons(page, center=true){
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')).hudMode),'full');
    await selector.selectOption('clean');
    assert.equal(await page.evaluate(()=>window.__buyButton.parentElement.id),'mobile-utilities');
+   await page.locator('#pause-options-back').tap();
    await page.locator('#resume').tap();await draw(page);
    assert.equal(await page.locator('#mobile-utilities').isVisible(),false);
 

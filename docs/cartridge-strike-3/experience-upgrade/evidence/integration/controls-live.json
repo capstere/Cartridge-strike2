@@ -1,0 +1,24 @@
+{
+  "browser": "156.0.8078.79",
+  "build": "aa0ac3aef9f984656adb1ff28db503e30afc83619bfd8776aa5cf3e754e4eca1",
+  "errors": [],
+  "events": [
+    "Keyboard W and Shift entered Rush in live play.",
+    "Ctrl during Rush produced a live slide.",
+    "C toggled crouch on and back off.",
+    "X held and released sneak.",
+    {
+      "hit": {
+        "time": 1.8333333333333317,
+        "hp": 25.75
+      },
+      "elapsed": 6.216666666666647,
+      "visibleEdgeCleared": true
+    }
+  ],
+  "hit": {
+    "time": 1.8333333333333317,
+    "hp": 25.75
+  },
+  "status": "PASS"
+}

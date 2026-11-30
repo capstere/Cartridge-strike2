@@ -69,9 +69,16 @@ async function lobby(mobile){
     args:[...(process.env.FPS_NETWORK_HEADED==='1'?['--ozone-platform=wayland']:[]),'--use-angle='+(process.env.FPS_NETWORK_ANGLE||'swiftshader'),'--disable-background-timer-throttling','--disable-renderer-backgrounding']});
   browsers.push(browser);
   const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:820,height:480},deviceScaleFactor:.5,isMobile:mobile,hasTouch:mobile});
+  if(mobile){
+    // Keep Chromium's real touch emulation on the page for the test lifetime.
+    // The hosted Mac exposed neither touch points nor coarse input here once.
+    const device=await page.context().newCDPSession(page);
+    await device.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+  }
   pages.push(page);page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0})));
   await page.goto(local.url+'/fps/?network=local');
+  if(mobile)assert(await page.evaluate(()=>navigator.maxTouchPoints>0),'Classic mobile client exposes real browser touch emulation');
   await page.waitForFunction(()=>document.querySelector('#network-code')||!document.querySelector('#fatal').hidden,null,{timeout:90000});
   assert(await page.locator('#fatal').isHidden(),await page.locator('#fatal').textContent());
   await page.locator('#network-code').fill('classic-five');

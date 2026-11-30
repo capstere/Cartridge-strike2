@@ -67,10 +67,10 @@ try {
   assert.deepEqual(result.audio,{master:.5,music:.4,announcements:0,track:.2});
   await press(p.locator('#route-back'));await go('play');await go('solo');
   await press(p.locator('#lb-mode-seg [data-value=endless]'));await press(p.locator('.map-tile'));
-  await press(p.locator('#choose-meltem'));await p.locator('#loadout').selectOption('sniper');
+  await press(p.locator('#choose-meltem'));await p.locator('#solo-class').selectOption('sniper');
   await phase('Deploying in Meltem');
   await press(p.locator('#start'));
-  await press(p.locator('#csl-deploy'));await p.locator('#hud').waitFor();await p.locator('#cs-loading').waitFor({state:'hidden'});
+  await p.locator('#hud').waitFor();await p.locator('#cs-loading').waitFor({state:'hidden'});
   if(await p.locator('#resume').isVisible())await press(p.locator('#resume'));
   await p.waitForFunction(()=>!__fps.modal&&!__fps.game.warmupRemaining&&__fps.game.phase==='active'&&__fps.game.player.weapon==='sniper');
   const cd=await ctx.newCDPSession(p),points=new Map();
@@ -178,11 +178,13 @@ try {
   await phase('Measuring ordinary frame cadence');
   result.ordinary=await profileWindow();
   await press(p.locator('[data-mobile-action=pause]'));
+  await press(p.locator('#pause-options'));
   await p.locator('#pause-settings [data-setting=powerSaving]').check();
   await p.locator('#pause-settings [data-setting=touchStick]').selectOption('floating');
   await p.locator('#pause-settings [data-setting=touchRun]').selectOption('stick');
   await p.locator('#pause-settings [data-setting=touchQuickShot]').uncheck();
   await snap('power-saving-settings');
+  await p.locator('#pause-options-back').click();
   await press(p.locator('#resume'));result.powerSaving=await profileWindow();
   assert(result.ordinary.updates>=115&&result.powerSaving.updates>=115);
   assert(result.ordinary.draws>=115&&result.powerSaving.draws<result.powerSaving.updates);

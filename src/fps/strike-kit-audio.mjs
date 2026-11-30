@@ -76,8 +76,9 @@ export class AudioSystem extends CombatAudio{
   super.play(e);
  }
  handle(events,listener,time){
+  const previous=this.lastSimTime;
   super.handle(events,listener,time);
-  if(!this.context||this.context.state!=='running'||!this.kitReady||this.volume===0)return;
+  const audible=this.context?.state==='running'&&this.kitReady&&this.volume>0&&!this.game?.state.paused;
   const actors=this.game?.actors||[];
   for(const [id,r] of this.kitReloads){
    const a=actors.find(actor=>actor.id===id);
@@ -96,7 +97,8 @@ export class AudioSystem extends CombatAudio{
    const f=(time-at)/duration;
    while(r.stage<RELOAD_CUES.length && f>=RELOAD_CUES[r.stage].at){
     const cue=RELOAD_CUES[r.stage++];
-    if((cue.emptyOnly && !r.empty) || (f-cue.at)*duration>.15)continue;
+    if(!audible || (cue.emptyOnly&&!r.empty) || (f-cue.at)*duration>.15)continue;
+    if(Number.isFinite(previous)&&at+cue.at*duration<=previous)continue;
     this.kitSample(cue.id,{type:'reload',actorId:a.id,weapon:a.weapon,x:a.x,y:a.y,z:a.z},cue.id==='in'?.38:.27,0,WEAPONS[a.weapon].reload/duration);
     this.kitStats.foley++;
    }

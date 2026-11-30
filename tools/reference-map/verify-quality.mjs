@@ -18,14 +18,16 @@ try{
   await page.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',reducedMotion:true,volume:0})));
   await page.goto(origin+'/fps/?test=1&realtime=1&level=embruns&mode=endless',{waitUntil:'domcontentloaded'});
   await page.locator('#start').click();
-  await page.locator('#csl-deploy').click();await page.locator('#hud').waitFor();
+  if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();await page.locator('#hud').waitFor();
   await page.locator('#cs-loading').waitFor({state:'hidden'});
   if(await page.locator('#pause').isVisible())await page.locator('#resume').click();
   const results=[];
   for(const [index,quality] of ['low','standard','low'].entries()){
     if(index){
       if(await page.locator('#pause').isHidden())await page.keyboard.press('Escape');
+      await page.locator('#pause-options').click();
       await page.locator('#pause-settings').getByRole('combobox',{name:'Graphics'}).selectOption(quality);
+      await page.locator('#pause-options-back').click();
       await page.locator('#resume').click();
     }
     await page.waitForFunction(quality=>{

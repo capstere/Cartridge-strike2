@@ -4,6 +4,7 @@ export const DOMINATION_LIMIT=100;
 export const finiteActionMode=mode=>mode===FFA||mode===DOMINATION;
 export const respawnMode=mode=>mode==='endless'||finiteActionMode(mode);
 export const simulationMode=roomMode=>roomMode==='tdm'?'endless':roomMode;
+export const soloSideSize=mode=>mode===FFA?4:5;
 const teams=['analysts','counterAnalysts'];
 const donorFlags={meltem:[[-10,36],[-20,0],[-10.5,-36]],embruns:[[-2,29],[11.5,0],[-1.5,-29.5]],tephra:[[.5,41.5],[-14.5,0],[0,-41.5]]};
 const layouts=new WeakMap();

@@ -31,7 +31,7 @@ export const CONFIG = Object.freeze({
   hostageSpeed: 2.9, gravity: 18, jumpSpeed: 5.4,
   interactDistance: 1.65, buyRadius: 5, smokeDuration: 16, smokeRadius: 3.4,
   grenadeFuse: 1.8, grenadeSpeed: 9, grenadeRadius: .10,
-  flashDuration: 3.5, flashRadius: 14, heRadius: 6,
+  flashDuration: 3, flashRadius: 18, heRadius: 6,
   botDecisionInterval: .18, botVision: 32, botFov: 2.55,
   botMemory: 5, botFire: true,
 });

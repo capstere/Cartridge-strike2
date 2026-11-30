@@ -136,7 +136,9 @@ async function fireTouch(page){
 }
 async function setTouchHud(page,mode){
   await page.keyboard.press('Escape');
+  await page.locator('#pause-options').tap();
   await page.locator('#pause [data-setting=hudMode]').selectOption(mode);
+  await page.locator('#pause-options-back').tap();
   await page.locator('#resume').tap();
 }
 async function mapControls(desktop,mobile,room){

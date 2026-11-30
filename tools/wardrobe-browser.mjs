@@ -29,7 +29,11 @@ try {
       page.on('pageerror',err=>errors.push(err.message));
       page.setDefaultTimeout(90000);
       const press = locator => touch ? locator.tap() : locator.click();
-      const route = name => press(page.locator('[data-go="'+name+'"]:visible').first());
+      const route = async name => {
+        if(name==='outfits'&&!(await page.locator('[data-go=outfits]:visible').count()))
+          await press(page.locator('[data-panel=main] [data-go=classes]'));
+        await press(page.locator('[data-go="'+name+'"]:visible').first());
+      };
       const snap = async name => {if (output) await page.screenshot({path:join(output,label+'-'+name+'.jpg'),quality:82,type:'jpeg'});};
       await page.goto(origin+'/fps/?test=1',{waitUntil:'domcontentloaded'});
       await route('outfits');
@@ -73,7 +77,7 @@ try {
       await route('play');
       await route('solo');
       await press(page.locator('#lb-mode-seg [data-value=endless]'));
-      await page.locator('#loadout').selectOption('sniper');
+      await page.locator('#solo-class').selectOption('sniper');
       await press(page.locator('#route-back'));
       await press(page.locator('#route-back'));
       await route('outfits');
@@ -83,7 +87,7 @@ try {
       await route('solo');
       await page.bringToFront();
       await press(page.locator('#start'));
-      await press(page.locator('#csl-deploy'));
+
       await page.locator('#hud').waitFor();
       await page.locator('#cs-loading').waitFor({state:'hidden'});
       if (!touch) {

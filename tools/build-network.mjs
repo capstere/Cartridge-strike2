@@ -51,7 +51,7 @@ const mobileInterfaceFiles=[
   'src/fps/mobile-profile.mjs','src/fps/mobile-layout.mjs','src/fps/sound-levels.mjs','ui/cs-install.mjs',
   'fps/app.webmanifest','fps/sw.js','fps/offline.html','fps/icon-192.png','fps/icon-512.png',
 ];
-const frontendFiles=['src/fps/domination-flags.mjs','src/fps/match-modes.mjs','src/fps/replay-playback.mjs','src/fps/replay-render.mjs','shared/multiplayer/replay.mjs','src/fps/match-presentation.mjs',...mobileInterfaceFiles,'src/fps/weapon-fittings.mjs','src/fps/weapon-camo.mjs','src/fps/arsenal.mjs','src/fps/arsenal-menu.mjs','src/fps/arsenal-preview.mjs','src/fps/wardrobe-menu.mjs','src/fps/operator-outfits.mjs','src/fps/operator-equipment.mjs','src/fps/operator-locomotion.mjs',...deploymentFiles,...accountFiles,'src/fps/game-english.mjs','src/fps/english-ui.mjs','src/fps/solo-maps.mjs','src/fps/menu-navigation.mjs','fps/routes.css','furniture-editor/build/environment-art.mjs'];
+const frontendFiles=['src/fps/flash.mjs','src/fps/character-descriptor.mjs','src/fps/menu-interactions.mjs','src/fps/riposte-cues.mjs','fps/menu-interactions.css','src/fps/keyboard-bindings.mjs','src/fps/damage-feedback.mjs','src/fps/health.mjs','src/fps/domination-flags.mjs','src/fps/match-modes.mjs','src/fps/replay-playback.mjs','src/fps/replay-render.mjs','shared/multiplayer/replay.mjs','src/fps/match-presentation.mjs',...mobileInterfaceFiles,'src/fps/weapon-fittings.mjs','src/fps/weapon-camo.mjs','src/fps/arsenal.mjs','src/fps/arsenal-menu.mjs','src/fps/arsenal-preview.mjs','src/fps/wardrobe-menu.mjs','src/fps/operator-outfits.mjs','src/fps/operator-equipment.mjs','src/fps/operator-locomotion.mjs',...deploymentFiles,...accountFiles,'src/fps/game-english.mjs','src/fps/english-ui.mjs','src/fps/solo-maps.mjs','src/fps/menu-navigation.mjs','fps/routes.css','furniture-editor/build/environment-art.mjs'];
 const rushPresentation=['src/fps/bonus-hud.mjs','src/fps/door-visuals.mjs','src/fps/frosted-door.mjs','src/fps/project-visibility.mjs',
   'src/fps/mobile-controls.mjs','src/fps/gamepad-controls.mjs','src/fps/presentation-hands.mjs',
   'src/fps/strike-kit-models.mjs','src/fps/strike-kit-timing.mjs','src/fps/strike-kit-audio.mjs','src/fps/model-primitives.mjs','src/fps/view-surface.mjs',
@@ -91,7 +91,7 @@ const files={
 const {LIBRARY_MAP}=await import('../furniture-editor/library/catalog.mjs');
 const info=JSON.parse(await read('build-info.json'));
 const previousCatalogFiles=new Set(info.contentCatalog?.managedFiles??[]);
-const retainedFiles=info.files.map(f=>f.path).filter(path=>!previousCatalogFiles.has(path));
+const retainedFiles=info.files.map(f=>f.path).filter(path=>path!=='assets/fps/audio/action-death.ogg'&&!previousCatalogFiles.has(path));
 const runtime=new Set([...appearanceSources,...shotAudioFiles,...retainedFiles,...frontendFiles,accessCatalog,...Object.keys(files),...knockdownFiles,...referenceRuntime,...rushPresentation,'src/fps/bonuses.mjs','src/fps/rush.mjs','shared/multiplayer/maps.mjs',
   ...NETWORK_MAPS.flatMap(map=>[map.file,map.preview]),
   'shared/multiplayer/world.mjs','shared/multiplayer/collision-contract.mjs','shared/sha256.mjs','src/fps/network/connection.mjs','src/fps/network/room-ui.mjs','shared/multiplayer/family-room.mjs']);

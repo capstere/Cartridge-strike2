@@ -37,8 +37,15 @@ async function photograph(name, locator) {
   report.scenes.push({name,path:name+'.jpg',sha256:createHash('sha256').update(bytes).digest('hex'),
     ms:Math.round(await camera.evaluate(()=>performance.now())),locale:await camera.evaluate(()=>navigator.language),text:(await locator.innerText()).trim().slice(0,1200)});
 }
-const open = name => page.locator('[data-go="'+name+'"]:visible').first().tap();
-const back = () => page.locator('#route-back').tap();
+const open = async name => {
+  if(name==='outfits'&&!(await page.locator('[data-go=outfits]:visible').count()))
+    await page.locator('[data-panel=main] [data-go=classes]').tap();
+  await page.locator('[data-go="'+name+'"]:visible').first().tap();
+};
+const back = async (destination='main') => {
+  await page.locator('#route-back').tap();
+  await page.locator('#menu[data-screen="'+destination+'"]').waitFor();
+};
 try {
   const fresh=await browser.newContext({viewport,locale:'fr-FR',hasTouch:true,isMobile:true,deviceScaleFactor:1});
   const french=await fresh.newPage();french.on('pageerror',error=>report.errors.push(error.message));
@@ -46,13 +53,13 @@ try {
   await french.locator('#lobby-stage.is-ready').waitFor({state:'attached',timeout:120000});
   assert.equal(await french.locator('html').getAttribute('lang'),'en');
   const home=french.locator('[data-panel=main]');
-  for(const name of ['Play','Classes','Outfits','Options'])await home.getByRole('button',{name,exact:true}).waitFor();
+  for(const name of ['Play','Loadout','Options'])await home.getByRole('button',{name,exact:true}).waitFor();
   await french.getByRole('link',{name:'Credits'}).waitFor();
   await photograph('fresh-home',home);
   await home.getByRole('button',{name:'Play',exact:true}).tap();
   const play=french.locator('[data-panel=play]');
-  for(const name of [/Solo/,/With friends/,/Public matches/])await play.getByRole('button',{name}).waitFor();
-  assert(await play.getByRole('button',{name:/Public matches/}).isDisabled());
+  for(const name of [/Solo/,/With friends/])await play.getByRole('button',{name}).waitFor();
+  assert.equal(await play.getByRole('button',{name:/Public matches/}).count(),0);
   await photograph('fresh-play',play);
   await fresh.close();
   await page.goto(base.href,{waitUntil:'domcontentloaded'});
@@ -85,6 +92,8 @@ try {
     });
   },null,{timeout:120000});
   await photograph('saved-class',page.locator('[data-panel=classes]'));
+  assert(await slot('custom-5').isHidden());
+  await page.locator('#locked-class-slots summary').tap();
   await slot('custom-5').tap();
   assert.match(await page.locator('[data-class-note]').innerText(),/level 20/i);
   await photograph('locked-class',page.locator('[data-panel=classes]'));
@@ -113,34 +122,24 @@ try {
   await page.route('**/levels/meltem.json*',async route=>{ await gate; await route.continue(); },{times:1});
   await page.locator('.map-tile').tap(); await page.locator('#choose-meltem').tap();
   await page.waitForURL(url=>url.searchParams.get('level')==='meltem');
-  await page.waitForFunction(()=>!!document.getElementById('loadout').onchange);
-  await page.locator('#loadout').selectOption('shotgun');
+  const choice = page.locator('#solo-class');
+  await choice.selectOption('shotgun');
   await photograph('solo',page.locator('#setup-title'));
   const load = page.locator('#cs-loading');
   await page.locator('#start').tap();
-  const deploy = page.getByRole('button',{name:'Deploy',exact:true});
-  assert(await deploy.isHidden());
   await photograph('loading',load);
+  assert.equal(await page.locator('#csl-deploy').count(),0);
   assert.equal(await page.locator('#csl-tip').innerText(),'Open the tactical map during play to see your position and plan a route.');
   report.scenes.at(-1).art = await load.evaluate(el=>getComputedStyle(el).backgroundImage);
   assert.match(report.scenes.at(-1).art,/meltem\.webp/);
-  report.loadControl = 'The driver released the single Meltem JSON response after recording the cold loading state.';
-  deliverMap();
-  await deploy.waitFor();
-  assert(await page.locator('#hud').isHidden());
-  const choice = page.locator('#csl-choice');
-  assert.equal(await choice.inputValue(),'shotgun');
-  await choice.selectOption('breacher');
   await page.locator('#csl-cancel').tap();
   assert(await page.locator('#hud').isHidden());
-  assert.equal(await page.locator('#loadout').inputValue(),'shotgun');
-  await page.locator('#start').tap();
-  await deploy.waitFor();
   assert.equal(await choice.inputValue(),'shotgun');
+  deliverMap();
+  report.loadControl = 'The driver cancelled before releasing the held Meltem map, then started once from the retained setup.';
   await choice.selectOption('equipped');
-  await photograph('deploy',page.locator('#csl-ready'));
   report.confirmedClass = await choice.locator('option:checked').innerText();
-  await deploy.tap();
+  await page.locator('#start').tap();
   await load.waitFor({state:'hidden'});
   await page.locator('#hud').waitFor();
   await page.waitForFunction(()=>/scout rifle/i.test(document.getElementById('weapon-name').textContent));

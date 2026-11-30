@@ -15,6 +15,8 @@ try{
    if(!localStorage.getItem('cartridge-settings'))localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0,reducedMotion:true}));
    const pad=window.testPad={id:'Standard test controller',mapping:'standard',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({value:0,pressed:false}))};
    window.testPolls=0;window.testButtonMask=0;
+   window.testSoloLaunches=[];
+   addEventListener('cs-start-match',event=>testSoloLaunches.push(event.detail.choice),true);
    Object.defineProperty(navigator,'getGamepads',{value:()=>{
      window.testPolls++;
      window.testButtonMask=pad.buttons.reduce((mask,button,i)=>button.pressed?mask|(1<<i):mask,0);
@@ -60,18 +62,29 @@ try{
  }
  assert(!soloFocus.includes('game-mode'),'The transparent backing select must never win controller focus');
  assert.equal(await mode.inputValue(),'endless');
+ phase('Picking a class with the controller before Start');
+ const soloClass=p.locator('#solo-class');
+ await soloClass.focus();
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'solo-class');
+ const classSteps=await soloClass.evaluate(select=>{
+   const options=[...select.options];
+   const scout=options.findIndex(option=>option.value==='scout');
+   return scout<0?0:(scout-select.selectedIndex+options.length)%options.length;
+ });
+ assert(classSteps>0,'The Scout preset is available as a different class');
+ for(let i=0;i<classSteps;i++)await tap(0);
+ assert.equal(await soloClass.inputValue(),'scout');
  await p.locator('#start').focus();assert.equal(await p.evaluate(()=>document.activeElement.id),'start');
- phase('Choosing the deployment class with the controller');await tap(0);
- await p.locator('#csl-deploy').waitFor();
- assert.equal(await p.evaluate(()=>document.activeElement.id),'csl-deploy');
- await tap(1);await p.locator('#cs-loading').waitFor({state:'hidden'});
- assert.equal(await p.evaluate(()=>document.activeElement.id),'start');
- await tap(0);await p.locator('#csl-deploy').waitFor();
- // The first submitted world frame can compile shaders. HUD visibility proves the A edge
- // was consumed. Release it before measuring ordinary running-controller polling.
- await hold(0,1);await p.locator('#hud').waitFor();await hold(0,0);
+ phase('Starting from one A press');
+ // The first world frame can compile shaders. HUD visibility acknowledges the
+ // single A press before ordinary running-controller polling resumes.
+ await pollAfter(0);await hold(0,1);await p.locator('#hud').waitFor();await hold(0,0);
  await p.waitForFunction(()=>testButtonMask===0);
+ await p.locator('#cs-loading').waitFor({state:'hidden'});
  await p.waitForFunction(()=>!__fps.modal&&!__fps.game.warmupRemaining&&__fps.game.phase==='active');
+ assert.deepEqual(await p.evaluate(()=>testSoloLaunches),['scout']);
+ assert.equal(await p.evaluate(()=>__fps.game.player.arsenalClass.id),'scout');
+ assert.equal(await p.locator('#csl-deploy, #csl-choice').count(),0);
  const state=()=>p.evaluate(()=>{const a=__fps.game.player;return {x:a.x,z:a.z,weight:a.rushWeight,yaw:a.yaw,ammo:__fps.game.item(a).ammo,time:__fps.game.state.time,modal:__fps.modal};});
  phase('Checking stick and trigger');const before=await state();await p.evaluate(()=>{testPad.axes[1]=-1;testPad.axes[2]=.35;});await tap(10);
  await p.waitForFunction(()=>__fps.game.player.rushWeight>.3);const running=await state();
@@ -80,13 +93,29 @@ try{
  phase('Checking pause and reconnect');await tap(9);await p.waitForFunction(()=>__fps.modal==='pause');await tap(9);await p.waitForFunction(()=>!__fps.modal);
  await p.evaluate(()=>{testPad.connected=false;});await frames();await hold(7,1);await p.evaluate(()=>{testPad.connected=true;});await frames();
  const reconnected=await state();assert.equal(reconnected.ammo,shot.ammo);await hold(7,0);
- // Hold the complete app graph before and after Retry. Only the real lobby module can read this pad.
- let waitedForApp=false;
- await p.route('**/src/fps/app.mjs*',()=>{waitedForApp=true;});
+ // Cold Start must wait for the input listeners. Then hold the actual map
+ // manifest before and after Retry while the lobby handles controller input.
+ let engineRequest,manifestRequests=0,notifyManifest;
+ const nextManifest=()=>new Promise((resolve,reject)=>{
+   const timeout=setTimeout(()=>reject(Error('The stopped load did not request the map manifest')),30000);
+   timeout.unref();
+   notifyManifest=()=>{clearTimeout(timeout);resolve();};
+ });
+ await p.route('**/src/fps/app.mjs*',route=>{engineRequest=route;},{times:1});
+ await p.route('**/levels/manifest.json',()=>{manifestRequests++;notifyManifest?.();});
  await p.goto(base+'/fps/?test=1&level=synthetic-demo&loadTimeout=3',{waitUntil:'commit'});
  await p.waitForFunction(()=>!!window.__csFlow&&window.testPolls>=2);
  assert.equal(await p.evaluate(()=>!!window.__fps),false);
  const start=p.locator('#start');
+ assert(await start.isDisabled());
+ await tap(0);
+ assert(await p.locator('#cs-loading').isHidden());
+ assert(engineRequest,'The app module was held while testing cold Start');
+ const firstManifest=nextManifest();
+ await engineRequest.continue();
+ await firstManifest;
+ await p.waitForFunction(()=>!document.querySelector('#start').disabled);
+ assert.equal(manifestRequests,1);
  const openLoading=async()=>{await start.focus();await tap(0);await p.locator('#csl-cancel').waitFor({timeout:2000});};
  phase('Checking controller Cancel before the renderer is ready');
  await openLoading();await tap(13);
@@ -98,12 +127,15 @@ try{
  await p.locator('#cs-loading').waitFor({state:'hidden',timeout:3000});
  await openLoading();await p.locator('#csl-retry').waitFor({timeout:9000});
  assert.equal(await p.evaluate(()=>document.activeElement.id),'csl-retry');
- assert(waitedForApp,'The engine module itself was held');
  const reloaded=p.waitForEvent('framenavigated',f=>f===p.mainFrame());
+ const retriedManifest=nextManifest();
  await hold(0,1);await reloaded;await p.waitForFunction(()=>!!window.__csFlow?.flow.active&&window.testPolls>=2);
+ await retriedManifest;
+ assert.equal(manifestRequests,2,'Retry reloads the stalled map manifest');
  await tap(1);await p.locator('#cs-loading').waitFor({state:'hidden',timeout:3000});
+ assert.deepEqual(await p.evaluate(()=>testSoloLaunches),[]);
  const loadingActions=['Cancel with A','Cancel with B','Back after timeout','Retry with A returns to loading'];
- const sample={loadingActions,soloFocus,device:'Simulated standard Gamepad API controller',focus:[first,second],before,running,shot,reconnected,errors};
+ const sample={loadingActions,soloFocus,selectedClass:'scout',startPresses:1,device:'Simulated standard Gamepad API controller',focus:[first,second],before,running,shot,reconnected,errors};
  assert.deepEqual(errors,[]);if(output){await mkdir(output,{recursive:true});await writeFile(join(output,'gamepad.json'),JSON.stringify(sample,null,2)+'\n');}
  console.log(JSON.stringify(sample));
 }catch(error){

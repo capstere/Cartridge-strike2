@@ -1,18 +1,24 @@
 // Screen history and keyboard focus adapted from Riposte 09e-menus uiGo/uiBack
 // and 09ea-liste lmStep. Copyright (c) 2026 BenDBSS. See licenses/riposte-MIT.txt.
 import {CONTRACT} from '../../shared/multiplayer/build.mjs';
-import {accountRequest, mountAccountProfile} from './account-profile.mjs';
+import {mountAccountProfile} from './account-profile.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
 import {loadSoloManifest, resolveSoloSelection, soloCatalog, soloMapURL} from './solo-maps.mjs';
 import {FAMILY_ROOM_PATH} from '../../shared/multiplayer/family-room.mjs';
 import {createFullscreenController} from './fullscreen.mjs';
 
 const routes = ['main', 'play', 'friends', 'solo', 'maps', 'classes', 'outfits', 'profile', 'options', 'news'];
+const loadout = name => name === 'classes' || name === 'outfits';
+const peers = (a,b) => loadout(a) && loadout(b) || ['profile','options'].includes(a) && ['profile','options'].includes(b);
 const parentRoute = {play:'main', friends:'play', solo:'play', maps:'solo', classes:'main', outfits:'main', profile:'main', options:'main', news:'main'};
 
 export function initialScreen(url) {
   const query = url.searchParams;
-  if (['local', 'lan', 'internet'].includes(query.get('network'))) return query.get('screen') === 'options' ? 'options' : 'network';
+  if (['local', 'lan', 'internet'].includes(query.get('network'))) {
+    const screen = query.get('screen');
+    return ['options','profile','classes','outfits'].includes(screen) ? screen : 'network';
+  }
+  if (query.get('screen') === 'loadout') return 'classes';
   if (routes.includes(query.get('screen'))) return query.get('screen');
   if (['level', 'avatar', 'character', 'seed', 'team'].some(key => query.has(key))) return 'solo';
   return 'main';
@@ -21,7 +27,7 @@ export function initialScreen(url) {
 export function parentScreenURL(address, screen) {
   const url = new URL(address);
   url.searchParams.delete('screen');
-  const dest = screen === 'options' && initialScreen(url) === 'network' ? 'network' : parentRoute[screen] || 'main';
+  const dest = initialScreen(url) === 'network' ? 'network' : parentRoute[screen] || 'main';
   if (dest !== 'network') url.searchParams.set('screen', dest);
   return url;
 }
@@ -33,39 +39,31 @@ function mountMenu() {
   const panels = menu.querySelectorAll('.route-panel');
   const back = document.getElementById('route-back');
   const drawer = document.getElementById('mm-settings');
-  const settings = document.getElementById('mm-open-settings');
   const fullscreen = createFullscreenController(document);
   const fullscreenButton = document.getElementById('menu-fullscreen');
   const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'));
-  const publicEntry = menu.querySelector('[data-public-matches]');
-  let checkedPublic = false;
-  function checkPublicEntry() {
-    if (checkedPublic || location.protocol !== 'https:' || location.hostname.endsWith('.github.io')) return;
-    checkedPublic = true;
-    accountRequest('/api/account').then(account => {
-      if (!account.features?.publicMatches) return;
-      publicEntry.disabled = false;
-      publicEntry.querySelector('span').textContent = account.user ? 'Play in an open room with other players.' : 'Sign in to find an open room.';
-      publicEntry.onclick = () => location.assign('/profile#public-matches');
-    }).catch(() => { checkedPublic=false; });
+  function displayIdentity(name='Guest') {
+    menu.querySelector('[data-profile-name]').textContent=name;
+    menu.querySelector('.profile-avatar').textContent=name.charAt(0).toUpperCase();
   }
+  window.addEventListener('cs-profile-identity',event=>displayIdentity(event.detail.name));
+  window.addEventListener('cs-account-changed',event=>displayIdentity(event.detail.user?.displayName));
+
   menu.querySelector('[data-news-build]').textContent = 'Cartridge-Strike 3 · Build '+CONTRACT.buildHash.slice(0,12);
   let screen;
-  settings.dataset.go = 'options';
+
 
   function show(name, focus = true, restore = '') {
     if (screen === 'profile' && name !== screen) profile.reset();
     screen = name;
     if (name === 'profile') profile.open();
-    if (name === 'play') checkPublicEntry();
     menu.dataset.screen = name;
     for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
     for (const panel of setup) panel.hidden = name !== 'solo' && name !== 'network';
     drawer.hidden = name !== 'options';
     drawer.open = !drawer.hidden;
     back.hidden = name === 'main';
-    settings.hidden = name === 'options';
-    if (name === 'network') document.getElementById('setup-title').textContent = 'Private multiplayer';
+    if (['solo','network'].includes(name)) document.getElementById('setup-title').textContent = name === 'network' ? 'Private multiplayer' : 'Solo match';
     if (focus) {
       const target = document.getElementById(restore) || menu.querySelector('.route-panel:not([hidden]) h1') ||
         (name === 'options' ? drawer.querySelector('summary') : document.getElementById('setup-title'));
@@ -74,31 +72,45 @@ function mountMenu() {
     menu.dispatchEvent(new CustomEvent('cs-menu-screen', {detail:{screen:name}}));
   }
 
+  const screenURL = name => {
+    const url = new URL(location.href);
+    if (name === 'network') url.searchParams.delete('screen');
+    else url.searchParams.set('screen', name);
+    return url;
+  };
   function go(name, opener, focusId) {
     if (!routes.includes(name) || name === screen) return;
-    // A network connection is scoped to its page. Leaving it returns to offline navigation.
-    if (screen === 'network' && name !== 'options') {
-      const dest = new URL('./', location.href);
-      dest.searchParams.set('screen', name);
-      location.assign(dest);
+    const state = history.state?.csMenu || {name:screen};
+    const leaveNetwork = screen === 'network' && !['options','profile','classes','outfits'].includes(name);
+    if (leaveNetwork) {
+      const url = new URL('./', location.href);
+      url.searchParams.set('screen',name);
+      location.assign(url);
       return;
     }
-    if (opener) history.replaceState({...history.state, focus:opener.id}, '');
-    const url = new URL(location.href);
-    url.searchParams.set('screen', name);
-    history.pushState({csMenu:true, from:screen}, '', url);
+    if (peers(screen,name)) {
+      history.replaceState({...history.state,csMenu:{...state,name}}, '', screenURL(name));
+    } else {
+      if (opener) history.replaceState({...history.state,csMenu:{...state,focus:opener.id}}, '');
+      history.pushState({csMenu:{name,parent:screen,opener:opener?.id}}, '', screenURL(name));
+    }
     show(name, true, focusId);
   }
 
   function previous() {
     if (screen === 'main') return;
-    if (history.state?.from && screen !== 'network') history.back();
-    else if (screen === 'network') go('friends');
-    else {
-      const url = parentScreenURL(location.href, screen);
-      history.replaceState({csMenu:true}, '', url);
-      show(initialScreen(url));
+    const current = history.state?.csMenu;
+    if (current?.name === screen && current.parent) {
+      // This entry was created directly from its recorded opener. Tab and peer
+      // switches replace it, so the preceding entry is still that parent.
+      history.back();
+      return;
     }
+    if (screen === 'network') { go('friends'); return; }
+    const url = parentScreenURL(location.href, screen);
+    const next = initialScreen(url);
+    history.replaceState({csMenu:{name:next}}, '', url);
+    show(next);
   }
 
   for (const [index, control] of [...menu.querySelectorAll('[data-go]')].entries()) {
@@ -164,7 +176,13 @@ function mountMenu() {
     const next = soloMapURL(location.href,{id:entry.id,mode:nextMode},{
       team:menu.dataset.side,seed:document.getElementById('seed').value,
     });
-    location.replace(next);
+    // Return through the existing Solo entry before replacing its map URL.
+    // Cancelled map picks leave the selector and its opener intact.
+    const prior = history.state?.csMenu;
+    if (prior?.name === 'maps' && prior.parent === 'solo') {
+      addEventListener('popstate', () => location.replace(next), {once:true});
+      history.back();
+    } else location.replace(next);
   }
   async function showMaps() {
     try {
@@ -216,7 +234,7 @@ function mountMenu() {
   if (production) {
     for (const link of menu.querySelectorAll('[data-family-link]')) link.href = FAMILY_ROOM_PATH;
     menu.querySelector('[data-join-code]').href = '/join';
-    menu.querySelector('[data-private-link]').href = '?network=internet';
+    menu.querySelector('[data-private-link]').href = '?network=internet&intent=create';
   }
   menu.querySelector('[data-lan-link]').hidden = !local;
   fullscreenButton.hidden = !fullscreen.supported;
@@ -225,12 +243,12 @@ function mountMenu() {
     fullscreenButton.textContent = fullscreen.active ? 'Exit fullscreen' : 'Fullscreen';
   });
   addEventListener('popstate', () => {
-    if (!menu.hidden) show(initialScreen(new URL(location.href)), true, history.state?.focus);
+    show(initialScreen(new URL(location.href)), !menu.hidden, history.state?.csMenu?.focus);
   });
   addEventListener('keydown', event => {
-    if (menu.hidden || menu.inert || event.defaultPrevented) return;
-    if (event.key === 'Escape' && screen !== 'main') {
-      event.preventDefault(); event.stopImmediatePropagation(); previous();
+    if (menu.hidden || menu.inert || event.defaultPrevented || event.repeat) return;
+    if (event.key === 'Escape' && screen !== 'main' && !document.querySelector('dialog[open]')) {
+      event.preventDefault(); event.stopImmediatePropagation(); document.dispatchEvent(new Event('cs-menu-back-sound')); previous();
       return;
     }
     const nav = event.target.closest?.('.home-nav, .route-cards');
@@ -244,6 +262,8 @@ function mountMenu() {
   }, true);
   addEventListener('pagehide',profile.reset);
   addEventListener('pageshow', e => { if (e.persisted && screen === 'profile') profile.open(); });
-  show(initialScreen(new URL(location.href)), false);
+  const initial = initialScreen(new URL(location.href));
+  if (history.state?.csMenu?.name !== initial) history.replaceState({csMenu:{name:initial}},'');
+  show(initial, false);
 }
 if (typeof document !== 'undefined') mountMenu();

@@ -3,7 +3,7 @@ name: Multiplayer 30-minute soak
 on:
   workflow_dispatch:
   pull_request:
-    branches: [develop/cartridge-strike-3, main]
+    branches: [develop/cartridge-strike-3, main, develop/cs3-experience-upgrade]
     types: [opened, reopened, synchronize]
 
 permissions:
@@ -15,7 +15,9 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
       ((github.base_ref == 'develop/cartridge-strike-3' && github.head_ref == 'cs3/12-release') ||
-      (github.base_ref == 'main' && github.head_ref == 'develop/cartridge-strike-3')))
+      (github.base_ref == 'develop/cs3-experience-upgrade' && github.head_ref == 'cs3x/06-release') ||
+      (github.base_ref == 'main' && (github.head_ref == 'develop/cartridge-strike-3' ||
+      github.head_ref == 'develop/cs3-experience-upgrade'))))
     concurrency:
       group: multiplayer-soak-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true

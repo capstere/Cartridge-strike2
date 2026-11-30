@@ -6,7 +6,8 @@ import {cloneSkinned} from './skinned-clone.mjs';
 import {skinSampler} from './skin-sampler.mjs';
 import {getCharacterOverride,loadCharacterOverrides,clearCharacterOverrides} from './character-overrides.mjs?v=6.1.2';
 import {createRuntimeViewAppearance} from './view-character-appearance.mjs?v=6.1.2';
-import {makeFittedFootwear} from './character-footwear.mjs?v=6.1.2';
+import {fitFootwear,mountFootwear} from './character-footwear.mjs?v=6.1.2';
+import {OPERATORS,LEGACY_PRIVATE_CHARACTER,BUSINESS_HOSTAGE,characterAnchors,characterClips} from './character-descriptor.mjs';
 /** Authored CC0 skinned actors, loaded locally before the Start button enables.
  * Original models: Quaternius. Uniform geometry and rest-space retargeting are
  * reproducible in tools/characters/build_assets.py. This owns no game state.
@@ -16,18 +17,12 @@ import * as T from '../../vendor/three/three.module.js';
 import {RoundedBoxGeometry} from '../../vendor/three/addons/geometries/RoundedBoxGeometry.js';
 import {WEAPONS} from './config.mjs';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
-import {BUSINESS_HOSTAGE_FILE,prepareBusinessHostage} from './business-hostage.mjs';
+import {prepareBusinessHostage} from './business-hostage.mjs';
 let templates=null,pending=null,privateCharacter=null,privateViewAppearance=null;
-const knockdownName='Headshot_KnockDown_Pilot';
-const knockdowns=new Map();
+const knockdowns=new Map(),footwearBySource=new Map(),rolePatchSources=new Map();
 let hostageTemplate=null,hostagePending=null,hostageSupport=null;
 let privateActorIds=new Set(['analysts-0','analysts-1']);
 const originalViewProfiles = new Map();
-const operatorPalette = {
- analysts:{shirt:0x22435e,pants:0x202c3b,vest:0x132d42,trim:0x5aa8cf},
- counters:{shirt:0x9b967c,pants:0x454c3b,vest:0x505b42,trim:0xc9ad65},
- hostage:{shirt:0xe0e7e2,pants:0x334552,vest:0xe4e7df,trim:0x468e8c}
-};
 let equippedOutfit;
 let unlockedOutfits=[];
 export function applyWardrobeEntitlements(ids=[]) {
@@ -55,25 +50,25 @@ function playerOutfit(id){return networkOutfits.get(id) || (privateActorIds.has(
 const live=new Set();
 export function charactersReady(){return !!templates;}
 export function installCharacterTemplates(male,female,banks={}){
- for(const asset of [male,female]){
-  const clips=new Set(asset.animations.map(c=>c.name));
-  for(const name of ['Idle_Loop','Walk_Loop','Crouch_Idle_Loop','Pistol_Idle_Loop','Pistol_Reload','Death01'])if(!clips.has(name))throw Error('Missing authored character clip: '+name);
+ for(const [gender,asset] of Object.entries({male,female})){
+  characterClips(asset.animations,OPERATORS[gender]);
   let skins=0;asset.scene.traverse(o=>{if(o.isSkinnedMesh){skins++;o.frustumCulled=false;}});if(skins<5)throw Error('Incomplete dressed skinned character');
  }
  templates={male,female};
  knockdowns.clear();
  for(const gender of ['male','female']){
-  const clip=banks[gender]?.animations.find(c=>c.name===knockdownName);
-  if(clip?.duration>0&&clip.tracks.some(t=>t.name==='pelvis.position'))knockdowns.set(gender,clip);
+  const {clip:name,pelvisTrack}=OPERATORS[gender].headshot;
+  const clip=banks[gender]?.animations.find(c=>c.name===name);
+  if(clip?.duration>0&&clip.tracks.some(t=>t.name===pelvisTrack))knockdowns.set(gender,clip);
  }
 }
 export async function loadCharacterLibrary(){
  if(pending)return pending;if(templates)return;
  const loader=new GLTFLoader();
- pending=Promise.all(['male','female'].map(async gender=>{
+ pending=Promise.all(Object.values(OPERATORS).map(async descriptor=>{
   const [model,bank]=await Promise.all([
-   loader.loadAsync(new URL(`../../assets/fps/models/quaternius-operator-${gender}.glb`,import.meta.url).href),
-   loader.loadAsync(new URL(`../../assets/animations/headshot-${gender}.animation.glb`,import.meta.url).href)
+   loader.loadAsync(descriptor.source),
+   loader.loadAsync(descriptor.headshot.source)
     .catch(()=>null) // Optional bank. Death01 is supplied by every compatible model.
   ]);
   return {model,bank};
@@ -89,7 +84,7 @@ export function installDefaultHostageTemplate(asset){
 }
 export async function loadDefaultHostages(){
  if(hostagePending)return hostagePending;if(hostageTemplate)return;
- hostagePending=new GLTFLoader().loadAsync(new URL('../../'+BUSINESS_HOSTAGE_FILE,import.meta.url).href)
+ hostagePending=new GLTFLoader().loadAsync(BUSINESS_HOSTAGE.source)
   .then(installDefaultHostageTemplate).catch(e=>{hostagePending=null;throw new Error('The hostage model could not be loaded. '+e.message);});
  return hostagePending;
 }
@@ -101,13 +96,36 @@ function fabricTexture(){
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(60,60);t.anisotropy=2;return t;
 }
 let fabric=null;
-const upperName=n=>/^(clavicle_|upperarm_|lowerarm_|hand_|thumb_|index_|middle_|ring_|pinky_)/.test(n);
 // Clips/tracks are immutable templates; mixers own all playback state.
 const splitClips=new WeakMap();
-function splitClip(clip,upper){
- let pair=splitClips.get(clip);
- if(!pair){pair=[false,true].map(isUpper=>new T.AnimationClip((isUpper?'upper-':'lower-')+clip.name,clip.duration,clip.tracks.filter(t=>upperName(t.name.split('.')[0])===isUpper)));splitClips.set(clip,pair);}
+function splitClip(clip,upper,upperTracks){
+ let splits=splitClips.get(clip);
+ if(!splits){splits=new WeakMap();splitClips.set(clip,splits);}
+ let pair=splits.get(upperTracks);
+ if(!pair){
+  pair=[false,true].map(isUpper=>new T.AnimationClip((isUpper?'upper-':'lower-')+clip.name,clip.duration,
+   clip.tracks.filter(t=>upperTracks.test(t.name.split('.')[0])===isUpper)));
+  splits.set(upperTracks,pair);
+ }
  return pair[upper?1:0];
+}
+function rolePatchTexture(role){
+ let texture=rolePatchSources.get(role);
+ if(!texture){
+  const c=document.createElement('canvas');c.width=512;c.height=256;
+  const g=c.getContext('2d');g.fillStyle='#172a37';g.fillRect(0,0,512,256);
+  const [accent,label,unit]={
+   hostage:['#dbeae5','VISITOR','05 / LAB'],analysts:['#b3d8ec','ANALYSTS','UNIT 05'],
+   counters:['#eddfb9','COUNTER','ANALYSTS']
+  }[role];
+  g.fillStyle=accent;g.fillRect(18,18,8,220);
+  g.textAlign='center';g.font='bold 56px Arial';g.fillText(label,272,105);
+  g.font='bold 43px Arial';g.fillText(unit,272,174);
+  texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;
+  rolePatchSources.set(role,texture);
+ }
+ // A duplicate handle shares the pixels and GPU allocation but has its own disposal.
+ return texture.clone();
 }
 export function createAuthoredAvatar(team,id,isHostage=false,options={}){
  if(!options.ignoreOverrides&&privateCharacterApplies(id)&&!isHostage)return createPrivateAvatar(id);
@@ -116,8 +134,9 @@ export function createAuthoredAvatar(team,id,isHostage=false,options={}){
  if(isHostage&&!options.ignoreOverrides&&hostageTemplate)return createBusinessHostage(id);
  if(!templates)throw Error('Character library must be loaded before actor creation');
  const seed=hash(id),gender=options.gender||(seed%3===0?'female':'male'),asset=templates[gender],root=cloneSkinned(asset.scene),materials=new Map(),ownedGeometry=[],bones=new Map(),meshes=[],shoes=[];
+ const descriptor=OPERATORS[gender],role=isHostage?'hostage':team==='analysts'?'analysts':'counters';
  const outfit = !isHostage && (options.previewOutfit || (!options.ignoreOverrides && playerOutfit(id)));
- const palette=isHostage?operatorPalette.hostage:team==='analysts'?operatorPalette.analysts:operatorPalette.counters;
+ const palette=descriptor.palettes[role];
  // Share the immutable tile pixels, while each avatar owns its renderer bindings.
  const camo=uniformSwatch(outfit)?.clone();
  fabric??=fabricTexture();
@@ -142,6 +161,7 @@ export function createAuthoredAvatar(team,id,isHostage=false,options={}){
   o.material=materials.get(o.material);
   if(o.material.name==='boots-leather'){o.visible=false;o.userData.legacyFootwear=true;}
  });
+ characterAnchors(bones,descriptor);
  const standard=(color,roughness=.83,metalness=0)=>{const m=new T.MeshStandardMaterial({color,roughness,metalness});materials.set(m,m);return m;};
  const rubber=standard(0x161e24,.93),leather=standard(0x243039,.72),webbing=standard(outfit?.vest ?? palette.vest,.94),trim=standard(palette.trim);
  // GLB node transforms may store an animation pose; attachments use inverse-bind rest.
@@ -152,9 +172,21 @@ export function createAuthoredAvatar(team,id,isHostage=false,options={}){
   const mesh=new T.Mesh(geometry,material);ownedGeometry.push(geometry);mesh.name=name;mesh.position.copy(pos);root.add(mesh);root.updateMatrixWorld(true);bone.attach(mesh);mesh.castShadow=false;mesh.receiveShadow=true;meshes.push(mesh);return mesh;
  }
  const box=(size,mat,pos,bone,name)=>attached(new T.BoxGeometry(...size),mat,new T.Vector3(...pos),bone,name);
+ const trousers=meshes.find(mesh=>mesh.isSkinnedMesh&&mesh.material?.name==='trousers-fabric');
+ let fits=footwearBySource.get(asset);
+ if(!fits){
+  const left=fitFootwear({root,bones,meshes,side:'l'});
+  try {
+   fits={l:left,r:fitFootwear({root,bones,meshes,side:'r'})};
+   footwearBySource.set(asset,fits);
+  } catch(error) {
+   left.sole.dispose();left.upper.dispose();throw error;
+  }
+ }
  for(const side of ['l','r']){
-  const {sole,upper}=makeFittedFootwear({root,bones,meshes,side,soleMaterial:rubber,upperMaterial:leather});
-  ownedGeometry.push(sole.geometry,upper.geometry);meshes.push(sole,upper);shoes.push(sole);
+  const {sole,upper}=mountFootwear({root,bones,skin:trousers.skeleton,fit:fits[side],side,
+   soleMaterial:rubber,upperMaterial:leather});
+  meshes.push(sole,upper);shoes.push(sole);
  }
  const chest=bones.get('spine_03'),head=bones.get('Head');
  if(!isHostage){
@@ -176,28 +208,27 @@ export function createAuthoredAvatar(team,id,isHostage=false,options={}){
   }
  }
  if(typeof document!=='undefined'){
-  const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#172a37';g.fillRect(0,0,512,256);g.fillStyle=isHostage?'#dbeae5':team==='analysts'?'#b3d8ec':'#eddfb9';g.fillRect(18,18,8,220);g.textAlign='center';g.font='bold 56px Arial';g.fillText(isHostage?'VISITOR':team==='analysts'?'ANALYSTS':'COUNTER',272,105);g.font='bold 43px Arial';g.fillText(isHostage?'05 / LAB':team==='analysts'?'UNIT 05':'ANALYSTS',272,174);
-  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=standard(0xffffff);m.map=tex;m.userData.ownedTexture=tex;
+  const tex=rolePatchTexture(role),m=standard(0xffffff);m.map=tex;m.userData.ownedTexture=tex;
   attached(new T.PlaneGeometry(.205,.103),m,new T.Vector3(0,1.36,.177),chest,'chest-role-patch');
   const back=attached(new T.PlaneGeometry(.22,.11),m,new T.Vector3(0,1.37,-.145),chest,'back-role-patch');back.quaternion.copy(chest.getWorldQuaternion(new T.Quaternion()).invert().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI)));
  }
- const state=finishAvatar({asset,root,bones,materials,meshes,shoes,seed,gender,ownedGeometry,isHostage,normalize:true});
+ const state=finishAvatar({asset,descriptor,root,bones,materials,meshes,shoes,seed,gender,ownedGeometry,isHostage});
  // The kit must not rescale the actor or change existing hand and foot anchors.
  addOperatorEquipment(root,outfit,palette.trim,materials,ownedGeometry);
  state.uniformTexture=camo;state.outfitId=outfit?.id;
  state.visualSignature=outfit?.id && outfit.id!=='issued'?'outfit-'+outfit.id:'original';
  return state;
 }
-function finishAvatar({asset,root,bones,materials,meshes,shoes,footSamples=[],seed,gender,ownedGeometry,isHostage,normalize}){
- const mixer=new T.AnimationMixer(root),clips=new Map(asset.animations.map(c=>[c.name,c]));
- const base=new Map(),upper=new Map();for(const [name,clip]of clips){base.set(name,mixer.clipAction(isHostage?clip:splitClip(clip,false)));if(!isHostage)upper.set(name,mixer.clipAction(splitClip(clip,true)));}
+function finishAvatar({asset,descriptor,root,bones,materials,meshes,shoes,footSamples=[],seed,gender,ownedGeometry,isHostage}){
+ const mixer=new T.AnimationMixer(root),clips=characterClips(asset.animations,descriptor);
+ const base=new Map(),upper=new Map();for(const [name,clip]of clips){base.set(name,mixer.clipAction(isHostage?clip:splitClip(clip,false,descriptor.upperTracks)));if(!isHostage)upper.set(name,mixer.clipAction(splitClip(clip,true,descriptor.upperTracks)));}
  const idle=base.get('Idle_Loop');idle.play();if(!isHostage)upper.get('Pistol_Idle_Loop').play();mixer.update(0);root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update();});
- const holder=new T.Group();holder.name='authored-humanoid-'+gender;holder.rotation.y=Math.PI;holder.add(root);
- const bounds=posedBounds(root),scale=normalize?1.69/(bounds.max.y-bounds.min.y):1;holder.scale.setScalar(scale);holder.position.y=-bounds.min.y*scale+.004;
- const state={holder,root,bones,mixer,base,upper,clips,materials,meshes,shoes,footSamples,scale,seed,gender,ownedGeometry,activeBase:'Idle_Loop',activeUpper:isHostage?null:'Pistol_Idle_Loop',time:null,x:null,z:null,motionSpeed:0,groundOffset:holder.position.y,isHostage,disposed:false,groundInverse:new T.Matrix4(),groundMatrix:new T.Matrix4(),hitBase:new T.Quaternion(),hitRotation:new T.Quaternion(),hitEuler:new T.Euler(),hitApplied:false};
+ const holder=new T.Group();holder.name='authored-humanoid-'+gender;holder.rotation.y=descriptor.axes.presentationYaw;holder.add(root);
+ const bounds=posedBounds(root),scale=descriptor.visualHeight?descriptor.visualHeight/(bounds.max.y-bounds.min.y):1;holder.scale.setScalar(scale);holder.position.y=-bounds.min.y*scale+.004;
+ const state={holder,descriptor,root,bones,mixer,base,upper,clips,materials,meshes,shoes,footSamples,scale,seed,gender,ownedGeometry,activeBase:'Idle_Loop',activeUpper:isHostage?null:'Pistol_Idle_Loop',time:null,x:null,z:null,motionSpeed:0,groundOffset:holder.position.y,isHostage,disposed:false,groundInverse:new T.Matrix4(),groundMatrix:new T.Matrix4(),hitBase:new T.Quaternion(),hitRotation:new T.Quaternion(),hitEuler:new T.Euler(),hitApplied:false};
  // The bank is a separate mixer action. Exporters and saved designs retain the original 13 clips.
  const clip=!isHostage&&knockdowns.get(gender),armature=bones.get('root')?.parent;
- if(clip&&armature&&clip.tracks.every(t=>bones.has(t.name.split('.')[0]))){
+ if(descriptor.headshot&&clip&&armature&&clip.tracks.every(t=>bones.has(t.name.split('.')[0]))){
   holder.updateMatrixWorld(true);
   const basis=new T.Matrix4().copy(holder.matrixWorld).invert().multiply(armature.matrixWorld).elements;
   state.knockdown={action:mixer.clipAction(clip),yaw:Math.atan2(basis[8],basis[10]),
@@ -216,9 +247,9 @@ function createBusinessHostage(id){
   meshes.push(o);o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;
   const indices=hostageSupport.get(o.geometry);if(indices)footSamples.push({mesh:o,indices});
  });
- // Aliases serve the existing bag/hit presentation; native animation targets stay intact.
- bones.set('pelvis',bones.get('Hips'));bones.set('spine_03',bones.get('Chest'));
- const state=finishAvatar({asset,root,bones,materials:new Map(),meshes,shoes:[],footSamples,seed:hash(id),gender:'business',ownedGeometry:[],isHostage:true,normalize:true});
+ characterAnchors(bones,BUSINESS_HOSTAGE);
+ const state=finishAvatar({asset,descriptor:BUSINESS_HOSTAGE,root,bones,materials:new Map(),meshes,shoes:[],footSamples,
+  seed:hash(id),gender:'business',ownedGeometry:[],isHostage:true});
  state.defaultHostage=true;state.visualSignature='original';return state;
 }
 /** Called only after local hash/source/GLB checks, for a rehearsal or menu selection. */
@@ -232,19 +263,20 @@ export function installPrivateCharacter(asset){
  const required=[];templates.male.scene.traverse(o=>{if(o.isBone)required.push(o.name);});
  if(bones.size!==65||required.some(n=>!bones.has(n))||meshes>32||!asset.scene.getObjectByName('boot-sole-l')||!asset.scene.getObjectByName('boot-sole-r'))throw Error('The character has an incompatible skeleton or footwear.');
  asset.scene.traverse(o=>{if(o.isMesh){const p=o.geometry.attributes.position;if(!p||Array.from(p.array).some(v=>!Number.isFinite(v)))throw Error('The character contains invalid geometry.');if(o.isSkinnedMesh&&o.skeleton.bones.some(b=>bones.get(b.name)!==b))throw Error('The character has invalid bone bindings.');}});
- const appearance=createPrivateViewAppearance(asset);privateViewAppearance?.dispose();privateViewAppearance=appearance;privateCharacter=asset;
+ const appearance=createPrivateViewAppearance(asset,LEGACY_PRIVATE_CHARACTER.view);privateViewAppearance?.dispose();privateViewAppearance=appearance;privateCharacter=asset;
 }
 export function setPrivateCharacterActors(ids){privateActorIds=new Set(ids);}
 export function privateCharacterApplies(id){return !!privateCharacter&&privateActorIds.has(id);}
 export function privateCharacterAppearance(id,team,profiles=originalViewProfiles){
  if(privateCharacterApplies(id))return privateViewAppearance;
  const entry = getCharacterOverride('player',id);
- if (entry) return entry.viewAppearance ??= createRuntimeViewAppearance(entry.asset,entry.contract.view);
+ if (entry) return entry.viewAppearance ??= createRuntimeViewAppearance(entry.asset,{...OPERATORS[entry.contract.gender].view,...entry.contract.view});
  if (!templates || !team) return null;
  const gender = hash(id)%3 === 0 ? 'female' : 'male', outfit=playerOutfit(id), key = team+'-'+gender+'-'+outfit.id;
  if (!profiles.has(key)) {
-  const profile = createRuntimeViewAppearance(templates[gender]);
-  profile.sleeve.color.setHex(outfit.shirt ?? (team === 'analysts' ? operatorPalette.analysts : operatorPalette.counters).shirt);
+  const descriptor=OPERATORS[gender];
+  const profile = createRuntimeViewAppearance(templates[gender],descriptor.view);
+  profile.sleeve.color.setHex(outfit.shirt ?? descriptor.palettes[team === 'analysts' ? 'analysts' : 'counters'].shirt);
   if(outfit.glove!=null)profile.glove.color.setHex(outfit.glove);
   profile.cloth = profile.sleeve.color.toArray();
   const camo=uniformSwatch(outfit)?.clone();
@@ -267,7 +299,10 @@ function createRoleAvatar(entry,id,isHostage){
  root.traverse(o=>{if(o.isBone)bones.set(o.name,o);if(!o.isMesh)return;meshes.push(o);o.frustumCulled=false;o.receiveShadow=true;
  const own=m=>{if(!materials.has(m)){const c=m.clone();delete c.userData.ownedTexture;materials.set(m,c);}return materials.get(m);};o.material=Array.isArray(o.material)?o.material.map(own):own(o.material);
  if(o.name.startsWith('boot-sole-')){o.geometry.computeBoundingBox();shoes.push(o);}});
- const state=finishAvatar({asset,root,bones,materials,meshes,shoes,seed:hash(id),gender:entry.contract.gender,ownedGeometry:[],isHostage,normalize:false});
+ const descriptor={...OPERATORS[entry.contract.gender],visualHeight:null};
+ characterAnchors(bones,descriptor);
+ const state=finishAvatar({asset,descriptor,root,bones,materials,meshes,shoes,seed:hash(id),gender:entry.contract.gender,
+  ownedGeometry:[],isHostage});
  state.overrideSignature=entry.signature;state.visualSignature=entry.signature;state.roleDesign=true;return state;
 }
 function createPrivateAvatar(id){
@@ -280,7 +315,9 @@ function createPrivateAvatar(id){
   o.material=Array.isArray(o.material)?o.material.map(clone):clone(o.material);
   if(o.name.startsWith('boot-sole-')){o.geometry.computeBoundingBox();shoes.push(o);}
  });
- const state=finishAvatar({asset,root,bones,materials,meshes,shoes,seed:hash(id),gender:'male',ownedGeometry:[],isHostage:false,normalize:false});
+ characterAnchors(bones,LEGACY_PRIVATE_CHARACTER);
+ const state=finishAvatar({asset,descriptor:LEGACY_PRIVATE_CHARACTER,root,bones,materials,meshes,shoes,seed:hash(id),
+  gender:'male',ownedGeometry:[],isHostage:false});
  state.privateDesign=true;state.visualSignature='private';return state;
 }
 
@@ -310,7 +347,7 @@ export function animateAuthored(state,actor,time,options={}){
  // Remove last frame's additive reaction before the mixer evaluates. A paused
  // render must never accumulate a new bend in the already-posed skeleton.
  if(state.hitApplied){spine.quaternion.copy(state.hitBase);state.hitApplied=false;}
- if(reset){state.mixer.stopAllAction();state.activeBase=null;state.activeUpper=null;state.motionSpeed=0;state.holder.scale.setScalar(state.scale);state.holder.position.set(0,state.groundOffset,0);state.holder.rotation.set(0,Math.PI,0);}
+ if(reset){state.mixer.stopAllAction();state.activeBase=null;state.activeUpper=null;state.motionSpeed=0;state.holder.scale.setScalar(state.scale);state.holder.position.set(0,state.groundOffset,0);state.holder.rotation.set(0,state.descriptor.axes.presentationYaw,0);}
  const crouch=actor.crouching||actor.height<1.3,sliding=actor.slideUntil>time;
  // Hostage state intentionally has no `moving` field. Use its real displacement
  // so escorted visitors walk rather than slide in an idle pose.
@@ -342,7 +379,7 @@ export function animateAuthored(state,actor,time,options={}){
  const directionalStride=!sliding && actor.onGround!==false && speed>.08 && /^(Walk|Jog|Sprint|Crouch_Fwd)/.test(name);
  steerStride(state,actor,delta,actor.x-(state.x??actor.x),actor.z-(state.z??actor.z),directionalStride,reset,options.distanceSquared);
  state.time=time;state.x=actor.x;state.z=actor.z;
- state.holder.scale.setScalar(state.scale);state.holder.rotation.set(sliding?.18:0,Math.PI,sliding?.13:0);state.holder.position.set(0,0,0);
+ state.holder.scale.setScalar(state.scale);state.holder.rotation.set(sliding?.18:0,state.descriptor.axes.presentationYaw,sliding?.13:0);state.holder.position.set(0,0,0);
  // updateMatrixWorld also refreshes attached skins' bind inverses before sampling.
  state.holder.updateWorldMatrix(true,false);state.holder.updateMatrixWorld(true);const rootInverse=state.groundInverse;rootInverse.identity();if(state.holder.parent)rootInverse.copy(state.holder.parent.matrixWorld).invert();let bottom=Infinity;
  for(const shoe of state.shoes){
@@ -371,7 +408,12 @@ export function disposeCharacterLibrary(){
  knockdowns.clear();clearNetworkOutfits();disposeUniformSwatches();
  for(const p of originalViewProfiles.values())p.dispose();originalViewProfiles.clear();
  clearCharacterOverrides();privateViewAppearance?.dispose();privateViewAppearance=null;
- for(const state of [...live])disposeAvatar(state);const geometries=new Set(),materials=new Set(),textures=new Set();
+ for(const state of [...live])disposeAvatar(state);
+ for(const fits of footwearBySource.values())for(const fit of Object.values(fits)){fit.sole.dispose();fit.upper.dispose();}
+ footwearBySource.clear();
+ for(const texture of rolePatchSources.values())texture.dispose();
+ rolePatchSources.clear();
+ const geometries=new Set(),materials=new Set(),textures=new Set();
  for(const asset of [...Object.values(templates||{}),privateCharacter,hostageTemplate].filter(Boolean))asset.scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [o.material].flat().filter(Boolean))materials.add(m);if(o.isSkinnedMesh)o.skeleton.dispose();});
  for(const m of materials){for(const value of Object.values(m))if(value?.isTexture)textures.add(value);m.dispose();}for(const g of geometries)g.dispose();for(const t of textures)t.dispose();fabric?.dispose();fabric=null;templates=null;pending=null;privateCharacter=null;hostageTemplate=null;hostagePending=null;hostageSupport=null;
 }

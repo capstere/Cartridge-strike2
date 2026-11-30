@@ -1,0 +1,173 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Game} from './game.mjs';
+import {respawnActor} from './action-rules.mjs';
+import {damageFeedback} from './damage-feedback.mjs';
+import {simulationMode, soloSideSize} from './match-modes.mjs';
+import {createWorld} from './world.mjs';
+
+const demo = JSON.parse(readFileSync(new URL('../../levels/synthetic-demo.json', import.meta.url)));
+const dt = 1 / 60;
+const within = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} ≈ ${expected}`);
+
+function fixture(mode, {networkSlice = false, ...settings} = {}) {
+  const world = createWorld({fresh: true, levelProject: structuredClone(demo)});
+  const game = new Game(world, {
+    controllers: {'analysts-0': 'human', 'counterAnalysts-0': networkSlice ? 'human' : 'bot'}, localPlayerId: 'analysts-0',
+    config: {mode: simulationMode(mode), networkSlice, buyTime: 0, spawnProtection: 0, wanderers: false, ...settings},
+  }).start();
+  const bot = game.actors.find(actor => actor.id === 'counterAnalysts-0');
+  if (networkSlice) {
+    // The online room creates bots from a prepared human-seat template.
+    bot.controllerType = 'bot';
+    bot.alive = false;
+    assert.ok(respawnActor(game, bot));
+  }
+  // Leave the standard bot in the simulation while isolating the intended hits.
+  bot.bot.update = () => ({});
+  const tick = count => {
+    for (let n = 0; n < count; n++) {
+      if (networkSlice) game.stepActors();
+      else game.update(dt);
+    }
+  };
+  tick(1);
+  return {game, bot, player: game.player, tick};
+}
+
+for (const [mode, networkSlice] of [
+  ['classic', false], ['endless', false], ['ffa', false], ['dom', false],
+  ['classic', true], ['tdm', true], ['ffa', true], ['dom', true],
+]) {
+  test(`${networkSlice ? 'authority' : 'solo'} ${mode} uses the same fixed-step regeneration for human and bot`, () => {
+    const {game, player, bot, tick} = fixture(mode, {networkSlice});
+    if (!networkSlice) assert.equal(game.actors.length, 2 * soloSideSize(mode));
+    for (const actor of [player, bot]) {
+      actor.armor = 20;
+      assert.ok(game.damage(actor, 17.25, null, 'he'));
+    }
+    const before = player.hp, armor = player.armor;
+    const score = structuredClone(game.state.score);
+    game.drainEvents();
+    tick(270);
+    assert.equal(player.hp, before);
+    assert.equal(bot.hp, before);
+    tick(1);
+    within(player.hp, before + .75);
+    within(bot.hp, before + .75);
+    tick(60);
+    assert.equal(player.hp, 100);
+    assert.equal(bot.hp, 100);
+    assert.equal(player.armor, armor);
+    assert.equal(bot.armor, armor);
+    assert.deepEqual(game.state.score, score);
+    assert.ok(!game.drainEvents().some(event => ['damage', 'hit', 'kill'].includes(event.type)));
+  });
+}
+
+test('accepted damage restarts recovery even when only armor changes, blocked hits do not', () => {
+  const {game, player, bot, tick} = fixture('classic');
+  player.armor = .5;
+  assert.ok(game.damage(player, 20, null));
+  player.armor = .5;
+  const hp = player.hp;
+  tick(180);
+  const first = player.hurtTime;
+  // Proportional absorption normally spills through to HP. Here only the
+  // smaller-number armor value can represent the change at float64 precision.
+  assert.ok(game.damage(player, 1e-15, null));
+  assert.equal(player.hp, hp);
+  assert.ok(player.armor < .5);
+  assert.ok(player.hurtTime > first);
+  assert.equal(game.events.findLast(event => event.type === 'damage').amount, 0);
+  const armorHit = player.hurtTime;
+  tick(180);
+  player.spawnProtectedUntil = game.state.time + 1;
+  assert.equal(game.damage(player, 20, bot), false);
+  assert.equal(player.hurtTime, armorHit);
+  player.spawnProtectedUntil = 0;
+  const tickNumber = Math.round(game.state.time / dt);
+  player.bonus.active = {id: 'immortal', startTick: tickNumber, endTick: tickNumber + 180};
+  assert.equal(game.damage(player, 20, bot), false);
+  assert.equal(game.damage(player, Number.MIN_VALUE, null, 'void'), false);
+  assert.equal(player.hurtTime, armorHit);
+  tick(90);
+  assert.equal(player.hp, hp);
+  tick(1);
+  within(player.hp, hp + .75);
+});
+
+test('a lethal hit on the first recovery tick wins over healing and the next life resets', () => {
+  const {game, player, tick} = fixture('endless', {respawnDelay: 30});
+  player.armor = 0;
+  assert.ok(game.damage(player, 90, null));
+  tick(270);
+  assert.equal(player.hp, 10);
+  // The blast deals 10.25, which the player could survive if this tick's
+  // .75 healing resolved first. In-hand HE can damage its owner.
+  const grenadeY = player.y + player.height - .12 - .08 + game.config.heRadius * (1 - 10.25 / 105);
+  game.state.grenades.push({type: 'he', id: 'fixture', inHand: true, ownerId: player.id,
+    x: player.x, y: grenadeY, z: player.z, deadline: game.state.time + dt});
+  tick(1);
+  assert.equal(player.hp, 0);
+  assert.equal(player.alive, false);
+  assert.equal(player.deaths, 1);
+  tick(450);
+  assert.equal(player.hp, 0);
+  assert.equal(player.alive, false);
+  const life = player.lifeId;
+  player.respawnAt = game.state.time + dt;
+  tick(1);
+  assert.equal(player.hp, 100);
+  assert.ok(player.lifeId > life);
+  assert.equal(player.hurtTime, -Infinity);
+});
+
+test('offline pause freezes recovery, and Classic round and match resets clear surviving hurt state', () => {
+  const {game, player, tick} = fixture('classic', {hostageDamage: true});
+  const hostage = game.hostages[0];
+  assert.ok(game.damage(player, 40, null));
+  assert.ok(game.damage(hostage, 40, null));
+  tick(270);
+  game.pause(true);
+  const pausedAt = game.state.time;
+  tick(120);
+  assert.equal(game.state.time, pausedAt);
+  assert.equal(player.hp, 60);
+  game.pause(false);
+  tick(1);
+  within(player.hp, 60.75);
+  assert.equal(hostage.hp, 60);
+  game.beginRound();
+  assert.equal(player.hp, 100);
+  assert.equal(player.hurtTime, -Infinity);
+  tick(1);
+  assert.ok(game.damage(player, 10, null));
+  game.start();
+  assert.equal(game.player.hp, 100);
+  assert.equal(game.player.hurtTime, -Infinity);
+});
+
+test('damage presentation tracks current-life hit and HP, clears on death, and respects both reductions', () => {
+  const actor = {id: 'player', alive: true, hp: 25, hurtTime: 1.5, lifeId: 4, controlEpoch: 3};
+  const hit = {actorId: actor.id, lifeId: 4, controlEpoch: 3, time: 1.5, amount: 75, direction: {x: 1, z: 0}};
+  const cue = damageFeedback(actor, 1.5, {hit});
+  assert.ok(cue.hitOpacity > 0 && cue.edgeOpacity > 0);
+  assert.equal(cue.direction, hit.direction);
+  for (const stale of [{...hit, lifeId: 3}, {...hit, controlEpoch: 2}, {...hit, time: 1.45}]) {
+    assert.equal(damageFeedback(actor, 1.5, {hit: stale}).direction, null);
+  }
+  const lingering = damageFeedback(actor, 6);
+  assert.equal(lingering.hitOpacity, 0);
+  assert.ok(lingering.edgeOpacity > 0);
+  assert.ok(damageFeedback({...actor, hp: 75}, 6).edgeOpacity < lingering.edgeOpacity);
+  const clear = {hitOpacity: 0, edgeOpacity: 0, direction: null};
+  assert.deepEqual(damageFeedback({...actor, hp: 100, hurtTime: -Infinity}, 6, {hit}), clear);
+  assert.deepEqual(damageFeedback({...actor, alive: false}, 1.5, {hit}), clear);
+  assert.deepEqual(damageFeedback(null, 1.5, {hit}), clear);
+  assert.ok(damageFeedback(actor, 1.5, {hit, reducedFlash: true}).hitOpacity < cue.hitOpacity);
+  for (const option of [{reducedMotion: true}, {reducedFlash: true}]) {
+    assert.equal(damageFeedback(actor, 6, option).edgeOpacity, damageFeedback(actor, 6.4, option).edgeOpacity);
+  }
+});

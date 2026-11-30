@@ -57,6 +57,8 @@ try{
   await page.locator('[data-class-progress]').filter({hasText:'Next slot at level 3'}).waitFor();
   assert.equal(await page.locator('[data-class-id]').count(),9);
   assert.doesNotMatch(await slot('assault').innerText(),/Equipped/);
+  assert(await slot('custom-1').isHidden());
+  await page.locator('#locked-class-slots summary').click();
   for(const [i,level] of [3,6,10,15,20].entries()){
     await slot('custom-'+(i+1)).click();
     assert.match(await page.locator('[data-class-note]').innerText(),new RegExp('level '+level+'\\.'));
@@ -73,10 +75,12 @@ try{
   await openClasses();await slot('scout').filter({hasText:'Equipped preset'}).waitFor();
   await waitImage('primary');await waitImage('secondary');
   await page.screenshot({path:join(dir,'guest-workshop.png')});
-  await page.locator('[data-panel=classes] [data-go=solo]').click();
+  await page.locator('#route-back').click();
+  await page.locator('[data-panel=main] [data-go=play]').click();
+  await page.locator('[data-panel=play] [data-go=solo]').click();
   await page.locator('#lb-mode-seg [data-value=endless]').click();
   await page.locator('#start').click();
-  await page.locator('#csl-deploy').click();
+
   await page.waitForFunction(()=>window.__fps?.game.player?.inventory.primary?.id==='sniper'&&!document.getElementById('hud').hidden);
   const user='workshop_'+randomBytes(4).toString('hex');
   await page.goto(fixture.origin+'/profile');await page.locator('[data-action=register]').click();
@@ -115,9 +119,11 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:join(dir,'custom-portrait.png')});
   observations.account={bare,fitted};
-  await page.locator('[data-panel=classes] [data-go=solo]').click();await page.locator('#lb-mode-seg [data-value=endless]').click();
+  await page.locator('#route-back').click();
+  await page.locator('[data-panel=main] [data-go=play]').click();
+  await page.locator('[data-panel=play] [data-go=solo]').click();await page.locator('#lb-mode-seg [data-value=endless]').click();
   await page.locator('#start').click();
-  await page.locator('#csl-deploy').click();
+
   await page.waitForFunction(()=>window.__fps?.game.player?.inventory.primary?.camo==='desert'&&!document.getElementById('hud').hidden);
   const actual=await page.evaluate(()=>{const p=__fps.game.player;return {id:p.inventory.primary.id,camo:p.inventory.primary.camo,
     attachments:p.inventory.primary.attachments,smoke:p.inventory.smoke,renderer:__fps.renderer.renderer?.getContext()?.getParameter(7937)};});

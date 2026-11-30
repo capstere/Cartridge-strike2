@@ -11,7 +11,7 @@ export function upgradeActor(model,team,id,isHostage){
  for(const mesh of removed){mesh.removeFromParent();geometries.add(mesh.geometry);if(!usedMaterials.has(mesh.material))materials.add(mesh.material);}
  for(const g of geometries)if(!g.userData.sharedWeapon)g.dispose();for(const m of materials){m.dispose();}
  d.avatar=createAuthoredAvatar(team,id,isHostage);d.frame.add(d.avatar.holder);d.frame.add(d.weaponSocket);if(d.bag)d.frame.add(d.bag);
- d.characterRevision='quaternius-uniform-v1';return model;
+ d.characterRevision=d.avatar.descriptor.id;return model;
 }
 /** A team change only replaces the cosmetic avatar; game actors and sockets survive. */
 export function refreshActorCharacter(model,team,id){
@@ -70,7 +70,7 @@ export function authoredCorpse(model,actor,time,space={}){
  const finished=progress===1&&age*3>=s.death.action.getClip().duration-.001;
  if(s.death.settled&&finished)return true;
  s.mixer.setTime(Math.min(s.death.action.getClip().duration-.001,age*3));
- d.marker.visible=false;model.position.set(0,0,0);model.rotation.set(0,0,0);model.scale.set(1,1,1);d.frame.rotation.set(0,0,0);s.holder.scale.setScalar(s.scale);s.holder.position.set(0,0,0);s.holder.rotation.set(0,Math.PI,0);
+ d.marker.visible=false;model.position.set(0,0,0);model.rotation.set(0,0,0);model.scale.set(1,1,1);d.frame.rotation.set(0,0,0);s.holder.scale.setScalar(s.scale);s.holder.position.set(0,0,0);s.holder.rotation.set(0,s.descriptor.axes.presentationYaw,0);
  // Adapt Riposte ragKnock's forward/lateral impact split to the approved
  // authored fall. Sample by age so offscreen and paused corpses agree.
  const direction=actor.deathCause?.direction || actor.hurtDirection;

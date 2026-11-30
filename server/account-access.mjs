@@ -18,7 +18,11 @@ const assets=new Map([
   ['/profile',['../fps/account.html','text/html; charset=utf-8']],
   ['/fps/account.css',['../fps/account.css','text/css; charset=utf-8']],
   ['/src/fps/account-profile.mjs',['../src/fps/account-profile.mjs','text/javascript; charset=utf-8']],
+  ...['fps/type.css','fps/menu-interactions.css','ui/cs-theme.css'].map(path=>['/'+path,['../'+path,'text/css; charset=utf-8']]),
+  ...['menu-interactions','riposte-cues','sound-levels'].map(name=>['/src/fps/'+name+'.mjs',['../src/fps/'+name+'.mjs','text/javascript; charset=utf-8']]),
+  ['/assets/fps/audio/riposte-ui_click-1.mp3',['../assets/fps/audio/riposte-ui_click-1.mp3','audio/mpeg']],
 ]);
+const publicFont=/^\/vendor\/fonts\/(barlow|barlow-condensed|jetbrains-mono)\/\1-(?:latin|latin-ext|vietnamese)-(?:400|500|600|700|800)-normal\.woff2$/;
 const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
 function json(res,value){
   res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store'});
@@ -27,12 +31,16 @@ function json(res,value){
 export const roomScope=room=>room.familyRoom?FAMILY_ROOM_ALIAS:room.roomId;
 export const destination=scope=>'/fps/?network=internet&'+(scope===FAMILY_ROOM_ALIAS?'family=':'room=')+encodeURIComponent(scope);
 
-function joinPage(res,head){
+function joinPage(res,head,fromPages=false){
+  const back=fromPages?'https://capstere.github.io/Cartridge-strike2/fps/?screen=friends':'/fps/?screen=friends';
   const nonce=randomBytes(16).toString('base64');
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer',
-    'Content-Security-Policy':"default-src 'none'; connect-src 'self'; script-src 'nonce-"+nonce+"'; style-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});
+    'Content-Security-Policy':"default-src 'none'; connect-src 'self'; script-src 'nonce-"+nonce+"' 'self'; style-src 'self'; media-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});
   res.end(head?undefined:`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join a private room · Cartridge-Strike 3</title><link rel="stylesheet" href="/fps/account.css"><main><h1>Join a private room</h1>
+<title>Join a private room · Cartridge-Strike 3</title>
+<link rel="stylesheet" href="/fps/type.css"><link rel="stylesheet" href="/fps/account.css"><link rel="stylesheet" href="/fps/menu-interactions.css">
+<script type="module" src="/src/fps/menu-interactions.mjs"></script>
+<main data-menu-interactions data-menu-transition><a class="account-back" href="${back}">← Back to With friends</a><h1>Join a private room</h1>
 <form><label>Room invitation code <input required name="code" type="password" maxlength="64" autocomplete="off" spellcheck="false"></label>
 <button>Join room</button></form><p role="status" aria-live="polite"></p></main><script nonce="${nonce}">
 const form=document.querySelector('form'),status=document.querySelector('[role=status]');
@@ -102,13 +110,17 @@ export function accountAccess(config,active){
   }
   async function handle(req,res,path,ctx){
     const read=['GET','HEAD'].includes(req.method);
-    if(read&&assets.has(path)){
-      const [file,mime]=assets.get(path),body=await readFile(new URL(file,import.meta.url));
+    const asset=assets.get(path)??(publicFont.test(path)?['..'+path,'font/woff2']:null);
+    if(read&&asset){
+      const [file,mime]=asset;
+      let body;
+      try{body=await readFile(new URL(file,import.meta.url));}
+      catch(error){if(error.code==='ENOENT')return false;throw error;}
       res.writeHead(200,{'Content-Type':mime,'Content-Length':body.length,'Referrer-Policy':'no-referrer',
-        'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"});
+        'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"});
       res.end(req.method==='HEAD'?undefined:body);return true;
     }
-    if(path==='/join'&&read){joinPage(res,req.method==='HEAD');return true;}
+    if(path==='/join'&&read){joinPage(res,req.method==='HEAD',new URL(req.url,'http://local').searchParams.get('return')==='pages');return true;}
     if(!path.startsWith('/api/'))return false;
     const user=store.userFor(ctx.token,ctx.origin);
     if(req.method==='GET'){

@@ -1,0 +1,340 @@
+{
+  "browser": "156.0.8078.79",
+  "sampleRate": 48000,
+  "flash": [
+    {
+      "label": "near",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.009071554178973781,
+      "late": 0.0006145582271617982,
+      "tail": 0,
+      "transient": 0.1253418069722193,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "rear",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.009034463605447983,
+      "late": 0.0006138993926288961,
+      "tail": 0,
+      "transient": 0.09464527916834557,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "reduced",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.000750689844245054,
+      "late": 2.660483730052108e-06,
+      "tail": 0,
+      "transient": 0.059007755658650074,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "wall",
+      "ringStarted": true,
+      "frequency": 3109,
+      "early": 0.0029036974307820214,
+      "late": 1.0097997360656224e-07,
+      "tail": 0,
+      "transient": 0.03079190586415019,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "far",
+      "ringStarted": false,
+      "frequency": 3112,
+      "early": 4.7720784597379285e-05,
+      "late": 1.7247233769648024e-07,
+      "tail": 0,
+      "transient": 0.01229709623753852,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.044445694426866814
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3944456944268668
+        },
+        {
+          "take": "sine",
+          "start": 0.044445694426866814
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "reset",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0,
+      "late": 0,
+      "tail": 0,
+      "transient": 0,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "muted",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0,
+      "late": 0,
+      "tail": 0,
+      "transient": 0,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "spectator",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0.00011000370249605411,
+      "late": 6.651171883008931e-06,
+      "tail": 0,
+      "transient": 0.1253418070313783,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "newLife",
+      "ringStarted": true,
+      "frequency": 3097,
+      "early": 0.00011000368157305316,
+      "late": 6.651171883008931e-06,
+      "tail": 0,
+      "transient": 0.12534180691625832,
+      "remaining": 0,
+      "sources": [
+        {
+          "take": "impacts/x_near-2.mp3",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "impacts/x_debris-1.mp3",
+          "start": 0.3544569269155848
+        },
+        {
+          "take": "sine",
+          "start": 0.004456926915584795
+        },
+        {
+          "take": "snap",
+          "start": 0
+        },
+        {
+          "take": "square",
+          "start": 0
+        },
+        {
+          "take": "sine",
+          "start": 0.04
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "worldTone": {
+    "before": 0.12084997594796208,
+    "exposed": 0.0012022848297367009,
+    "recovered": 0.12084997594796208
+  }
+}

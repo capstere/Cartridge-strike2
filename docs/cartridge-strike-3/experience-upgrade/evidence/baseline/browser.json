@@ -1,0 +1,274 @@
+{
+  "revision": "f3c6281b100e7628945f14c2d90022d62656f400",
+  "build": "aec199fd40e814a4df3b4ff04a49b25277aca6fd2788375a32d801bb11d1420b",
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "label": "desktop",
+      "id": "main",
+      "screen": "main",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "OPTIONS",
+        "CARTRIDGE\nSTRIKE3",
+        "Play\n→",
+        "Classes",
+        "Outfits",
+        "Options",
+        "What’s new"
+      ]
+    },
+    {
+      "label": "desktop",
+      "id": "play",
+      "screen": "play",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "← Back",
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "OPTIONS",
+        "Play",
+        "Solo\nChoose a map and play against bots.",
+        "With friends\nJoin a private match or host a room.",
+        "Public matches\nPublic matchmaking is unavailable."
+      ]
+    },
+    {
+      "label": "desktop",
+      "id": "loadout",
+      "screen": "classes",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "← Back",
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "OPTIONS",
+        "Classes",
+        "Assault\nA service rifle for medium-range engagements.",
+        "Raider\nA mobile close-range class with a flash cartridge.",
+        "Scout\nA scoped rifle and smoke for longer sightlines.",
+        "Breacher\nA shotgun and explosive cartridge for tight rooms.",
+        "Custom 1\nLocked · Level 3",
+        "Custom 2\nLocked · Level 6",
+        "Custom 3\nLocked · Level 10",
+        "Custom 4\nLocked · Level 15",
+        "Custom 5\nLocked · Level 20",
+        "Arc Rifle",
+        "Sidearm A",
+        "↶",
+        "↷",
+        "Equip preset",
+        "Open Solo setup →"
+      ]
+    },
+    {
+      "label": "desktop",
+      "id": "solo",
+      "screen": "solo",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "← Back",
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "OPTIONS",
+        "SOLO MATCH",
+        "A\nANALYSTS\nSPAWN IN CARGO LIFT",
+        "CA\nCOUNTER ANALYSTS\nSPAWN IN TRANSIT LIFT",
+        "CLASSIC ROUNDS\nBOMB AND HOSTAGE OBJECTIVES",
+        "ENDLESS ACTION\nCONTINUOUS RESPAWNS",
+        "FREE-FOR-ALL\nEVERY OPERATOR FOR THEMSELVES",
+        "DOMINATION\nCAPTURE AND HOLD THREE ZONES",
+        "ENTER\nSTART MATCH\n→",
+        "Map\nFloor 5 Laboratory\n↗"
+      ]
+    },
+    {
+      "label": "desktop",
+      "id": "options",
+      "screen": "options",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "← Back",
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "Edit touch layout",
+        "Reset look settings",
+        "Install game"
+      ]
+    },
+    {
+      "label": "desktop",
+      "id": "profile",
+      "screen": "profile",
+      "viewport": [
+        1366,
+        768
+      ],
+      "visible": [
+        "← Back",
+        "MUSIC ON",
+        "FULLSCREEN",
+        "PROFILE",
+        "OPTIONS",
+        "Player profile",
+        "Retry",
+        "View operator →"
+      ]
+    },
+    {
+      "label": "portrait",
+      "id": "main",
+      "screen": "main",
+      "viewport": [
+        390,
+        844
+      ],
+      "visible": [
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "CARTRIDGE\nSTRIKE3",
+        "Play\n→",
+        "Classes",
+        "Outfits",
+        "Options",
+        "What’s new"
+      ]
+    },
+    {
+      "label": "portrait",
+      "id": "play",
+      "screen": "play",
+      "viewport": [
+        390,
+        844
+      ],
+      "visible": [
+        "← Back",
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "Play",
+        "Solo\nChoose a map and play against bots.",
+        "With friends\nJoin a private match or host a room.",
+        "Public matches\nPublic matchmaking is unavailable."
+      ]
+    },
+    {
+      "label": "portrait",
+      "id": "solo",
+      "screen": "solo",
+      "viewport": [
+        390,
+        844
+      ],
+      "visible": [
+        "← Back",
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "SOLO MATCH",
+        "A\nANALYSTS\nSPAWN IN CARGO LIFT",
+        "CA\nCOUNTER ANALYSTS\nSPAWN IN TRANSIT LIFT",
+        "CLASSIC ROUNDS\nBOMB AND HOSTAGE OBJECTIVES",
+        "ENDLESS ACTION\nCONTINUOUS RESPAWNS",
+        "FREE-FOR-ALL\nEVERY OPERATOR FOR THEMSELVES",
+        "DOMINATION\nCAPTURE AND HOLD THREE ZONES",
+        "ENTER\nSTART MATCH\n→",
+        "Map\nFloor 5 Laboratory\n↗"
+      ]
+    },
+    {
+      "label": "landscape",
+      "id": "main",
+      "screen": "main",
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": [
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "CARTRIDGE\nSTRIKE3",
+        "Play\n→",
+        "Classes",
+        "Outfits",
+        "Options",
+        "What’s new"
+      ]
+    },
+    {
+      "label": "landscape",
+      "id": "play",
+      "screen": "play",
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": [
+        "← Back",
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "Play",
+        "Solo\nChoose a map and play against bots.",
+        "With friends\nJoin a private match or host a room.",
+        "Public matches\nPublic matchmaking is unavailable."
+      ]
+    },
+    {
+      "label": "landscape",
+      "id": "solo",
+      "screen": "solo",
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": [
+        "← Back",
+        "",
+        "FULLSCREEN",
+        "PROFILE",
+        "",
+        "SOLO MATCH",
+        "A\nANALYSTS\nSPAWN IN CARGO LIFT",
+        "CA\nCOUNTER ANALYSTS\nSPAWN IN TRANSIT LIFT",
+        "CLASSIC ROUNDS\nBOMB AND HOSTAGE OBJECTIVES",
+        "ENDLESS ACTION\nCONTINUOUS RESPAWNS",
+        "FREE-FOR-ALL\nEVERY OPERATOR FOR THEMSELVES",
+        "DOMINATION\nCAPTURE AND HOLD THREE ZONES",
+        "START MATCH\n→",
+        "Map\nFloor 5 Laboratory\n↗"
+      ]
+    }
+  ]
+}
