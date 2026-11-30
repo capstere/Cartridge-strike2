@@ -35,8 +35,7 @@ async function account(page,action,body){
 async function newPage(mobile){
   const viewport=mobile?{width:390,height:844}:{width:1280,height:720};
   const context=await browser.newContext({viewport,screen:viewport,hasTouch:mobile,isMobile:mobile,locale:mobile?'sv-SE':'en-US'});
-  await context.route(/^https?:\/\//,route=>{
-    if(new URL(route.request().url()).origin===fixture.origin)return route.continue();
+  await context.route(url=>['http:','https:'].includes(url.protocol)&&url.origin!==fixture.origin,route=>{
     report.errors.push('A fixture link attempted an external request');
     return route.abort();
   });
@@ -265,8 +264,9 @@ async function coldMenu(page,url){
     await page.locator('#home-title').waitFor();
     assert.equal(await page.locator('[data-family-link][href]').count(),0);
     assert(await page.locator('.main-family-link').isHidden());
-  }finally{release();await page.unroute(module,delayed);}
+  }finally{release();}
   await page.getByRole('link',{name:'Family play',exact:true}).waitFor();await ready(page);
+  await page.unroute(module,delayed);
 }
 async function pagesReturn(){
   const pages='https://capstere.github.io/Cartridge-strike2/';

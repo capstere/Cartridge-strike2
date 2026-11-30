@@ -302,5 +302,3 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 }
 #menu[data-screen=solo] .lb-plate { box-shadow: none }
 #menu[data-screen=solo] .lb-lead:empty { display:none }
-
-#menu :is([data-family-link],[data-join-code],[data-private-link]):not([href]) { visibility: hidden }

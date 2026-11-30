@@ -93,11 +93,11 @@
   "../furniture-editor/wall-mounts.mjs": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../furniture-editor/wall-mounts.mjs?v=5.8.0": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../shared/multiplayer/access-english.mjs": "../shared/multiplayer/access-english.mjs?asset=d260c29c40767623",
-  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=a00f2e256d1acebd",
+  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=6d8b95f78b7e025a",
   "../shared/multiplayer/collision-contract.mjs": "../shared/multiplayer/collision-contract.mjs?asset=3df890db42aab83e",
   "../shared/multiplayer/family-room.mjs": "../shared/multiplayer/family-room.mjs?asset=fa8f3fd9b12bfe0b",
   "../shared/multiplayer/input.mjs": "../shared/multiplayer/input.mjs?asset=f3ba8fc9aca4f865",
-  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=9c07b569b6263d3b",
+  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=0fddb98af4d9cac1",
   "../shared/multiplayer/maps.mjs": "../shared/multiplayer/maps.mjs?asset=f470de327e30edab",
   "../shared/multiplayer/protocol.mjs": "../shared/multiplayer/protocol.mjs?asset=38835ea83f7f095e",
   "../shared/multiplayer/replay.mjs": "../shared/multiplayer/replay.mjs?asset=e9b420f7a8faa9c4",
@@ -199,7 +199,7 @@
   "../src/fps/materials.mjs": "../src/fps/materials.mjs?asset=5a286f41dfd8a299",
   "../src/fps/materials.mjs?v=5.5.0": "../src/fps/materials.mjs?asset=5a286f41dfd8a299",
   "../src/fps/menu-interactions.mjs": "../src/fps/menu-interactions.mjs?asset=24e1cabf03f793fa",
-  "../src/fps/menu-navigation.mjs": "../src/fps/menu-navigation.mjs?asset=ab9e910e56a8e2b9",
+  "../src/fps/menu-navigation.mjs": "../src/fps/menu-navigation.mjs?asset=3960ddeb6b1f9a54",
   "../src/fps/minimap-cache.mjs": "../src/fps/minimap-cache.mjs?asset=c3124eea4cb11291",
   "../src/fps/mobile-controls.mjs": "../src/fps/mobile-controls.mjs?asset=5e152197de014d31",
   "../src/fps/mobile-layout.mjs": "../src/fps/mobile-layout.mjs?asset=bc567c02a0cb5697",
@@ -320,7 +320,7 @@
 }</script>
   <link rel="stylesheet" href="network.css?asset=a104c6ce8a6be121">
   <link rel="stylesheet" href="account.css?asset=8b5ee364817ca9ee">
-  <link rel="stylesheet" href="routes.css?asset=ac0c7c76cd8b60e1">
+  <link rel="stylesheet" href="routes.css?asset=d937eda13a3d327b">
   <link rel="stylesheet" href="options.css?asset=9c678ebc823d2fb4">
   <link rel="stylesheet" href="menu-interactions.css?asset=6a98bdb263e9e01b">
 <meta name="robots" content="noindex,nofollow">
@@ -350,7 +350,7 @@
           <button type="button" data-go="play" class="home-play">Play <span aria-hidden="true">→</span></button>
           <button type="button" data-go="classes">Loadout</button>
           <button type="button" data-go="options">Options</button>
-          <a class="main-family-link" data-family-link>Family play</a>
+          <a class="main-family-link" data-family-link hidden>Family play</a>
         </nav>
       </div>
     </section>
@@ -366,9 +366,9 @@
     <section data-menu-transition class="route-panel sub-panel" data-panel="friends" aria-labelledby="friends-title" hidden>
       <h1 id="friends-title" tabindex="-1">With friends</h1>
       <div class="route-cards">
-        <a class="route-card image-floor" data-family-link><strong>Family room</strong><span>Join with the family password or remembered access.</span></a>
-        <a class="route-card" data-join-code><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
-        <a class="route-card image-arena" data-private-link><strong>Create room</strong><span>Host a private match for friends.</span></a>
+        <a class="route-card image-floor" data-family-link hidden><strong>Family room</strong><span>Join with the family password or remembered access.</span></a>
+        <a class="route-card" data-join-code hidden><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
+        <a class="route-card image-arena" data-private-link hidden><strong>Create room</strong><span>Host a private match for friends.</span></a>
         <a class="route-card" href="?network=local" data-lan-link><strong>LAN server</strong><span>Play on this local server.</span></a>
       </div>
     </section>
@@ -572,7 +572,7 @@
   </aside>
   <div id="fatal" hidden><h2>The game could not start</h2><pre></pre><p>Reload the page or open the game in a separate browser tab.</p><a id="fatal-menu-back" href="/play/fps/" hidden>Back to menu</a></div>
   <script type="module" src="../src/fps/menu-interactions.mjs?asset=24e1cabf03f793fa"></script>
-  <script type="module" src="../src/fps/menu-navigation.mjs?asset=ab9e910e56a8e2b9"></script>
+  <script type="module" src="../src/fps/menu-navigation.mjs?asset=3960ddeb6b1f9a54"></script>
   <script type="module" async src="../src/fps/match-flow.mjs?asset=8eedff985d33f277"></script>
   <script type="module" src="../src/fps/app.mjs?asset=380cd040ce4698f8"></script>
   <script type="module" src="../src/fps/lobby-stage.mjs?asset=14c257e09bd74c87"></script>

@@ -299,6 +299,7 @@ function mountMenu() {
   for (const link of menu.querySelectorAll('[data-family-link]')) link.href = roomOrigin + FAMILY_ROOM_PATH + returnMarker;
   menu.querySelector('[data-join-code]').href = roomOrigin + '/join' + returnMarker;
   menu.querySelector('[data-private-link]').href = roomOrigin + '/fps/?network=internet&intent=create' + (fromPublicMenu ? '&return=pages' : '');
+  for (const link of menu.querySelectorAll('[data-family-link],[data-join-code],[data-private-link]')) link.hidden = false;
   menu.querySelector('[data-lan-link]').hidden = !local || production;
   fullscreenButton.hidden = !fullscreen.supported;
   fullscreenButton.onclick = () => fullscreen.toggle();
