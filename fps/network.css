@@ -115,7 +115,7 @@ html.touch-fps #team-radio-menu button{min-height:44px}
   box-sizing:border-box;min-width:0;border:1px solid #385472;border-radius:4px;background:#142338;
 }
 #online-room .room-map-card{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:12px;
+  display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:center;gap:12px;padding:12px;
 }
 #online-room .room-map-card img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:3px;background:#0c1726}
 #online-room .room-map-details{min-width:0}
@@ -170,5 +170,6 @@ html.touch-fps #team-radio-menu button{min-height:44px}
   #online-room .room-action-bar p{font-size:14px}
   #online-room .room-map-card{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:start}
   #online-room .room-map-card img{aspect-ratio:4/3}
+  #online-room .room-setup .room-controls{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   #online-room :is(.room-map-details .room-controls,.room-settings){grid-template-columns:minmax(0,1fr)}
 }
