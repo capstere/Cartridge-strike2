@@ -1,6 +1,6 @@
 # Cartridge-Strike 3 — Experience upgrade
 
-**Owner decisions confirmed: 30 November 2026. Implementation has not started.**
+**Owner decisions confirmed on 30 November 2026. [Current implementation status](STATUS.md).**
 
 This is the next assignment after the released CS3 program. Jesper reviewed the first impression and gameplay response, answered the design questionnaire, and requested a concrete continuation plan. Questions 1–22 are resolved to the first/recommended answer, including Yes for the Yes/No questions. His refinements to character replacement and device priorities are recorded in [PLAN.md](PLAN.md).
 
@@ -37,7 +37,7 @@ focused PRs and integration, and the final merge/release to GitHub Pages and
 the existing Pi once the documented verification, review and recovery gates
 pass. Use the existing deployment process. Do not bypass permissions or gates.
 
-Use Astra High as lead. Delegate bounded work when useful, with one writer per
+Use Sol High as lead. Delegate bounded work when useful, with one writer per
 shared file and at most one heavy job running on the Pi. Make the menu/Solo
 vertical slice visible early; keep working from the agreed decisions without
 waiting for another design approval. Incorporate any feedback I send.

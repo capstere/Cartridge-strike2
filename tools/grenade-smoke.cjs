@@ -22,7 +22,7 @@ async function boot(browser,mobile){
   // No change to the shipped render loop or any game-control behavior.
   await page.evaluate(()=>{window.requestAnimationFrame=()=>0;});
   await page.locator('#start').click();
-  await page.locator('#csl-deploy').click();
+  if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
   await page.evaluate(()=>{
     __fps.start('analysts',{mode:'endless',firefight:false,wanderers:false,botFire:false,friendlyFire:false});
     const g=__fps.game;for(const a of g.actors)if(!a.isPlayer){a.alive=false;a.bot=null;}
@@ -109,8 +109,10 @@ async function boot(browser,mobile){
       if(mobile)await page.locator('[data-mobile-action=pause]').tap();else await page.keyboard.press('Escape');
       assert.equal(await page.locator('#grenade-danger').isVisible(),false,'Pause clears danger');
       assert.equal(await page.locator('#grenade-preview-note').isVisible(),false,'Pause clears guide');
+      await page.locator('#pause-options').click();
       await page.locator('#pause [data-setting=grenadeGuide]').uncheck();
       await page.locator('#pause [data-setting=grenadeWarning]').uncheck();
+      await page.locator('#pause-options-back').click();
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('cartridge-settings')));
       assert.equal(saved.grenadeGuide,false);assert.equal(saved.grenadeWarning,false);
       await page.locator('#resume').click();

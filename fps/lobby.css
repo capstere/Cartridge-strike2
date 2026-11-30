@@ -9,7 +9,7 @@
   display:grid!important;grid-template-columns:minmax(380px,34vw) 1fr minmax(300px,24vw);grid-template-rows:auto 1fr auto;
   overflow:hidden;
 }
-.lobby[data-side=counterAnalysts]{--lb-accent:var(--lb-amber)}
+
 .lobby::before{display:none}
 
 /* Atmosphere: grade the live level into a dark, cool, cinematic plate */

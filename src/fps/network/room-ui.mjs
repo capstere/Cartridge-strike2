@@ -1,3 +1,5 @@
+import {PRESETS,defaultArsenal} from '../arsenal.mjs';
+import {localArsenalProfile} from '../arsenal-menu.mjs';
 import {MODE_NAMES,MODE_GUIDES,rankPlayers,matchWinnerName} from '../match-presentation.mjs';
 import {roomModeration} from './room-moderation.mjs';
 import {roomInvitation} from './room-invitation.mjs';
@@ -16,10 +18,10 @@ const matchFields=[
   ['room-counter-analysts-bots','counterAnalystsBots',BOT_COUNTS],
 ];
 const residentFields=[['zombies','zombiesEnabled'],['danceman','dancemanEnabled']];
-export function roomUi({leave,resume,activate}){
+export function roomUi({leave,resume,activate,settings}){
   const style=document.createElement('style');style.textContent=`
-  #online-room{position:fixed;inset:0;z-index:75;background:#101919ed;overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom));color:#edf2e8;font:16px system-ui}
-  #online-room[hidden]{display:none}#online-room .room-card{max-width:850px;margin:auto;padding:20px;border:1px solid #52716d;background:#182625}
+  #online-room{position:fixed;inset:0;z-index:75;background:#0c1523f2;overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom));color:#edf2e8;font:16px var(--lb-body,system-ui)}
+  #online-room[hidden]{display:none}#online-room .room-card{max-width:850px;margin:auto;padding:20px;border:1px solid #426180;background:#132235}
   #online-room [hidden]{display:none!important}
   #online-room h2{font-size:clamp(24px,5vw,38px);margin:8px 0}#online-room .room-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
   #online-room .room-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px}
@@ -28,17 +30,17 @@ export function roomUi({leave,resume,activate}){
   #online-room .room-map-card > div{min-width:0}
   #online-room #room-map-label{display:grid;gap:4px;font-size:14px}
   #online-room #room-map{box-sizing:border-box;width:100%;min-width:0}
-  #online-room button,#online-room select,#online-room input{font:inherit;padding:12px;min-height:44px;color:inherit;background:#263c38;border:1px solid #738780;border-radius:3px}
-  #online-room button.primary{background:#efbf64;color:#14201d;font-weight:700}#online-room button:disabled{opacity:.45}
-  #online-room table{width:100%;border-collapse:collapse}#online-room td,#online-room th{text-align:left;padding:9px 5px;border-bottom:1px solid #39504b;font-size:14px}
-  #online-room .room-roster{overflow-x:auto}#online-room input{width:100%;box-sizing:border-box}#online-room .muted{color:#b2c4bc}
+  #online-room button,#online-room select,#online-room input{font:inherit;padding:12px;min-height:44px;color:inherit;background:#21374f;border:1px solid #6d8ca9;border-radius:3px}
+  #online-room button.primary{background:#83c1ff;color:#14201d;font-weight:700}#online-room button:disabled{opacity:.45}
+  #online-room table{width:100%;border-collapse:collapse}#online-room td,#online-room th{text-align:left;padding:9px 5px;border-bottom:1px solid #3a526b;font-size:14px}
+  #online-room .room-roster{overflow-x:auto}#online-room input{width:100%;box-sizing:border-box}#online-room .muted{color:#bfd0e2}
   #online-room .room-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-  #online-room .room-settings fieldset{margin:0;padding:10px 12px 12px;min-width:0;border:1px solid #52716d}
-  #online-room .room-settings legend{padding:0 5px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#efbf64}
+  #online-room .room-settings fieldset{margin:0;padding:10px 12px 12px;min-width:0;border:1px solid #426180}
+  #online-room .room-settings legend{padding:0 5px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#83c1ff}
   #online-room .room-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
   #online-room .room-controls label{display:flex;min-width:0;flex-direction:column;align-items:stretch;justify-content:end;gap:4px;font-size:13px}
   #online-room .room-controls select{box-sizing:border-box;width:100%;min-width:0;padding:8px;font-size:16px}
-  #online-room .room-controls select:disabled{opacity:1;color:#edf2e8;background:#182625;border-color:#52716d}
+  #online-room .room-controls select:disabled{opacity:1;color:#edf2e8;background:#132235;border-color:#426180}
   #online-room .room-controls .room-wide{grid-column:1/-1}
   #online-room .room-settings p{margin:8px 0 0;font-size:13px;line-height:1.35}
   #online-room[data-phase=results] :is(#room-rules,.room-map-card,#room-identity,#room-help){display:none}
@@ -53,20 +55,20 @@ export function roomUi({leave,resume,activate}){
   #online-room[data-phase=results] .room-roster{order:1}
   #online-room[data-phase=results] .room-card>.room-actions{order:2}
   #online-room .room-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:12px 0;font-size:14px}
-  #online-room .room-options p{margin:0;color:#b2c4bc}
+  #online-room .room-options p{margin:0;color:#bfd0e2}
   #online-room .room-residents{display:flex;flex-wrap:wrap;gap:8px 16px}
   @media(max-width:680px){
     #online-room .room-card{padding:12px}
     #online-room .room-settings{grid-template-columns:1fr}
   }
-  #online-room .notice{color:#ffce8c;min-height:1.3em}#online-room .room-eyebrow{letter-spacing:.15em;color:#efbf64;font-size:12px}
+  #online-room .notice{color:#bedaff;min-height:1.3em}#online-room .room-eyebrow{letter-spacing:.15em;color:#83c1ff;font-size:12px}
   `;document.head.append(style);
-  const root=document.createElement('section');root.id='online-room';root.hidden=true;
-  root.innerHTML=`<div class="room-card">
+  const root=document.createElement('section');root.id='online-room';root.hidden=true;root.dataset.menuInteractions='';
+  root.innerHTML=`<div class="room-card" data-menu-transition>
     <div class="room-eyebrow">${en.privateRoom}</div>
     <header class="room-header">
       <h2 id="room-title">${en.lobby}</h2>
-      <div class="room-actions"><button type="button" id="room-public-tools" hidden>Public match controls</button><button type="button" id="room-invite" hidden aria-expanded="false" aria-controls="room-invitation">Invite a friend</button><button id="room-share">${en.shareLink}</button><button id="room-leave">${en.leave}</button></div>
+      <div class="room-actions"><button type="button" id="room-public-tools" hidden>Public match controls</button><button type="button" id="room-invite" hidden aria-expanded="false" aria-controls="room-invitation">Invite a friend</button><button id="room-share">${en.shareLink}</button><button type="button" id="room-local-options">Options</button><button id="room-leave">${en.leave}</button></div>
     </header>
     <section class="room-invitation" id="room-invitation" hidden aria-label="Private invitation">
       <h3>Invite a friend</h3><p>Create one invitation for each player. A new invitation replaces the previous unused one.</p>
@@ -95,6 +97,7 @@ export function roomUi({leave,resume,activate}){
       <p id="room-residents-status"></p>
     </div>
     <div class="room-actions">
+      <label id="room-class-label">Class <select id="room-class"><option value="">Server loadout</option></select><small id="room-class-note"></small></label>
       <label id="room-equipment-label">${en.equipment} <select id="room-primary"></select><small id="room-kit"></small></label>
       <label id="room-team-label">${en.yourTeam} <select id="room-team"><option value="analysts">Analysts</option><option value="counterAnalysts">Counter Analysts</option></select></label>
       <button id="room-ready" class="primary">${en.ready}</button><button id="room-start" class="primary">${en.startMatch}</button>
@@ -106,6 +109,27 @@ export function roomUi({leave,resume,activate}){
     </div>
   </div>`;
   document.body.append(root);const $=id=>root.querySelector('#'+id);let session,key='';
+  const card=root.querySelector('.room-card');
+  const localOptions=document.createElement('section');
+  localOptions.className='room-card';
+  localOptions.id='room-options-view';
+  localOptions.hidden=true;
+  localOptions.innerHTML='<button type="button" id="room-options-back">← Back</button><h2>Options</h2><div id="room-local-settings"></div>';
+  root.append(localOptions);
+  function showOptions(open,focus=true){
+    if(open)settings?.('room-local-settings');
+    localOptions.hidden=!open;
+    card.hidden=open;
+    root.scrollTop=0;
+    if(focus) $(open?'room-options-back':'room-local-options').focus({preventScroll:true});
+  }
+  $('room-local-options').onclick=()=>showOptions(true);
+  $('room-options-back').onclick=()=>showOptions(false);
+  root.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!localOptions.hidden&&!event.repeat){
+      event.preventDefault();event.stopPropagation();showOptions(false);
+    }
+  });
   $('room-rules').insertAdjacentHTML('afterend',`<div class="room-settings">
     <fieldset><legend>${en.matchRules}</legend>
       <div class="room-controls">
@@ -135,7 +159,7 @@ export function roomUi({leave,resume,activate}){
   let shareContext='';
   const invitation=roomInvitation(root),moderation=roomModeration(root);
   const privateAccess=new URLSearchParams(location.search).get('network')==='internet';
-  $('room-leave').onclick=()=>{moderation.update(null);invitation.update('');root.hidden=true;session=null;leave();};
+  $('room-leave').onclick=()=>{localOptions.hidden=true;card.hidden=false;moderation.update(null);invitation.update('');root.hidden=true;session=null;leave();};
   $('room-ready').onclick=()=>{activate();const a=session.room.state.actors.get(session.localPlayerId);session.matchCommand('ready',{ready:!a.playerReady});};
   $('room-start').onclick=()=>{activate();session.matchCommand('start');};
   const rematch=$('room-rematch');
@@ -153,6 +177,17 @@ export function roomUi({leave,resume,activate}){
     if(session?.room?.state.phase!=='results')return;
     activate();
     session.matchCommand('rematch');
+  };
+  const classPicker=$('room-class');
+  classPicker.append(...PRESETS.map(preset=>new Option(preset.name,preset.id)),new Option('Equipped class','equipped'));
+  classPicker.onchange=()=>{
+    const value=classPicker.value;
+    if(value==='equipped'){
+      const profile=localArsenalProfile();
+      if(profile)session.selectClass(profile);
+    }else if(PRESETS.some(preset=>preset.id===value)){
+      session.selectClass({...defaultArsenal(),selected:value});
+    }
   };
   $('room-primary').onchange=()=>session.matchCommand('loadout',{primary:$('room-primary').value});
   $('room-friendly-fire').onchange=()=>session.matchCommand('friendlyFire',{friendlyFire:$('room-friendly-fire').value==='on'});
@@ -192,11 +227,12 @@ export function roomUi({leave,resume,activate}){
       await navigator.clipboard.writeText(link.href);if(session===current&&!current.closed)current.notice=en.linkCopied;
     }catch{if(session!==current||current.closed)return;$('room-link').hidden=false;$('room-link').value=link.href;$('room-link').focus();$('room-link').select();current.notice=en.copySelection;}
   };
-  return {hide(){moderation.update(null);invitation.update('');root.hidden=true;session=null;rematchPointer=null;key='';$('room-link').hidden=true;shareHelp.hidden=true;},update(s){
+  return {hide(){showOptions(false,false);moderation.update(null);invitation.update('');root.hidden=true;session=null;rematchPointer=null;key='';$('room-link').hidden=true;shareHelp.hidden=true;},update(s){
     if(!s?.room)return;moderation.update(s);session=s;const state=s.room.state,self=state.actors.get(s.localPlayerId),waiting=state.phase==='waiting',result=state.phase==='results';
     const enteringResult=result&&root.dataset.phase!==state.phase;
     root.dataset.phase=state.phase;
     if(!result)rematchPointer=null;
+    if(!waiting&&!localOptions.hidden)showOptions(false,false);
     root.hidden=state.phase==='active'||state.phase==='countdown';if(root.hidden){invitation.update('');return;}
     if(enteringResult){root.scrollTop=0;root.querySelector('.room-card').scrollTop=0;}
     root.querySelector('.room-eyebrow').textContent=result?'Match complete':en.privateRoom;
@@ -257,12 +293,19 @@ export function roomUi({leave,resume,activate}){
     }
     $('room-residents-status').textContent=`Zombies ${state.zombiesEnabled?en.on:en.off} · ${en.danceman} ${state.dancemanEnabled?en.on:en.off}`;
     $('room-equipment-label').hidden=!waiting||state.mode==='classic';
+    $('room-class-label').hidden=!waiting;
+    classPicker.disabled=loading||s.connectionState!=='connected';
+    classPicker.options[0].disabled=true;
+    classPicker.options[classPicker.options.length-1].disabled=!localArsenalProfile();
+    $('room-class-note').textContent=classic?'Purchase class equipment during the buy phase.':'Your chosen class is issued on deployment.';
     if(self?.ready&&waiting){
       if($('room-primary').dataset.team!==self.team){
         $('room-primary').dataset.team=self.team;
         $('room-primary').replaceChildren(...onlinePrimaries(self.team).map(id=>new Option(WEAPONS[id].name,id)));
       }
       const kit=s.classChoice?.team===self.team?s.classChoice.kit:null;
+      const classValue=kit?(PRESETS.some(preset=>preset.id===kit.id)?kit.id:'equipped'):'';
+      if(classPicker.value!==classValue)classPicker.value=classValue;
       $('room-primary').value=kit?.primary.id??self.loadout;
       $('room-kit').textContent=en.deploymentKit(kit?.name,WEAPONS[kit?.secondary.id??self.pistol].name,
         WEAPONS[kit?.equipment??defaultOnlineCartridge].name);

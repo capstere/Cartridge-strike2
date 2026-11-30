@@ -1,23 +1,23 @@
 # Experience upgrade — current status
 
-**30 November 2026: plan prepared; implementation not started.**
+**30 November 2026. All seven packages implemented. Integrated preview is playable on the Pi LAN. Release qualification continues.**
 
 - Integration branch: `develop/cs3-experience-upgrade`.
 - Reviewed base/main: `090fd3d0757649831c4659b694bd9772452fd9d3`.
 - Reviewed base tree: `71064f0b042a9e9b6235903ac09d776d15d1369b`.
 - All owner decisions Q01–Q24 are resolved in [PLAN.md](PLAN.md).
-- The documentation preparation contains no runtime, deployment, credential or production-state change.
-- The previous release's runtime/physical-device evidence remains historical; this phase has no new live verification yet.
+- Prepared head: `f3c6281b100e7628945f14c2d90022d62656f400`. Development uses a dedicated Pi worktree.
+- The Pi continues serving CS3 `ea4467672af055c013380e7542be32cc1a32a27f` at protocol 22. [Baseline receipt](evidence/baseline/README.md).
 
 | Package | State | Next action / evidence |
 | --- | --- | --- |
-| CS3X-00 Foundation | READY TO START | After owner kickoff, verify working tree, refs and actual production; enable new-branch CI; capture reproducible baseline and assign file ownership. |
-| CS3X-01 Visible menu slice | NOT STARTED | Build Main → Play → Solo/Loadout/Options with blue shell, correct Back and one normal Start. |
-| CS3X-02 Complete flows | NOT STARTED | Apply shared shell/navigation to remaining menus, profiles, admission, private/family lobby and pause; correct mode-derived information. |
-| CS3X-03 Controls and health | NOT STARTED | Shift/Ctrl/C/X bindings, migration, authoritative regeneration and HP-driven damage feedback. |
-| CS3X-04 Sound and motion | NOT STARTED | Direct donor click/animations and complete event/mix audit with death replacement. |
-| CS3X-05 Models | NOT STARTED | Bounded active-asset comparison and justified improvement; preserve future personal content. |
-| CS3X-06 Review and release | NOT STARTED | Integrated acceptance, independent review, required CI/soak, recovery-ready staging and authorized release. |
+| CS3X-00 Foundation | IMPLEMENTED | [PR #74](https://github.com/capstere/Cartridge-strike2/pull/74) and baseline receipt. Its final fixes are in the integrated branch. Hosted Windows Chromium and macOS WebKit LAN passed on `32877a2`. Exact candidate and promotion checks remain. |
+| CS3X-01 Visible menu slice | IMPLEMENTED | [PR #75](https://github.com/capstere/Cartridge-strike2/pull/75). Native Pi and hosted Windows Chromium reached the selected class in Solo after one Start with pointer lock. The driver also exercised 30 Profile/Options cycles, menu routes and nested Pause. |
+| CS3X-02 Complete flows | IMPLEMENTED | Compact Pause, contextual Options, Loadout tabs, collapsed locked slots, blue private admission and server-validated lobby classes. Independent review prompted fixes to Back/cold Retry, touch rotation, Escape and asset policy. Native release journey passed English navigation and ordinary touch interaction on build `28160d4f`. |
+| CS3X-03 Controls and health | IMPLEMENTED | Live Pi keyboard Rush, slide, C crouch and X sneak passed with real damage and health recovery. Authoritative flash uses protocol 23. Three complete whiteouts and a Reduced flash comparison are recorded from Solo and multiplayer. [Flash evidence](evidence/flash/README.md). |
+| CS3X-04 Sound and motion | IMPLEMENTED | Donor menu, motion and combat cues with native menu activations and browser PCM checks. The reused flash transient and ring are timed separately from the whiteout, as in Riposte. [Event and audio evidence](AUDIO.md). |
+| CS3X-05 Models | IMPLEMENTED | 36 focused tests and six native V3D runs. Median preparation for ten warmed operators was 84.3 ms versus 175.3 ms, with identical paired Floor 5 pixels. The saved-rig fixture survived ordinary reload and deployed for both factions. [Model evidence](models/README.md). |
+| CS3X-06 Review and release | IN PROGRESS | [Candidate PR #77](https://github.com/capstere/Cartridge-strike2/pull/77). Native checks, isolated restore, immutable staging and both predecessor cache migrations are recorded. The exact candidate still needs all required hosted regression/distribution jobs and its 30-minute soak. Separate promotion and live checks follow. [Integration evidence](evidence/integration/README.md). |
 
 ## Preparation review
 
@@ -31,4 +31,12 @@ The owner supplied fourteen current menu screenshots. [OWNER_FEEDBACK.md](OWNER_
 
 For each package record its actual commit(s), passing checks, rendered evidence, review outcome and unresolved limits. Use IN PROGRESS / IMPLEMENTED / VERIFIED / BLOCKED as appropriate. Record the exact next step before pausing or changing sessions. Do not advance a package to VERIFIED from code inspection alone when its acceptance requires a browser or runtime observation.
 
-Current next step: send the [kickoff](README.md#ready-to-send-kickoff) to a new Codex chat using Astra High in the Pi development environment, then begin CS3X-00.
+The lead owns HTML, routes, shared patterns, `app.mjs`, CI and generated manifests. Controls own the versioned keyboard binding module and widget. Health owns the common simulation and damage presentation helper. Audio owns menu interactions, event routing and its source ledger. Those specialists work in separate Pi worktrees. One rendering or load-test job runs at a time.
+
+The menu emits explicit route and Solo setup state. The app captures validated Solo configuration on Start; one launch flow owns cancellation, retry and real capture recovery. Shared keyboard definitions feed runtime and settings. Health and audio enter the render/simulation loop through their existing authority and event boundaries.
+
+The last published candidate `32877a2f218a92c60ba7c3ab2c41219b17f22f46` introduced protocol 23 build `aa0ac3aef9f984656adb1ff28db503e30afc83619bfd8776aa5cf3e754e4eca1` on the [Pi LAN preview](http://192.168.1.127:18643/fps/). Its [hosted regression](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228232) exposed outdated controller cold-load and nested Pause fixtures. The [distribution run](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228019) found a mobile footer tap failure. The fixes are in build `28160d4f84e94a6ba557086345cb37a7a8ee3cf616eb95eb5badd1670211f91b`. The native English journey passed on that build before publication. The [prior soak](https://github.com/capstere/Cartridge-strike2/actions/runs/46427228110) is tied to `32877a2`.
+
+Candidate `bab3d9a654ff507581d3dcb2f0ab073fd6249e53` fixed the hosted controller fixture and mobile News tap. Subsequent work fixed the underlying portrait overflow identified by the mounted arsenal journey and isolated the private network summary from Solo's asynchronous initialization. The native account arsenal scenario reached the real signed class and its attachments after the portrait fix. Build `6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e` contains both fixes. [Same-run flash and game audio recordings](evidence/flash/README.md#flash-and-sound-in-the-same-run) are stored with their capture timings.
+
+Current next step: qualify the exact corrected head on PR #77 against all hosted regression, distribution and soak gates. Stage its immutable distribution. The integrated development head then needs separate promotion checks before the idle cutover. Physical Windows/macOS/phone input and speaker timing remain unmeasured. Production stays on `ea4467672af055c013380e7542be32cc1a32a27f` until promotion and safe-cutover gates pass.

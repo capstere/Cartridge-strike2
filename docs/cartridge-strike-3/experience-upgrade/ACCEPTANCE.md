@@ -57,6 +57,9 @@ Test the actual mounted route controller and browser journeys, not just URL pars
 | HP-05 | Offline pause stops healing; online local pause does not stop authority time. Two clients converge on the same authoritative HP; client requests cannot manufacture healing. |
 | FX-01 | Received hit gives immediate red feedback; low HP leaves a reference-close edge/pulse; actual regeneration fades it appropriately. The aim center remains usable. |
 | FX-02 | Death/respawn, replay/spectator and map/round switches clear or retarget feedback correctly. Reduced-flash/motion settings work. |
+| FLASH-01 | A fully exposed player sees the entire viewport become solid white after a real flash grenade. HUD, first-person weapon and world are hidden by the effect. Timestamped recorded frames show smoothly returning vision using the traced Riposte curve and timing. |
+| FLASH-02 | Real Solo and replicated multiplayer hits give matching results for equivalent exposure. Include desktop and touch layouts, a partial/unexposed observer, and stale-life/reset boundaries. Record physical or emulated touch accurately. |
+| FLASH-03 | Reduced flash produces the accessible lower-intensity visual and audio response while keeping the same authority rules. Record the effect in real play and compare both settings. |
 
 Record one continuous first-person sequence: movement start/stop → Rush → slide → aim/fire after Rush → reload → received hit → low HP → recovery → death/respawn. Compare with the correctly identified reference version. Test with actual gameplay progressing throughout, not paused screenshots alone.
 
@@ -70,6 +73,7 @@ Record one continuous first-person sequence: movement start/stop → Rush → sl
 | AUDIO-04 | Own hurt/death, remote body down and kill/headshot confirmation are distinct and correctly triggered. The generated old death vocal is replaced in the normal runtime path. |
 | AUDIO-05 | Weapon/reload/movement/grenade/match sequences preserve simulation alignment and exactly-once online events; late asset decoding never replays stale events. |
 | AUDIO-06 | Master/mute and category balance work before a match and after repeated menu → match → menu journeys. No growing active audio owners or new context per click. Representative mixed output is reviewed at comparable level. |
+| AUDIO-07 | The real flash grenade detonation and victim ringing match the compatible Riposte timing and perspective. Compare the recording with the corresponding whiteout and recovery, including Reduced flash. |
 
 ## E. Models and personal content
 

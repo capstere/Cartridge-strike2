@@ -1,4 +1,4 @@
-import {FFA,finiteActionMode,respawnMode,resetModeObjectives,tickMatchMode} from './match-modes.mjs';
+import {FFA,finiteActionMode,respawnMode,resetModeObjectives,soloSideSize,tickMatchMode} from './match-modes.mjs';
 import {BONUSES,activeBonus,bonusTick,bonusOrigin,eligibleBonusKill,earnBonusKill,ordinaryCombatDamage,createBonusState,clearActorBonus,stepActorBonuses,requestActorBonus,visibleUav} from './bonuses.mjs';
 import {applyClassPurchase,equippedDefinition,quoteClass} from './arsenal.mjs';
 import {purchaseReasons} from './game-english.mjs';
@@ -15,6 +15,8 @@ import { CONFIG, TEAMS, WEAPONS, PRIORITY, seededRandom, DIFFICULTIES, DEFAULT_D
 import { BotController } from './bots.mjs';
 import {SquadTactics} from './bot-tactics.mjs';
 import {prepareActionRound,tickActionState,recordActionDeath,sendRadio,launchRocket,updateRockets,isEndless} from './action-rules.mjs';
+import {regenerateHealth} from './health.mjs';
+import {applyFlash,clearFlash,FLASH_HEIGHT_OFFSET,flashExposure,flashImpairment} from './flash.mjs';
 export { CONFIG, TEAMS, WEAPONS, DIFFICULTIES, DEFAULT_DIFFICULTY };
 
 export const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -105,8 +107,8 @@ export class Game {
     if (!TEAMS[team]) throw new Error('Unknown team');
     this.team = team; this.tacticalContacts = []; this.random = seededRandom(this.seed); this.events = []; this.soundEvents = []; this.accumulator = 0; this.eventSerial = 0;
     Object.assign(this.state, { phase: 'buy', matchId:(this.state.matchId||0)+1, time: 0, round: 0, score: { analysts: 0, counterAnalysts: 0 }, lossStreak: { analysts: 0, counterAnalysts: 0 }, actors: [], history: [], paused: false });
-    for (const side of Object.keys(TEAMS)) for (let i = 0; i < 5; i++) {
-      if(this.config.mode===FFA&&!this.config.networkSlice&&i===4)continue;
+    const sideSize = this.config.networkSlice ? 5 : soloSideSize(this.config.mode);
+    for (const side of Object.keys(TEAMS)) for (let i = 0; i < sideSize; i++) {
       const id = `${side}-${i}`, isPlayer = this.localPlayerId === undefined ? side === team && i === 0 : id === this.localPlayerId;
       const controllerType = this.controllers ? this.controllers.get(id) ?? 'unoccupied' : isPlayer && !this.autoplay ? 'human' : 'bot';
       if (this.config.networkSlice && controllerType !== 'human') continue;
@@ -135,11 +137,11 @@ export class Game {
       const spawn = this.world.anchors[actor.team][actor.index];
       Object.assign(actor, { ...point(spawn), yaw: spawn.yaw ?? 0, pitch: 0, hp: this.config.health, alive: true,
         height: this.config.standingHeight, vy: 0, onGround: true, crouching: false, reloadUntil: 0, reloadStartedAt:0, reloadDuration:0,
-        nextShot: s.time, flashUntil: 0, flash: 0, flashStart: 0, action: null, moving: 0, distanceWalked: 0, recoil: 0,
+        nextShot: s.time, action: null, moving: 0, distanceWalked: 0, recoil: 0,
         lastStep: s.time, fireHeld: false, interactHeld: false, jumpHeld: false, lastWeapon: 'knife', hurtTime: -Infinity, hurtDirection: null, deathAt: null, deathCause: null, deathVariant: '',
         weapon: actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',
       });
-      actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);
+      actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);clearFlash(actor);
       actor.bot = actor.controllerType === 'bot' ? new BotController(this, actor) : null;
     }
     s.hostages = (finiteActionMode(this.config.mode)||this.config.networkSlice && this.config.mode !== 'classic' ? [] : this.world.anchors.hostages).map((p, i) => ({ ...point(p), id: `hostage-${i}`, name: `Hostage ${i + 1}`, height: 1.6, radius: this.config.radius, vy: 0, onGround: true, rescued: false, escortId: null, path: [], pathAt: 0, distanceWalked: 0 }));
@@ -225,7 +227,7 @@ export class Game {
       if (!actor.alive) continue;
       if(inputsByActor?.get(actor.id)?.reload)this.reload(actor);
       actor.recoil *= Math.exp(-8 * dt);
-      actor.flash = actor.flashUntil > s.time ? actor.flashStrength * (actor.flashUntil - s.time) / (actor.flashUntil - actor.flashStart) : 0;
+      actor.flash = flashImpairment(actor, s.time);
       this.completeReloadIfDue(actor);
       const controls = actor.bot ? actor.bot.update(dt) : actor.controllerType === 'human' ? (inputsByActor?.get(actor.id) ?? (actor.isPlayer && !inputsByActor ? input : {})) : {};
       const held=controls.holdThrow ?? (!!controls.fire && !controls.autoFire);
@@ -264,6 +266,7 @@ export class Game {
     this.updateGrenades(dt);
     updateRockets(this,dt,rayActor);
     for (const hit of this.pendingDamage) this.damage(hit.target, hit.amount, hit.source, hit.kind, hit);
+    regenerateHealth(this.actors, s.time, dt, this.config.health);
     tickCombat(this,dt);
     tickMatchMode(this,dt);
     this.updateHostages(dt);
@@ -470,15 +473,19 @@ export class Game {
     if(activeBonus(target,bonusTick(this.state.time))==='immortal' && ordinaryCombatDamage(kind)){
       this.emit('immune',target,{sourceId,weapon:kind});return false;
     }
-    const absorbed = Math.min(target.armor || 0, amount * .32); target.armor = Math.max(0, (target.armor || 0) - absorbed);
-    const dealt = Math.min(target.hp, amount - absorbed); target.hp = Math.max(0, target.hp - dealt);
+    const armor = target.armor || 0, hp = target.hp;
+    const absorbed = Math.min(armor, amount * .32);
+    const dealt = Math.min(hp, amount - absorbed);
+    const remainingArmor = Math.max(0, armor - absorbed), remainingHp = Math.max(0, hp - dealt);
+    if (remainingHp === hp && remainingArmor === armor) return false;
+    target.armor = remainingArmor; target.hp = remainingHp;
     const hitPoint = context.point ?? { x: target.x, y: target.y + target.height * .6, z: target.z };
     const sourcePosition = context.sourcePosition ?? (source ? eye(source) : { ...hitPoint });
     const length = Math.hypot(hitPoint.x - sourcePosition.x, hitPoint.y - sourcePosition.y, hitPoint.z - sourcePosition.z) || 1;
     const incoming = context.direction ?? { x: (hitPoint.x - sourcePosition.x) / length, y: (hitPoint.y - sourcePosition.y) / length, z: (hitPoint.z - sourcePosition.z) / length };
     target.hurtTime = this.state.time; target.hurtDirection = { ...incoming };
     const head = context.head ?? inHeadRegion(target, hitPoint.y);
-    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: dealt, hp: target.hp, head,
+    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: target.hp < hp ? dealt : 0, hp: target.hp, head,
       point: { ...hitPoint }, direction: { ...incoming }, sourcePosition: { ...sourcePosition }, ...hitPoint };
     this.emit('damage', target, detail); this.emit('hit', target, detail);
     if(target.kind==='zombie')reactZombie(this,target,kind,detail,owner&&!currentSource?undefined:source);
@@ -488,6 +495,7 @@ export class Game {
       clearActorBonus(target,true);
     }
     target.alive = false; target.deaths++; target.action = null; target.reloadUntil=target.reloadStartedAt=target.reloadDuration=0; target.deathAt = this.state.time;
+    clearFlash(target);
     target.deathVariant = context.head && canAim(kind) && Object.hasOwn(TEAMS,target.team) ? 'headshot' : '';
     target.deathCause = { sourceId, sourceName, weapon: kind, point: { ...hitPoint }, direction: { ...incoming } };
     if (opponent && sourceTeam && target.team) { source.kills++; source.money = Math.min(this.config.maxMoney, source.money + this.config.killMoney); }
@@ -565,17 +573,17 @@ export class Game {
     if (grenade.type === 'smoke') {
       this.state.smokes.push({ ...point(grenade), y: grenade.y + 1, id: grenade.id, radius: c.smokeRadius, until: this.state.time + c.smokeDuration }); return;
     }
-    const owner = c.networkSlice ? grenade.owner : this.actors.find(a => a.id === grenade.ownerId), origin = { ...point(grenade), y: grenade.y + .08 };
+    const owner = c.networkSlice ? grenade.owner : this.actors.find(a => a.id === grenade.ownerId);
+    const origin = { ...point(grenade), y: grenade.y + (grenade.type === 'flash' ? FLASH_HEIGHT_OFFSET : .08) };
     for (const actor of [...this.actors,...(this.state.zombies||[]),...(this.config.hostageDamage?this.hostages:[]),...(this.config.wanderers?this.state.wanderers||[]:[])]) {
       if (!actor.alive||actor.rescued) continue;
       const target = eye(actor), d = Math.hypot(target.x - origin.x, target.y - origin.y, target.z - origin.z);
       if (grenade.type === 'he') {
         // Solid glass is cover for blast; clear glass only permits vision/flash.
         if (d < c.heRadius && ((grenade.inHand && actor===owner) || this.world.segmentClear(origin, { ...target, y: actor.y + actor.height * .55 }, { vision: false }))) this.pendingDamage.push({ target: actor, amount: 105 * (1 - d / c.heRadius), source: owner, bonusOrigin:grenade.bonusOrigin, projectileOwner: c.networkSlice ? grenade : undefined, kind: 'he', inHand:!!grenade.inHand, point: { ...target, y: actor.y + actor.height * .55 }, sourcePosition: origin });
-      } else if (d < c.flashRadius && this.world.segmentClear(origin, target, { vision: true })) {
-        const view = direction(actor.yaw, actor.pitch), dot = ((origin.x - target.x) * view.x + (origin.y - target.y) * view.y + (origin.z - target.z) * view.z) / (d || 1);
-        const strength = (1 - d / c.flashRadius) * (dot > .35 ? 1 : dot > -.25 ? .5 : .16);
-        actor.flashStrength = Math.max(actor.flash || 0, strength); actor.flashStart = this.state.time; actor.flashUntil = this.state.time + c.flashDuration * strength; actor.flash = strength;
+      } else if (d < c.flashRadius && this.world.segmentClear(target, origin, { vision: true }) && !this.smokeBlocks(target, origin)) {
+        const view = direction(actor.yaw ?? 0, actor.pitch), dot = ((origin.x - target.x) * view.x + (origin.y - target.y) * view.y + (origin.z - target.z) * view.z) / (d || 1);
+        applyFlash(actor, flashExposure(d, dot, c.flashRadius), this.state.time, c.flashDuration);
       }
     }
   }
@@ -688,7 +696,7 @@ export class Game {
       else if (result.winner) { reward = Math.min(this.config.maxLossMoney, this.config.lossMoney + this.config.lossIncrement * s.lossStreak[team]); s.lossStreak[team]++; }
       for (const a of this.actors.filter(actor => actor.team === team)) a.money = Math.min(this.config.maxMoney, a.money + reward);
     }
-    for (const a of this.actors) { clearActorBonus(a);a.cartridge=null;a.waitTriggerRelease=false;resetRush(a); a.action = null; a.reloadUntil=a.reloadStartedAt=a.reloadDuration=0; a.flash = 0; a.flashUntil = 0; }
+    for (const a of this.actors) { clearActorBonus(a);a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; a.reloadUntil=a.reloadStartedAt=a.reloadDuration=0; }
     s.grenades = []; s.smokes = []; this.soundEvents = [];
     if (this.config.networkSlice) s.projectiles = [];
     s.bomb.status = result.reason === 'detonation' ? 'detonated' : result.reason === 'defuse' ? 'defused' : 'inactive';

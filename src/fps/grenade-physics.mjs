@@ -2,6 +2,8 @@
  * Extracted without changing the original Cartridge Strike launch/bounce rules.
  * Riposte's nadeArcUpdate inspired the preview; this version also predicts bounces.
  */
+import {FLASH_HEIGHT_OFFSET} from './flash.mjs';
+
 export const GRENADE_TYPES = Object.freeze(['he', 'flash', 'smoke']);
 const point = g => ({x:g.x, y:g.y, z:g.z});
 const EPS = 1e-8;
@@ -93,7 +95,7 @@ export function grenadeThreat(game, player = game.player) {
       const owner = g.owner ?? game.actors.find(a => a.id === g.ownerId);
       if (!game.config.friendlyFire && (g.team ?? owner?.team) === player.team) continue;
     }
-    const origin = {x:g.x,y:g.y+.08,z:g.z};
+    const origin = {x:g.x,y:g.y+(g.type==='flash'?FLASH_HEIGHT_OFFSET:.08),z:g.z};
     const distance = Math.hypot(origin.x-eye.x,origin.y-eye.y,origin.z-eye.z);
     const radius = g.type === 'he' ? game.config.heRadius : Math.min(8,game.config.flashRadius);
     if (!(distance < radius)) continue;

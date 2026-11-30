@@ -1,0 +1,51 @@
+/* Adapted from Riposte: Frontline shell.html (.mbtn, scrIn and lbIn).
+   Copyright 2026 BenDBSS. See licenses/riposte-MIT.txt. */
+:where(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) :is(button, a[href], summary, [role="button"], [role="tab"]) {
+  transition: color 100ms, background-color 160ms, border-color 100ms, box-shadow 160ms;
+}
+
+@media (hover: hover) {
+  :where(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) :is(button, summary, [role="button"], [role="tab"]):not(:disabled, [aria-disabled="true"]):hover {
+    box-shadow: inset 3px 0 var(--cs-blue, #4d8dff);
+  }
+}
+
+:where(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) :is(button, a[href], summary, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--cs-blue, #4d8dff);
+  outline-offset: 2px;
+}
+
+:where(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) :is(button, summary, [role="button"], [role="tab"]):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: inset 3px 0 var(--cs-blue, #4d8dff), inset 0 0 0 100px rgba(77, 141, 255, .26);
+}
+
+[data-menu-transition]:not([hidden]) {
+  animation: cs-menu-enter 280ms var(--cs-ease, ease-out);
+}
+
+[data-menu-transition="panel"]:not([hidden]) {
+  animation-name: cs-panel-enter;
+  animation-duration: 220ms;
+}
+
+@keyframes cs-menu-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes cs-panel-enter {
+  from { opacity: 0; transform: translateX(-32px); }
+}
+
+.cs-menu-reduced-motion :is(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions], [data-menu-transition]),
+.cs-menu-reduced-motion :is(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions], [data-menu-transition]),
+  :is(#menu, #pause, #buy, #match-end, #cs-loading, [data-menu-interactions]) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -7,6 +7,7 @@ import {MAP_LOAD_MS,ROOM_SEATS as seats,installRoomSimulation,prepareRoomSimulat
 import {DEFAULT_MAP_ID,networkMap} from '../shared/multiplayer/maps.mjs';
 import {BASE_ENTITLEMENTS,equipmentKey,resolveClass} from '../src/fps/arsenal.mjs';
 import {WEAPONS} from '../src/fps/config.mjs';
+import {clearFlash} from '../src/fps/flash.mjs';
 import {onlinePrimaries,respawnActor} from '../src/fps/action-rules.mjs';
 import {zombiePosition} from '../src/fps/zombie-poses.mjs';
 import {projectClassic} from './classic-round.mjs';
@@ -229,7 +230,8 @@ export class NetworkRoom extends Room {
     const g=this.sim.game,p=g.world.anchors[a.team][a.index];
     Object.assign(a,{x:p.x,y:p.y||0,z:p.z,yaw:p.yaw||0,alive,lifeId:(a.lifeId||0)+1,money:g.config.startMoney,inventory:g.startInventory(a.team),
       armor:0,hp:g.config.health,weapon:a.team==='analysts'?'p9':'p12',lastWeapon:'knife',bot:null,action:null,
-      aimAmount:0,aiming:false,respawnAt:null,spawnProtectedUntil:0});
+      aimAmount:0,aiming:false,respawnAt:null,spawnProtectedUntil:0,hurtTime:-Infinity,hurtDirection:null});
+    clearFlash(a);
   }
   fillVacancies(roundBoundary=false){
     if(this.classic&&['countdown','active'].includes(this.state.phase)&&!roundBoundary)return;
@@ -408,7 +410,8 @@ export class NetworkRoom extends Room {
       const effect=a.bonus?.active;
       const visible=effect?.id==='rage' || effect?.id==='immortal';
       Object.assign(s.handling,{primaryKit:equipmentKey(a.inventory.primary),pistolKit:equipmentKey(a.inventory.pistol),
-        smoke:a.inventory.smoke||0,flashCount:a.inventory.flash||0,flashAmount:a.flash||0,outfitId:seat.outfitId || 'issued',reloadStartedAt:a.reloadStartedAt||0,reloadDuration:a.reloadDuration||0,bonusId:visible?effect.id:'',bonusStart:visible?effect.startTick:0,bonusEnd:visible?effect.endTick:0,cartridgeStart:a.cartridge?.started||0,cartridgeRelease:a.cartridge?.releaseAt||0,
+        smoke:a.inventory.smoke||0,flashCount:a.inventory.flash||0,flashStart:a.flashStart||0,flashUntil:a.flashUntil||0,flashStrength:a.flashStrength||0,
+        outfitId:seat.outfitId || 'issued',reloadStartedAt:a.reloadStartedAt||0,reloadDuration:a.reloadDuration||0,bonusId:visible?effect.id:'',bonusStart:visible?effect.startTick:0,bonusEnd:visible?effect.endTick:0,cartridgeStart:a.cartridge?.started||0,cartridgeRelease:a.cartridge?.releaseAt||0,
         cartridgeFuse:a.cartridge?.deadline||0,waitTriggerRelease:!!a.waitTriggerRelease});
       if(!a.alive&&!seat.diedAtMs)seat.diedAtMs=this.clock.elapsedTime;
       s.playerReady=seat.playerReady;s.connected=seat.connected;s.controlEpoch=seat.epoch;s.lifeStartedAt=seat.lifeStartedAt;s.diedAtMs=seat.diedAtMs;

@@ -11,7 +11,7 @@ export class AudioSystem extends BaseAudio{
  }
  async unlock(){
   const ok=await super.unlock();if(!ok)return false;
-  this.voicePromise??=Promise.all([...RADIO.map(r=>r.id),'death'].map(async id=>{
+  this.voicePromise??=Promise.all(RADIO.map(async ({id})=>{
    try{const response=await fetch(new URL(`../../assets/fps/audio/action-${id}.ogg`,import.meta.url));if(!response.ok)throw Error(`HTTP ${response.status}`);const buffer=await this.context.decodeAudioData(await response.arrayBuffer());if(!this.disposed)this.voiceBuffers.set(id,buffer);}
    catch(e){this.errors.push(`action-${id}: ${e.message}`);}
   }));await Promise.all([this.voicePromise,this.reloadFoley.load(this),this.floorAudio.load(this)]);return true;
@@ -24,11 +24,6 @@ export class AudioSystem extends BaseAudio{
    this.tone(e,1550,.04,.04,'sine',1000,.12+(buffer?.duration||.25));return;
   }
   if(event.type==='reload' && PRIMARY_RELOADS[event.weapon])return;
-  if(event.type==='kill'){
-   const own=event.actorId===this.game?.player?.id,e=own?{...event,actorId:this.listenerId}:event;
-   const buffer=this.voiceBuffers.get('death');if(buffer){const source=this.context.createBufferSource();source.buffer=buffer;source.playbackRate.value=.9+((event.serial||0)%3)*.07;const c=this.channel(e,own?.55:.3);source.connect(c.gain);this.track(source,c,Math.min(1.1,buffer.duration));}
-   this.sample('impactSoft_medium_000',e,.55,.65,.13,.5);this.noise(e,.22,.12,850,.04);return;
-  }
   if(event.type==='rocket-launch'){this.noise(event,.48,.5,2300);this.tone(event,105,.5,.36,'sawtooth',36);return;}
   if(event.type==='shot'&&event.weapon==='bazooka')return;
   if(event.type==='rocket-explosion'){super.play({...event,type:'he'});this.noise(event,.65,.3,1100,.05);return;}

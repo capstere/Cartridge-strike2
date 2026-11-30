@@ -1,0 +1,394 @@
+{
+  "browser": "156.0.8078.79",
+  "sampleRate": 48000,
+  "ui": {
+    "sources": 1,
+    "clicks": [
+      {
+        "rate": 1,
+        "volume": 0.30250000000000005,
+        "activation": true,
+        "ready": 1
+      },
+      {
+        "rate": 1,
+        "volume": 0.30250000000000005,
+        "activation": true,
+        "ready": 1
+      },
+      {
+        "rate": 1,
+        "volume": 0.30250000000000005,
+        "activation": true,
+        "ready": 1
+      },
+      {
+        "rate": 1,
+        "volume": 0.165,
+        "activation": true,
+        "ready": 1
+      }
+    ],
+    "playbackStarts": 4,
+    "duration": 0.114208
+  },
+  "coldTouch": {
+    "clicks": [
+      {
+        "rate": 1,
+        "volume": 0.30250000000000005,
+        "activation": true,
+        "ready": 0
+      },
+      {
+        "rate": 1,
+        "volume": 0.30250000000000005,
+        "activation": true,
+        "ready": 1
+      }
+    ],
+    "playbackStarts": 1
+  },
+  "motion": {
+    "animation": "cs-panel-enter",
+    "reduced": "none"
+  },
+  "signal": {
+    "suppressedPistol": {
+      "taken": [
+        {
+          "name": "armes/g_sup_pistol_pov-1.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 0.1875,
+      "peak": 0.12829536199569702,
+      "rms": 0.0014931741374969612,
+      "active": 0,
+      "errors": []
+    },
+    "suppressedRifle": {
+      "taken": [
+        {
+          "name": "armes/g_sup_rifle_pov-1.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 2.2916666666666665,
+      "peak": 0.13992372155189514,
+      "rms": 0.002088101506789693,
+      "active": 0,
+      "errors": []
+    },
+    "suppressedNear": {
+      "taken": [
+        {
+          "name": "armes/g_sup_near-1.mp3",
+          "at": 0.023323615160349854,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 31.4375,
+      "peak": 0.004808933008462191,
+      "rms": 0.000067326903542971,
+      "active": 0,
+      "errors": []
+    },
+    "suppressedFar": {
+      "taken": [
+        {
+          "name": "armes/g_sup_far-1.mp3",
+          "at": 0.13994169096209913,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 149.625,
+      "peak": 0.000966962892562151,
+      "rms": 0.00001454843921441453,
+      "active": 0,
+      "errors": []
+    },
+    "hurt": {
+      "taken": [
+        {
+          "name": "foley/p_hurt-1.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": 2.1875,
+      "peak": 0.32233956456184387,
+      "rms": 0.010872530724889844,
+      "active": 0,
+      "errors": []
+    },
+    "down": {
+      "taken": [
+        {
+          "name": "foley/p_down.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 0.6666666666666666,
+      "peak": 0.44166749715805054,
+      "rms": 0.023148795689537153,
+      "active": 0,
+      "errors": []
+    },
+    "fall": {
+      "taken": [
+        {
+          "name": "impacts/b_fall-1.mp3",
+          "at": 0.26332361516034986,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": 272.9375,
+      "peak": 0.07651611417531967,
+      "rms": 0.003403490835034241,
+      "active": 0,
+      "errors": []
+    },
+    "hit": {
+      "taken": [
+        {
+          "name": "synthesis",
+          "at": 0
+        }
+      ],
+      "onsetMs": 0.041666666666666664,
+      "peak": 0.08993146568536758,
+      "rms": 0.001825560651815519,
+      "active": 0,
+      "errors": []
+    },
+    "head": {
+      "taken": [
+        {
+          "name": "impacts/h_head-1.mp3",
+          "at": 0,
+          "rate": 1
+        },
+        {
+          "name": "synthesis",
+          "at": 0
+        }
+      ],
+      "onsetMs": 0,
+      "peak": 0.2926558256149292,
+      "rms": 0.007695837693980812,
+      "active": 0,
+      "errors": []
+    },
+    "elimination": {
+      "taken": [
+        {
+          "name": "impacts/h_head-1.mp3",
+          "at": 0,
+          "rate": 1
+        },
+        {
+          "name": "impacts/h_kill-1.mp3",
+          "at": 0,
+          "rate": 1
+        },
+        {
+          "name": "synthesis",
+          "at": 0
+        }
+      ],
+      "onsetMs": 0.0625,
+      "peak": 0.4421231150627136,
+      "rms": 0.0213502759027457,
+      "active": 0,
+      "errors": []
+    },
+    "rush": {
+      "taken": [
+        {
+          "name": "foley/s_concrete-1.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        },
+        {
+          "name": "foley/s_gear-1.mp3",
+          "at": 0.015,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": 2.0833333333333335,
+      "peak": 0.19659577310085297,
+      "rms": 0.005179726610856162,
+      "active": 0,
+      "errors": []
+    },
+    "jump": {
+      "taken": [
+        {
+          "name": "foley/s_jump-1.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        },
+        {
+          "name": "foley/s_concrete-1.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": 0.9791666666666666,
+      "peak": 0.24470831453800201,
+      "rms": 0.008143324889672015,
+      "active": 0,
+      "errors": []
+    },
+    "land": {
+      "taken": [
+        {
+          "name": "foley/s_land_soft.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        },
+        {
+          "name": "foley/s_grass-1.mp3",
+          "at": 0,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": 1.5208333333333333,
+      "peak": 0.20540004968643188,
+      "rms": 0.004625093196144288,
+      "active": 0,
+      "errors": []
+    },
+    "bounce": {
+      "taken": [
+        {
+          "name": "impacts/n_bounce-1.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 7.75,
+      "peak": 0.09609192609786987,
+      "rms": 0.0030850150477085667,
+      "active": 0,
+      "errors": []
+    },
+    "blast": {
+      "taken": [
+        {
+          "name": "impacts/x_near-2.mp3",
+          "at": 0.006666666666666667,
+          "rate": 1
+        },
+        {
+          "name": "impacts/x_debris-1.mp3",
+          "at": 0.35666666666666663,
+          "rate": 1
+        },
+        {
+          "name": "synthesis",
+          "at": 0.006666666666666667
+        }
+      ],
+      "onsetMs": 13.5,
+      "peak": 0.39419108629226685,
+      "rms": 0.028863174178087186,
+      "active": 0,
+      "errors": []
+    },
+    "capture": {
+      "taken": [
+        {
+          "name": "series/st_capture.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": 0.7708333333333334,
+      "peak": 0.20331460237503052,
+      "rms": 0.019275253815444565,
+      "active": 0,
+      "errors": []
+    },
+    "muteAnnouncement": {
+      "taken": [
+        {
+          "name": "series/st_capture.mp3",
+          "at": 0,
+          "rate": 1
+        }
+      ],
+      "onsetMs": null,
+      "peak": 0,
+      "rms": 0,
+      "active": 0,
+      "errors": []
+    },
+    "mutePending": {
+      "taken": [
+        {
+          "name": "impacts/b_fall-1.mp3",
+          "at": 0.26332361516034986,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": null,
+      "peak": 0,
+      "rms": 0,
+      "active": 0,
+      "errors": []
+    },
+    "resetPending": {
+      "taken": [
+        {
+          "name": "impacts/b_fall-1.mp3",
+          "at": 0.26332361516034986,
+          "rate": 0.9700000286102295
+        }
+      ],
+      "onsetMs": null,
+      "peak": 0,
+      "rms": 0,
+      "active": 0,
+      "errors": []
+    },
+    "routeResult": {
+      "taken": [
+        {
+          "name": "synthesis",
+          "at": 0.03,
+          "rate": 1
+        },
+        {
+          "name": "synthesis",
+          "at": 0.36
+        },
+        {
+          "name": "synthesis",
+          "at": 0.36
+        },
+        {
+          "name": "synthesis",
+          "at": 0.39599999999999996
+        },
+        {
+          "name": "synthesis",
+          "at": 0.432
+        },
+        {
+          "name": "synthesis",
+          "at": 0.46799999999999997
+        }
+      ],
+      "onsetMs": 30.104166666666668,
+      "peak": 0.18761974573135376,
+      "rms": 0.016454863188303515,
+      "active": 0,
+      "errors": []
+    }
+  }
+}

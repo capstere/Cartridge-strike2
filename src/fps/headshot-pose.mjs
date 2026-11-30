@@ -92,7 +92,7 @@ export function poseHeadshot(model,actor,age,{turn=0,width=1,length=1,floor=0,sh
  if(entry===1)death.outgoing.length=0;
  death.action.time=at;death.action.setEffectiveWeight(entry);s.mixer.update(0);
  s.holder.position.set(0,lerp(death.startHeight,rig.floorOffset,entry),0);
- s.holder.scale.setScalar(s.scale);s.holder.rotation.set(0,Math.PI,0);
+ s.holder.scale.setScalar(s.scale);s.holder.rotation.set(0,s.descriptor.axes.presentationYaw,0);
  d.marker.visible=false;d.frame.rotation.set(0,0,0);
  model.rotation.set(0,0,0);model.position.set(0,0,0);model.scale.set(1,1,1);
  model.updateMatrixWorld(true);

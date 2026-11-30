@@ -15,6 +15,7 @@ import {soloCatalog} from '../../src/fps/solo-maps.mjs';
 import {NETWORK_MAPS} from '../../shared/multiplayer/maps.mjs';
 import {challenges} from '../../server/progression.mjs';
 import {shotTakes, shotSound} from '../../src/fps/shot-audio.mjs';
+import {experienceCueTiming,menuClickFile} from '../../src/fps/riposte-cues.mjs';
 import {coastalRecordings, coastalClipPath} from '../../src/fps/coastal-recordings.mjs';
 import {tephraRecordings} from '../../src/fps/tephra-ambience.mjs';
 import {validateContentPackage} from './package.mjs';
@@ -192,6 +193,13 @@ export async function buildContentCatalog({mapContracts}={}){
  }
  for(const take of shotTakes)await recording(take,take,'armes','assets/fps/audio/riposte-'+take+'.mp3','weapon','src/fps/shot-audio.mjs',
   'Game audio owns buffers; each firearm voice is released when stopped or ended.');
+ for(const file of Object.keys(experienceCueTiming)){
+  const [pack,name]=file.split('/'),take=name.slice(0,-4);
+  const ui=file===menuClickFile;
+  await recording(take,take,pack,'assets/fps/audio/riposte-'+name,ui?'interface':pack==='series'?'announcement':pack==='armes'?'weapon':'effects',
+   ui?'src/fps/menu-interactions.mjs':'src/fps/riposte-audio.mjs',
+   ui?'One preloaded fixed-pitch sample belongs to each menu document.':'Game audio owns and releases all scheduled sources.');
+ }
  for(const [map,takes] of Object.entries({...coastalRecordings,tephra:tephraRecordings})){
   for(const take of Object.keys(takes))await recording(map+'-'+take,take,'amb_'+map,coastalClipPath(map,take),'ambience',
    map==='tephra'?'src/fps/tephra-ambience.mjs':'src/fps/coastal-recordings.mjs','Map ambience owns scheduler, spatial nodes and sources until map disposal.');

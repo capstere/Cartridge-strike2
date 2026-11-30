@@ -16,7 +16,7 @@ const local=await createLocalServer({testMatch:{continuous:true},port:0,...(lan?
 const proxy=await latencyProxy(local.url);
 // Isolate the two clients' GPU processes. One shared software GPU process stalls
 // the second Floor 5 client's shader initialization on both Mac and Linux CI.
-const launch={channel:'chromium',args:[...(angle?['--use-angle='+angle]:[]),'--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']};
+const launch={channel:'chromium',executablePath:process.env.CHROMIUM_PATH||undefined,args:[...(angle?['--use-angle='+angle]:[]),'--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']};
 const [browser,peerBrowser]=await Promise.all([chromium.launch(launch),chromium.launch(launch)]);
 fs.mkdirSync('test-results/network',{recursive:true});
 async function open(viewport={width:1280,height:720},mobile=false,endpoint=local.url){
@@ -31,6 +31,8 @@ async function open(viewport={width:1280,height:720},mobile=false,endpoint=local
  await page.waitForFunction(()=>window.__fps||!document.querySelector('#fatal').hidden);
  assert(await page.locator('#fatal').evaluate(e=>e.hidden),await page.locator('#fatal').textContent());
  await page.locator('#network-mode').waitFor();
+ await page.locator('#lb-mode-seg button').first().waitFor({state:'attached'});
+ await page.locator('#game-mode').dispatchEvent('change'); // Late Solo setup cannot repaint private admission.
  assert.equal(await page.locator('#network-mode').inputValue(),'tdm');
  assert.deepEqual(await page.locator('#network-mode option').allTextContents(),['Team Deathmatch','Classic','Free-for-All','Domination']);
  assert.deepEqual(await page.locator('.lb-brief dt').allTextContents(),['Map','Format','Available modes']);
@@ -339,7 +341,15 @@ try{
    }
   }
   // Rotation uses the existing mobile input/audio lifecycle, without room pause.
-  const beforeRotation=await state(b);await b.setViewportSize({width:390,height:844});await b.waitForFunction(()=>__fps.modal==='pause');await b.waitForTimeout(250);
+  const beforeRotation=await state(b);await b.setViewportSize({width:390,height:844});
+  try{
+   await b.waitForFunction(()=>__fps.modal==='pause');
+  }catch(error){
+   console.log('touch orientation',await b.evaluate(()=>({size:[innerWidth,innerHeight],visual:[visualViewport?.width,visualViewport?.height],
+      portrait:matchMedia('(orientation: portrait)').matches,enabled:__fps.mobile.enabled,modal:__fps.modal,hidden:document.hidden})));
+   throw error;
+  }
+  await b.waitForTimeout(250);
   assert((await state(b)).tick>beforeRotation.tick+5);assert.equal(await b.evaluate(()=>__fps.audio.active.size+__fps.audio.ambient.length),0);
   await b.setViewportSize({width:844,height:390});assert.equal(await b.evaluate(()=>__fps.modal),'pause');await b.locator('#resume').click();
   // Admission failures happen before a body/renderer is needed. Use a fresh

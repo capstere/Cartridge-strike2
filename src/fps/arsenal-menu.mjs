@@ -16,6 +16,7 @@ let accountRevision=0;
 const hasAccountService=()=>location.protocol==='https:'&&!location.hostname.endsWith('.github.io');
 function adoptAccount(data){
   const progression=data?.user?data.progression:null;
+  window.dispatchEvent(new CustomEvent('cs-profile-identity',{detail:{name:data?.user?.displayName||'Guest'}}));
   applyWardrobeEntitlements(progression?.unlockedOutfits);
   window.dispatchEvent(new CustomEvent('cs-wardrobe-progress',{detail:progression??null}));
   accountClass=data?.user?{profile:data.arsenal||null,entitlements:data.entitlements||BASE_ENTITLEMENTS}:null;
@@ -145,6 +146,10 @@ export function mountArsenal({team,draw,clear}){
     find('[data-class-progress]').textContent='Level '+rights.playerLevel+' · '+CUSTOM_LEVELS.filter(n=>n<=rights.playerLevel).length+'/5 custom slots'+(next?' · Next slot at level '+next:'')+'. '+(account?'Classes saved to your account.':'Guest classes stay on this device.');
     for(const [id,{button,name,note}] of slots){
       const k=CUSTOM_LEVELS.findIndex((_,n)=>id==='custom-'+(n+1));
+      if(k>=0){
+        const parent=find(rights.playerLevel<CUSTOM_LEVELS[k]?'[data-class-locked]':'[data-class-custom]');
+        if(parent&&button.parentElement!==parent) parent.append(button);
+      }
       button.setAttribute('aria-pressed',String(id===view));
       if(k>=0){name.textContent=profile.slots[k]?.name||'Custom '+(k+1);note.textContent=rights.playerLevel<CUSTOM_LEVELS[k]?'Locked · Level '+CUSTOM_LEVELS[k]:equipped&&id===profile.selected?'Equipped':'Editable slot';}
       else {const p=PRESETS.find(item=>item.id===id);note.textContent=equipped&&id===profile.selected?'Equipped preset':p.description;}

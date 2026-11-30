@@ -1,7 +1,7 @@
 name: Release distributions
 on:
   pull_request:
-    branches: [develop/cartridge-strike-3, main]
+    branches: [develop/cartridge-strike-3, main, develop/cs3-experience-upgrade]
   push:
     branches: [main]
 permissions:
@@ -108,6 +108,10 @@ jobs:
           npm ci --prefix frontline/source/tools/dev
           node frontline/source/tools/dev/node_modules/playwright-core/cli.js install chromium
           node tools/release-visual-cache.mjs "$RUNNER_TEMP/cs2" "$PWD" test-results/cache-upgrade
+          released_cs3=090fd3d0757649831c4659b694bd9772452fd9d3
+          git fetch --no-tags --depth=1 origin "$released_cs3"
+          git worktree add --detach "$RUNNER_TEMP/released-cs3" "$released_cs3"
+          node tools/release-visual-cache.mjs "$RUNNER_TEMP/released-cs3" "$PWD" test-results/cache-upgrade/released-cs3 --released-cs3
       - uses: actions/upload-artifact@v4
         if: always()
         with:

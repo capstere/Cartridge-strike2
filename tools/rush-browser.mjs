@@ -31,7 +31,7 @@ async function play(touch) {
    if(process.env.FAMILY_SEQUENCE)await page.locator('[data-team=counterAnalysts]').click();
    await page.waitForFunction(()=>window.__fps && !document.querySelector('#start').disabled);
    await page.locator('#start').click();
-   await page.locator('#csl-deploy').click();
+   if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
    await page.waitForFunction(()=>window.__fps?.game?.player && document.getElementById('cs-loading')?.hidden);
    if(await page.locator('#resume').isVisible())await page.locator('#resume').click();
    assert.equal(await page.evaluate(()=>__fps.game.state.mode),selectedMode);
@@ -247,7 +247,9 @@ async function play(touch) {
    await capture(profile+'-return',true);
    if(touch){
      await page.locator('[data-mobile-action=pause]').tap();
+     await page.locator('#pause-options').click();
      await page.locator('#pause [data-setting=hudMode]').selectOption('full');
+     await page.locator('#pause-options-back').click();
      await page.locator('#resume').tap();await steps(3,60);
      await page.locator('#mobile-more').tap();await page.locator('[data-utility=inspect]').tap();await steps(5,60);
      assert(await page.evaluate(()=>__fps.renderer.inspectUntil>__fps.game.state.time),'Full Solo inspect via touch');
