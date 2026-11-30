@@ -19,7 +19,7 @@ assert(Object.hasOwn(lanes,mapId),'No rendered duel placement for '+mapId);
 const lane=lanes[mapId];
 const progress=step=>console.log(mapId,step);
 const output=mapId===DEFAULT_MAP_ID?'test-results/online':'test-results/online/'+mapId;
-const fixture=await startPilotFixture({testMatch:{durationSeconds:45,scoreTarget:2,countdownSeconds:.3}});
+const fixture=await startPilotFixture({familyRoom:true,testMatch:{durationSeconds:45,scoreTarget:2,countdownSeconds:.3}});
 const browsers=[],pages=[],errors=[],observed=new Map();let placing;
 async function until(fn,label,timeout=25000){const end=performance.now()+timeout;while(!await fn()){assert(performance.now()<end,label);await delay(30);}}
 async function open(mobile,room=''){
@@ -189,11 +189,19 @@ try{
  // Native sharing can finish after a disconnect/leave. Late completion is harmless.
  await friend.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:()=>new Promise((resolve,reject)=>{window.rejectPendingShare=reject;})}));
  await friend.locator('#room-invite-tools > summary').tap();
- await friend.locator('#room-share').tap();await friend.locator('#room-leave').tap();
- await friend.evaluate(()=>window.rejectPendingShare(Error('share cancelled after departure')));await delay(50);
+ await friend.locator('#room-share').tap();
+ await friend.evaluate(()=>addEventListener('pagehide',()=>{
+   window.rejectPendingShare(Error('share cancelled after departure'));
+   sessionStorage.setItem('test-share-settled','yes');
+ },{once:true}));
+ await friend.locator('#room-leave').tap();
+ await friend.locator('#menu[data-screen=main] #home-title').waitFor();
+ assert.equal(await friend.evaluate(()=>sessionStorage.getItem('test-share-settled')),'yes');
  await until(()=>fixture.authority.rooms.size===0,'room cleanup');assert.deepEqual(errors,[]);
  // A session lost on server restart must offer a working login, not trap the player.
- await friend.context().clearCookies();await friend.locator('[data-create=true]').tap();
+ await friend.goto(fixture.origin+'/fps/?network=internet&room='+roomId);
+ await friend.locator('#network-code').fill('browser-match-123');
+ await friend.context().clearCookies();await friend.locator('[data-create=false]').tap();
  await friend.locator('#network-status[data-error-id=pilotExpired]').waitFor();
  await friend.getByText('Sign in again',{exact:true}).waitFor({state:'visible'});
  await friend.getByText('Sign in again',{exact:true}).tap();await friend.locator('[name=invite]').waitFor();

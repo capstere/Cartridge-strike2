@@ -2,7 +2,7 @@
 
 ## Cartridge-Strike 3 menu follow-up
 
-See the [menu, account and lobby candidate](docs/cartridge-strike-3/menu-account-polish/README.md) for the active branch, preview and verification. The [Experience status](docs/cartridge-strike-3/experience-upgrade/STATUS.md) records production and recovery.
+The [Family play and menu return follow-up](docs/cartridge-strike-3/menu-flow-fixes/README.md) builds on merged PR #80. It records the player journey, browser checks and separate Pages and Pi revisions.
 
 Cartridge-Strike 3 is live on GitHub Pages and the existing Pi. All 13 packages are verified. [Production receipt](docs/cartridge-strike-3/evidence/release/production/README.md) · [Project status](docs/cartridge-strike-3/PROJECT_STATUS.md) · [CS2 recovery](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 

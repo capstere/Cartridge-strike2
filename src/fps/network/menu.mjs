@@ -3,7 +3,7 @@ import {accountRequest} from '../account-profile.mjs';
 import {accessText as en} from '../../../shared/multiplayer/access-english.mjs';
 import {NETWORK_MAPS,DEFAULT_MAP_ID,networkMap} from '../../../shared/multiplayer/maps.mjs';
 import {connectionFailure} from './connection.mjs';
-import {FAMILY_ROOM_ALIAS,FAMILY_ROOM_PATH,isFamilyRoomLink} from '../../../shared/multiplayer/family-room.mjs';
+import {FAMILY_ROOM_ALIAS,FAMILY_ROOM_PATH,isFamilyRoomLink,roomMenuPath} from '../../../shared/multiplayer/family-room.mjs';
 export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
   const menu=document.getElementById('menu');
   const query=new URLSearchParams(location.search),family=internet&&isFamilyRoomLink(location.search);
@@ -29,7 +29,7 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
     menu.classList.add('network-family-menu');
     menu.querySelector('.eyebrow').textContent=FAMILY_ROOM_ALIAS;
     menu.querySelector('.lead').textContent=en.familyIntro;
-    form.innerHTML=`<label>${en.name}<input id="network-name" name="name" maxlength="24" autocomplete="nickname" required></label><label>${en.familyPassword}<input id="network-code" name="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" autocomplete="current-password" required></label><label class="network-show-code"><input type="checkbox" id="network-show-code">${en.showPassword}</label><div><button type="submit" data-create="false">${en.joinFamily}</button></div><p id="network-status" role="status"></p><a href="/">${en.otherRooms}</a>`;
+    form.innerHTML=`<label>${en.name}<input id="network-name" name="name" maxlength="24" autocomplete="nickname" required></label><label>${en.familyPassword}<input id="network-code" name="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" autocomplete="current-password" required></label><label class="network-show-code"><input type="checkbox" id="network-show-code">${en.showPassword}</label><div><button type="submit" data-create="false">${en.joinFamily}</button></div><p id="network-status" role="status"></p><a href="${roomMenuPath(query.get('return'))}?screen=friends">${en.otherRooms}</a>`;
   }else{
     form.innerHTML=`<label>${en.name}<input id="network-name" maxlength="24" autocomplete="nickname" value="Player" required></label><label>${en.team}<select id="network-team"><option value="auto">${en.automaticTeam}</option><option value="analysts">Analysts</option><option value="counterAnalysts">Counter Analysts</option></select></label><label>${en.serverAddress}<input id="network-endpoint" type="url" readonly required></label><label>${en.privateCode}<input id="network-code" type="password" autocapitalize="off" spellcheck="false" minlength="6" maxlength="64" autocomplete="off" required></label><label>${en.roomIdHint}<input id="network-room" autocapitalize="off" spellcheck="false" maxlength="32" autocomplete="off"></label><label>${en.createMap}<select id="network-map"></select></label><label>${en.createMode}<select id="network-mode"><option value="tdm">Team Deathmatch</option><option value="classic">Classic</option></select></label><label><input type="checkbox" id="network-fill-bots" checked>${en.fillBots}</label><div><button type="submit" data-create="true">${en.createRoom}</button><button type="submit" data-create="false">${en.join}</button></div><p id="network-status" role="status">${en.shareLan}</p><a href="./">${en.backSolo}</a>`;
   }
@@ -40,7 +40,11 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
     $('network-room').closest('label').hidden=true;
     form.querySelector('[data-create="false"]').hidden=true;
     form.querySelector('a').textContent='Back to With friends';
-    form.querySelector('a').href='./?screen=friends';
+    form.querySelector('a').href=internet?roomMenuPath(query.get('return'))+'?screen=friends':'./?screen=friends';
+  }
+  if(internet&&!family&&!creationOnly){
+    form.querySelector('a').href=roomMenuPath(query.get('return'));
+    form.querySelector('a').textContent='Back to menu';
   }
   if(family){
     show.onchange=()=>{code.type=show.checked?'text':'password';};
@@ -96,6 +100,7 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
   const cancelJoin=document.createElement('button');
   cancelJoin.type='button';cancelJoin.hidden=true;cancelJoin.textContent=en.cancel;
   form.querySelector('button[type=submit]').parentElement.append(cancelJoin);
+  cancelJoin.id='network-cancel';
   cancelJoin.onclick=()=>{cancelJoin.disabled=true;cancel();};
   form.onsubmit=async e=>{
     e.preventDefault();const create=creationOnly||e.submitter?.dataset.create==='true';
@@ -123,7 +128,7 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{}){
     finally{cancelJoin.hidden=true;for(const b of form.querySelectorAll('button'))b.disabled=false;}
   };
   menu.querySelector('.lb-left').append(form);
-  const login=document.createElement('a');login.textContent=en.signInAgain;login.href=family?FAMILY_ROOM_PATH:location.href;login.hidden=true;form.append(login);
+  const login=document.createElement('a');login.textContent=en.signInAgain;login.href=family?FAMILY_ROOM_PATH+(query.get('return')==='pages'?'?return=pages':''):location.href;login.hidden=true;form.append(login);
   const status=(message, failure)=>{
     const output=$('network-status');
     output.textContent=message;

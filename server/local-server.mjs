@@ -10,9 +10,9 @@ import {MatchCredits} from './match-credits.mjs';
 import {ROOM_TYPE} from '../shared/multiplayer/rules.mjs';
 import {CONTRACT} from '../shared/multiplayer/build.mjs';
 import {checkContract} from '../shared/multiplayer/protocol.mjs';
-import {FAMILY_ROOM_ALIAS,FAMILY_ROOM_PATH} from '../shared/multiplayer/family-room.mjs';
+import {FAMILY_ROOM_ALIAS,FAMILY_ROOM_PATH,roomMenuPath} from '../shared/multiplayer/family-room.mjs';
 import {hostingConfig,configFromEnv,accessPolicy,admissionLimiter,readAdmission,rejectHttp} from './access.mjs';
-import {pilotAccess,localMonitor,redirectLobby,showInvite} from './pilot-access.mjs';
+import {pilotAccess,localMonitor,redirectLobby,showInvite,inviteFailure} from './pilot-access.mjs';
 import {openFamilyRoom} from './family-room.mjs';
 
 const admissionRoute = /^\/matchmake\/(?:create\/private-fps|joinById\/([A-Za-z0-9_-]{1,32}))$/;
@@ -223,7 +223,12 @@ export async function createLocalServer(options={}) {
       let ctx,pilotAuthorized=false;
       if(!localHealth){
         const access=await inspect(req,admission||!readMethod(req.method));
-        if(access.denied)return rejectHttp(res,...access.denied);
+        if(access.denied){
+          if(pilot && path==='/pilot/session' && access.denied[0]===429){
+            return inviteFailure(res,req.url,!!family,access.denied);
+          }
+          return rejectHttp(res,...access.denied);
+        }
         if(pilot){
           pilotAuthorized=access.authenticated;
           if(accounts&&(admission||path==='/profile'||path==='/join'||path==='/fps/account.css'||path==='/src/fps/account-profile.mjs'||path.startsWith('/api/')||!pilotAuthorized)){
@@ -231,10 +236,14 @@ export async function createLocalServer(options={}) {
             ctx.pilotSession=access.session;
             if(await accounts.handle(req,res,path,ctx))return;
           }
-          if(req.method==='POST'&&req.url==='/pilot/session'){
+          if(req.method==='POST'&&path==='/pilot/session'){
             const denied=await pilot.login(req,res,access.origin,!!family);
-            if(denied)rejectHttp(res,...denied);
+            if(denied)inviteFailure(res,req.url,!!family,denied);
             return;
+          }
+          if(!accounts&&path==='/play/fps/'&&readMethod(req.method)){
+            // Older pilot-only installations have no public Solo alias.
+            res.writeHead(303,{Location:roomMenuPath('pages')});res.end();return;
           }
           if(playPath){
             if(!readMethod(req.method))return rejectHttp(res,405,'Method not allowed.');
@@ -260,9 +269,10 @@ export async function createLocalServer(options={}) {
             const query=new URL(req.url,'http://local').searchParams;
             const familyEntry=familyLink||!!family&&query.get('family')===FAMILY_ROOM_ALIAS;
             const room=query.get('room'),creating=query.get('intent')==='create';
-            if(!access.authenticated&&!scoped)return showInvite(res,false,room,familyEntry,creating);
-            if(!access.authenticated&&scoped&&!room&&!familyEntry)return redirectLobby(res,ctx.rooms[0],ctx.rooms[0]===FAMILY_ROOM_ALIAS);
-            return redirectLobby(res,room,familyEntry,creating);
+            const fromPages=query.get('return')==='pages';
+            if(!access.authenticated&&!scoped)return showInvite(res,false,room,familyEntry,creating,fromPages);
+            if(!access.authenticated&&scoped&&!room&&!familyEntry)return redirectLobby(res,ctx.rooms[0],ctx.rooms[0]===FAMILY_ROOM_ALIAS,false,fromPages);
+            return redirectLobby(res,room,familyEntry,creating,fromPages);
           }
           if(!access.authenticated&&!scoped)return rejectHttp(res,401,'Pilot invite required.');
           if(path==='/health')return rejectHttp(res,404,'Unknown route.');

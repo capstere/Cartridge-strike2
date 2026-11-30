@@ -1,8 +1,8 @@
 # Persistent project status
 
-## Current follow-up — Menu, account and lobby polish
+## Current follow-up — Family play and menu return
 
-The owner requested the menu, account and lobby follow-up on `cs3/menu-account-polish`. The [candidate record](menu-account-polish/README.md) covers implementation, preview and verification. The [separate Pi profile](menu-account-polish/PI_FIRST_MATCH.md) records the first-match stall and the rejected prototypes.
+PR #80 merged at `9e740fd`. The [menu flow fixes](menu-flow-fixes/README.md) continue on `cs3/menu-flow-fixes`. The earlier [menu candidate](menu-account-polish/README.md) and [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) retain their measured evidence.
 
 The Experience upgrade is published. Its exact production identity, follow-up evidence and recovery revision are in [Experience status](experience-upgrade/STATUS.md). The original CS3 record follows.
 

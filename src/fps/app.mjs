@@ -39,7 +39,7 @@ import { PlayerRecoil } from './riposte-recoil.mjs';
 import { TacticalControls } from './tactical-controls.mjs';
 import {englishPublishedFixtures} from '../../furniture-editor/build/environment-art.mjs';
 import {parseProject} from '../../furniture-editor/build/level-project.mjs?v=5.9.0';
-import {isFamilyRoomLink} from '../../shared/multiplayer/family-room.mjs';
+import {isFamilyRoomLink,roomMenuPath} from '../../shared/multiplayer/family-room.mjs';
 
 const $=id=>document.getElementById(id),testMode=new URLSearchParams(location.search).has('test');
 const networkTransport=new URLSearchParams(location.search).get('network');
@@ -48,6 +48,7 @@ const networkMode=internetMode||['local','lan'].includes(networkTransport);
 const familyRoomLink=isFamilyRoomLink(location.search);
 import {networkMap} from '../../shared/multiplayer/maps.mjs';
 import {sha256} from '../../shared/sha256.mjs';
+let NetworkSession;
 let networkSession=null,networkUi=null,onlineRoomUi=null,networkJoinGeneration=0;
 import {accessText as accessEnglish} from '../../shared/multiplayer/access-english.mjs';
 import {connectionFailure, connectionMessage, MapLoadError} from './network/connection.mjs';
@@ -337,7 +338,7 @@ const menuMusicControls=$('menu-music-controls');
 function settingsPanel(target){
  const panel=$(target), focus=captureOptionsFocus(panel);
  const select=(key,values)=>`<select data-setting="${key}">${values.map(([value,label])=>`<option value="${value}" ${settings[key]===value?'selected':''}>${label}</option>`).join('')}</select>`;
- panel.innerHTML=`<label class="setting">Graphics ${select('graphics',[['standard','Standard'],['low','Low · reduced resolution and shadows']])}</label><label class="setting">Blood ${select('blood',[['standard','Full'],['reduced','Reduced'],['off','Off']])}</label><label class="setting">Mouse sensitivity <input aria-label="Mouse sensitivity" data-setting="sensitivity" type="range" min="0.0006" max="0.006" step="0.0001" value="${settings.sensitivity}"></label><label class="setting">Volume <input aria-label="Volume" data-setting="volume" type="range" min="0" max="1" step="0.05" value="${settings.volume}"></label><label class="setting">Hit and elimination sounds <input data-setting="combatSounds" type="checkbox" ${settings.combatSounds?'checked':''}></label><label class="setting">Radio voices <input data-setting="radioVoice" type="checkbox" ${settings.radioVoice?'checked':''}></label><label class="setting">Reduced motion <input data-setting="reducedMotion" type="checkbox" ${settings.reducedMotion?'checked':''}></label><label class="setting">Reduced flash and ringing <input data-setting="reducedFlash" type="checkbox" ${settings.reducedFlash?'checked':''}></label>${(mobile.touchCapable || mobile.enabled)?`<label class="setting">Mobile auto-fire <input aria-label="Mobile auto-fire" data-setting="mobileAutoFire" type="checkbox" ${settings.mobileAutoFire?'checked':''}></label><p class="setting-note" data-mobile-fire-note>Fire when the reticle settles on a visible opponent. Turn off to use the Fire button. Grenades and rockets always use manual fire.</p>`:''}`;
+ panel.innerHTML=`<label class="setting">Graphics ${select('graphics',[['standard','Standard'],['low','Low']])}</label><label class="setting">Blood ${select('blood',[['standard','Full'],['reduced','Reduced'],['off','Off']])}</label><label class="setting">Mouse sensitivity <input aria-label="Mouse sensitivity" data-setting="sensitivity" type="range" min="0.0006" max="0.006" step="0.0001" value="${settings.sensitivity}"></label><label class="setting">Volume <input aria-label="Volume" data-setting="volume" type="range" min="0" max="1" step="0.05" value="${settings.volume}"></label><label class="setting">Hit and elimination sounds <input data-setting="combatSounds" type="checkbox" ${settings.combatSounds?'checked':''}></label><label class="setting">Radio voices <input data-setting="radioVoice" type="checkbox" ${settings.radioVoice?'checked':''}></label><label class="setting">Reduced motion <input data-setting="reducedMotion" type="checkbox" ${settings.reducedMotion?'checked':''}></label><label class="setting">Reduced flash and ringing <input data-setting="reducedFlash" type="checkbox" ${settings.reducedFlash?'checked':''}></label>${(mobile.touchCapable || mobile.enabled)?`<label class="setting">Mobile auto-fire <input aria-label="Mobile auto-fire" data-setting="mobileAutoFire" type="checkbox" ${settings.mobileAutoFire?'checked':''}></label><p class="setting-note" data-mobile-fire-note>Fire when the reticle settles on a visible opponent. Turn off to use the Fire button. Grenades and rockets always use manual fire.</p>`:''}`;
  bonusHud.settings(panel,settings,saveSettings);
  panel.insertAdjacentHTML('beforeend',tactical.settingsMarkup()+grenadeSettingsMarkup(settings)+focusHudSettings(settings)+touchSettingsMarkup(settings)+displaySettingsMarkup(settings));
  if(canOfferInstall())panel.insertAdjacentHTML('beforeend','<button type="button" data-install-game>Install game</button><p class="setting-note" data-install-note role="status"></p>');
@@ -528,13 +529,50 @@ function skipReplay(){
 }
 $('replay-skip').addEventListener('click',skipReplay);
 function start(selected=team,overrides={},autoplay=false){foregroundCountdown.suspend();deployment.reset();team=rehearsalMode?'analysts':selected;setPrivateCharacterActors(rehearsalMode?['analysts-0','analysts-1']:[team+'-0']);clearInput();audio.reset();renderer.resetTransient();combatHud.reset();recoil.reset();resetAutoAim();game=new Game(world,{team,seed:Number($('seed').value)||42,config:{mobile:settings.mobile,mode:settings.mode,firefight:settings.firefight,friendlyFire:settings.friendlyFire,hostageDamage:true,wanderers:settings.wanderers,loadout:settings.loadout,...(settings.useArsenal!==false?{arsenalClass:selectedArsenal(team)}:{}),...overrides},autoplay,difficulty:overrides.difficulty||settings.difficulty});presentReplay(null);soloReplays=new SoloReplays(game);game.start(team);if(game.warmupRemaining){game.drainEvents();lastFrame=0;}for(const actor of game.actors)renderer.actorModel(actor);modal=null;lastRound=game.warmupRemaining?game.state.round:0;lastPhase=game.phase;spectateIndex=0;feed=[];yaw=game.player.yaw;pitch=game.player.pitch;for(const id of ['menu','pause','buy','match-end','scoreboard'])$(id).hidden=true;$('hud').hidden=false;setText('notification','');mobile.show(true,game.player?.alive);updateHud();return game;}
+let exitingInternetRoom=false,pageDisposed=false;
+function disposeGamePage(){
+ if(pageDisposed)return;
+ pageDisposed=true;
+ cancelAnimationFrame(raf);networkJoinGeneration++;
+ const session=networkSession;networkSession=null;
+ const left=session?.dispose();
+ grenadeAssist?.dispose();audio?.dispose();renderer?.dispose();
+ return left;
+}
+function roomMain(){return roomMenuPath(new URLSearchParams(location.search).get('return'));}
+async function leaveInternetRoom(){
+ if(exitingInternetRoom)return;
+ exitingInternetRoom=true;
+ $('loading').textContent='Returning to menu…';$('loading').hidden=false;
+ let timer;
+ try{
+  const left=disposeGamePage();
+  // Give the authority time to confirm a consented leave, including mobile connections.
+  // An offline transport may only release its seat when the reconnect grace expires.
+  if(left)await Promise.race([left,new Promise(resolve=>{timer=setTimeout(resolve,1500);})]);
+ }finally{
+  clearTimeout(timer);
+  location.replace(roomMain());
+ }
+}
+if(internetMode)document.addEventListener('cs-exit-private-room',event=>{
+ event.preventDefault();void leaveInternetRoom();
+});
+window.addEventListener('pagehide',event=>{
+ if(internetMode)exitingInternetRoom=true;
+ if(internetMode || !event.persisted)disposeGamePage();
+});
+window.addEventListener('pageshow',event=>{
+ if(internetMode&&event.persisted&&pageDisposed)location.replace(roomMain());
+});
 async function joinNetwork(options){
  if(!networkMode)throw Error('Open the local multiplayer lobby first.');
+ if(exitingInternetRoom)throw Error('Join cancelled.');
  presentReplay(null);soloReplays=null;
  const generation=++networkJoinGeneration;
- await networkSession?.dispose();networkSession=null;clearInput();audio.reset();renderer?.resetTransient();combatHud.reset();recoil.reset();
- const {NetworkSession}=await import('./network/session.mjs');
+ const previous=networkSession;networkSession=null;await previous?.dispose();
  if(generation!==networkJoinGeneration)throw Error('Join cancelled.');
+ clearInput();audio.reset();renderer?.resetTransient();combatHud.reset();recoil.reset();
  const session=new NetworkSession(null,{outfitId:currentOutfit().id,loadWorld:loadRoomWorld,onCombatAudio(event,serverTime){
   if(networkSession!==session || game!==session.view)return false;
   if(replayFrame||session.replay?.frame)return true;
@@ -552,6 +590,7 @@ async function joinNetwork(options){
  networkSession=session;
  try{
   await session.connect({...options,arsenalProfile:localArsenalProfile()});
+  if(generation!==networkJoinGeneration)throw Error('Join cancelled.');
   if(session.room.state.mode==='classic')await renderer.prepareClassic();
   // The live frame can initialize these materials if the optional GPU preparation fails.
   try{await renderer.prepareSpawnFrame(session.view,session.mapAbort?.signal);}
@@ -568,7 +607,7 @@ async function joinNetwork(options){
  yaw=game.player.yaw;pitch=game.player.pitch;for(const id of ['menu','pause','buy','match-end','scoreboard'])$(id).hidden=true;
  $('hud').hidden=false;mobile.show(true,true);audio.unlock();updateHud();
  // Connection setup is asynchronous: require a user gesture for pointer lock.
- onlineRoomUi??=roomUi({leave:newMatch,resume,activate:()=>audio.unlock(),settings:settingsPanel});
+ onlineRoomUi??=roomUi({leave:internetMode?leaveInternetRoom:newMatch,resume,activate:()=>audio.unlock(),settings:settingsPanel});
  networkPhase();
  return session;
 }
@@ -847,6 +886,7 @@ function loadingControllerFrame(){
  raf=requestAnimationFrame(loadingControllerFrame);
 }
 function frame(now){try{
+ if(exitingInternetRoom)return;
  checkTouchOrientation();
  pollMenuController();
  if(networkMode&&(!renderer||!grenadeAssist||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view))){
@@ -1104,8 +1144,11 @@ try{
  await preparePrivateCharacter();
  if(networkMode){
   game=new Game(null);game.network=true;
-  const {networkMenu}=await import('./network/menu.mjs');
-  networkUi=networkMenu(joinNetwork,()=>audio.unlock(),internetMode,newMatch);
+  // Load the private client while the entry is authorized. If the invite expires
+  // on the form, matchmaking can then report 401 and offer the ordinary sign-in.
+  const [menuModule,sessionModule]=await Promise.all([import('./network/menu.mjs'),import('./network/session.mjs')]);
+  NetworkSession=sessionModule.NetworkSession;
+  networkUi=menuModule.networkMenu(joinNetwork,()=>audio.unlock(),internetMode,internetMode?leaveInternetRoom:newMatch);
  }else{
   const levelProject=await selectedLevel();loadingStage('renderer');world=createWorld({levelProject});nameWorld();
   if(levelProject){
@@ -1120,5 +1163,3 @@ try{
  loadingStage('ready');$('loading').hidden=true;$('start').disabled=characterSelectionFailed||networkMode;
  claimControllerForGame();raf=requestAnimationFrame(frame);if(testMode){globalThis.__fps={stopFrameLoop(){cancelAnimationFrame(raf);raf=0;},get game(){return game;},get network(){return networkSession;},joinNetwork,get world(){return world;},get renderer(){return renderer;},audio,settings,start(selected,config={},autoplay=false){start(selected,config,autoplay);return this.snapshot();},step(controls=null,dt=1/60){tactical.update(dt);game.update(dt,controls??input(dt));yaw=game.player.yaw;pitch=game.player.pitch;consumeEvents();tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),dt);presentViewEffects();updateHud();return this.snapshot();},snapshot(){return JSON.parse(JSON.stringify({...game.state,player:game.player,actors:game.actors.map(({bot,...rest})=>rest),hostages:game.hostages},(k,v)=>k==='bot'?undefined:v));},render(){tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),1/60);updateHud();},pause(value){game.pause(value);},input,showBuy,newMatch,get modal(){return modal;},mobile,recoil,tactical,get grenadeAssist(){return grenadeAssist;},focusHud,renderBudget,minimapCache};}}
 catch(error){fatal(error);}
-
-window.addEventListener('pagehide',event=>{if(!event.persisted){cancelAnimationFrame(raf);networkJoinGeneration++;networkSession?.dispose();grenadeAssist?.dispose();audio?.dispose();renderer?.dispose();}});

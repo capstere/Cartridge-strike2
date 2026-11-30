@@ -9,9 +9,20 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import '../server/register-shared.mjs';
 import {configFromEnv} from '../server/access.mjs';
+import {seedAccount} from '../server/test/account-fixture.mjs';
 const {createLocalServer}=await import('../server/local-server.mjs');
+const pagesHost='capstere.github.io',pagesPath='/Cartridge-strike2/';
 
-export async function startPilotFixture({testMatch, familyRoom=false, publicListing=false, host='pilot.example.test', startAuthority=createLocalServer}={}){
+export async function signInFixtureAccount(page,{username,password},touch=false) {
+  const form=page.locator('[data-account-profile] form:visible');
+  await form.getByLabel('Username',{exact:true}).fill(username);
+  await form.getByLabel('Password',{exact:true}).fill(password);
+  const submit=form.getByRole('button',{name:'Sign in',exact:true});
+  if(touch)await submit.tap();
+  else await submit.click();
+}
+
+export async function startPilotFixture({testMatch, familyRoom=false, publicListing=false, host='pilot.example.test', mirrorPages=false, startAuthority=createLocalServer}={}){
   const dir=await mkdtemp(join(tmpdir(),'cs2-pilot-tls-'));
   const certPath=join(dir,'cert.pem'),keyPath=join(dir,'key.pem');
   let edge,authority;
@@ -34,19 +45,25 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
   }
   try{
     execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1',
-      '-subj','/CN='+host,'-addext','subjectAltName='+(host==='127.0.0.1'?'IP:':'DNS:')+host,'-keyout',keyPath,'-out',certPath],{stdio:'ignore'});
+      '-subj','/CN='+host,'-addext','subjectAltName='+(host==='127.0.0.1'?'IP:':'DNS:')+host+(mirrorPages?',DNS:'+pagesHost:''),'-keyout',keyPath,'-out',certPath],{stdio:'ignore'});
     const cert=await readFile(certPath);
     const publicKey=new X509Certificate(cert).publicKey.export({type:'spki',format:'der'});
     const pin=createHash('sha256').update(publicKey).digest('base64');
     edge=https.createServer({key:await readFile(keyPath),cert});
-    function forward(req){
-      return http.request(authority.url+req.url,{agent:upstreamAgent,method:req.method,
-        headers:{...req.headers,'x-forwarded-proto':'https','cf-connecting-ip':'127.0.0.1'}});
+    function forward(req,path=req.url,headers=req.headers){
+      return http.request(authority.url+path,{agent:upstreamAgent,method:req.method,
+        headers:{...headers,'x-forwarded-proto':'https','cf-connecting-ip':'127.0.0.1'}});
     }
     edge.on('request',(req,res)=>{
       if(!reachable){req.socket.destroy();return;}
       if(!authority){res.writeHead(503);res.end();return;}
-      const up=forward(req);
+      let up;
+      if(mirrorPages&&req.headers.host===pagesHost){
+        // Serve only the candidate's public manifest, without forwarding cookies
+        // or credentials between the static Pages origin and the private authority.
+        if(!['GET','HEAD'].includes(req.method)||!req.url.startsWith(pagesPath)){res.writeHead(404);res.end();return;}
+        up=forward(req,'/play/'+req.url.slice(pagesPath.length),{host});
+      }else up=forward(req);
       res.once('close',()=>{if(!res.writableFinished)up.destroy();});
       up.on('response',reply=>{
         reply.on('error',()=>res.destroy());
@@ -82,7 +99,13 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
       up.on('error',()=>client.destroy());up.end();
     });
     await new Promise((resolve,reject)=>{edge.once('error',reject);edge.listen(0,'127.0.0.1',resolve);});
-    const origin='https://'+host+':'+edge.address().port;
+    // A canonical hostname can be tested on its standard HTTPS port while the
+    // browser still sends every connection to this disposable loopback listener.
+    const port=edge.address().port;
+    const origin='https://'+host+(mirrorPages?'':':'+port);
+    const resolveHost=mirrorPages
+      ? [host,pagesHost].map(name=>'MAP '+name+':443 127.0.0.1:'+port).concat('MAP * ~NOTFOUND').join(', ')
+      : 'MAP '+host+' 127.0.0.1';
     const invite=randomBytes(32).toString('base64url');
     const familyPassword=familyRoom?randomBytes(24).toString('base64url'):undefined;
     const familyStateFile=familyRoom?join(dir,'family-settings.json'):undefined;
@@ -90,11 +113,12 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
     const start=()=>startAuthority({...config,port:0,testMatch});
     authority=await start();
     return {origin,invite,familyPassword,close,get authority(){return authority;},
+      seedAccount:credentials=>seedAccount(config.accountDb,origin,credentials),
       setReachable(value){
         reachable=value;
         if(!reachable)for(const socket of sockets)socket.destroy();
       },
       async restart(){await stopAuthority();authority=await start();},
-      args:['--host-resolver-rules=MAP '+host+' 127.0.0.1','--no-proxy-server','--ignore-certificate-errors-spki-list='+pin]};
+      args:['--host-resolver-rules='+resolveHost,'--no-proxy-server','--ignore-certificate-errors-spki-list='+pin]};
   }catch(error){await close();throw error;}
 }

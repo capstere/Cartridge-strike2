@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {isAbsolute} from 'node:path';
 import {isIP} from 'node:net';
 import {accessText as en} from '../shared/multiplayer/access-english.mjs';
-import {FAMILY_ROOM_ALIAS} from '../shared/multiplayer/family-room.mjs';
+import {FAMILY_ROOM_ALIAS, roomMenuPath} from '../shared/multiplayer/family-room.mjs';
 
 const COOKIE = '__Host-cs2_pilot';
 const SESSION_SECONDS = 8 * 3600;
@@ -87,16 +87,17 @@ export function pilotAccess(config, limiter) {
       const invite = form.get('invite')?.trim();
       const family = familyEnabled && form.get('family') === FAMILY_ROOM_ALIAS;
       const creating = form.get('intent') === 'create';
-      if (![...form.keys()].every(k=>['invite','room','family','intent'].includes(k)) ||
-          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 || form.getAll('intent').length>1 || (form.has('intent')&&!creating) ||
+      const fromPages = form.get('return') === 'pages';
+      if (![...form.keys()].every(k=>['invite','room','family','intent','return'].includes(k)) ||
+          form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 || form.getAll('intent').length>1 || form.getAll('return').length>1 || (form.has('intent')&&!creating) ||
           !invite || !timingSafeEqual(inviteHash, digest(invite))) {
-        showInvite(res, true, form.get('room'), family, creating);
+        showInvite(res, true, form.get('room'), family, creating, fromPages);
         return;
       }
       const data = Math.floor(Date.now()/1000 + SESSION_SECONDS) + '.' + randomBytes(12).toString('base64url');
       res.setHeader('Set-Cookie', COOKIE + '=' + data + '.' + sign(origin, data) +
         '; Path=/; Max-Age=' + SESSION_SECONDS + '; HttpOnly; Secure; SameSite=Strict');
-      redirectLobby(res, form.get('room'), family, creating);
+      redirectLobby(res, form.get('room'), family, creating, fromPages);
     },
   };
 }
@@ -108,17 +109,36 @@ export function localMonitor(req, port) {
 }
 
 const safeRoom=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,32}$/.test(value)?value:'';
-export function redirectLobby(res, room, family = false, creating = false) {
-  const destination = family ? '&family=' + FAMILY_ROOM_ALIAS : safeRoom(room) ? '&room=' + safeRoom(room) : creating ? '&intent=create' : '';
-  res.writeHead(303, {Location: publicLobby + destination});
+function admissionTarget(room,family,creating,fromPages){
+  const target=new URLSearchParams();
+  if(family)target.set('family',FAMILY_ROOM_ALIAS);
+  else if(safeRoom(room))target.set('room',room);
+  else if(creating)target.set('intent','create');
+  if(fromPages)target.set('return','pages');
+  return target;
+}
+export function redirectLobby(res, room, family = false, creating = false, fromPages = false) {
+  const target=admissionTarget(room,family,creating,fromPages);
+  res.writeHead(303, {Location: publicLobby + (target.size ? '&' + target : '')});
   res.end();
 }
 
-export function showInvite(res, wrong = false, room, family = false, creating = false) {
+export function inviteFailure(res,url,familyEnabled,failure){
+  // Throttling runs before reading POST data. Recover only the allowlisted route
+  // fields from the form action. Credentials exist exclusively in the POST body.
+  const q=new URL(url,'http://local').searchParams;
+  return showInvite(res,false,q.get('room'),familyEnabled&&q.get('family')===FAMILY_ROOM_ALIAS,
+    q.get('intent')==='create',q.get('return')==='pages',failure);
+}
+
+export function showInvite(res, wrong = false, room, family = false, creating = false, fromPages = false, failure) {
   const nonce = randomBytes(16).toString('base64');
-  const destination = family ? '<input type="hidden" name="family" value="' + FAMILY_ROOM_ALIAS + '">' :
-    safeRoom(room) ? '<input type="hidden" name="room" value="' + safeRoom(room) + '">' : creating ? '<input type="hidden" name="intent" value="create">' : '';
-  res.writeHead(wrong ? 403 : 200, {
+  const target=admissionTarget(room,family,creating,fromPages);
+  // All names and values come from the fixed targets and ASCII room IDs above.
+  const destination=[...target].map(([key,value])=>`<input type="hidden" name="${key}" value="${value}">`).join('');
+  const action='/pilot/session'+(target.size?'?'+target.toString().replaceAll('&','&amp;'):'');
+  res.writeHead(failure?.[0] ?? (wrong ? 403 : 200), {
+    ...(failure?.[0] === 429 ? {'Retry-After':'2'} : {}),
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Security-Policy': "default-src 'none'; script-src 'nonce-" + nonce + "' 'self'; style-src 'unsafe-inline'; media-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   });
@@ -133,11 +153,12 @@ p{margin:0 0 1.25rem;color:#cedad9}label{display:block;font-weight:600}
 input,button{width:100%;min-height:44px;padding:.7rem .85rem;font:inherit;border-radius:3px}
 input{margin:.35rem 0;color:#fff;background:#0d181c;border:1px solid #8b9ea0}
 button{margin-top:1.15rem;background:#80bdff;color:#192127;border:1px solid #abd4ff;font-weight:750;cursor:pointer}
-:is(input,button):focus-visible{outline:3px solid #a5e4fa;outline-offset:3px}
+.menu-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.5rem;color:#afd3ff;font-weight:650}
+:is(a,input,button):focus-visible{outline:3px solid #a5e4fa;outline-offset:3px}
 .show-code{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:400}.show-code input{width:1.15rem;height:1.15rem;min-height:0}
 small{display:block;color:#bdcccb}p[role=alert]{padding:.65rem .8rem;border-left:3px solid #ff8598;background:#392129;color:#ffcad3}
-</style><main data-menu-interactions aria-labelledby="entry-title"><h1 id="entry-title">${family ? FAMILY_ROOM_ALIAS : en.gameTitle}</h1><p>${en.pilotIntro}</p>
-${wrong ? `<p role="alert">${en.wrongInvite}</p>` : ''}<form method="post" action="/pilot/session">
+</style><main data-menu-interactions aria-labelledby="entry-title"><a class="menu-back" id="pilot-menu-back" href="${roomMenuPath(fromPages ? 'pages' : null)}">← Back to menu</a><h1 id="entry-title">${family ? FAMILY_ROOM_ALIAS : en.gameTitle}</h1><p>${en.pilotIntro}</p>
+${failure || wrong ? `<p role="alert">${failure?.[1] || en.wrongInvite}</p>` : ''}<form method="post" action="${action}">
 ${destination}<label>${en.inviteLabel}<input id="pilot-invite" type="password" name="invite" maxlength="160" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-describedby="invite-help" required></label>
 <label class="show-code"><input id="show-invite" type="checkbox">${en.showInvite}</label>
 <small id="invite-help">${family ? en.familyInviteHelp : en.pilotInviteHelp}</small>

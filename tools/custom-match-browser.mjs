@@ -201,6 +201,7 @@ try {
   // Let the guest take ownership in the normal lobby, then start through the
   // actual touch button. Both teams have actors after the old host leaves.
   await press(desktop, control(desktop, 'leave'));
+  await desktop.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await until(() => seat(mobile)?.client.sessionId === room()?.state.ownerId && room()?.seats.size === 1, 'Guest takes ownership');
   await displayed(mobile, custom, true);
   await select(mobile, 'counterAnalystsBots', 2);
@@ -228,6 +229,7 @@ try {
   await press(mobile, control(mobile, 'rematch'));
   await displayed(mobile, custom, true);
   await press(mobile, control(mobile, 'leave'));
+  await mobile.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await until(() => fixture.authority.rooms.size === 0, 'Close the family room without losing settings');
   mark('Touch host takes over, starts the selected match and retains choices after rematch');
 
@@ -243,6 +245,7 @@ try {
   await select(mobile, 'mode', 'classic');
   await displayed(mobile, classic, true);
   await press(mobile, control(mobile, 'leave'));
+  await mobile.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await until(() => fixture.authority.rooms.size === 0, 'Reopened room releases its simulation');
   assert.deepEqual(browserErrors, []);
   mark('Family choices survive a server restart and both catalogued map transitions');

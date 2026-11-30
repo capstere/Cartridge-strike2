@@ -239,11 +239,11 @@ def drill(previous, candidate, checkout, sha, receipt):
                 except ValueError: continue
                 if isinstance(result,dict) and result.get('status')=='PASS':reports.append(result)
             return reports
-        def client(mode):
+        def client(mode, account=None):
             p=subprocess.Popen(['/usr/bin/node',str(root/'client.mjs'),str((prefix/'current').resolve()),mode],
                  stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,
                  user=UID,group=GID,extra_groups=(),env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'})
-            procs.append(p);p.stdin.write(json.dumps({'origin':origin,'invite':game_invite,'familyPassword':family})+'\n');p.stdin.flush()
+            procs.append(p);p.stdin.write(json.dumps({'origin':origin,'invite':game_invite,'familyPassword':family,'account':account})+'\n');p.stdin.flush()
             if mode=='write':
                 out=p.communicate(timeout=45)[0];require(p.returncode==0 and 'DONE' in out,'Independent settings/account write failed');return
             require(select.select([p.stdout],[],[],35)[0] and p.stdout.readline().strip()=='SEAT_HELD','Independent seat did not enter')
@@ -267,7 +267,16 @@ def drill(previous, candidate, checkout, sha, receipt):
         require(int(command('systemctl','show',unit_names[0],'--property=MainPID','--value').stdout)>0,'No actual staged process')
         print('CS3 activation and public verification passed',flush=True)
         result['candidateBuild']=read_health(port)['contract']['buildHash']
-        client('write')
+        # Provision a pre-existing account in this rehearsal's private database.
+        # The independent client then signs in and changes its name over public HTTPS.
+        account={'username':'release_drill','password':secrets.token_urlsafe(32)}
+        command('/usr/bin/node','--input-type=module','-e',
+                "import {readFileSync} from 'node:fs'; import {AccountStore} from './server/account-store.mjs';"
+                "const {path,origin,account}=JSON.parse(readFileSync(0,'utf8')); const store=new AccountStore(path);"
+                "try { const {token}=await store.register(account,origin); store.logout(token,origin); } finally { store.close(); }",
+                cwd=prefix/'releases'/sha,user=UID,group=GID,extra_groups=(),
+                input=json.dumps({'path':str(state/'cs3-accounts.sqlite'),'origin':origin,'account':account}))
+        client('write',account)
         result['rollback']=public_report(op('rollback'))
         print('CS2 rollback and public verification passed',flush=True)
         require((prefix/'current').resolve().name==OLD and read_health(port)['contract']['buildHash']==result['previousBuild'],'Previous game did not recover')
@@ -275,7 +284,8 @@ def drill(previous, candidate, checkout, sha, receipt):
         require(len(conversion)==1,'Expected one cold conversion')
         result['conversion']=json.loads(conversion[0].read_text())
         with sqlite3.connect(f'file:{conversion[0].with_name("verified.sqlite")}?mode=ro',uri=True) as db:
-            require(db.execute('SELECT count(*) FROM users').fetchone()[0]==1,'Post-upgrade account missing from validated backup')
+            require(db.execute('SELECT username,display_name FROM users').fetchall()==[('release_drill','Release drill verified')],
+                    'Post-upgrade profile change missing from validated backup')
         require('mapId' in result['conversion']['adjustedFields'] and json.loads((state/'settings.json').read_text())['settings']['mapId']=='floor5-prepared',
                 'Old map compatibility was not restored')
         result['preservedAccounts']=1
