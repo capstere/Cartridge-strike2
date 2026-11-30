@@ -124,6 +124,11 @@ jobs:
           CS3_QR_DECODER: ./tools/test-helpers/decode-room-qr.py
           CS3_ACCOUNT_EVIDENCE: test-results/accounts
         run: node tools/account-room-browser.mjs
+      - name: Walk the account and Family play menus with desktop and touch input
+        if: startsWith(github.head_ref, 'cs3/menu-')
+        env:
+          FPS_NETWORK_ANGLE: metal
+        run: node tools/menu-account-polish-browser.mjs
       - name: Verify first-time and remembered family entry on WebKit and Chromium
         timeout-minutes: 6
         env:
@@ -143,6 +148,7 @@ jobs:
           path: |
             test-results/accounts/
             test-results/arsenal/
+            test-results/menu-account-polish/
             test-results/network-family/result.json
           retention-days: 3
   operator-wardrobe:
@@ -483,7 +489,7 @@ jobs:
   experience-windows-desktop:
     if: >-
       github.event_name == 'pull_request' &&
-      (startsWith(github.head_ref, 'cs3x/') || github.head_ref == 'develop/cs3-experience-upgrade')
+      (startsWith(github.head_ref, 'cs3x/') || startsWith(github.head_ref, 'cs3/menu-') || github.head_ref == 'develop/cs3-experience-upgrade')
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
