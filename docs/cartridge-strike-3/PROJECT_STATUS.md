@@ -1,5 +1,11 @@
 # Persistent project status
 
+## Current follow-up — Experience upgrade
+
+On 30 November 2026 Jesper confirmed the follow-up decisions. The [implementation plan](experience-upgrade/PLAN.md) and [acceptance matrix](experience-upgrade/ACCEPTANCE.md) are prepared on `develop/cs3-experience-upgrade`; implementation has not started. Track CS3X-00–CS3X-06 in [experience-upgrade/STATUS.md](experience-upgrade/STATUS.md). The original CS3-00–CS3-12 table below remains the historical November 28 release record.
+
+## Original CS3 program
+
 **All 13 packages are verified.** Cartridge-Strike 3 is live on GitHub Pages and the existing Raspberry Pi at protocol 22. The previous CS2 release and its recovery state are retained. [Production verification](evidence/release/production/README.md) · [Release PR #72](https://github.com/capstere/Cartridge-strike2/pull/72)
 
 | ID | State | Next action |
@@ -200,3 +206,4 @@ The lead reviewed both fetched branches and the full preparation program with ga
 [Draft release PR #70](https://github.com/capstere/Cartridge-strike2/pull/70) records the fresh [CS2 two-client restoration](evidence/release/recovery.json), [CS3 state conversion](evidence/release/migration.json) and [performance comparisons](evidence/release/performance.md). [PR #69](https://github.com/capstere/Cartridge-strike2/pull/69) merged after all 12 hosted checks. It retains cancellation of stale held input at 180 ms. Sustained handset latency and the original uninstrumented double start remain open.
 
 The configured Pages publisher is the root of main. The [first official Pages and pilot build](https://github.com/capstere/Cartridge-strike2/actions/runs/46160080979) compared every Pages file with the verified public export and staged the immutable private package twice. The previous CS2 release remains active. The final candidate adds explicit Solo class confirmation and cancellation before spawn, selected-map briefing and build-linked English news. Pending gates include the full rendered journeys, final hosted endurance, native authority profile, independent review, exact candidate staging and two-client public cutover.
+
