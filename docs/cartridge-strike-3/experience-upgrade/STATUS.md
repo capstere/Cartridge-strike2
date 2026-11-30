@@ -72,7 +72,7 @@ The technical release gates are closed. The rollback target is `ea4467672af055c0
 
 ### Confirmed product defects
 
-None reproduced in the verified follow-up flows.
+On published Pages, ordinary Solo Endless on Floor 5 stalled for 3.53 seconds during the first match in a fresh Pi Chromium/V3D session. The check ran without screen or audio recording. The next match in the same session had a 134 ms maximum frame gap. The saved-character flow and tested gameplay actions completed. Root-cause profiling of the cold start and checks on other devices remain open. [Frame probe](evidence/production/gameplay/frame-control.json)
 
 ### Verification limits
 
