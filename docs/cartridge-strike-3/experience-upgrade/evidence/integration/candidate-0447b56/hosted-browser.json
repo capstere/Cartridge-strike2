@@ -1,0 +1,370 @@
+{
+  "run": 46432991941,
+  "revision": "0447b56fb5b6306547b2ddcd1f56e3d7dd662f44",
+  "physicalDeviceChecks": false,
+  "records": {
+    "windows": {
+      "artifactId": 15385387098,
+      "archiveSHA256": "eef43df26b8adf7be9896979346f815efede5d202cfa5f2c41e2c584750311e9",
+      "receipts": {
+        "browser.json": {
+          "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+          "protocol": 23,
+          "browser": "153.0.8010.12",
+          "platform": "win32",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "errors": [],
+          "observations": [
+            "Thirty Profile and Options cycles returned to one semantic parent.",
+            "Loadout, mode summary, map focus, single Start with Scout and pointer lock, and Pause Options returned through mounted routes."
+          ],
+          "status": "PASS"
+        }
+      }
+    },
+    "macos": {
+      "artifactId": 15386877260,
+      "archiveSHA256": "44f9dfed53a8b23b348715ba694bb1e2dbdaad4f955df0f185818e7d7c96c5a1",
+      "receipts": {
+        "lan/chromium-webkit.json": {
+          "status": "PASS",
+          "hostPlatform": "darwin",
+          "physicalDevices": false,
+          "privateIPv4": true,
+          "secureContext": false,
+          "contract": {
+            "protocolVersion": 23,
+            "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+            "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+            "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+            "tickRate": 60,
+            "patchMs": 50,
+            "mapId": "floor5-prepared",
+            "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+            "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+          },
+          "browsers": [
+            {
+              "engine": "chromium",
+              "mobile": false,
+              "version": "153.0.8010.12",
+              "features": {
+                "secure": false,
+                "subtle": false,
+                "touch": false,
+                "fullscreen": true,
+                "worldBeforeAdmission": false,
+                "rendererBeforeAdmission": false,
+                "framesBeforeAdmission": 0,
+                "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+                "map": "Unit 05"
+              }
+            },
+            {
+              "engine": "webkit",
+              "mobile": true,
+              "version": "26.6",
+              "features": {
+                "secure": false,
+                "subtle": false,
+                "touch": true,
+                "fullscreen": false,
+                "worldBeforeAdmission": false,
+                "rendererBeforeAdmission": false,
+                "framesBeforeAdmission": 0,
+                "renderer": "Apple GPU",
+                "map": "Unit 05"
+              }
+            }
+          ],
+          "renderedClients": 2,
+          "peer": "second rendered browser",
+          "shots": 4,
+          "safeAreaEmulation": null,
+          "touchInput": "WebKit synthetic PointerEvents",
+          "audioResume": true,
+          "rotation": true,
+          "backgroundSignal": "synthetic blur",
+          "wrongCode": true,
+          "disconnectCleanup": {
+            "closed": true,
+            "room": null,
+            "predict": null,
+            "watchdog": null,
+            "callbacks": 0,
+            "events": 0,
+            "remotes": 0,
+            "voices": 0
+          },
+          "renderedRejoins": 4,
+          "serverRestart": true,
+          "emptyRooms": 0,
+          "errors": []
+        },
+        "network/normal-launch.json": {
+          "hostPlatform": "darwin",
+          "physicalDevices": false,
+          "status": "PASS",
+          "contract": {
+            "protocolVersion": 23,
+            "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+            "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+            "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+            "tickRate": 60,
+            "patchMs": 50,
+            "mapId": "floor5-prepared",
+            "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+            "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+          },
+          "headed": false,
+          "testHooks": false,
+          "humans": 2,
+          "browserProcesses": 2,
+          "peer": "second rendered browser",
+          "angle": "metal",
+          "dpr": 0.5,
+          "resumeAttempts": 1,
+          "desktopPointerLock": true,
+          "manualFullscreen": true,
+          "actualKeysAndMouse": true,
+          "mouseLook": true,
+          "mobileTouchLook": false,
+          "fireView": "straight-down view after real look; both software scenes stay active; full-map combat tested in GPU jobs",
+          "movement": 0.14000000000000057,
+          "shots": 1,
+          "reloadHud": true,
+          "leaveKeepsOther": true,
+          "errors": []
+        }
+      }
+    },
+    "accounts": {
+      "artifactId": 15385282861,
+      "archiveSHA256": "ec20a0ff1ff2de962fb8af1f9df3f0a386655efe827bd5af28f8d9a6093ec444",
+      "receipts": {
+        "network-family/result.json": {
+          "status": "PASS",
+          "date": "2026-11-30T13:59:16.824Z",
+          "scope": "loopback TLS with generated fixtures",
+          "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+          "protocolVersion": 23,
+          "manifestSha256": "b992bce1127788c4efdafdec582665a4a76a5fae39132b13724b2bf8d9b6860d",
+          "physicalDevices": false,
+          "osPasswordManagerTested": false,
+          "sharedLink": "/room/JESPERS-ROOM",
+          "deviceScaleFactor": 1,
+          "clients": [
+            {
+              "id": "iphone-webkit",
+              "engine": "webkit",
+              "version": "26.6",
+              "renderer": "Apple GPU",
+              "touch": true,
+              "touchCapabilities": {
+                "points": 0,
+                "touchStart": true,
+                "coarse": true
+              },
+              "viewports": {
+                "invite": [
+                  390,
+                  844
+                ],
+                "family-form": [
+                  390,
+                  844
+                ],
+                "lobby": [
+                  390,
+                  844
+                ],
+                "share": [
+                  390,
+                  844
+                ],
+                "room-options": [
+                  390,
+                  844
+                ],
+                "waiting-landscape": [
+                  844,
+                  390
+                ],
+                "match-rotation": [
+                  390,
+                  844
+                ],
+                "match": [
+                  844,
+                  390
+                ]
+              },
+              "ws": {
+                "connections": 1,
+                "sent": 142,
+                "received": 1119
+              }
+            },
+            {
+              "id": "android-chromium",
+              "engine": "chromium",
+              "version": "153.0.8010.12",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+              "touch": true,
+              "touchCapabilities": {
+                "points": 1,
+                "touchStart": true,
+                "coarse": true
+              },
+              "viewports": {
+                "invite": [
+                  412,
+                  915
+                ],
+                "family-form": [
+                  412,
+                  915
+                ],
+                "lobby": [
+                  412,
+                  915
+                ],
+                "waiting-landscape": [
+                  915,
+                  412
+                ],
+                "match": [
+                  915,
+                  412
+                ]
+              },
+              "ws": {
+                "connections": 1,
+                "sent": 151,
+                "received": 495
+              }
+            },
+            {
+              "id": "desktop-chromium",
+              "engine": "chromium",
+              "version": "153.0.8010.12",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+              "touch": false,
+              "touchCapabilities": {
+                "points": 0,
+                "touchStart": false,
+                "coarse": false
+              },
+              "viewports": {
+                "invite": [
+                  1280,
+                  720
+                ],
+                "family-form": [
+                  1280,
+                  720
+                ],
+                "lobby": [
+                  1280,
+                  720
+                ],
+                "share": [
+                  1280,
+                  720
+                ]
+              },
+              "ws": {
+                "connections": 1,
+                "sent": 8,
+                "received": 278
+              }
+            }
+          ],
+          "emptyWindows": {
+            "before": {
+              "samples": 6,
+              "milliseconds": 1249,
+              "rooms": 0,
+              "players": 0,
+              "matches": 0
+            },
+            "departed": {
+              "samples": 6,
+              "milliseconds": 1238,
+              "rooms": 0,
+              "players": 0,
+              "matches": 0
+            },
+            "restarted": {
+              "samples": 6,
+              "milliseconds": 1248,
+              "rooms": 0,
+              "players": 0,
+              "matches": 0
+            },
+            "finished": {
+              "samples": 6,
+              "milliseconds": 1229,
+              "rooms": 0,
+              "players": 0,
+              "matches": 0
+            }
+          },
+          "waitingPlayers": 2,
+          "activeTick": 3287,
+          "authorityProcesses": 2,
+          "restoredSettings": {
+            "mode": "classic",
+            "fillBots": false
+          },
+          "optionsPreservedWaitingRoom": true,
+          "inviteRejection": 403,
+          "passwordRejection": 403,
+          "sameProfileRevisit": [
+            "iphone-webkit",
+            "desktop-chromium"
+          ]
+        },
+        "arsenal/workshop.json": {
+          "guest": {
+            "primary": {
+              "pixels": 5974,
+              "hash": 3351411733
+            },
+            "sidearm": {
+              "pixels": 6034,
+              "hash": 2744607894
+            },
+            "rotated": {
+              "pixels": 6432,
+              "hash": 2621078689
+            }
+          },
+          "account": {
+            "bare": {
+              "pixels": 7437,
+              "hash": 79239744
+            },
+            "fitted": {
+              "pixels": 6008,
+              "hash": 2195476215
+            }
+          },
+          "deployed": {
+            "id": "ar47",
+            "camo": "desert",
+            "attachments": [
+              "red",
+              "sil"
+            ],
+            "smoke": 1,
+            "renderer": "WebKit WebGL"
+          }
+        }
+      }
+    }
+  }
+}
