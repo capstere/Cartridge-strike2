@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "path": "HTTPS/WSS via public origin",
+  "clients": 2,
+  "map": "floor5-prepared",
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "unauthenticatedStatus": 401,
+  "wrongRoomCodeRejected": true,
+  "checkpoints": [
+    {
+      "clients": 2,
+      "readyOnEachSocket": 2,
+      "analysts": 1,
+      "counterAnalysts": 1
+    }
+  ],
+  "gameplayPeers": 2,
+  "tickAdvance": 117,
+  "movementMetres": [
+    0.21,
+    0.21
+  ],
+  "ammoAfterFire": [
+    29,
+    29
+  ],
+  "reloadAmmo": [
+    30,
+    30
+  ],
+  "sharedShots": [
+    1,
+    1
+  ],
+  "consentedLeaves": 2,
+  "activePilotRevision": "de1e3c00ddc1befaba055fef3693361d2d0cc153",
+  "reviewedMain": "3bb067c4039f652a2325ef694f77f9412c792336"
+}

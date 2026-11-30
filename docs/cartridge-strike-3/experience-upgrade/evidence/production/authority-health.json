@@ -1,0 +1,162 @@
+{
+  "origin": "https://cs2.capstere.com",
+  "contract": {
+    "protocolVersion": 23,
+    "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+    "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+    "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "tickRate": 60,
+    "patchMs": 50,
+    "mapId": "floor5-prepared",
+    "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+    "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  },
+  "utc": "2026-11-30T14:58:09.721Z",
+  "transport": "two official SDK clients connecting over HTTPS/WSS",
+  "positions": [
+    {
+      "x": 9.709057980537503,
+      "y": 0,
+      "z": 3.5536810531549454,
+      "height": 1.7
+    },
+    {
+      "x": 21.633361695926343,
+      "y": 0,
+      "z": 3.5002560567289045,
+      "height": 1.7
+    },
+    {
+      "x": 27.297182374590683,
+      "y": 0,
+      "z": 7.67410081305782,
+      "height": 1.7
+    }
+  ],
+  "hit": {
+    "victim": {
+      "time": 5.366666666666653,
+      "hp": 82,
+      "armor": 0,
+      "hurtTime": 5.366666666666653,
+      "life": 2,
+      "alive": true
+    },
+    "distance": 2.577950365190182
+  },
+  "recovery": {
+    "pausedVictim": true,
+    "delayed": true,
+    "intermediate": [
+      {
+        "victim": {
+          "time": 9.916666666666739,
+          "hp": 84.25,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 9.916666666666739,
+          "hp": 84.25,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 9.916666666666739,
+          "hp": 84.25,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 9.916666666666739,
+          "hp": 84.25,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 9.966666666666741,
+          "hp": 86.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 9.966666666666741,
+          "hp": 86.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 9.966666666666741,
+          "hp": 86.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 9.966666666666741,
+          "hp": 86.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        }
+      },
+      {
+        "victim": {
+          "time": 10.033333333333411,
+          "hp": 89.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        },
+        "other": {
+          "time": 10.033333333333411,
+          "hp": 89.5,
+          "armor": 0,
+          "hurtTime": 5.366666666666653,
+          "life": 2,
+          "alive": true
+        }
+      }
+    ],
+    "final": [
+      {
+        "time": 10.266666666666756,
+        "hp": 100,
+        "armor": 0,
+        "hurtTime": 5.366666666666653,
+        "life": 2,
+        "alive": true
+      },
+      {
+        "time": 10.266666666666756,
+        "hp": 100,
+        "armor": 0,
+        "hurtTime": 5.366666666666653,
+        "life": 2,
+        "alive": true
+      }
+    ]
+  },
+  "status": "PASS"
+}

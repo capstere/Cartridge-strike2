@@ -1,0 +1,159 @@
+{
+  "build": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+  "origin": "https://cs2.capstere.com",
+  "site": "https://capstere.github.io/Cartridge-strike2/fps/",
+  "date": "2026-11-30T15:01:08.711Z",
+  "checks": [
+    "Public Pages came up in English on normal and ordinary reload with the expected build and family link",
+    "Normal family gate opened the historic alias, Options returned to its same room, and the player left without changing room settings",
+    "The real touch stick moved the player into authoritative Rush, then released normally",
+    "The client reclaimed the same live seat and fired again after its isolated TCP tunnel was dropped",
+    "Second rendered client fired and reloaded through ordinary touch controls, with observed server state at the other client",
+    "Both clients left through the ordinary UI and returned to private admission"
+  ],
+  "sockets": [
+    {
+      "connections": 2,
+      "sent": 1570,
+      "received": 1652
+    },
+    {
+      "connections": 2,
+      "sent": 507,
+      "received": 656
+    }
+  ],
+  "errors": [],
+  "movement": {
+    "initial": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 27.4,
+      "z": 10.25,
+      "hp": 100,
+      "rush": 0,
+      "tick": 1856,
+      "connected": true,
+      "phase": "active"
+    },
+    "moved": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 24.62448858695671,
+      "z": 10.249999092977,
+      "hp": 100,
+      "rush": 0.4087117561334731,
+      "tick": 2082,
+      "connected": true,
+      "phase": "active"
+    },
+    "released": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0.08958823222956536,
+      "tick": 2097,
+      "connected": true,
+      "phase": "active"
+    }
+  },
+  "reconnect": {
+    "observedMs": 1176,
+    "resumed": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 2,
+      "ammo": 30,
+      "reserve": 119,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2389,
+      "connected": true,
+      "phase": "active"
+    },
+    "refired": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 2,
+      "ammo": 29,
+      "reserve": 119,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2434,
+      "connected": true,
+      "phase": "active"
+    }
+  },
+  "play": {
+    "before": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 120,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0.08958823222956536,
+      "tick": 2097,
+      "connected": true,
+      "phase": "active"
+    },
+    "shot": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 29,
+      "reserve": 120,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2223,
+      "connected": true,
+      "phase": "active"
+    },
+    "reloaded": {
+      "id": "counterAnalysts-0",
+      "life": 2,
+      "epoch": 1,
+      "ammo": 30,
+      "reserve": 119,
+      "x": 24.27001,
+      "z": 10.249998951148008,
+      "hp": 100,
+      "rush": 0,
+      "tick": 2365,
+      "connected": true,
+      "phase": "active"
+    },
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "audioBefore": {
+      "played": 11,
+      "volume": 0.3,
+      "context": "running"
+    },
+    "audioAfter": {
+      "played": 17,
+      "volume": 0.3,
+      "context": "running"
+    }
+  },
+  "status": "PASS",
+  "scope": "Named production HTTPS/WSS endpoints. Native Raspberry Pi Chromium, V3D, and emulated touch."
+}

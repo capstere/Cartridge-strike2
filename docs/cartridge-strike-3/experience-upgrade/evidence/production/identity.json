@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-30T15:03:55.154210+00:00",
+  "main": "3bb067c4039f652a2325ef694f77f9412c792336",
+  "reviewedTree": "ca7acd5794ab35c0163dcce7e71b678525d8c24d",
+  "piRevision": "de1e3c00ddc1befaba055fef3693361d2d0cc153",
+  "piRecoveryRevision": "ea4467672af055c013380e7542be32cc1a32a27f",
+  "olderInstalledCS2": "8307e91118dba4fdca964012d2b0c247a40221fd",
+  "contract": {
+    "protocolVersion": 23,
+    "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
+    "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
+    "buildHash": "6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e",
+    "tickRate": 60,
+    "patchMs": 50,
+    "mapId": "floor5-prepared",
+    "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+    "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  },
+  "afterTests": {
+    "rooms": 0,
+    "players": 0
+  },
+  "services": {
+    "cartridge-strike2-pilot.service": "active",
+    "cartridge-strike2-tunnel.service": "active"
+  }
+}

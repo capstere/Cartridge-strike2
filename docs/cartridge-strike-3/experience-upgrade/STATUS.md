@@ -1,6 +1,6 @@
 # Experience upgrade — current status
 
-**30 November 2026. The Experience upgrade is integrated on develop. The exact promotion head is staged on the Pi.**
+**30 November 2026. Cartridge-Strike 3 Experience is live and verified on GitHub Pages and the Raspberry Pi.**
 
 - Integration branch: `develop/cs3-experience-upgrade`.
 - Reviewed base/main: `090fd3d0757649831c4659b694bd9772452fd9d3`.
@@ -17,7 +17,7 @@
 | CS3X-03 Controls and health | VERIFIED | Live Pi keyboard Rush, slide, C crouch and X sneak passed with real damage and health recovery. Authoritative flash uses protocol 23. Three complete whiteouts and a Reduced flash comparison are recorded from Solo and multiplayer. [Flash evidence](evidence/flash/README.md). |
 | CS3X-04 Sound and motion | VERIFIED | Donor menu, motion and combat cues with native menu activations and browser PCM checks. The reused flash transient and ring are timed separately from the whiteout, as in Riposte. [Event and audio evidence](AUDIO.md). |
 | CS3X-05 Models | VERIFIED | 36 focused tests and six native V3D runs. Median preparation for ten warmed operators was 84.3 ms versus 175.3 ms, with identical paired Floor 5 pixels. The saved-rig fixture survived ordinary reload and deployed for both factions. [Model evidence](models/README.md). |
-| CS3X-06 Review and release | IN PROGRESS | [Candidate PR #77](https://github.com/capstere/Cartridge-strike2/pull/77). Native checks, isolated restore, immutable staging and both predecessor cache migrations are recorded. The exact candidate still needs all required hosted regression/distribution jobs and its 30-minute soak. Separate promotion and live checks follow. [Integration evidence](evidence/integration/README.md). |
+| CS3X-06 Review and release | VERIFIED | [Promotion PR #79](https://github.com/capstere/Cartridge-strike2/pull/79). Exact promotion gates and independent review passed. The new build is live on both surfaces. [Production evidence](evidence/production/README.md). |
 
 ## Preparation review
 
@@ -55,9 +55,13 @@ The [same-schema operator exercise](evidence/integration/candidate-0447b56/opera
 
 [PR #77](https://github.com/capstere/Cartridge-strike2/pull/77) merged to development as `de1e3c00ddc1befaba055fef3693361d2d0cc153`. The Git tree is byte-identical to the verified candidate. [Integration soak](evidence/integration/candidate-0447b56/integration-soak.json) completed 1,800.26 seconds with 30 reconnects, 20 seat replacements, 2,706 combat respawns, and zero rooms after the last leave.
 
-[Promotion PR #79](https://github.com/capstere/Cartridge-strike2/pull/79) targets the prior main `090fd3d0757649831c4659b694bd9772452fd9d3`. The [promotion stage](evidence/integration/candidate-0447b56/promotion-stage.json) is pinned to `de1e3c00ddc1befaba055fef3693361d2d0cc153` with its 775 public digests. The [promotion regression](https://github.com/capstere/Cartridge-strike2/actions/runs/46438852607), [distribution and cache gates](https://github.com/capstere/Cartridge-strike2/actions/runs/46438852470) and [separate promotion soak](https://github.com/capstere/Cartridge-strike2/actions/runs/46438853809) are running.
+[Promotion PR #79](https://github.com/capstere/Cartridge-strike2/pull/79) targets the prior main `090fd3d0757649831c4659b694bd9772452fd9d3`. The [promotion stage](evidence/integration/candidate-0447b56/promotion-stage.json) is pinned to `de1e3c00ddc1befaba055fef3693361d2d0cc153` with its 775 public digests. The [promotion regression](https://github.com/capstere/Cartridge-strike2/actions/runs/46438852607), [distribution and cache gates](https://github.com/capstere/Cartridge-strike2/actions/runs/46438852470) and [separate promotion soak](https://github.com/capstere/Cartridge-strike2/actions/runs/46438853809) passed.
 
 
 The [production browser rehearsal](evidence/integration/candidate-0447b56/promotion-rendered-rehearsal.json) used a disposable TLS authority on the pinned promotion runtime. Two rendered test clients verified family access and the private-room flow, authoritative touch Rush and release, firing, reload, scheduled game audio, same-seat reconnect after a real transport cut, and voluntary exit. The [two-SDK authority rehearsal](evidence/integration/candidate-0447b56/promotion-authority-health-rehearsal.json) used legal movement and one Compact Arena body shot. Both clients observed 82 HP, the 4.5-second wait, intermediate recovery at 45 HP/s and a return to 100 with the victim's controls paused. These are isolated rehearsals before production activation.
 
-Current next step: confirm the promotion jobs and verify the separate 30-minute archive before marking #79 ready and merging. Compare the resulting main tree to `ca7acd5794ab35c0163dcce7e71b678525d8c24d`. Refresh the protected same-schema backup and confirm the idle census before activation with the installed pinned manager. Verify deployed Pages and the named private HTTPS/WSS path. The working recovery revision is `ea4467672af055c013380e7542be32cc1a32a27f`.
+Production is live at [GitHub Pages](https://capstere.github.io/Cartridge-strike2/fps/) and [the private family entry](https://cs2.capstere.com/room/JESPERS-ROOM). [PR #79](https://github.com/capstere/Cartridge-strike2/pull/79) merged as `3bb067c4039f652a2325ef694f77f9412c792336`. Its tree matches staged and active Pi revision `de1e3c00ddc1befaba055fef3693361d2d0cc153`. Both surfaces report protocol 23 and build `6e91b09c3366ce0291dffbb35bfde40a6f47f001ea35c373d2b5a0deb6566a8e`.
+
+The promotion completed 14 regression jobs, four distribution gates, and its separate 1,800.27-second soak. The independent reviewer matched both soak archives to their commits, verified the Pages and activation receipts, and confirmed the restored predecessor account and family data. The production browser exercised the named private endpoint through actual touch Rush, firing, reload, sound, same-seat reconnect and intentional departure. A separate live SDK check observed the authoritative health recovery. [Final evidence and recovery](evidence/production/README.md).
+
+No release gate remains pending. The rollback target is `ea4467672af055c013380e7542be32cc1a32a27f`. The earlier CS2 recovery remains installed. Physical-device feel and speaker/display timing remain unmeasured. The short owner smoke remains in [ACCEPTANCE.md](ACCEPTANCE.md).
