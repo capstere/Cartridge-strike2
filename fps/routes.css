@@ -181,6 +181,7 @@ html #mobile-controls .mobile-stick.active.rushing::after { border-style: solid;
 #menu .account-tools :is(button,a,summary):hover { color: #fff; background: #28486a }
 #menu .account-tools :is(button,a,summary):focus-visible { outline: 2px solid #83bdff; outline-offset: 2px }
 #menu #account-summary { border: 1px solid #6795c26e; background: #11243a; list-style: none }
+#menu > .lb-bar:has(#account-menu[open]) { z-index: 5 }
 #menu #account-menu { border: 0; padding: 0 }
 #account-summary::-webkit-details-marker { display: none }
 #menu .account-menu-actions { position: absolute; top: calc(100% + 5px); right: 0; min-width: min(180px,80vw); display: grid; padding: 4px; border: 1px solid #55799b; background: #11243a; box-shadow: 0 10px 24px #0009 }

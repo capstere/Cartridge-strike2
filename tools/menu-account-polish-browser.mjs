@@ -36,6 +36,7 @@ function fixtureRequest(path,{method='GET',headers={},body}={}){
       response.on('end',()=>resolve({status:response.statusCode,headers:response.headers,body:Buffer.concat(chunks)}));
       response.on('error',reject);
     });
+    req.setTimeout(15000,()=>req.destroy(Error('The fixture request timed out.')));
     req.on('error',reject);req.end(body);
   });
 }
@@ -210,6 +211,7 @@ async function delayedRecoveryReceipt(page){
   await page.goto(fixture.origin+'/play/fps/?screen=solo');await ready(page);
   let code;
   for(const action of ['register','recover']){
+    console.log('Verify delayed '+action+' and return to Solo');
     await click(page,'#account-sign-in',false);await waitScreen(page,'profile');
     await box.locator('[data-action='+action+']').click();
     await form.getByLabel('Username').fill(username);
@@ -234,13 +236,20 @@ async function delayedRecoveryReceipt(page){
     };
     await page.route('**'+path,intercept);
     try{
-      await form.locator('[type=submit]').click();assert.equal(await committed.promise,200);
+      await form.locator('[type=submit]').click();
+      let commitTimer;
+      try {
+        const deadline=new Promise((_,reject)=>{commitTimer=setTimeout(()=>reject(Error(action+' did not commit within 15 seconds')),15000);});
+        assert.equal(await Promise.race([committed.promise,deadline]),200);
+      } finally {clearTimeout(commitTimer);}
       for(const control of [box.locator('button').filter({hasText:/^Cancel$/}),page.locator('#route-back'),box.locator('[data-action=login]')]){
         await control.click({force:true});
       }
       await page.keyboard.press('Escape');
-      await page.evaluate(()=>new Promise(resolve=>{
-        window.addEventListener('popstate',()=>resolve(),{once:true});history.back();
+      await page.evaluate(()=>new Promise((resolve,reject)=>{
+        const restored=()=>{clearTimeout(timer);resolve();};
+        const timer=setTimeout(()=>{window.removeEventListener('popstate',restored);reject(Error('Back did not reach the protected account panel'));},8000);
+        window.addEventListener('popstate',restored,{once:true});history.back();
       }));
       await waitScreen(page,'profile');
     }finally{release.resolve();}
