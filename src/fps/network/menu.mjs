@@ -154,5 +154,5 @@ export function networkMenu(join,activate=()=>{},internet=false,cancel=()=>{},pa
     else delete output.dataset.errorId;
     login.hidden=failure?.recovery!=='signIn';
   };
-  return {status};
+  return {status,refreshRoomAccess};
 }

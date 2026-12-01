@@ -31,20 +31,32 @@ export async function exportLocalSaves(storage = localStorage) {
     const value = storage.getItem(key);
     if (value !== null) settings[key] = value;
   }
-  checkSettings(settings);
-  const characters = [], payload = [];
+  const characters = [], payload = [], skipped = [];
+  const invalidCharacter = new Set(['missing','schema','size','header','metadata','model','embedded','geometry','checksum']);
   for (const item of await listPrivateCharacters()) {
-    const row = await loadPrivateCharacter(item.id);
+    let row;
+    try { row = await loadPrivateCharacter(item.id); } catch (error) {
+      // Storage permission and database-read failures are fatal. A damaged or
+      // incompatible game copy should not prevent exporting the other saves.
+      if (!invalidCharacter.has(error.code)) throw error;
+      skipped.push(item.name); continue;
+    }
     const {id,name,created,updated,projectId,sourceHash,sha256,schema,bytes} = row;
+    if (!/^[a-f0-9]{64}$/.test(sourceHash) || (projectId != null && !validCharacterId(projectId)) ||
+        typeof name !== 'string' || name.length > 80 || !Number.isSafeInteger(created) || !Number.isSafeInteger(updated)) {
+      skipped.push(item.name); continue;
+    }
     characters.push({id,name,created,updated,projectId:projectId ?? null,sourceHash,sha256,schema,length:bytes.byteLength});
     payload.push(new Blob([bytes]));
   }
+  if (settings[preference] && !characters.some(item=>item.id===settings[preference])) delete settings[preference];
+  checkSettings(settings);
   const meta = new TextEncoder().encode(JSON.stringify({version:1,settings,characters}));
   if (meta.length > maxManifest) throw new Error('The saved settings exceed the file limit.');
   const header = new Uint8Array(headerBytes);
   header.set(new TextEncoder().encode(magic));
   new DataView(header.buffer).setUint32(8,meta.length,true);
-  return new Blob([header,meta,...payload],{type:'application/octet-stream'});
+  return {file:new Blob([header,meta,...payload],{type:'application/octet-stream'}),skipped};
 }
 export async function importLocalSaves(file, {useIncoming = false, storage = localStorage} = {}) {
   if (!(file instanceof Blob) || file.size < headerBytes || file.size > headerBytes+maxManifest+MAX_CHARACTER_BYTES*MAX_SAVED_CHARACTERS) throw invalid();
@@ -73,7 +85,8 @@ export async function importLocalSaves(file, {useIncoming = false, storage = loc
     for (const [key,original] of Object.entries(manifest.settings)) {
       const before = storage.getItem(key);
       if (before !== null && !useIncoming) continue;
-      const value = key === preference ? (restored.get(original) ?? original) : original;
+      if (key === preference && original && !restored.has(original)) continue;
+      const value = key === preference && original ? restored.get(original) : original;
       if (before === value) continue;
       storage.setItem(key,value);
       changes.push({key,before});

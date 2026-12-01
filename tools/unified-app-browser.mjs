@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 import {startPilotFixture} from './network-pilot-fixture.mjs';
+import {resumeDesktop} from './network-browser-resume.mjs';
 
 const output=process.env.CS3_APP_EVIDENCE||'test-results/unified-app';
 const surfaces=(process.env.CS3_APP_SURFACES||'desktop,portrait,landscape').split(',');
@@ -45,6 +46,17 @@ async function run(surface,installedPage){
   const record=!!process.env.CS3_APP_RECORD&&surface==='desktop';
   const context=installedPage?.context()||await browser.newContext({viewport,screen:viewport,hasTouch:touch,isMobile:touch,deviceScaleFactor:1,
     ...(record?{recordVideo:{dir:output,size:viewport}}:{})});
+  const verifyMatches=surface==='desktop' && !publicPreview && !!process.env.CS3_APP_VERIFY_MATCHES;
+  if(verifyMatches)await context.addInitScript(()=>{
+    window.__journeyDraws=0;
+    for(const prototype of [WebGLRenderingContext.prototype,WebGL2RenderingContext.prototype]){
+      const draw=prototype.drawElements;
+      prototype.drawElements=function(...args){
+        if(this.canvas.id==='game')window.__journeyDraws++;
+        return draw.apply(this,args);
+      };
+    }
+  });
   const page=installedPage||await context.newPage();page.setDefaultTimeout(45000);
   const result={surface,viewport,steps:[],extraPages:0,topLevelDepartures:0};evidence.results.push(result);
   const step=name=>{result.steps.push(name);console.log(surface,name);};
@@ -73,6 +85,31 @@ async function run(surface,installedPage){
     const count=sockets.length;await hit('#room-local-options');await page.locator('#room-local-settings').waitFor();await hit('#room-options-back');
     assert.equal(await roster.innerText(),before);assert.equal(await page.locator('#room-class').inputValue(),klass);assert.equal(await page.locator('#room-start').isVisible(),role);assert.equal(sockets.length,count);}
   async function leave(){const active=sockets.at(-1);assert(active&&!active.isClosed());await hit('#room-leave');await signed();assert(active.isClosed());}
+  async function observeMatch(label){
+    const sample=()=>page.evaluate(()=>({draws:window.__journeyDraws,clock:document.querySelector('#timer').textContent}));
+    const first=await sample();
+    await page.waitForFunction(old=>document.querySelector('#pause').hidden && window.__journeyDraws>old.draws &&
+      document.querySelector('#timer').textContent!==old.clock,first);
+    (result.renderedMatches??={})[label]={before:first,after:await sample()};
+  }
+  async function postLeaveMatches(){
+    step('Play Solo after leaving the third room');
+    await hit('[data-go=play]');await hit('[data-go=solo]');await hit('#start:enabled');
+    await page.locator('#hud').waitFor();
+    await page.locator('#deployment-countdown').waitFor({state:'hidden',timeout:90000});
+    if(await page.locator('#resume').isVisible())await resumeDesktop(page);
+    await observeMatch('solo');
+    await page.keyboard.press('Escape');await hit('#restart');await hit('.lb-brand');await signed();
+    step('Play another online match in the same game');
+    await friends();await hit('[data-private-link]');
+    await page.locator('#network-map').selectOption('compact-arena');
+    await enterRoom(true);await hit('#room-ready');await hit('#room-start:enabled');
+    await page.locator('#hud[data-match-phase=active]').waitFor({timeout:90000});
+    if(!await page.evaluate(()=>document.pointerLockElement?.id==='game'))await resumeDesktop(page);
+    await observeMatch('online');
+    await page.keyboard.press('Escape');await hit('#restart');
+    await page.locator('#menu:not([hidden])').waitFor();await hit('.lb-brand');await signed();
+  }
   const video=page.video();
   try{
     if(!installedPage)await page.goto(entry,{waitUntil:'domcontentloaded'});await main();await page.locator('#loading').waitFor({state:'hidden'});
@@ -106,6 +143,7 @@ async function run(surface,installedPage){
     const invite=await page.locator('#room-invitation strong').innerText();assert(invite.length>=6);await leave();
     step('Create a private room and leave');await friends();await hit('[data-private-link]');await enterRoom(true);await checkLobby();await leave();
     step('Join by invitation and leave');await friends();await hit('[data-join-code]');const exchange=page.locator('[data-exchange-form]');await exchange.locator('input').fill(invite);await press(exchange.locator('button'));await enterRoom();await checkLobby();await leave();
+    if(verifyMatches)await postLeaveMatches();
     step('Final signed-in Main');assert.equal(await page.evaluate(()=>window.__journeyDocument),identity,'Each journey must retain the original app document');
     assert.equal(result.extraPages,0);assert.equal(result.topLevelDepartures,0);assert.equal(context.pages().length,1);assert(sockets.length>=3&&sockets.every(s=>s.isClosed()));
     if(installedPage)assert(await page.evaluate(()=>matchMedia('(display-mode: standalone)').matches));

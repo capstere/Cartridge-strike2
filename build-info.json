@@ -1387,7 +1387,7 @@
     {
       "path": "fps/index.html",
       "bytes": 56358,
-      "sha256": "476e7e7d834b7f961bb04c50b8724521f3517ef18f3c6a035e2be242c83051d5"
+      "sha256": "64454d7f87789579d393028373bc6b9a21a9644f6e5e80104b4d3c713779f222"
     },
     {
       "path": "fps/lobby.css",
@@ -2737,7 +2737,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "801998d1f0a8ab5bd0ebb8d6c2f0d42a1349478bf85a4db4a676fc5ebb1e511a"
+      "sha256": "c02dece82af6077b15cab571526407f8837406dcb3b4a02acfc1d0580de32f3f"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2757,7 +2757,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "27631ad22115c6cf915578d14c998228f77e63d66a14607d806dc2be2ab5c17a"
+      "sha256": "adf79011d285ff9260b27a9d50f5cbe0b51ab4ca70f47bb9badff4a7aa1d8d2c"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2796,8 +2796,8 @@
     },
     {
       "path": "src/fps/account-profile.mjs",
-      "bytes": 15459,
-      "sha256": "40365c81cb5f826c099743f8f196bb2845f69799d2afc649bd9200a34300bed2"
+      "bytes": 17875,
+      "sha256": "4b1cc42bb530811301bccd59c423b339ebcadcf66e5ec6f0372e294387acb0b7"
     },
     {
       "path": "src/fps/action-audio.mjs",
@@ -2831,8 +2831,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 87947,
-      "sha256": "1a5921d7f0bc9eba8100bd521157065168765f95f6ed24542e82b4e7102ce16d"
+      "bytes": 88070,
+      "sha256": "2a1cfffb0c58b9c402e83550ccab7942061feb798ac9e66d055942e28046880b"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3201,8 +3201,8 @@
     },
     {
       "path": "src/fps/menu-navigation.mjs",
-      "bytes": 20273,
-      "sha256": "3d5c528469b3d25e90592b53f9ffa89be3f4e2709fec6eb5e273c8932e894dd1"
+      "bytes": 20888,
+      "sha256": "24a065a988c7332dc763f8af47fe8923284f30d2434d41bfd8229d09daba5f04"
     },
     {
       "path": "src/fps/minimap-cache.mjs",
@@ -3251,8 +3251,8 @@
     },
     {
       "path": "src/fps/network/menu.mjs",
-      "bytes": 10425,
-      "sha256": "b6922179d05eddf95139522dc34b2e0239ac46498c79da9a3119f6bacd76d5b2"
+      "bytes": 10443,
+      "sha256": "54f6afad3843142424ed6a2c28cc7bf93785257644e8a4b60d66bf5b8ee99d5e"
     },
     {
       "path": "src/fps/network/room-invitation.mjs",
@@ -3326,8 +3326,8 @@
     },
     {
       "path": "src/fps/private-room-panel.mjs",
-      "bytes": 4411,
-      "sha256": "a9afd14c77a75abf9263bbec25b46ec7ee919e493833ad362399d50f19027d48"
+      "bytes": 4611,
+      "sha256": "c28a77d8451757bd808f8c330af8d1167e2204d167cb301943863cc4e3610add"
     },
     {
       "path": "src/fps/project-batches.mjs",
@@ -3651,8 +3651,8 @@
     },
     {
       "path": "ui/app-transfer.mjs",
-      "bytes": 6558,
-      "sha256": "544923416e5af2759668f7d99a1905ca706df5f29b8bc600429a85ab32c820e3"
+      "bytes": 6798,
+      "sha256": "9b64c7e385cfa8e388c8c71d664c020d83f78d689575ab4523b74ccf9b3d4aa5"
     },
     {
       "path": "ui/cs-install.mjs",
@@ -3676,8 +3676,8 @@
     },
     {
       "path": "ui/local-saves.mjs",
-      "bytes": 4856,
-      "sha256": "b10319894acbda6e329b944b639022fc6caeff3a3c27dd6f5094b1cbfc44f8d7"
+      "bytes": 5768,
+      "sha256": "20d0c16eb76f07d60a74af6e65245b8a7910771796de4f190ec17b71593d8724"
     },
     {
       "path": "vendor/colyseus/LICENSE",
@@ -3920,7 +3920,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82383759,
+  "bytes": 82388283,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

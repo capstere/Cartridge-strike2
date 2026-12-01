@@ -70,8 +70,16 @@ function mountMenu() {
   const roomPanel = mountPrivateRoomPanel(document.getElementById('private-room-panel'),{
     leave:previous,openRoom:room=>enterRoom({room,family:room==='JESPERS-ROOM'},true),
   });
+  let heldProfile = null;
+  function holdRecovery(active) {
+    if (active) heldProfile = {url:location.href,state:history.state};
+    else heldProfile = null;
+    // The account form owns the only copy of the authority's new recovery code.
+    menu.querySelector('.lb-bar').inert = active;
+    menu.querySelector('.lb-foot').inert = active;
+  }
   const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'), {
-    cancel:previous, authenticated:previous, identity:displayIdentity, enterRoom,
+    cancel:previous, authenticated:previous, identity:displayIdentity, enterRoom, holdRecovery,
   });
   function enterRoom({room,family},replace=false){
     const target=family?'family':'join';
@@ -86,6 +94,9 @@ function mountMenu() {
     history.replaceState({csMenu:{name:destination}},'',url);show(destination);
   }
   document.addEventListener('cs-leave-unified-room',()=>endRoom('main'));
+  document.addEventListener('cs-room-admission',()=>{
+    if(privateScreens.includes(screen))roomPanel.resume();
+  });
   function displayIdentity(user) {
     guest.hidden = !!user;
     accountMenu.hidden = !user;
@@ -186,7 +197,7 @@ function mountMenu() {
     return url;
   };
   function go(name, opener, focusId) {
-    if (!routes.includes(name) || name === screen) return;
+    if (heldProfile || !routes.includes(name) || name === screen) return;
     const state = history.state?.csMenu || {name:screen};
     const leaveNetwork = screen === 'network' && !['options','profile','classes','outfits'].includes(name);
     if (leaveNetwork) {
@@ -205,7 +216,7 @@ function mountMenu() {
   }
 
   function previous() {
-    if (screen === 'main') return;
+    if (heldProfile || screen === 'main') return;
     if (privateScreens.includes(screen)) {
       roomPanel.reset();
       if(history.state?.csMenu?.parent)history.back();
@@ -364,6 +375,10 @@ function mountMenu() {
     fullscreenButton.textContent = fullscreen.active ? 'Exit fullscreen' : 'Fullscreen';
   });
   addEventListener('popstate', () => {
+    if (heldProfile) {
+      history.pushState(heldProfile.state,'',heldProfile.url);
+      return;
+    }
     show(initialScreen(new URL(location.href)), !menu.hidden, history.state?.csMenu?.focus);
   });
   addEventListener('keydown', event => {

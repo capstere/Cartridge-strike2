@@ -47,17 +47,36 @@ export async function accountRequest(path, body, signal) {
     throw Error('Online accounts are unavailable on this server.');
   }
   const result = await response.json();
-  if (!response.ok) throw Error(result.error || 'The request failed. Try again.');
+  if (!response.ok) throw Object.assign(Error(result.error || 'The request failed. Try again.'),{status:response.status});
   return result;
 }
 export function accountChanged(data) {
   const {user,arsenal,entitlements,progression} = data;
   window.dispatchEvent(new CustomEvent('cs-account-changed',{detail:{user,arsenal,entitlements,progression}}));
 }
-export function mountAccountProfile(root, {cancel, authenticated, identity, enterRoom} = {}) {
-  let generation = 0;
-  const reset = () => { generation++; root.replaceChildren(); };
+export function mountAccountProfile(root, {cancel, authenticated, identity, enterRoom, holdRecovery} = {}) {
+  let generation = 0, protectingCode = false;
+  // Only the username survives a forced reload. A lost one-time response can
+  // then be replaced using the signed-in player's password; never store the code.
+  const interruptedKey = 'cs3-unacknowledged-recovery-owner';
+  function interruptedOwner() {
+    try { return sessionStorage.getItem(interruptedKey); } catch { return null; }
+  }
+  function rememberOwner(username) {
+    try {
+      if (username) sessionStorage.setItem(interruptedKey,username);
+      else sessionStorage.removeItem(interruptedKey);
+    } catch {}
+  }
+  function confirmDeparture(event) { event.preventDefault(); event.returnValue = true; }
+  function protect(active) {
+    protectingCode = active; holdRecovery?.(active);
+    if (active) window.addEventListener('beforeunload',confirmDeparture);
+    else window.removeEventListener('beforeunload',confirmDeparture);
+  }
+  const reset = () => { if (!protectingCode) { generation++; root.replaceChildren(); } };
   function open() {
+    if (protectingCode) return;
     reset();
     const current = generation, valid = () => current === generation;
     const box = element('div', undefined, 'account-box');
@@ -84,6 +103,12 @@ export function mountAccountProfile(root, {cancel, authenticated, identity, ente
       busy = true;
       const submitted = form?.querySelector('[type=submit]');
       if (submitted) submitted.disabled = true;
+      const issuesCode = /\/(register|recover|recovery-code)$/.test(path);
+      const oldOwner = interruptedOwner();
+      if (issuesCode) {
+        rememberOwner((payload.username || data.user.username).trim().toLowerCase());
+        protect(true); view.inert = true;
+      }
       message('Saving…');
       try {
         const result = await accountRequest(path,payload);
@@ -95,13 +120,22 @@ export function mountAccountProfile(root, {cancel, authenticated, identity, ente
         if (result.recoveryCode) {
           const code = result.recoveryCode;
           delete result.recoveryCode;
-          showCode(code,signingIn);
+          showCode(code,signingIn || (replacement && returnAfterReplacement));
+        } else if (signingIn && offerReplacement(true)) {
+          return;
         } else if (!followShared()) {
           if (signingIn && authenticated) authenticated();
           else message(path.endsWith('/logout') ? 'Signed out on this device.' : 'Saved.');
         }
-      } catch (error) { message(error.message || 'Connection unavailable. Try again.'); }
-      finally { busy = false; if (submitted) submitted.disabled = false; }
+      } catch (error) {
+        if (issuesCode) {
+          protect(false);
+          // A transport failure can occur after the authority has committed.
+          // Preserve the replacement hint unless the authority rejected the form.
+          if (error.status && error.status < 500) rememberOwner(oldOwner);
+        }
+        message(error.message || 'Connection unavailable. Try again.');
+      } finally { busy = false; view.inert = false; if (submitted) submitted.disabled = false; }
     }
     function fieldError(input) {
       if (input.validity.valueMissing) return 'Enter your '+fields[input.name][0].toLowerCase()+'.';
@@ -140,6 +174,16 @@ export function mountAccountProfile(root, {cancel, authenticated, identity, ente
       });
       return form;
     }
+    let replacement = false, returnAfterReplacement = false;
+    function offerReplacement(returnAfter) {
+      if (!data.user || interruptedOwner() !== data.user.username) return false;
+      replacement = true; returnAfterReplacement = returnAfter;
+      view.replaceChildren(element('h2','Finish saving your recovery code'),
+        element('p','Your last recovery code was not acknowledged. Enter your current password to issue a fresh code.'),
+        makeForm('recovery-code'));
+      if (cancel) view.append(actions(button('Back',cancel)));
+      return true;
+    }
     function showCode(code, signingIn) {
       const input = element('input'), label = element('label','Your recovery code');
       input.readOnly = true; input.value = code;
@@ -149,9 +193,11 @@ export function mountAccountProfile(root, {cancel, authenticated, identity, ente
           try { await navigator.clipboard.writeText(code); message('Recovery code copied.'); }
           catch { input.focus(); input.select(); message('Select and copy your recovery code.'); }
         }),button('I saved my code',() => {
-          render();
+          input.value='';rememberOwner(null);protect(false);
+          replacement = false;render();
           if (!followShared() && signingIn) authenticated?.();
         },true)));
+      view.inert = false;
       message(''); input.focus();
     }
     function openRoom(room) {
@@ -283,7 +329,7 @@ export function mountAccountProfile(root, {cancel, authenticated, identity, ente
       if (!valid()) return;
       if (!Array.isArray(value.rooms)) { unavailable('Online accounts are unavailable on this server.'); return; }
       data = value; render();
-      followShared();
+      if (!offerReplacement(true)) followShared();
     }).catch(error => { if (valid()) unavailable(error.message); });
   }
   return {open,reset};

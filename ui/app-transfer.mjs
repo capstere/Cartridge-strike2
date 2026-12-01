@@ -51,14 +51,16 @@ function legacyHandoff() {
     status.textContent = 'Preparing the save file…';
     try {
       const {exportLocalSaves} = await import('./local-saves.mjs');
-      const archive = await exportLocalSaves();
-      const url = URL.createObjectURL(archive);
+      const {file,skipped} = await exportLocalSaves();
+      const url = URL.createObjectURL(file);
       const download = document.createElement('a');
       download.download = 'cartridge-strike-local.cs3save'; download.href = url;
       document.body.append(download); download.click(); download.remove();
       setTimeout(() => URL.revokeObjectURL(url),60000);
       target.searchParams.set('import','saves'); refresh();
       status.textContent = 'Save the file to this device, then open the new app.';
+      if (skipped.length) status.textContent += ' Skipped '+skipped.length+' unreadable or unsupported '+
+        (skipped.length===1?'character':'characters')+' ('+skipped.join(', ')+'). The original copies are still on this device.';
     } catch (error) {
       status.textContent = error.message || 'The save file could not be prepared.';
     } finally { button.disabled = false; }

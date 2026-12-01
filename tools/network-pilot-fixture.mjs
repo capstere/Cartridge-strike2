@@ -7,6 +7,8 @@ import http from 'node:http';
 import https from 'node:https';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
 import '../server/register-shared.mjs';
 import {configFromEnv} from '../server/access.mjs';
 import {seedAccount} from '../server/test/account-fixture.mjs';
@@ -49,6 +51,22 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
     const cert=await readFile(certPath);
     const publicKey=new X509Certificate(cert).publicKey.export({type:'spki',format:'der'});
     const pin=createHash('sha256').update(publicKey).digest('base64');
+    let servePages;
+    if(mirrorPages){
+      // Pages resolves the published file by pathname. It does not interpret
+      // pilot query strings, account aliases, cookies or authenticated routes.
+      const manifest=JSON.parse(await readFile(new URL('../build-info.json',import.meta.url)));
+      const files=new Set(manifest.files.map(f=>f.path));
+      const express=createRequire(new URL('../server/package.json',import.meta.url))('express');
+      const serve=express.static(fileURLToPath(new URL('../',import.meta.url)),{dotfiles:'deny',maxAge:'10m'});
+      servePages=(req,res)=>{
+        const path=new URL(req.url,'https://'+pagesHost).pathname;
+        const key=path.slice(pagesPath.length)+(path.endsWith('/')?'index.html':'');
+        if(!['GET','HEAD'].includes(req.method)||!path.startsWith(pagesPath)||!files.has(key)){res.writeHead(404);res.end();return;}
+        req.url='/'+key;
+        serve(req,res,()=>{res.writeHead(404);res.end();});
+      };
+    }
     edge=https.createServer({key:await readFile(keyPath),cert});
     function forward(req,path=req.url,headers=req.headers){
       return http.request(authority.url+path,{agent:upstreamAgent,method:req.method,
@@ -57,13 +75,8 @@ export async function startPilotFixture({testMatch, familyRoom=false, publicList
     edge.on('request',(req,res)=>{
       if(!reachable){req.socket.destroy();return;}
       if(!authority){res.writeHead(503);res.end();return;}
-      let up;
-      if(mirrorPages&&req.headers.host===pagesHost){
-        // Serve only the candidate's public manifest, without forwarding cookies
-        // or credentials between the static Pages origin and the private authority.
-        if(!['GET','HEAD'].includes(req.method)||!req.url.startsWith(pagesPath)){res.writeHead(404);res.end();return;}
-        up=forward(req,'/play/'+req.url.slice(pagesPath.length),{host});
-      }else up=forward(req);
+      if(servePages&&req.headers.host===pagesHost){servePages(req,res);return;}
+      const up=forward(req);
       res.once('close',()=>{if(!res.writableFinished)up.destroy();});
       up.on('response',reply=>{
         reply.on('error',()=>res.destroy());

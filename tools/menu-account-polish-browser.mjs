@@ -204,6 +204,73 @@ async function checkRegistration(page,box,mobile){
   await box.locator('[data-action=login]')[mobile?'tap':'click']();
   await box.locator('form button[type=submit]').filter({hasText:'Sign in'}).waitFor();
 }
+async function delayedRecoveryReceipt(page){
+  const username='receipt_'+randomBytes(4).toString('hex'),password=randomBytes(18).toString('hex');
+  const box=page.locator(profile),form=box.locator('form:visible');
+  await page.goto(fixture.origin+'/play/fps/?screen=solo');await ready(page);
+  let code;
+  for(const action of ['register','recover']){
+    await click(page,'#account-sign-in',false);await waitScreen(page,'profile');
+    await box.locator('[data-action='+action+']').click();
+    await form.getByLabel('Username').fill(username);
+    if(action==='register'){
+      await form.getByLabel('Display name').fill('Recovery receipt');
+      await form.locator('[name=password]').fill(password);
+    }else{
+      await form.getByLabel('Recovery code').fill(code);
+      await form.locator('[name=newPassword]').fill(password);
+    }
+    const committed=Promise.withResolvers(),release=Promise.withResolvers(),path='/api/account/'+action;
+    const intercept=async route=>{
+      try{
+        const req=route.request(),headers=await req.allHeaders();
+        const response=await fixtureRequest(path,{method:'POST',headers,body:req.postData()});
+        committed.resolve(response.status);await release.promise;
+        // Deliver the authority's original session cookie and never serialize the code into a receipt.
+        await route.fulfill({status:response.status,headers:{
+          'content-type':'application/json','set-cookie':response.headers['set-cookie'].join('\n')
+        },body:response.body});
+      }catch(error){committed.reject(error);throw error;}
+    };
+    await page.route('**'+path,intercept);
+    try{
+      await form.locator('[type=submit]').click();assert.equal(await committed.promise,200);
+      for(const control of [box.locator('button').filter({hasText:/^Cancel$/}),page.locator('#route-back'),box.locator('[data-action=login]')]){
+        await control.click({force:true});
+      }
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>new Promise(resolve=>{
+        window.addEventListener('popstate',()=>resolve(),{once:true});history.back();
+      }));
+      await waitScreen(page,'profile');
+    }finally{release.resolve();}
+    await box.getByRole('heading',{name:'Save your recovery code'}).waitFor();
+    await page.unroute('**'+path,intercept);
+    const received=await box.getByLabel('Your recovery code').inputValue();
+    assert.equal(received.length,27);assert.notEqual(received,code);code=received;
+    assert.equal(await page.evaluate(secret=>[localStorage,sessionStorage].some(storage=>
+      Object.keys(storage).some(key=>storage.getItem(key).includes(secret))),code),false);
+    if(action==='recover'){
+      // An explicitly confirmed reload loses page memory. Only the authenticated
+      // owner can replace the lost code, using the password just recovered.
+      page.once('dialog',dialog=>dialog.accept());
+      await page.reload();await ready(page);
+      await box.getByRole('heading',{name:'Finish saving your recovery code'}).waitFor();
+      await box.getByLabel('Password',{exact:true}).fill(password);
+      await box.getByRole('button',{name:'Replace recovery code'}).click();
+      await box.getByRole('heading',{name:'Save your recovery code'}).waitFor();
+      const replacement=await box.getByLabel('Your recovery code').inputValue();
+      assert.equal(replacement.length,27);assert.notEqual(replacement,code);
+    }
+    await box.getByRole('button',{name:'I saved my code'}).click();
+    await waitScreen(page,'solo');
+    assert.equal((await account(page,'')).user.username,username);
+    await click(page,'#account-summary',false);await click(page,'#account-sign-out',false);
+    await page.locator('#account-sign-in').waitFor();
+  }
+  report.recoveryReceipts={delayedRegistration:true,delayedRecovery:true,acknowledgedInSolo:true,interruptedReloadReplaced:true};
+}
+
 async function atMenu(page){
   await waitScreen(page,'main');
   assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,fixture.origin+'/play/fps/');
@@ -343,6 +410,7 @@ try{
   await seeder.goto(fixture.origin+'/profile');
   await waitScreen(seeder,'profile');
   await checkRegistration(seeder,seeder.locator(profile),false);
+  await delayedRecoveryReceipt(seeder);
   await fixture.seedAccount(signInData);
   await account(seeder,'login',{username:signInData.username,password:signInData.password});
   await account(seeder,'arsenal',{profile:defaultArsenal()});

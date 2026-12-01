@@ -78,5 +78,11 @@ export function mountPrivateRoomPanel(panel,{leave,openRoom}){
   };
   exchange.onsubmit=e=>{e.preventDefault();void redeem(exchange.elements.code.value.trim(),request.signal);};
   panel.querySelector('[data-room-retry]').onclick=()=>show(kind);
-  return {show,reset};
+  function resume(){
+    if(!networkForm)return;
+    networkForm.status('');
+    void networkForm.refreshRoomAccess();
+    slot.querySelector('#network-name')?.focus({preventScroll:true});
+  }
+  return {show,reset,resume};
 }

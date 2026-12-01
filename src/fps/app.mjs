@@ -613,10 +613,10 @@ $('menu').addEventListener('cs-menu-screen',event=>{
  }
 });
 function roomMain(){return roomMenuPath(new URLSearchParams(location.search).get('return'));}
-async function leaveInternetRoom(){
+async function leaveInternetRoom(returnToAdmission=false){
  if(exitingInternetRoom)return;
  exitingInternetRoom=true;
- $('loading').textContent='Returning to menu…';$('loading').hidden=false;
+ $('loading').textContent=returnToAdmission?'Returning to room setup…':'Returning to menu…';$('loading').hidden=false;
  let timer;
  try{
   const left=unifiedApp?cancelInternalRoom():disposeGamePage();
@@ -627,7 +627,7 @@ async function leaveInternetRoom(){
   clearTimeout(timer);
   if(unifiedApp){
    exitingInternetRoom=false;$('loading').hidden=true;
-   document.dispatchEvent(new Event('cs-leave-unified-room'));
+   document.dispatchEvent(new Event(returnToAdmission?'cs-room-admission':'cs-leave-unified-room'));
   }else location.replace(roomMain());
  }
 }
@@ -736,7 +736,7 @@ function networkPhase(){
  }
 }
 function restartMatch(){if(networkMode){newMatch();return;}window.__csFlow?.fullscreen?.start();audio.unlock();start(team,{deploymentSeconds:testMode?0:MATCH_DEFAULTS.countdownSeconds});requestMouse();}
-function newMatch(){if(unifiedApp&&networkMode){cancelInternalRoom();return;}presentReplay(null);soloReplays=null;clearNetworkOutfits();foregroundCountdown.suspend();deployment.reset();countdownSession=null;$('countdown-look').hidden=true;if(networkMode){networkJoinGeneration++;setMapExpanded(false);document.documentElement.classList.toggle('cs-family-lobby',familyRoomLink);}onlineRoomUi?.hide();if(networkSession){networkSession.dispose();networkSession=null;game=new Game(world);game.network=true;lastRound=game.state.round;lastPhase=game.phase;} window.__csFlow?.fullscreen?.exit();clearInput();recoil.reset();game.pause(true);audio.reset();renderer?.resetTransient();modal='menu';mobile.show(false);unlockMouse();for(const id of ['pause','buy','match-end','scoreboard','hud'])$(id).hidden=true;$('menu').hidden=false;settingsPanel('menu-settings');}
+function newMatch(){if(unifiedApp&&networkMode){void leaveInternetRoom(true);return;}presentReplay(null);soloReplays=null;clearNetworkOutfits();foregroundCountdown.suspend();deployment.reset();countdownSession=null;$('countdown-look').hidden=true;if(networkMode){networkJoinGeneration++;setMapExpanded(false);document.documentElement.classList.toggle('cs-family-lobby',familyRoomLink);}onlineRoomUi?.hide();if(networkSession){networkSession.dispose();networkSession=null;game=new Game(world);game.network=true;lastRound=game.state.round;lastPhase=game.phase;} window.__csFlow?.fullscreen?.exit();clearInput();recoil.reset();game.pause(true);audio.reset();renderer?.resetTransient();modal='menu';mobile.show(false);unlockMouse();for(const id of ['pause','buy','match-end','scoreboard','hud'])$(id).hidden=true;$('menu').hidden=false;settingsPanel('menu-settings');}
 function viewActor(){if(game.state.mode==='ffa'||game.player?.alive||renderer?.actionVisuals?.finishingFlightFor(game.player))return game.player;const alive=game.actors.filter(a=>a.alive&&a.team===game.team);return alive[spectateIndex%Math.max(1,alive.length)]||game.player;}
 function timer(value){const sec=Math.max(0,Math.ceil(value));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
 function scoreboard(){
@@ -1164,7 +1164,6 @@ function updateMode(){
  $('loadout-row').hidden=settings.mode==='classic';
  $('mode-description').textContent=MODE_GUIDES[settings.mode]||MODE_GUIDES.classic;
  syncSoloClass();
- saveSettings();
 }
 // A viewport rotation can cover the game with the portrait prompt without blur.
 // Freeze combat/audio and require an explicit resume after either orientation change.
@@ -1196,7 +1195,7 @@ function syncClassLoadout(){
  select.value=settings.useArsenal!==false?'class':settings.loadout;
 }
 $('game-mode').value=['classic','endless','ffa','dom'].includes(settings.mode)?settings.mode:'classic';
-$('game-mode').onchange=updateMode;syncClassLoadout();
+$('game-mode').onchange=()=>{updateMode();saveSettings();};syncClassLoadout();
 $('loadout').onchange=()=>{
  settings.useArsenal=$('loadout').value==='class';
  if(!settings.useArsenal)settings.loadout=$('loadout').value;
