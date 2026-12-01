@@ -3,8 +3,8 @@
 // same path that increments renderer.info.memory.geometries. Hold weak refs only.
 export async function installGeometryCensus(){
   const url=performance.getEntriesByType('resource').find(r=>new URL(r.name).pathname.endsWith('/src/fps/render.mjs'))?.name;
-  const {Renderer}=await import(url||'/src/fps/render.mjs?v=floor5-environment-1');
-  const {BufferGeometry}=await import('/vendor/three/three.module.js');
+  const {Renderer}=await import(url||new URL('../src/fps/render.mjs?v=floor5-environment-1',location.href));
+  const {BufferGeometry}=await import('three');
   const uploads=new WeakMap();
   let drawing=null;
   const render=Renderer.prototype.render,subscribe=BufferGeometry.prototype.addEventListener;

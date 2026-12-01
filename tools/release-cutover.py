@@ -194,7 +194,12 @@ def drill(previous, candidate, checkout, sha, receipt):
         def accessible():
             try:
                 with urllib.request.urlopen(origin+'/room/JESPERS-ROOM',timeout=4) as res:
-                    return res.status==200 and b'name="invite"' in res.read()
+                    entry=res.geturl();page=res.read()
+                    if res.status!=200: return False
+                    if entry==origin+'/room/JESPERS-ROOM': return b'name="invite"' in page
+                    if entry!=origin+'/play/fps/?screen=family' or b'id="menu"' not in page: return False
+                with urllib.request.urlopen(origin+'/api/pilot/session',timeout=4) as gate:
+                    return gate.status==200 and json.load(gate)=={'authenticated':False,'rooms':[]}
             except (OSError,urllib.error.URLError):return False
         until(accessible,'External invite gate was unreachable',180)
         def spawn_op(*args):

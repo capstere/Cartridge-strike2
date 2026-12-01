@@ -62,7 +62,7 @@ async function joined(page){
     console.log('LAN scene ready',report.engine,report.mobile,report.features.renderer);
   }
 }
-async function leave(page){await page.keyboard.press('Escape');await page.locator('#restart').click();await page.locator('.network-form').waitFor();}
+async function leave(page){await page.keyboard.press('Escape');await page.locator('#restart').click();await page.locator('.network-form:visible').filter({has:page.locator('#network-endpoint')}).waitFor();}
 async function touchGesture(page,engine){
   const zone=await page.locator('[data-mobile-stick-zone]').boundingBox(),look=await page.locator('[data-mobile-look]').boundingBox(),button=await page.locator('[data-mobile-action=fire]').boundingBox();
   const points=[{id:1,x:zone.x+zone.width*.35,y:zone.y+zone.height*.7},{id:2,x:look.x+look.width*.22,y:look.y+look.height*.2},{id:3,x:button.x+button.width/2,y:button.y+button.height/2}];

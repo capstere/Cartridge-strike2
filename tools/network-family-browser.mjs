@@ -66,7 +66,24 @@ async function open(browser, id, preset, viewport) {
   const client = {id, page, context, engine: browser.browserType().name(), version: browser.version(), viewports: {},
     touch: !!preset.hasTouch, ws: {connections: 0, sent: 0, received: 0}, exceptions: [], codesInUrls: 0};
   clients.push(client);
-  page.on('pageerror', e => client.exceptions.push(e.name));
+  const publicPath = raw => {
+    try {
+      const url = new URL(raw,fixture.origin);
+      return url.origin === fixture.origin ? url.pathname : url.protocol;
+    } catch { return '[unknown URL]'; }
+  };
+  const withoutSecrets = raw => String(raw)
+    .replace(/https?:\/\/[^\s)]+/g, publicPath)
+    .replaceAll(fixture.invite,'[redacted]').replaceAll(fixture.familyPassword,'[redacted]').replaceAll(incorrect,'[redacted]');
+  page.on('pageerror', e => {
+    client.exceptions.push(withoutSecrets((e.stack || e.message || e.name).split('\n')[0]));
+    if(process.env.FPS_DEBUG_REQUESTS)console.log(client.id, 'pageerror', publicPath(page.url()), withoutSecrets(e.stack || e.message));
+  });
+  if(process.env.FPS_DEBUG_REQUESTS){
+    page.on('requestfailed', req => console.log(client.id, 'requestfailed', req.resourceType(),publicPath(req.url()),withoutSecrets(req.failure()?.errorText)));
+    page.on('response',res => { if(res.status()>=400)console.log(client.id,'response', res.status(),publicPath(res.url())); });
+    page.on('console',msg => { if(msg.type()==='error')console.log(client.id,'console', withoutSecrets(msg.text())); });
+  }
   page.on('request', req => {
     if ([fixture.invite, fixture.familyPassword, incorrect].some(code => req.url().includes(code))) client.codesInUrls++;
   });
@@ -106,13 +123,14 @@ async function invite(client, wrongFirst = false) {
   assert.equal(await field.getAttribute('type'), 'password');
   assert.equal(await field.getAttribute('autocomplete'), 'off');
   assert.equal(await field.evaluate(el => el.form.method), 'post');
-  const submit = page.locator('button[type=submit]');
+  const submit = page.locator('[data-pilot-form] button[type=submit]');
+  const menuHandle = await page.locator('#menu').elementHandle();
   await snap(client, 'invite', field);
   if (wrongFirst) {
     await field.fill(incorrect);
-    const [reply] = await Promise.all([page.waitForResponse(r => new URL(r.url()).pathname === '/pilot/session'), press(client, submit)]);
+    const [reply] = await Promise.all([page.waitForResponse(r => new URL(r.url()).pathname === '/api/pilot/session' && r.request().method()==='POST'), press(client, submit)]);
     assert.equal(reply.status(), 403);
-    await page.getByRole('alert').waitFor();
+    await page.locator('[data-room-notice]').filter({hasText:/incorrect server invitation/i}).waitFor();
     assert(!(await context.cookies()).some(c => c.name === '__Host-cs2_pilot'));
   }
   await field.fill(fixture.invite);
@@ -123,17 +141,14 @@ async function invite(client, wrongFirst = false) {
   console.log(client.id, 'family form visible');
   assert(await page.getByRole('dialog', {name: 'Rotate your screen'}).isHidden(), 'Portrait sign-in is directly accessible');
   const url = new URL(page.url());
-  assert.equal(url.origin + url.pathname, fixture.origin + '/fps/');
-  assert.deepEqual([...url.searchParams], [['network', 'internet'], ['family', alias]]);
+  assert.equal(url.origin + url.pathname, fixture.origin + '/play/fps/');
+  assert.deepEqual([...url.searchParams], [['screen','family']]);
+  assert(await menuHandle.evaluate(el=>el===document.querySelector('#menu')), 'Both forms belong to the same mounted game');
+  await menuHandle.dispose();
   const cookie = (await context.cookies()).find(c => c.name === '__Host-cs2_pilot');
   assert(cookie?.httpOnly && cookie.secure && cookie.sameSite === 'Strict');
   assert(await page.evaluate(() => isSecureContext && !matchMedia('(display-mode: standalone)').matches && !window.__fps));
   assert(await page.locator('#fatal').isHidden());
-  client.renderer = await page.locator('#game').evaluate(canvas => {
-    const gl = canvas.getContext('webgl2');
-    if (!gl || gl.isContextLost()) throw Error('Floor 5 renderer unavailable');
-    return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL || gl.RENDERER);
-  });
   assert.equal(await page.locator('#network-name').inputValue(), '');
   assert.equal(await page.locator('#network-name').getAttribute('autocomplete'), 'nickname');
   assert.equal(await code.inputValue(), '');
@@ -161,7 +176,8 @@ async function revisit({page}, remembered = false) {
   await page.goto(link, {waitUntil: 'domcontentloaded'});
   if (remembered) await rememberedFamilyForm(page);
   else await page.locator('#network-code').waitFor();
-  assert.equal(new URL(page.url()).searchParams.get('family'), alias);
+  assert.equal(new URL(page.url()).pathname,'/play/fps/');
+  assert.equal(new URL(page.url()).searchParams.get('screen'),'family');
   assert.equal(await page.locator('#network-code').inputValue(), '');
 }
 
@@ -185,6 +201,12 @@ async function enter(client, name, wrongFirst = false) {
   assert(await page.getByRole('dialog', {name: 'Rotate your screen'}).isHidden(), 'The waiting room is usable in portrait');
   assert.equal((await page.locator('#room-identity').innerText()).trim(), alias);
   await page.locator('#room-roster tr').filter({hasText: name}).waitFor();
+  client.buildHash = await page.evaluate(async ()=>(await import('../shared/multiplayer/build.mjs')).CONTRACT.buildHash);
+  client.renderer = await page.locator('#game').evaluate(canvas => {
+    const gl = canvas.getContext('webgl2');
+    if (!gl || gl.isContextLost()) throw Error('Floor 5 renderer unavailable');
+    return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL || gl.RENDERER);
+  });
   await snap(client, 'lobby', page.locator('#room-identity'));
 }
 
@@ -201,8 +223,9 @@ async function share(client) {
   await press(client, page.locator('#room-share'));
   const copy = page.locator('#room-link');
   await copy.waitFor();
-  assert.equal(await copy.inputValue(), link);
-  assert.equal(await page.locator('html').getAttribute('data-test-shared-link'), link);
+  const shared=fixture.origin+'/play/fps/?screen=family';
+  assert.equal(await copy.inputValue(), shared);
+  assert.equal(await page.locator('html').getAttribute('data-test-shared-link'), shared);
   await snap(client, 'share', copy);
   await press(client, inviteTool);
 }
@@ -299,7 +322,8 @@ try {
   await desktop.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await revisit(desktop, true);
   const finished = await verifyEmpty();
-  for (const {exceptions, ws, codesInUrls} of clients) {
+  for (const {buildHash, exceptions, ws, codesInUrls} of clients) {
+    assert.equal(buildHash,active.contract.buildHash,'Browser and both authority instances use the same release');
     assert.deepEqual(exceptions, []);
     assert.equal(codesInUrls, 0);
     assert(ws.connections > 0 && ws.received > 0 && ws.sent > 0, 'A real two-way WSS channel reached each browser');
@@ -308,8 +332,8 @@ try {
     buildHash: active.contract.buildHash, protocolVersion: active.contract.protocolVersion,
     manifestSha256: createHash('sha256').update(await readFile(new URL('../build-info.json', import.meta.url))).digest('hex'),
     physicalDevices: false, osPasswordManagerTested: false, sharedLink: landingPath, deviceScaleFactor: 1,
-    clients: clients.map(({id, engine, version, renderer, touch, touchCapabilities, viewports, ws}) =>
-      ({id, engine, version, renderer, touch, touchCapabilities, viewports, ws})),
+    clients: clients.map(({id, engine, version, renderer, buildHash, touch, touchCapabilities, viewports, ws}) =>
+      ({id, engine, version, renderer, buildHash, touch, touchCapabilities, viewports, ws})),
     emptyWindows: {before, departed, restarted, finished}, waitingPlayers: waiting.players, activeTick: active.matches[0].tick,
     authorityProcesses: authorityStarts, restoredSettings: {mode: 'classic', fillBots: false}, optionsPreservedWaitingRoom: true,
     inviteRejection: 403, passwordRejection: 403, sameProfileRevisit: ['iphone-webkit', 'desktop-chromium']};

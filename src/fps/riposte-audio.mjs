@@ -29,18 +29,27 @@ export class AudioSystem extends ExistingAudio {
     this.extraTakes=new Set();
     this.extraLoad=Promise.resolve();
     this.reuseLoad=null;
+    this.cueRequests=null;
     this.reuseStats={played:0,loaded:0,fallback:0};
   }
-  async loadTake(name) {
-    if(this.disposed)return;
+  async loadTake(name,requests=this.cueRequests) {
+    const signal=requests?.signal;
+    if(this.disposed||signal?.aborted)return;
     const filename=name.split('/').at(-1);
+    let response,bytes;
     try {
-      const response=await fetch(riposteCueUrl(name));
+      response=await fetch(riposteCueUrl(name),{signal});
+      if(response.ok)bytes=await response.arrayBuffer();
+    } catch(error) {
+      if(this.disposed||signal?.aborted)return;
+      this.errors.push('Riposte '+name+' · '+error.message);
+      return 'transport-error';
+    }
+    try {
       if(!response.ok)throw Error('HTTP '+response.status);
-      const bytes=await response.arrayBuffer();
-      if(this.disposed)return;
+      if(this.disposed||signal?.aborted)return;
       const buffer=await this.context.decodeAudioData(bytes);
-      if(this.disposed)return;
+      if(this.disposed||signal?.aborted)return;
       const timing=shotTiming[filename.slice(0,-4)] ?? experienceCueTiming[name];
       if(timing)this.reuseOffsets.set(name,decoderLead(buffer,timing));
       this.reuseBuffers.set(name,buffer);
@@ -50,12 +59,42 @@ export class AudioSystem extends ExistingAudio {
     }
   }
   prepareRiposteAudio() {
-    if (!this.initializeContext() || this.reuseLoad) return;
-    // Decode independently of the older media and keep one bounded queue.
-    const queue=RIPOSTE_AUDIO_FILES.values();
-    const worker=async()=>{for(const name of queue)await this.loadTake(name);};
+    if ((this.reuseLoad && !this.cueRequests.signal.aborted) || !this.initializeContext()) return;
+    // A resumed document keeps decoded clips and restarts only the unfinished work.
+    const requests=this.cueRequests=new AbortController();
+    const requested=new Set([...RIPOSTE_AUDIO_FILES,...this.extraTakes]);
+    const names=Array.from(requested).filter(name=>!this.reuseBuffers.has(name));
+    const queue=names.values(),retried=new Set();
+    let pendingNavigation=null;
+    const waitForNavigation=()=>new Promise(resolve=>{
+      const finish=()=>{
+        clearTimeout(timer);
+        requests.signal.removeEventListener('abort',finish);
+        pendingNavigation=null;
+        resolve();
+      };
+      const timer=setTimeout(()=>{
+        if(globalThis.document?.hidden || globalThis.navigator?.onLine===false)requests.abort();
+        else finish();
+      },250);
+      requests.signal.addEventListener('abort',finish,{once:true});
+    });
+    const worker=async()=>{
+      for(const name of queue){
+        if(pendingNavigation)await pendingNavigation;
+        if(requests.signal.aborted)break;
+        if(await this.loadTake(name,requests)!=='transport-error'||requests.signal.aborted)continue;
+        // A live page can lose one transfer. Finish the other takes first and
+        // retry this one at most once. WebKit also cancels transfers before
+        // pagehide, so all three workers yield before starting another fetch.
+        if(!retried.has(name)){retried.add(name);names.push(name);}
+        pendingNavigation??=waitForNavigation();
+      }
+    };
     this.reuseLoad=Promise.all([worker(),worker(),worker()]);
   }
+  suspendCueLoads() { this.cueRequests?.abort(); }
+  resumeCueLoads() { if(this.cueRequests?.signal.aborted)this.prepareRiposteAudio(); }
   prepareFloorAudio() {
     this.prepareRiposteAudio();
     return super.prepareFloorAudio();
@@ -87,7 +126,8 @@ export class AudioSystem extends ExistingAudio {
     const first='armes/'+bank+'-1.mp3', second='armes/'+bank+'-2.mp3';
     if(this.reuseBuffers.has(first)&&!this.extraTakes.has(second)) {
       this.extraTakes.add(second);
-      this.extraLoad=this.extraLoad.then(()=>this.loadTake(second));
+      const requests=this.cueRequests;
+      this.extraLoad=this.extraLoad.then(()=>this.loadTake(second,requests));
     }
     const chosen=this.lastTake.get(bank)===first&&this.reuseBuffers.has(second)?second:first;
     if(this.reuseBuffers.has(chosen))this.lastTake.set(bank,chosen);
@@ -320,6 +360,7 @@ export class AudioSystem extends ExistingAudio {
     this.lastConfirm=-Infinity;
   }
   async dispose() {
+    this.suspendCueLoads();
     const closing=super.dispose();
     this.reuseBuffers.clear();this.reuseOffsets.clear();this.lastTake.clear();this.extraTakes.clear();
     await closing;

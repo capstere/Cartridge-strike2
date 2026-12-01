@@ -22,7 +22,7 @@ const invite = randomBytes(32).toString('base64url');
 const familyPassword = 'family_' + randomBytes(24).toString('base64url');
 const wrongPassword = randomBytes(24).toString('hex');
 const familyMatch = '/matchmake/joinOrCreate/' + FAMILY_ROOM_ALIAS;
-const lobby = '/fps/?network=internet&family=' + FAMILY_ROOM_ALIAS;
+const lobby = '/play/fps/?screen=family';
 const body = {name: 'Family player', code: familyPassword, contract: CONTRACT, team: 'auto'};
 const headers = {Host: new URL(origin).host, Origin: origin, 'X-Forwarded-Proto': 'https'};
 const post = data => ({method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
@@ -105,23 +105,28 @@ test('stable family link, independent admission, singleton at capacity and state
   t.after(async () => { await local?.close(); await rm(dir, {recursive: true, force: true}); });
   local = await createTestServer(options);
   const send = (path, options = {}, cookie) => request(local.url + path, {...options, headers: {...headers, ...options.headers, ...(cookie && {Cookie: cookie})}});
-  const login = (code, family = FAMILY_ROOM_ALIAS) => send('/pilot/session', {method: 'POST',
-    headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({invite: code, family}).toString()});
+  const login = code => send('/api/pilot/session', {method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({invite: code}).toString()});
   async function signIn() {
     const response = await login(invite);
-    assert.equal(response.status, 303);
-    assert.equal(response.headers.get('location'), lobby);
-    await response.arrayBuffer();
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).authenticated, true);
     const cookie = response.headers.getSetCookie()[0].split(';')[0];
     return {cookie, client: new Client(local.url, {headers: {...headers, Cookie: cookie}, fetchFn: request})};
   }
   const match = (room, kind, data = {}) => room.send('match', {kind, matchId: room.state.matchId, controlEpoch: own(room).controlEpoch, ...data});
 
   const initial = await send(FAMILY_ROOM_PATH);
-  assert.match(await initial.text(), /name="family" value="JESPERS-ROOM"/);
+  assert.equal(initial.status, 303);
+  assert.equal(initial.headers.get('location'), lobby);
+  const shell = await send(lobby);
+  assert.equal(shell.status, 200);
+  assert.match(await shell.text(), /data-pilot-form/);
+  assert.deepEqual(await (await send('/api/pilot/session')).json(), {authenticated:false, rooms:[]});
   const badInvite = await login(wrongPassword);
   assert.equal(badInvite.status, 403);
-  assert.match(await badInvite.text(), /name="family" value="JESPERS-ROOM"/);
+  assert.match((await badInvite.json()).error, /invite|code/i);
+  assert.equal(badInvite.headers.get('set-cookie'), null);
   assert.equal((await send(familyMatch, post(body))).status, 401);
   const [first, second] = await Promise.all([signIn(), signIn()]);
   assert.notEqual(first.cookie, second.cookie);
@@ -204,8 +209,9 @@ test('stable family link, independent admission, singleton at capacity and state
   await local.close();
   local = await createTestServer(options);
   assert.equal(local.rooms.size, 0, 'replacement starts with no simulation');
-  const oldSession = await send(FAMILY_ROOM_PATH, {}, second.cookie);
-  assert.match(await oldSession.text(), /name="family" value="JESPERS-ROOM"/);
+  const oldSession = await send('/api/pilot/session', {}, second.cookie);
+  assert.deepEqual(await oldSession.json(), {authenticated:false, rooms:[]});
+  assert.equal((await send(familyMatch, post(body), second.cookie)).status, 401);
   const afterRestart = await signIn();
   const returning = await ready(await afterRestart.client.joinOrCreate(FAMILY_ROOM_ALIAS, body));
   assert.notEqual(returning.roomId, id, 'the URL does not encode the retired instance ID');

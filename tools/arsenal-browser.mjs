@@ -15,7 +15,7 @@ const native=process.env.CHROMIUM_PATH;
 const errors=[],observations={};
 let browser,page;
 async function openClasses(){
-  await page.goto(fixture.origin+'/fps/?screen=classes&test=1&realtime=1',{waitUntil:'domcontentloaded'});
+  await page.goto(fixture.origin+'/play/fps/?screen=classes&test=1&realtime=1',{waitUntil:'domcontentloaded'});
   await page.locator('[data-class-equip]:enabled').waitFor();
 }
 const control=id=>page.locator('[data-class-field="'+id+'"]');
@@ -50,9 +50,9 @@ try{
   const context=await browser.newContext({viewport:{width:1080,height:680},deviceScaleFactor:1});
   page=await context.newPage();page.setDefaultTimeout(90000);
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(fixture.origin);await page.locator('input[name=invite]').fill(fixture.invite);
-  await page.locator('button[type=submit]').click();
-  await page.waitForURL(url=>url.searchParams.get('network')==='internet');
+  await page.goto(fixture.origin+'/play/fps/?screen=create');await page.locator('input[name=invite]').fill(fixture.invite);
+  await page.locator('[data-pilot-form] button[type=submit]').click();
+  await page.locator('#network-name').waitFor();
   await openClasses();
   await page.locator('[data-class-progress]').filter({hasText:'Next slot at level 3'}).waitFor();
   assert.equal(await page.locator('[data-class-id]').count(),9);
@@ -87,7 +87,7 @@ try{
   await fixture.seedAccount(credentials);
   await page.goto(fixture.origin+'/profile');
   await signInFixtureAccount(page,credentials);
-  await page.getByRole('heading',{name:credentials.displayName,exact:true}).waitFor();
+  await page.locator('#account-summary').getByText(credentials.displayName,{exact:true}).waitFor();
   // Seed only the new private account in this fixture's disposable database.
   const db=new DatabaseSync(fixture.authority.config.accountDb);
   try{

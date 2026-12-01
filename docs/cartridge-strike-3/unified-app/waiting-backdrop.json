@@ -1,0 +1,286 @@
+{
+  "baseline": {
+    "tag": "baseline",
+    "windows": [
+      {
+        "kind": "waiting",
+        "clientWindowMs": 6000.299999952316,
+        "serverWindowMs": 6005.640550000004,
+        "tickDelta": 360,
+        "sockets": 1,
+        "peers": 1,
+        "draws": 25992,
+        "worldMs": {
+          "count": 57,
+          "p50": 15.6,
+          "p95": 19.3,
+          "p99": 20.8,
+          "max": 20.8,
+          "over": 9
+        },
+        "rafIntervalMs": {
+          "count": 196,
+          "p50": 16.7,
+          "p95": 66.7,
+          "p99": 83.3,
+          "max": 83.4,
+          "over": 58
+        },
+        "serverWorkMs": {
+          "count": 360,
+          "p50": 0.43,
+          "p95": 0.58,
+          "p99": 0.81,
+          "max": 1.92,
+          "over": 0
+        },
+        "serverIntervalMs": {
+          "count": 359,
+          "p50": 16.14,
+          "p95": 18.14,
+          "p99": 32.12,
+          "max": 32.21,
+          "over": 14
+        },
+        "patches": 120,
+        "patchDispatchIntervalsMs": {
+          "count": 119,
+          "p50": 50.01,
+          "p95": 72.86,
+          "p99": 81.35,
+          "max": 81.96,
+          "over": 0
+        }
+      },
+      {
+        "kind": "options",
+        "clientWindowMs": 6000.100000143051,
+        "serverWindowMs": 6008.387205999999,
+        "tickDelta": 360,
+        "sockets": 1,
+        "peers": 1,
+        "draws": 25992,
+        "worldMs": {
+          "count": 57,
+          "p50": 15,
+          "p95": 17.8,
+          "p99": 26.4,
+          "max": 26.4,
+          "over": 4
+        },
+        "rafIntervalMs": {
+          "count": 214,
+          "p50": 16.7,
+          "p95": 66.7,
+          "p99": 66.7,
+          "max": 83.4,
+          "over": 57
+        },
+        "serverWorkMs": {
+          "count": 360,
+          "p50": 0.42,
+          "p95": 0.6,
+          "p99": 0.89,
+          "max": 1.33,
+          "over": 0
+        },
+        "serverIntervalMs": {
+          "count": 359,
+          "p50": 16.17,
+          "p95": 18.64,
+          "p99": 31.8,
+          "max": 32.6,
+          "over": 13
+        },
+        "patches": 120,
+        "patchDispatchIntervalsMs": {
+          "count": 119,
+          "p50": 50.05,
+          "p95": 73.62,
+          "p99": 78.36,
+          "max": 79.61,
+          "over": 0
+        }
+      }
+    ],
+    "build": "81e1d5857484a12c95ef48a5f6e5b774ff9deb58e50bc286097d005316643953",
+    "browser": "156.0.8078.79",
+    "info": {
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "background": "rgba(8, 19, 33, 0.973)",
+      "rect": [
+        1280,
+        720
+      ],
+      "map": "Floor 5 Laboratory"
+    },
+    "room": {
+      "mode": "tdm",
+      "mapId": "floor5-prepared",
+      "actors": 10,
+      "bots": 9,
+      "phase": "waiting"
+    },
+    "afterBack": {
+      "sameRoster": true,
+      "sockets": 1,
+      "open": 1,
+      "phase": "waiting",
+      "drops": 0,
+      "reconnects": 0,
+      "backpressure": 0
+    }
+  },
+  "candidate": {
+    "tag": "candidate",
+    "windows": [
+      {
+        "kind": "waiting",
+        "clientWindowMs": 6000.899999856949,
+        "serverWindowMs": 6009.185293000002,
+        "tickDelta": 360,
+        "sockets": 1,
+        "peers": 1,
+        "draws": 0,
+        "worldMs": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null,
+          "over": 0
+        },
+        "rafIntervalMs": {
+          "count": 345,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 33.3,
+          "max": 100,
+          "over": 3
+        },
+        "serverWorkMs": {
+          "count": 360,
+          "p50": 0.42,
+          "p95": 0.57,
+          "p99": 0.76,
+          "max": 1.27,
+          "over": 0
+        },
+        "serverIntervalMs": {
+          "count": 359,
+          "p50": 16.15,
+          "p95": 17.36,
+          "p99": 32.2,
+          "max": 33.18,
+          "over": 13
+        },
+        "patches": 120,
+        "patchDispatchIntervalsMs": {
+          "count": 119,
+          "p50": 50.03,
+          "p95": 61.47,
+          "p99": 79.73,
+          "max": 114.6,
+          "over": 1
+        }
+      },
+      {
+        "kind": "options",
+        "clientWindowMs": 6000.199999809265,
+        "serverWindowMs": 6005.791466000002,
+        "tickDelta": 360,
+        "sockets": 1,
+        "peers": 1,
+        "draws": 0,
+        "worldMs": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null,
+          "over": 0
+        },
+        "rafIntervalMs": {
+          "count": 353,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 100.1,
+          "over": 2
+        },
+        "serverWorkMs": {
+          "count": 360,
+          "p50": 0.41,
+          "p95": 0.54,
+          "p99": 2.03,
+          "max": 3.4,
+          "over": 0
+        },
+        "serverIntervalMs": {
+          "count": 359,
+          "p50": 16.06,
+          "p95": 18.84,
+          "p99": 32.09,
+          "max": 32.64,
+          "over": 15
+        },
+        "patches": 120,
+        "patchDispatchIntervalsMs": {
+          "count": 119,
+          "p50": 49.93,
+          "p95": 63.96,
+          "p99": 77.78,
+          "max": 81.57,
+          "over": 0
+        }
+      }
+    ],
+    "build": "8c7c5383f75f8406a39ebd6b29548445d7145dcffcd5f3a8b4a2424349db8c36",
+    "browser": "156.0.8078.79",
+    "info": {
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "background": "rgba(8, 19, 33, 0.973)",
+      "rect": [
+        1280,
+        720
+      ],
+      "map": "Floor 5 Laboratory"
+    },
+    "room": {
+      "mode": "tdm",
+      "mapId": "floor5-prepared",
+      "actors": 10,
+      "bots": 9,
+      "phase": "waiting"
+    },
+    "afterBack": {
+      "sameRoster": true,
+      "sockets": 1,
+      "open": 1,
+      "phase": "waiting",
+      "drops": 0,
+      "reconnects": 0,
+      "backpressure": 0
+    },
+    "resize": {
+      "draws": 457,
+      "world": [
+        46.10000014305115
+      ]
+    },
+    "switched": {
+      "worldFrames": 1,
+      "map": "compact-arena",
+      "worldRevision": 2,
+      "preview": [
+        true,
+        960
+      ],
+      "roster": "Cartridge Scout \u00b7 you \u00b7 host\tAnalysts\tWaiting\nBOT A-02\tAnalysts\tBot\nBOT A-03\tAnalysts\tBot\nBOT A-04\tAnalysts\tBot\nBOT A-05\tAnalysts\tBot\nBOT C-01\tCounter Analysts\tBot\nBOT C-02\tCounter Analysts\tBot\nBOT C-03\tCounter Analysts\tBot\nBOT C-04\tCounter Analysts\tBot\nBOT C-05\tCounter Analysts\tBot"
+    },
+    "reveal": {
+      "worldFrames": 28,
+      "draws": 4816
+    }
+  }
+}

@@ -77,9 +77,21 @@ export async function pilot(root, directory, internet) {
     assert(origin,'External staging unavailable: '+(launchFailure||detail));
     await writeFile(publicOriginFile,origin,{mode:0o600});
     while(Date.now()<deadline){
-      try {const page=await fetch(origin+'/room/JESPERS-ROOM',{signal:AbortSignal.timeout(4000)});
-        if (page.ok && (await page.text()).includes('name="invite"')) return {origin,invite,familyPassword,authority:app,close,args:[]};
-        detail='provider HTTP '+page.status;
+      try {
+        const page=await fetch(origin+'/room/JESPERS-ROOM',{signal:AbortSignal.timeout(4000)});
+        const dest=new URL(page.url), html=await page.text();
+        let ready=false;
+        if(page.ok && dest.origin===origin){
+          if(dest.pathname==='/play/fps/' && dest.searchParams.get('screen')==='family' && html.includes('data-pilot-form') && html.includes('id="home-title"')){
+            const session=await fetch(origin+'/api/pilot/session',{signal:AbortSignal.timeout(4000)});
+            const state=session.ok && await session.json();
+            ready=state.authenticated===false && Array.isArray(state.rooms);
+          }else if(dest.pathname==='/room/JESPERS-ROOM'){
+            ready=html.includes('action="/pilot/session') && html.includes('name="invite"');
+          }
+        }
+        if(ready)return {origin,invite,familyPassword,authority:app,close,args:[]};
+        detail='waiting for the private room entry (HTTP '+page.status+')';
       } catch(error) {detail=error.cause?.code || error.name;}
       await delay(1000);
     }
@@ -90,13 +102,14 @@ export async function pilot(root, directory, internet) {
 export async function publicSite(root, pilotRoot, directory) {
   const key=join(directory,'public-key.pem'),cert=join(directory,'public-cert.pem');
   execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=127.0.0.1',
-    '-addext','subjectAltName=IP:127.0.0.1','-keyout',key,'-out',cert],{stdio:'ignore'});
+    '-addext','subjectAltName=IP:127.0.0.1,DNS:capstere.github.io','-keyout',key,'-out',cert],{stdio:'ignore'});
   const pem=await readFile(cert);
   const pin=createHash('sha256').update(new X509Certificate(pem).publicKey.export({type:'spki',format:'der'})).digest('base64');
   const express=createRequire(join(pilotRoot,'server/package.json'))('express');
   const app=express();app.use('/Cartridge-strike2',express.static(root,{maxAge:'10m',dotfiles:'deny'}));
   const edge=https.createServer({key:await readFile(key),cert:pem},app);
   await new Promise((resolve,reject)=>{edge.once('error',reject);edge.listen(0,'127.0.0.1',resolve);});
-  return {url:'https://127.0.0.1:'+edge.address().port+'/Cartridge-strike2/',pin,
+  return {url:'https://capstere.github.io/Cartridge-strike2/',pin,
+    resolveHost:'MAP capstere.github.io:443 127.0.0.1:'+edge.address().port,
     close:()=>new Promise(resolve=>{edge.close(resolve);edge.closeAllConnections();})};
 }

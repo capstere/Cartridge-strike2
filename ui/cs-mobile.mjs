@@ -1,4 +1,5 @@
 import {installAppControls} from './cs-install.mjs';
+import {installSaveImport} from './app-transfer.mjs';
 // Cartridge-Strike game-only mobile orientation support.
 import {isFamilyRoomLink} from '../shared/multiplayer/family-room.mjs';
 
@@ -24,9 +25,17 @@ function rotatePrompt() {
 function init() {
   rotatePrompt();
   installAppControls();
+  installSaveImport();
   const menu = document.getElementById('menu');
-  const sync = () => html.classList.toggle('cs-in-match', menu.hidden);
-  new MutationObserver(sync).observe(menu, {attributes:true, attributeFilter:['hidden']});
+  const hud = document.getElementById('hud');
+  const sync = () => {
+    const phase = hud.dataset.matchPhase;
+    const playing = !phase || phase === 'active' || phase === 'countdown';
+    html.classList.toggle('cs-in-match', menu.hidden && !hud.hidden && playing);
+  };
+  const observer = new MutationObserver(sync);
+  observer.observe(menu, {attributes:true, attributeFilter:['hidden']});
+  observer.observe(hud, {attributes:true, attributeFilter:['hidden','data-match-phase']});
   sync();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

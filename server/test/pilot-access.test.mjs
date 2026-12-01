@@ -141,43 +141,42 @@ test('pilot login, protected assets, room admission and upgrades follow the acti
   assert.equal((await get('/',authorized)).status,503);
 });
 
-test('private entry carries only a fixed public menu through failed and successful admission', async t=>{
-  const dir=await mkdtemp(join(tmpdir(),'cs3-menu-return-'));
+test('legacy room links lead into the app and inline admission enforces the exact origin and invite',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'cs3-app-admission-'));
   const server=await createLocalServer({port:0,publicOrigin:origin,pilotInvite:invite,
     familyPassword:randomBytes(24).toString('hex'),familyStateFile:join(dir,'family.json')});
   t.after(async()=>{await server.close();await rm(dir,{recursive:true,force:true});});
-  const path='/room/JESPERS-ROOM',pages='https://capstere.github.io/Cartridge-strike2/fps/';
-  const get=path=>request(server.url+path,'GET',forwarded);
-  const post=(fields,action,peer='127.0.0.1')=>request(server.url+action,'POST',
-    {...forwarded,Origin:origin,'CF-Connecting-IP':peer,'Content-Type':'application/x-www-form-urlencoded'},new URLSearchParams(fields).toString());
-  function action(page){return page.body.match(/method="post" action="([^"]+)"/)[1].replaceAll('&amp;','&');}
-  function back(page){return page.body.match(/id="pilot-menu-back" href="([^"]+)"/)?.[1];}
-  assert.equal(back(await get(path)),'/play/fps/');
-  assert.equal(back(await get(path+'?return=https://example.invalid/')),'/play/fps/');
-  const fromPages=await get(path+'?return=pages');
-  assert.equal(back(fromPages),pages);
-  assert.equal(action(fromPages),'/pilot/session?family=JESPERS-ROOM&return=pages');
-  assert.match((await get('/join?return=pages')).body,/class="account-back" href="https:\/\/capstere.github.io\/Cartridge-strike2\/fps\/"/);
-  const fields={invite:'incorrect',family:'JESPERS-ROOM',return:'pages'};
-  const rejected=await post(fields,action(fromPages));
-  assert.equal(rejected.status,403);assert.equal(back(rejected),pages);
-  assert.match(rejected.body,/name="return" value="pages"/);
+  const get=(path,headers={})=>request(server.url+path,'GET',{...forwarded,...headers});
+  const post=(fields,headers={})=>request(server.url+'/api/pilot/session','POST',
+    {...forwarded,Origin:origin,'Content-Type':'application/x-www-form-urlencoded',...headers},new URLSearchParams(fields).toString());
+  for(const [path,destination] of [
+    ['/','/play/fps/'],['/profile','/play/fps/?screen=profile'],['/join','/play/fps/?screen=join'],
+    ['/room/JESPERS-ROOM?return=pages','/play/fps/?screen=family'],['/room/JESPERS-ROOM?return=https://example.invalid','/play/fps/?screen=family'],
+    ['/fps/?network=internet&room=abc_123','/play/fps/?screen=join&room=abc_123'],['/fps/?network=internet&intent=create','/play/fps/?screen=create'],
+    ['/fps/?network=internet','/play/fps/?screen=create'],
+    ['/play/fps/index.html?network=internet&room=abc&test&realtime','/play/fps/?screen=join&room=abc&test=1&realtime=1'],
+    ['/fps/?screen=classes&test=1','/play/fps/?screen=classes&test=1'],['/fps/?network=internet&room=https://example.invalid','/play/fps/?screen=join']
+  ]){
+    const result=await get(path);assert.equal(result.status,303);assert.equal(result.headers.location,destination);
+  }
+  assert.equal((await get('/play/fps/')).status,200);
+  assert.deepEqual(JSON.parse((await get('/api/pilot/session')).body),{authenticated:false,rooms:[]});
+  assert.equal((await post({invite},{Origin:'https://example.invalid'})).status,403);
+  assert.equal((await post({invite},{'Sec-Fetch-Site':'cross-site'})).status,403);
+  assert.equal((await post({invite,return:'https://example.invalid'})).status,403);
+  const wrong=await post({invite:'incorrect'});
+  assert.equal(wrong.status,403);assert.match(JSON.parse(wrong.body).error,/incorrect/i);assert.equal(wrong.headers['set-cookie'],undefined);
   let throttled;
   for(let i=0;i<32;i++){
-    throttled=await post(fields,action(fromPages));
+    throttled=await post({invite:'incorrect'});
     if(throttled.status===429)break;
   }
-  assert.equal(throttled.status,429);assert.equal(back(throttled),pages);
-  assert.equal(action(throttled),action(fromPages));
-  assert.match(throttled.body,/name="family" value="JESPERS-ROOM"/);
-  assert.match(throttled.body,/name="return" value="pages"/);
-  const retry=Object.fromEntries([...throttled.body.matchAll(/type="hidden" name="([^"]+)" value="([^"]+)"/g)].map(([,name,value])=>[name,value]));
-  const admitted=await post({...retry,invite},action(throttled),'192.0.2.1');
-  assert.equal(admitted.headers.location,'/fps/?network=internet&family=JESPERS-ROOM&return=pages');
-  const cookie=admitted.headers['set-cookie'][0].split(';')[0];
-  const remembered=await request(server.url+path+'?return=pages','GET',{...forwarded,Cookie:cookie});
-  assert.equal(remembered.headers.location,admitted.headers.location);
-  assert.equal((await get('/play/fps/')).status,200);
+  assert.equal(throttled.status,429);assert(throttled.headers['retry-after']);assert(JSON.parse(throttled.body).error);
+  const admitted=await post({invite:' '+invite+' '},{'CF-Connecting-IP':'192.0.2.1'});
+  assert.equal(admitted.status,200);assert.deepEqual(JSON.parse(admitted.body),{authenticated:true});assert.equal(admitted.headers.location,undefined);
+  const issued=admitted.headers['set-cookie'][0];assert.match(issued,/HttpOnly; Secure; SameSite=Strict/);
+  const session=await get('/api/pilot/session',{Cookie:issued.split(';')[0]});
+  assert.deepEqual(JSON.parse(session.body),{authenticated:true,rooms:[]});
 });
 
 test('shared room survives login, and a restarted or revoked authority rejects old cookies', async t=>{

@@ -178,3 +178,12 @@ html.touch-fps #team-radio-menu button{min-height:44px}
   #online-room .room-map-details .room-controls{grid-column:1/-1}
   #online-room .room-settings{grid-template-columns:minmax(0,1fr)}
 }
+
+#private-room-panel .network-form{width:min(100%,36rem);max-width:100%;margin-top:.65rem;gap:.8rem}
+#private-room-panel .network-form [hidden],#private-room-panel [hidden]{display:none!important}
+#private-room-panel .room-gate{grid-template-columns:1fr}
+#private-room-panel .network-form input:not([type=checkbox]),#private-room-panel .network-form select{width:100%}
+#private-room-panel .network-form button{margin:0;justify-self:start}
+#private-room-panel [role=status]{max-width:36rem;color:#c5d6e8}
+@media(max-width:600px){#private-room-panel .network-form{grid-template-columns:1fr}}
+html:not(.network-session-ui) [data-utility="radio"]{display:none!important}

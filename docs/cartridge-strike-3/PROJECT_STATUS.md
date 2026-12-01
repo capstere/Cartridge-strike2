@@ -1,8 +1,10 @@
 # Persistent project status
 
-## Current follow-up — Family play and menu return
+## Unified game and account registration
 
-PR #80 merged at `9e740fd`. The [menu flow fixes](menu-flow-fixes/README.md) continue on `cs3/menu-flow-fixes`. The earlier [menu candidate](menu-account-polish/README.md) and [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) retain their measured evidence.
+[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) previews the full game at `/play/fps/`. The PR lists the current isolated preview, exact runtime revision and hosted checks. The recorded walkthrough uses `f3579324c50d194183f1426be8e575fbd8c81aa5`. The [walkthrough and verification](unified-app/README.md) cover the account panel, private rooms, installed window and one-time Pages save transfer. The next step is review of the focused PR.
+
+Production runs the [#81 menu follow-up](menu-flow-fixes/README.md) at `3c5605142dc7e35987b7fd02ed10983521a1cba1` on Pages and Pi. The earlier [menu candidate](menu-account-polish/README.md) and [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) retain their measured evidence.
 
 The Experience upgrade is published. Its exact production identity, follow-up evidence and recovery revision are in [Experience status](experience-upgrade/STATUS.md). The original CS3 record follows.
 

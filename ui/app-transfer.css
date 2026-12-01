@@ -1,0 +1,33 @@
+.cs-move, dialog.save-panel {
+  background: #0c1726;
+  color: #e8f1fb;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color-scheme: dark;
+}
+.cs-move { margin: 0; min-height: 100svh; display: grid; align-items: center; }
+.save-panel {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 34rem); margin: 1.5rem auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #3b5068; background: #101f31;
+}
+dialog.save-panel { margin: auto; max-height: 88svh; overflow-y: auto; }
+dialog.save-panel::backdrop { background: rgb(3 8 15 / .82); }
+.save-panel h1, .save-panel h2 { font-family: var(--cs-display, system-ui), sans-serif; line-height: 1.12; color: #f1f7ff; }
+.save-panel h1 { margin: .85rem 0; font-size: clamp(2rem, 6vw, 2.6rem); }
+.save-panel h2 { font-size: 1.35rem; margin-top: 0; }
+.save-panel p { margin: .75rem 0 1.1rem; }
+.save-panel section { margin-top: 1.7rem; border-top: 1px solid #38506e; padding-top: 1.5rem; }
+.save-panel input:not([type=checkbox]) { width: 100%; margin: .5rem 0; box-sizing: border-box; }
+.save-panel a, .save-panel button, .save-panel input:not([type=checkbox]) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem;
+  color: #eaf3ff; border: 1px solid #5b7999; background: #203751;
+  font: inherit; text-decoration: none; box-sizing: border-box; overflow-wrap: anywhere;
+}
+.save-panel .save-primary { background: #7ab7ff; color: #071321; font-weight: 700; }
+.save-panel :focus-visible { outline: 3px solid #81bfff; outline-offset: 3px; }
+.save-panel button { cursor: pointer; }
+.save-panel button:disabled { opacity: .55; cursor: default; }
+.save-panel [hidden] { display: none; }
+.save-panel [role=status] { color: #c3dcfb; }
+.save-panel .save-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }

@@ -5,8 +5,8 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 
 export async function installRetentionProbe() {
-  const {NetworkSession}=await import('/src/fps/network/session.mjs');
-  const {AudioSystem}=await import('/src/fps/riposte-audio.mjs');
+  const {NetworkSession}=await import(new URL('../src/fps/network/session.mjs',location.href));
+  const {AudioSystem}=await import(new URL('../src/fps/riposte-audio.mjs',location.href));
   const registry=new Map();
   function observe(kind,value) {
     if(!value || typeof value!=='object')return;
@@ -72,9 +72,9 @@ export async function readRetained(cdp,page) {
 // arrays or DOM handles alive between measurements.
 export async function countLivePrototypes(cdp) {
   const classes={
-    Game:"(await import('/src/fps/game.mjs')).Game",
-    NetworkSession:"(await import('/src/fps/network/session.mjs')).NetworkSession",
-    AudioSystem:"(await import('/src/fps/riposte-audio.mjs')).AudioSystem",
+    Game:"(await import(new URL('../src/fps/game.mjs',location.href))).Game",
+    NetworkSession:"(await import(new URL('../src/fps/network/session.mjs',location.href))).NetworkSession",
+    AudioSystem:"(await import(new URL('../src/fps/riposte-audio.mjs',location.href))).AudioSystem",
     threeRenderers:'window.mapProbe.last.deref().renderer.constructor',
     glContexts:'WebGL2RenderingContext', glPrograms:'WebGLProgram', glShaders:'WebGLShader',
     canvases:'HTMLCanvasElement', audioContexts:'AudioContext',

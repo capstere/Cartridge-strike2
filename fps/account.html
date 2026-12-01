@@ -5,19 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>Player profile · Cartridge-Strike 3</title>
-  <link rel="stylesheet" href="/fps/type.css">
-  <link rel="stylesheet" href="/ui/cs-theme.css">
-  <link rel="stylesheet" href="/fps/account.css">
-  <link rel="stylesheet" href="/fps/menu-interactions.css">
-  <script type="module" src="/src/fps/menu-interactions.mjs"></script>
-  <script type="module" src="/src/fps/account-profile.mjs"></script>
+  <script>location.replace('./?screen=profile' + location.hash);</script>
 </head>
-<body class="account-page">
-  <main data-menu-interactions data-menu-transition>
-    <a class="account-back" href="/play/fps/?screen=main">← Back to main menu</a>
-    <h1>Player profile</h1>
-    <section data-account-profile data-standalone aria-label="Online account"></section>
-    <noscript>Enable JavaScript to sign in and manage your account.</noscript>
-  </main>
-</body>
+<body><a href="./?screen=profile">Open your player profile in Cartridge-Strike 3</a></body>
 </html>

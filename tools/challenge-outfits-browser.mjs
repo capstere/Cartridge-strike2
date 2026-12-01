@@ -24,11 +24,11 @@ try{
   await fixture.seedAccount(credentials);
   await page.goto(fixture.origin+'/profile');
   await signInFixtureAccount(page,credentials);
-  await page.getByRole('heading',{name:credentials.displayName,exact:true}).waitFor();
-  await page.goto(fixture.origin);await page.locator('[name=invite]').fill(fixture.invite);
-  await page.locator('button[type=submit]').click();await page.waitForURL(url=>url.searchParams.get('network')==='internet');
+  await page.locator('#account-summary').getByText(credentials.displayName,{exact:true}).waitFor();
+  await page.goto(fixture.origin+'/play/fps/?screen=create');await page.locator('[name=invite]').fill(fixture.invite);
+  await page.locator('[data-pilot-form] button[type=submit]').click();await page.locator('#network-name').waitFor();
   const open=async()=>{
-    await page.goto(fixture.origin+'/fps/?screen=outfits&test=1&realtime=1',{waitUntil:'domcontentloaded'});
+    await page.goto(fixture.origin+'/play/fps/?screen=outfits&test=1&realtime=1',{waitUntil:'domcontentloaded'});
     await page.locator('#lobby-stage.is-ready').waitFor();
   };
   await open();assert.equal(await page.locator('[data-outfit]').count(),5);
@@ -67,8 +67,8 @@ try{
     const {renderer,game}=__fps,avatar=renderer.actorModel(game.player).userData.avatar;
     const sleeve=renderer.weaponModel.userData.characterAppearance.profile.sleeve;
     const jacket=avatar.meshes.find(m=>m.material?.name==='jacket-fabric').material;
-    const {uniformSwatch}=await import('/src/fps/operator-equipment.mjs');
-    const {outfitDefinition}=await import('/src/fps/operator-outfits.mjs');
+    const {uniformSwatch}=await import('/play/src/fps/operator-equipment.mjs');
+    const {outfitDefinition}=await import('/play/src/fps/operator-outfits.mjs');
     const swatch=id=>uniformSwatch(outfitDefinition(id))?.image;
     function digest(canvas){
       const bytes=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
@@ -81,9 +81,9 @@ try{
   });
   assert.equal(worn.outfit,'gilet');assert.equal(worn.kit,true);assert.equal(worn.first,worn.third);assert.equal(worn.first,worn.expected);assert.notEqual(worn.first,worn.baseKit);assert.equal(worn.issuedSwatch,false);assert.equal(worn.separateTextureHandles,true);
   await page.goto(fixture.origin+'/profile');await page.getByRole('button',{name:'Sign out'}).click();
-  await page.getByRole('heading',{name:'Local guest'}).waitFor();
+  await page.locator('[data-account-profile] form:visible input[name=username]').waitFor();
   await open();await page.locator('[data-outfit=issued][aria-pressed=true]').waitFor();
   assert.equal(await page.locator('[data-outfit]').count(),5);assert.deepEqual(errors,[]);
-  const result={publicRegistration:true,distinctPortraits:11,earned:ids,worn,logoutFallback:'issued',physicalDevice:false,browser:browser.version()};
+  const result={seededAccountSignIn:true,distinctPortraits:11,earned:ids,worn,logoutFallback:'issued',physicalDevice:false,browser:browser.version()};
   await writeFile(join(output,'wardrobe.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }finally{await browser?.close();await fixture.close();}

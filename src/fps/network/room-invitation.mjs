@@ -49,7 +49,7 @@ export function roomInvitation(root) {
     try {
       const result = await accountRequest('/api/room/invites',{room});
       if (ticket !== current) return;
-      const url = new URL('/join',location.origin);
+      const url = new URL('/play/fps/?screen=join',location.origin);
       url.hash = result.token;
       link.value = url.href; short.textContent = result.shortCode;
       until.dateTime = new Date(result.expiresAt).toISOString();

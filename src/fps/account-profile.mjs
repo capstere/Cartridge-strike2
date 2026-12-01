@@ -47,17 +47,36 @@ export async function accountRequest(path, body, signal) {
     throw Error('Online accounts are unavailable on this server.');
   }
   const result = await response.json();
-  if (!response.ok) throw Error(result.error || 'The request failed. Try again.');
+  if (!response.ok) throw Object.assign(Error(result.error || 'The request failed. Try again.'),{status:response.status});
   return result;
 }
 export function accountChanged(data) {
   const {user,arsenal,entitlements,progression} = data;
   window.dispatchEvent(new CustomEvent('cs-account-changed',{detail:{user,arsenal,entitlements,progression}}));
 }
-export function mountAccountProfile(root, {cancel, authenticated, identity} = {}) {
-  let generation = 0;
-  const reset = () => { generation++; root.replaceChildren(); };
+export function mountAccountProfile(root, {cancel, authenticated, identity, enterRoom, holdRecovery} = {}) {
+  let generation = 0, protectingCode = false;
+  // Only the username survives a forced reload. A lost one-time response can
+  // then be replaced using the signed-in player's password; never store the code.
+  const interruptedKey = 'cs3-unacknowledged-recovery-owner';
+  function interruptedOwner() {
+    try { return sessionStorage.getItem(interruptedKey); } catch { return null; }
+  }
+  function rememberOwner(username) {
+    try {
+      if (username) sessionStorage.setItem(interruptedKey,username);
+      else sessionStorage.removeItem(interruptedKey);
+    } catch {}
+  }
+  function confirmDeparture(event) { event.preventDefault(); event.returnValue = true; }
+  function protect(active) {
+    protectingCode = active; holdRecovery?.(active);
+    if (active) window.addEventListener('beforeunload',confirmDeparture);
+    else window.removeEventListener('beforeunload',confirmDeparture);
+  }
+  const reset = () => { if (!protectingCode) { generation++; root.replaceChildren(); } };
   function open() {
+    if (protectingCode) return;
     reset();
     const current = generation, valid = () => current === generation;
     const box = element('div', undefined, 'account-box');
@@ -76,7 +95,6 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
     const message = text => { if (valid()) notice.textContent = text; };
     function unavailable(reason) {
       view.replaceChildren(element('h2','Local guest'), element('p','Your controls and saved characters stay in this browser.'));
-      if (location.origin !== new URL(accountGame).origin) view.append(link('Sign in on the game server',accountGame+'?screen=profile'));
       if (cancel) view.append(actions(button('Cancel',cancel)));
       if (reason) { view.append(button('Retry',open)); message(reason); }
     }
@@ -85,6 +103,12 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
       busy = true;
       const submitted = form?.querySelector('[type=submit]');
       if (submitted) submitted.disabled = true;
+      const issuesCode = /\/(register|recover|recovery-code)$/.test(path);
+      const oldOwner = interruptedOwner();
+      if (issuesCode) {
+        rememberOwner((payload.username || data.user.username).trim().toLowerCase());
+        protect(true); view.inert = true;
+      }
       message('Saving…');
       try {
         const result = await accountRequest(path,payload);
@@ -96,17 +120,32 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
         if (result.recoveryCode) {
           const code = result.recoveryCode;
           delete result.recoveryCode;
-          showCode(code,signingIn);
+          showCode(code,signingIn || (replacement && returnAfterReplacement));
+        } else if (signingIn && offerReplacement(true)) {
+          return;
         } else if (!followShared()) {
           if (signingIn && authenticated) authenticated();
           else message(path.endsWith('/logout') ? 'Signed out on this device.' : 'Saved.');
         }
-      } catch (error) { message(error.message || 'Connection unavailable. Try again.'); }
-      finally { busy = false; if (submitted) submitted.disabled = false; }
+      } catch (error) {
+        if (issuesCode) {
+          protect(false);
+          // A transport failure can occur after the authority has committed.
+          // Preserve the replacement hint unless the authority rejected the form.
+          if (error.status && error.status < 500) rememberOwner(oldOwner);
+        }
+        message(error.message || 'Connection unavailable. Try again.');
+      } finally { busy = false; view.inert = false; if (submitted) submitted.disabled = false; }
+    }
+    function fieldError(input) {
+      if (input.validity.valueMissing) return 'Enter your '+fields[input.name][0].toLowerCase()+'.';
+      if (input.name === 'username') return 'Use 3 to 24 letters, numbers or underscores for your username.';
+      if (input.validity.tooShort) return 'Use at least '+input.minLength+' characters for your '+fields[input.name][0].toLowerCase()+'.';
+      return 'Check your '+fields[input.name][0].toLowerCase()+' and try again.';
     }
     function makeForm(action) {
       const [title, keys] = forms[action], form = element('form');
-      form.method = 'post';
+      form.method = 'post'; form.noValidate = true;
       for (const key of keys) {
         const [labelText, type, complete] = fields[key];
         const label = element('label', labelText), input = element('input');
@@ -118,15 +157,32 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
           label.append(element('small','Use at least 12 characters.'));
         }
         if (['username','recoveryCode'].includes(key)) { input.spellcheck = false; input.autocapitalize = 'none'; }
+        input.addEventListener('input',() => {
+          if (input.hasAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); message(''); }
+        });
         label.append(input); form.append(label);
       }
       if (action === 'delete') form.append(element('p','This permanently deletes your account and recorded match history.'));
       const submit = element('button',title,'account-primary'); submit.type = 'submit'; form.append(submit);
       form.addEventListener('submit',e => {
         e.preventDefault();
+        const invalid = form.querySelector('input:invalid');
+        if (invalid) {
+          invalid.setAttribute('aria-invalid','true'); message(fieldError(invalid)); invalid.focus(); return;
+        }
         mutate('/api/account/'+action,Object.fromEntries(new FormData(form)),form);
       });
       return form;
+    }
+    let replacement = false, returnAfterReplacement = false;
+    function offerReplacement(returnAfter) {
+      if (!data.user || interruptedOwner() !== data.user.username) return false;
+      replacement = true; returnAfterReplacement = returnAfter;
+      view.replaceChildren(element('h2','Finish saving your recovery code'),
+        element('p','Your last recovery code was not acknowledged. Enter your current password to issue a fresh code.'),
+        makeForm('recovery-code'));
+      if (cancel) view.append(actions(button('Back',cancel)));
+      return true;
     }
     function showCode(code, signingIn) {
       const input = element('input'), label = element('label','Your recovery code');
@@ -137,17 +193,21 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
           try { await navigator.clipboard.writeText(code); message('Recovery code copied.'); }
           catch { input.focus(); input.select(); message('Select and copy your recovery code.'); }
         }),button('I saved my code',() => {
-          render();
+          input.value='';rememberOwner(null);protect(false);
+          replacement = false;render();
           if (!followShared() && signingIn) authenticated?.();
         },true)));
+      view.inert = false;
       message(''); input.focus();
+    }
+    function openRoom(room) {
+      enterRoom({room,family:room === 'JESPERS-ROOM'});
     }
     function remembered() {
       if (!data.rooms?.length) return;
       view.append(element('h3','Remembered rooms on this device'));
       for (const room of data.rooms) {
-        const family = room === 'JESPERS-ROOM';
-        const entry = link(room, '/fps/?network=internet&'+(family?'family=':'room=')+encodeURIComponent(room));
+        const entry = button(room, () => openRoom(room));
         const forget = button('Forget', async () => {
           if (busy) return;
           busy = true;
@@ -179,7 +239,7 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
             enter.disabled = true;
             try {
               const seat = await accountRequest('/api/room/public-join',{room:item.id});
-              if (valid() && list.isConnected) location.assign(seat.destination);
+              if (valid() && list.isConnected) openRoom(seat.room);
             } catch (e) { message(e.message); enter.disabled = false; }
           },true);
           list.append(actions(summary,enter));
@@ -213,24 +273,16 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
         view.append(element('p','Use your account loadout in Solo and save multiplayer results. You can also play as a guest.'));
         const pane = element('div');
         const select = (action,focus) => {
-          const form = makeForm(action); pane.replaceChildren(form);
+          const form = makeForm(action); pane.replaceChildren(form); message('');
           for (const control of tabs.children) control.setAttribute('aria-pressed',String(control.dataset.action===action));
           if (focus) form.querySelector('input').focus();
         };
         const tabs = actions(...['login','register','recover'].map(action => {
           const control = button(forms[action][0],() => select(action,true));
           control.dataset.action = action;
-          if (action === 'register' && !data.features?.registrationOpen) {
-            control.disabled = true;
-            control.setAttribute('aria-describedby','registration-note');
-          }
           return control;
         }));
         select('login',false); view.append(tabs);
-        if (!data.features?.registrationOpen) {
-          const note = element('p','New account creation is paused.','account-registration-note');
-          note.id = 'registration-note'; view.append(note);
-        }
         view.append(pane);
         if (cancel) view.append(actions(button('Cancel',cancel)));
         remembered(); return;
@@ -277,17 +329,8 @@ export function mountAccountProfile(root, {cancel, authenticated, identity} = {}
       if (!valid()) return;
       if (!Array.isArray(value.rooms)) { unavailable('Online accounts are unavailable on this server.'); return; }
       data = value; render();
-      followShared();
+      if (!offerReplacement(true)) followShared();
     }).catch(error => { if (valid()) unavailable(error.message); });
   }
   return {open,reset};
-}
-if (typeof document !== 'undefined') {
-  const root = document.querySelector('[data-account-profile][data-standalone]');
-  if (root) {
-    const profile = mountAccountProfile(root);
-    profile.open();
-    addEventListener('pagehide', profile.reset);
-    addEventListener('pageshow', e => { if (e.persisted) profile.open(); });
-  }
 }

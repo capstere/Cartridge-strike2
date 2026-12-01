@@ -59,11 +59,22 @@ try {
       req.end(options.body);
     });
   }
+  // The same pinned verifier also has to authenticate against the retained
+  // historical service during rollback. Probe capabilities without credentials.
+  const gate = await request(endpointFor('/api/pilot/session'), {method:'GET',headers});
+  const inlineGate = gate.status === 200;
+  if (inlineGate) {
+    assert.deepEqual(await gate.json(), {authenticated:false,rooms:[]});
+  } else {
+    assert([401,404].includes(gate.status), 'unexpected admission surface');
+    await gate.arrayBuffer();
+  }
   async function login() {
     stage = 'invite login';
-    const res = await request(endpointFor('/pilot/session'), {method:'POST', headers:{...headers, 'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({invite}).toString()});
-    assert.equal(res.status, 303);
-    await res.arrayBuffer();
+    const res = await request(endpointFor(inlineGate ? '/api/pilot/session' : '/pilot/session'), {method:'POST', headers:{...headers, 'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({invite}).toString()});
+    assert.equal(res.status, inlineGate ? 200 : 303);
+    if (inlineGate) assert.deepEqual(await res.json(), {authenticated:true});
+    else await res.arrayBuffer();
     const cookie = res.headers.getSetCookie().find(value => value.startsWith('__Host-cs2_pilot='));
     assert(cookie && /;\s*Secure\b/i.test(cookie) && /;\s*HttpOnly\b/i.test(cookie));
     return new Client(endpoint.origin, {

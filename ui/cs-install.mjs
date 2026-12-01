@@ -1,12 +1,12 @@
 // Adapt the Riposte install prompt and standalone detection to ordinary Options.
 let installed=false;
 export function canOfferInstall() {
-  return !location.pathname.startsWith('/play/fps/') && window.isSecureContext && 'serviceWorker' in navigator && !installed &&
+  return location.hostname !== 'capstere.github.io' && window.isSecureContext && 'serviceWorker' in navigator && !installed &&
     !matchMedia('(display-mode: standalone)').matches && navigator.standalone!==true;
 }
 
 export function installAppControls() {
-  if (location.pathname.startsWith('/play/fps/') || !window.isSecureContext || !('serviceWorker' in navigator))return;
+  if (location.hostname === 'capstere.github.io' || !window.isSecureContext || !('serviceWorker' in navigator))return;
   const register=()=>navigator.serviceWorker.register(new URL('../fps/sw.js',import.meta.url),{updateViaCache:'none'}).catch(()=>{});
   if (document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
   if (!canOfferInstall())return;

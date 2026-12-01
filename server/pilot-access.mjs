@@ -69,7 +69,7 @@ export function pilotAccess(config, limiter) {
       return {origin, authenticated, session:authenticated?digest(token).toString('hex'):null};
     },
 
-    async login(req, res, origin, familyEnabled = false) {
+    async login(req, res, origin, familyEnabled = false, inApp = false) {
       if (!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers['content-type'] || '') || req.headers['content-encoding']) {
         return [415, 'Expected a URL-encoded invite form.'];
       }
@@ -88,16 +88,21 @@ export function pilotAccess(config, limiter) {
       const family = familyEnabled && form.get('family') === FAMILY_ROOM_ALIAS;
       const creating = form.get('intent') === 'create';
       const fromPages = form.get('return') === 'pages';
-      if (![...form.keys()].every(k=>['invite','room','family','intent','return'].includes(k)) ||
+      const fields = inApp ? ['invite'] : ['invite','room','family','intent','return'];
+      if (![...form.keys()].every(k=>fields.includes(k)) ||
           form.getAll('invite').length!==1 || form.getAll('room').length>1 || form.getAll('family').length>1 || form.getAll('intent').length>1 || form.getAll('return').length>1 || (form.has('intent')&&!creating) ||
           !invite || !timingSafeEqual(inviteHash, digest(invite))) {
+        if (inApp) return [403, 'Incorrect server invitation code.'];
         showInvite(res, true, form.get('room'), family, creating, fromPages);
         return;
       }
       const data = Math.floor(Date.now()/1000 + SESSION_SECONDS) + '.' + randomBytes(12).toString('base64url');
       res.setHeader('Set-Cookie', COOKIE + '=' + data + '.' + sign(origin, data) +
         '; Path=/; Max-Age=' + SESSION_SECONDS + '; HttpOnly; Secure; SameSite=Strict');
-      redirectLobby(res, form.get('room'), family, creating, fromPages);
+      if (inApp) {
+        res.writeHead(200, {'Content-Type':'application/json', 'Cache-Control':'private, no-store'});
+        res.end(JSON.stringify({authenticated:true}));
+      } else redirectLobby(res, form.get('room'), family, creating, fromPages);
     },
   };
 }

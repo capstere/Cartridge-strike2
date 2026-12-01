@@ -36,6 +36,7 @@ function fixtureRequest(path,{method='GET',headers={},body}={}){
       response.on('end',()=>resolve({status:response.statusCode,headers:response.headers,body:Buffer.concat(chunks)}));
       response.on('error',reject);
     });
+    req.setTimeout(15000,()=>req.destroy(Error('The fixture request timed out.')));
     req.on('error',reject);req.end(body);
   });
 }
@@ -187,20 +188,98 @@ async function guestToSolo(page,mobile,label){
   }
 }
 async function checkRegistration(page,box,mobile){
-  const button=box.getByRole('button',{name:'Create account',exact:true});
+  const button=box.locator('[data-action=register]');
   await button.waitFor();
-  assert(await button.isDisabled());
-  await box.getByText('New account creation is paused.',{exact:true}).waitFor();
-  const bounds=await button.boundingBox();
-  const point=[bounds.x+bounds.width/2,bounds.y+bounds.height/2];
-  if(mobile)await page.touchscreen.tap(...point);
-  else await page.mouse.click(...point);
-  await box.locator('[data-action=login]').focus();
-  await page.keyboard.press('Tab');
-  assert(await box.locator('[data-action=recover]').evaluate(el=>el===document.activeElement));
-  assert.equal(await box.locator('input[name=displayName]').count(),0);
-  assert.equal(await box.locator('form button[type=submit]').innerText(),'Sign in');
+  assert(await button.isEnabled());
+  if(mobile)await button.tap();
+  else {
+    await box.locator('[data-action=login]').focus();
+    await page.keyboard.press('Tab');
+    assert(await button.evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Enter');
+  }
+  await box.getByLabel('Display name').waitFor();
+  await box.locator('form button[type=submit]')[mobile?'tap':'click']();
+  await box.getByRole('status').filter({hasText:'Enter your username.'}).waitFor();
+  assert.equal(await box.getByLabel('Username').getAttribute('aria-invalid'),'true');
+  await box.locator('[data-action=login]')[mobile?'tap':'click']();
+  await box.locator('form button[type=submit]').filter({hasText:'Sign in'}).waitFor();
 }
+async function delayedRecoveryReceipt(page){
+  const username='receipt_'+randomBytes(4).toString('hex'),password=randomBytes(18).toString('hex');
+  const box=page.locator(profile),form=box.locator('form:visible');
+  await page.goto(fixture.origin+'/play/fps/?screen=solo');await ready(page);
+  let code;
+  for(const action of ['register','recover']){
+    console.log('Verify delayed '+action+' and return to Solo');
+    await click(page,'#account-sign-in',false);await waitScreen(page,'profile');
+    await box.locator('[data-action='+action+']').click();
+    await form.getByLabel('Username').fill(username);
+    if(action==='register'){
+      await form.getByLabel('Display name').fill('Recovery receipt');
+      await form.locator('[name=password]').fill(password);
+    }else{
+      await form.getByLabel('Recovery code').fill(code);
+      await form.locator('[name=newPassword]').fill(password);
+    }
+    const committed=Promise.withResolvers(),release=Promise.withResolvers(),path='/api/account/'+action;
+    const intercept=async route=>{
+      try{
+        const req=route.request(),headers=await req.allHeaders();
+        const response=await fixtureRequest(path,{method:'POST',headers,body:req.postData()});
+        committed.resolve(response.status);await release.promise;
+        // Deliver the authority's original session cookie and never serialize the code into a receipt.
+        await route.fulfill({status:response.status,headers:{
+          'content-type':'application/json','set-cookie':response.headers['set-cookie'].join('\n')
+        },body:response.body});
+      }catch(error){committed.reject(error);throw error;}
+    };
+    await page.route('**'+path,intercept);
+    try{
+      await form.locator('[type=submit]').click();
+      let commitTimer;
+      try {
+        const deadline=new Promise((_,reject)=>{commitTimer=setTimeout(()=>reject(Error(action+' did not commit within 15 seconds')),15000);});
+        assert.equal(await Promise.race([committed.promise,deadline]),200);
+      } finally {clearTimeout(commitTimer);}
+      for(const control of [box.locator('button').filter({hasText:/^Cancel$/}),page.locator('#route-back'),box.locator('[data-action=login]')]){
+        await control.click({force:true});
+      }
+      await page.keyboard.press('Escape');
+      await page.evaluate(()=>new Promise((resolve,reject)=>{
+        const restored=()=>{clearTimeout(timer);resolve();};
+        const timer=setTimeout(()=>{window.removeEventListener('popstate',restored);reject(Error('Back did not reach the protected account panel'));},8000);
+        window.addEventListener('popstate',restored,{once:true});history.back();
+      }));
+      await waitScreen(page,'profile');
+    }finally{release.resolve();}
+    await box.getByRole('heading',{name:'Save your recovery code'}).waitFor();
+    await page.unroute('**'+path,intercept);
+    const received=await box.getByLabel('Your recovery code').inputValue();
+    assert.equal(received.length,27);assert.notEqual(received,code);code=received;
+    assert.equal(await page.evaluate(secret=>[localStorage,sessionStorage].some(storage=>
+      Object.keys(storage).some(key=>storage.getItem(key).includes(secret))),code),false);
+    if(action==='recover'){
+      // An explicitly confirmed reload loses page memory. Only the authenticated
+      // owner can replace the lost code, using the password just recovered.
+      page.once('dialog',dialog=>dialog.accept());
+      await page.reload();await ready(page);
+      await box.getByRole('heading',{name:'Finish saving your recovery code'}).waitFor();
+      await box.getByLabel('Password',{exact:true}).fill(password);
+      await box.getByRole('button',{name:'Replace recovery code'}).click();
+      await box.getByRole('heading',{name:'Save your recovery code'}).waitFor();
+      const replacement=await box.getByLabel('Your recovery code').inputValue();
+      assert.equal(replacement.length,27);assert.notEqual(replacement,code);
+    }
+    await box.getByRole('button',{name:'I saved my code'}).click();
+    await waitScreen(page,'solo');
+    assert.equal((await account(page,'')).user.username,username);
+    await click(page,'#account-summary',false);await click(page,'#account-sign-out',false);
+    await page.locator('#account-sign-in').waitFor();
+  }
+  report.recoveryReceipts={delayedRegistration:true,delayedRecovery:true,acknowledgedInSolo:true,interruptedReloadReplaced:true};
+}
+
 async function atMenu(page){
   await waitScreen(page,'main');
   assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,fixture.origin+'/play/fps/');
@@ -211,19 +290,19 @@ async function openFamily(page,mobile){
 }
 async function familyGates(page,mobile){
   const press=locator=>locator[mobile?'tap':'click']();
-  const back=()=>press(page.getByRole('link',{name:/Back to menu/i}).or(page.getByRole('button',{name:/Back to menu/i})).filter({visible:true}));
+  const back=()=>press(page.locator('#route-back'));
   // Start at Main even if the previous Solo scenario ended inside a match.
   await coldMenu(page,fixture.origin+'/play/fps/');await atMenu(page);
-  await openFamily(page,mobile);await page.locator('[name=invite]').waitFor();
+  await openFamily(page,mobile);await page.locator('#server-invite').waitFor();
   await back();await atMenu(page);
-  await openFamily(page,mobile);await page.locator('[name=invite]').fill('invalid-test-code');
-  await press(page.locator('button[type=submit]'));
-  await page.getByRole('alert').waitFor();
+  await openFamily(page,mobile);await page.locator('#server-invite').fill('invalid-test-code');
+  await press(page.locator('[data-pilot-form] button'));
+  await page.locator('[data-room-notice]').filter({hasText:/not accepted|incorrect|invalid/i}).waitFor();
   await screenshot(page,(mobile?'mobile':'desktop')+'-invite-error');
   await back();await atMenu(page);
   await openFamily(page,mobile);
-  await page.locator('[name=invite]').fill(fixture.invite);
-  await press(page.locator('button[type=submit]'));
+  await page.locator('#server-invite').fill(fixture.invite);
+  await press(page.locator('[data-pilot-form] button'));
   await page.locator('#network-name').fill('Returning player');
   await page.locator('#network-code').fill('incorrect-family-password');
   await press(page.locator('[data-create=false]'));
@@ -292,21 +371,20 @@ async function pagesReturn(){
     // Both canonical hostnames resolve to independent origins on the fixture's TLS edge.
     context.setDefaultTimeout(65000);
     const main=await context.newPage();
-    await coldMenu(main,pages+'fps/');await waitScreen(main,'main');
-    const [separate]=await Promise.all([context.waitForEvent('page'),
-      main.getByRole('link',{name:'Family play',exact:true}).click({modifiers:['ControlOrMeta']})]);
-    await separate.locator('[name=invite]').waitFor();
-    assert.equal(new URL(separate.url()).origin,fixture.origin);
-    assert.equal(new URL(separate.url()).searchParams.get('return'),'pages');
-    await separate.locator('[name=invite]').fill(fixture.invite);
-    await separate.locator('button[type=submit]').click();
-    await separate.locator('#network-code').waitFor();
-    assert.equal(new URL(separate.url()).searchParams.get('return'),'pages');
-    await separate.getByRole('button',{name:/Back to menu/}).click();
-    await waitScreen(separate,'main');await waitScreen(main,'main');
-    assert.equal(new URL(separate.url()).origin+new URL(separate.url()).pathname,pages+'fps/');
-    await separate.close();
-    report.pages={candidateMirroredAtPagesPath:true,openInNewTab:true,originTabRetained:true,backAfterInvite:true};
+    let extraPages=0;
+    context.on('page',()=>extraPages++);
+    await main.goto(pages+'fps/');
+    await main.getByRole('link',{name:'Open game',exact:true}).click();
+    await atMenu(main);await ready(main);
+    await openFamily(main,false);
+    await main.locator('#server-invite').fill(fixture.invite);
+    await main.locator('[data-pilot-form] button').click();
+    await main.locator('#network-code').waitFor();
+    await main.locator('#route-back').click();
+    await atMenu(main);
+    assert.equal(extraPages,0,'The Pages handoff and canonical menu use the same tab');
+    assert.equal(context.pages().length,1);
+    report.pages={candidateMirroredAtPagesPath:true,handoffInSameTab:true,backAfterInvite:true};
   }finally{await context.close();}
 }
 async function enterFamily(page,name,mobile){
@@ -339,7 +417,9 @@ try{
   await mkdir(output,{recursive:true});
   const seeder=await newPage(false);
   await seeder.goto(fixture.origin+'/profile');
-  await checkRegistration(seeder,seeder.locator('[data-standalone]'),false);
+  await waitScreen(seeder,'profile');
+  await checkRegistration(seeder,seeder.locator(profile),false);
+  await delayedRecoveryReceipt(seeder);
   await fixture.seedAccount(signInData);
   await account(seeder,'login',{username:signInData.username,password:signInData.password});
   await account(seeder,'arsenal',{profile:defaultArsenal()});

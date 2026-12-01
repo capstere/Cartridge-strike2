@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
+import {canonicalGameAddress} from '../ui/app-transfer.mjs';
 
 const code=readFileSync(new URL('../fps/sw.js',import.meta.url),'utf8');
 function worker(scope,respond,cacheOverrides={}){
@@ -24,7 +25,7 @@ function worker(scope,respond,cacheOverrides={}){
   return {stores,reads,requestOptions,lifecycle,navigation,get claimed(){return claimed;}};
 }
 const offline=()=>{throw Error('Network disconnected');};
-for(const path of ['/fps/','/Cartridge-strike2/fps/']){
+for(const path of ['/fps/','/Cartridge-strike2/fps/','/play/fps/']){
   test('public offline shell and live-only private requests at '+path,async()=>{
     const scope='https://example.test'+path;
     let connected=true;
@@ -76,4 +77,21 @@ test('a browser denying cache storage claims the installed game and serves its e
   assert.equal(page.headers.get('cache-control'),'no-store');
   assert.match(await page.text(),/You are offline/);
   assert.equal(w.navigation('?room=ABCD'),undefined);
+});
+
+test('Pages handoff maps old intents to the canonical app and keeps external destinations out',()=>{
+  const legacy='https://capstere.github.io/Cartridge-strike2/fps/move.html';
+  const base='https://cs2.capstere.com/play/fps/';
+  const token='z'.repeat(43);
+  for(const [suffix,expected] of [
+    ['', ''], ['?screen=outfits','?screen=outfits'],
+    ['?screen=profile#public-matches/ROOM_1','?screen=profile#public-matches/ROOM_1'],
+    ['?network=internet','?screen=create'], ['?intent=create','?screen=create'],
+    ['?network=internet&family=JESPERS-ROOM','?screen=family'],
+    ['?room=ROOM_1&return=https://example.invalid','?screen=join&room=ROOM_1'],
+    ['?screen=join#'+token,'?screen=join#'+token],
+    ['?screen=join#https://example.invalid','?screen=join'],
+    ['?level=meltem&seed=43&invite=private&return=https://example.invalid','?level=meltem&seed=43'],
+    ['?character=private-local-id','?screen=solo'],
+  ]) assert.equal(canonicalGameAddress(legacy+suffix).href,base+expected);
 });

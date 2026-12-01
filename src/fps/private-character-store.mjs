@@ -96,3 +96,58 @@ export async function loadPrivateCharacter(id){
  if(await characterHash(row.bytes)!==row.sha256)throw new SavedCharacterError('checksum');
  return row;
 }
+
+// Import validated copies in one transaction. Repeating an import is idempotent,
+// even if an unrelated local character originally occupied an incoming UUID.
+export async function restorePrivateCharacters(rows) {
+  if (!Array.isArray(rows) || rows.length > MAX_SAVED_CHARACTERS) throw new SavedCharacterError('full');
+  const ids = new Set();
+  for (const row of rows) {
+    if (!validCharacterId(row.id) || ids.has(row.id)) throw new SavedCharacterError('id');
+    ids.add(row.id);
+    if (row.schema !== PRIVATE_CHARACTER_SCHEMA) throw new SavedCharacterError('schema');
+    if (!/^[a-f0-9]{64}$/.test(row.sourceHash)) throw new SavedCharacterError('source');
+    if (row.projectId !== null && !validCharacterId(row.projectId)) throw new SavedCharacterError('project');
+    inspectPrivateGLB(row.bytes);
+    if (await characterHash(row.bytes) !== row.sha256) throw new SavedCharacterError('checksum');
+  }
+  const restored = new Map();
+  if (!rows.length) return restored;
+  const db = await database();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('drafts', 'readwrite'), store = tx.objectStore('drafts');
+      const saved = new Map(), cursor = store.openCursor();
+      let full = false;
+      cursor.onsuccess = () => {
+        const c = cursor.result;
+        if (c) {
+          const {id, sha256, sourceHash, projectId, name} = c.value;
+          saved.set(id, {id, sha256, sourceHash, projectId, name});
+          c.continue();
+          return;
+        }
+        for (const row of rows) {
+          const occupied = saved.get(row.id);
+          const matches = item => item.sha256 === row.sha256 && item.sourceHash === row.sourceHash && item.name === row.name;
+          if (occupied) {
+            const existing = matches(occupied) ? occupied : [...saved.values()].find(matches);
+            if (existing) { restored.set(row.id, existing.id); continue; }
+          }
+          if (saved.size >= MAX_SAVED_CHARACTERS) { full = true; tx.abort(); return; }
+          const id = occupied ? crypto.randomUUID() : row.id;
+          const projectId = [...saved.values()].some(item => item.projectId === row.projectId) ? null : row.projectId;
+          const copy = {id, schema:PRIVATE_CHARACTER_SCHEMA, projectId, sourceHash:row.sourceHash,
+            sha256:row.sha256, name:String(row.name).slice(0,80), bytes:row.bytes,
+            created:row.created, updated:row.updated};
+          store.add(copy);
+          saved.set(id, copy);
+          restored.set(row.id, id);
+        }
+      };
+      tx.oncomplete = resolve;
+      tx.onerror = tx.onabort = () => reject(new SavedCharacterError(full ? 'full' : 'save'));
+    });
+    return restored;
+  } finally { db.close(); }
+}

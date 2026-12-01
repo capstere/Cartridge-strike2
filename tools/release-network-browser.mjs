@@ -54,22 +54,24 @@ async function snap(page,name){
 }
 async function loadSite(page){
   await page.goto(site.url,{waitUntil:'domcontentloaded'});
-  await page.locator('button[data-go=play]').click();
-  await page.locator('button[data-go=friends]').click();
-  await page.locator('[data-panel=friends]').getByRole('link',{name:/Family room/}).waitFor();
-  assert.equal(new URL(page.url()).pathname,'/Cartridge-strike2/fps/');
-  const familyLink=await page.locator('a[data-family-link]').first().getAttribute('href');
-  assert.equal(new URL(familyLink,page.url()).pathname,'/room/JESPERS-ROOM');
+  await page.locator('#open-full-game').waitFor();
+  assert.equal(page.url(),site.url+'fps/move.html');
+  assert.equal(await page.locator('#open-full-game').getAttribute('href'),'https://cs2.capstere.com/play/fps/');
+  assert.equal(await page.locator('#open-full-game').getAttribute('target'),null);
+  await page.getByRole('button',{name:'Download local saves'}).waitFor();
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   assert.deepEqual(await cachePaths(page),['/Cartridge-strike2/fps/offline.html']);
 }
 async function openClient(number){
+  const rules=[site.resolveHost,'MAP cs2.capstere.com ~NOTFOUND',
+    ...edge.args.filter(a=>a.startsWith('--host-resolver-rules=')).map(a=>a.slice(a.indexOf('=')+1))];
   const browser=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH||undefined,
     headless:process.env.FPS_NETWORK_HEADED!=='1',
     args:['--use-gl=angle','--use-angle='+(process.env.FPS_NETWORK_ANGLE||'swiftshader'),
       '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',
       ...(process.env.WAYLAND_DISPLAY?['--ozone-platform=wayland']:[]),
-      ...edge.args.filter(a=>!a.startsWith('--ignore-certificate-errors-spki-list=')),
+      ...edge.args.filter(a=>!a.startsWith('--ignore-certificate-errors-spki-list=')&&!a.startsWith('--host-resolver-rules=')),
+      '--host-resolver-rules='+rules.join(', '),'--no-proxy-server',
       '--ignore-certificate-errors-spki-list='+[site.pin,...edge.args.filter(a=>a.startsWith('--ignore-certificate-errors-spki-list=')).map(a=>a.slice(a.indexOf('=')+1))].join(',')]});
   browsers.push(browser);
   const viewport=number===0?{width:844,height:390}:{width:800,height:450};
@@ -89,9 +91,17 @@ async function openClient(number){
 const roomPath='/room/JESPERS-ROOM';
 async function enterGate(member,index){
   const {page,context}=member;
-  await page.goto(edge.origin+roomPath,{waitUntil:'domcontentloaded'});
-  await page.getByLabel('Server invite code',{exact:true}).fill(edge.invite);
-  await page.locator('button[type=submit]').tap();
+  if(index===0){
+    await page.goto(edge.origin+'/play/fps/',{waitUntil:'domcontentloaded'});
+    await page.getByRole('link',{name:'Family play',exact:true}).tap();
+  }else await page.goto(edge.origin+roomPath,{waitUntil:'domcontentloaded'});
+  const gate=page.locator('[data-pilot-form]');
+  await gate.getByLabel('Server invite code',{exact:true}).fill(edge.invite);
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>r.request().method()==='POST' && r.url()===edge.origin+'/api/pilot/session'),
+    gate.locator('button[type=submit]').tap()
+  ]);
+  assert.equal(response.status(),200);
   await page.locator('#network-code').waitFor();
   assert((await context.cookies()).some(c=>c.name==='__Host-cs2_pilot'&&c.secure&&c.httpOnly));
   const network=await page.evaluate(async()=>{
@@ -100,14 +110,10 @@ async function enterGate(member,index){
     return {status:response.status,cache:response.headers.get('Cache-Control'),build:build.CONTRACT.buildHash};
   });
   assert.equal(network.build,CONTRACT.buildHash);assert.equal(network.status,200);assert.match(network.cache,/private.*no-store/);
-  const destination=new URL(page.url());assert.equal(destination.origin,edge.origin);assert.equal(destination.searchParams.get('family'),'JESPERS-ROOM');
+  const destination=new URL(page.url());assert.equal(destination.origin,edge.origin);assert.equal(destination.pathname,'/play/fps/');assert.equal(destination.searchParams.get('screen'),'family');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   assert.deepEqual(await cachePaths(page),[]);
-  const engine=await page.evaluate(()=>{
-    const gl=document.querySelector('#game').getContext('webgl2');
-    return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||gl.RENDERER);
-  });
-  evidence.players.push({number:index+1,engine,authenticated:network});
+  evidence.players.push({number:index+1,authenticated:network});
 }
 async function joinRoom(member,name){
   const page=member.page;
@@ -154,7 +160,10 @@ try{
   assert.equal(evidence.publicBuild,CONTRACT.buildHash);
   step='profile and private gate';
   await host.page.goto(edge.origin+'/profile');
-  await host.page.getByRole('heading',{name:'Local guest'}).waitFor();
+  const profile=host.page.locator('[data-panel=profile]');
+  await profile.getByLabel('Username',{exact:true}).waitFor();
+  assert(await profile.getByRole('button',{name:'Create account',exact:true}).isEnabled());
+  assert.equal(new URL(host.page.url()).pathname,'/play/fps/');
   await snap(host.page,'profile-signed-out');
   evidence.unauthenticated=await host.page.evaluate(async()=>(await fetch('/shared/multiplayer/build.mjs')).status);
   assert.equal(evidence.unauthenticated,401);
@@ -181,6 +190,12 @@ try{
   await snap(guest.page,'family-room');
   step='rendered match';await host.page.locator('#room-ready').tap();await guest.page.locator('#room-ready').tap();
   await host.page.locator('#room-start').tap();await enterTouchMatch(host.page);await enterTouchMatch(guest.page);
+  for (const [index,member] of [host,guest].entries()) {
+    evidence.players[index].engine=await member.page.evaluate(()=>{
+      const gl=document.querySelector('#game').getContext('webgl2');
+      return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||gl.RENDERER);
+    });
+  }
   const read=await observe(host),initial=await until(read,s=>s?.phase==='active'&&s.connected,'Active guest');
   await snap(guest.page,'active-match');
   await guest.page.locator('[data-mobile-action=fire]').tap();

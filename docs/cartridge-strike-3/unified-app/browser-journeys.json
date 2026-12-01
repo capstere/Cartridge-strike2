@@ -1,0 +1,187 @@
+{
+  "desktop": {
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "results": [
+      {
+        "surface": "desktop",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "steps": [
+          "Create account and return to Main",
+          "Recover the account inside the app",
+          "Sign out and sign in to the existing account",
+          "Family play, invalid invitation and Back",
+          "Enter Family play and return from lobby Options",
+          "Create a private room and leave",
+          "Join by invitation and leave",
+          "Play Solo after leaving the third room",
+          "Play another online match in the same game",
+          "Final signed-in Main"
+        ],
+        "extraPages": 0,
+        "topLevelDepartures": 0,
+        "build": "a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37",
+        "renderedMatches": {
+          "solo": {
+            "before": {
+              "draws": 36339,
+              "clock": "0:15"
+            },
+            "after": {
+              "draws": 38922,
+              "clock": "0:14"
+            }
+          },
+          "online": {
+            "before": {
+              "draws": 55772,
+              "clock": "10:00"
+            },
+            "after": {
+              "draws": 56261,
+              "clock": "9:59"
+            }
+          }
+        },
+        "socketsClosed": 4,
+        "sameDocument": true,
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "browser": "156.0.8078.79",
+    "status": "PASS"
+  },
+  "portrait": {
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "results": [
+      {
+        "surface": "portrait",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "steps": [
+          "Create account and return to Main",
+          "Recover the account inside the app",
+          "Sign out and sign in to the existing account",
+          "Family play, invalid invitation and Back",
+          "Enter Family play and return from lobby Options",
+          "Create a private room and leave",
+          "Join by invitation and leave",
+          "Final signed-in Main"
+        ],
+        "extraPages": 0,
+        "topLevelDepartures": 0,
+        "build": "a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37",
+        "socketsClosed": 3,
+        "sameDocument": true,
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "browser": "156.0.8078.79",
+    "status": "PASS"
+  },
+  "landscape": {
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "results": [
+      {
+        "surface": "landscape",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "steps": [
+          "Create account and return to Main",
+          "Recover the account inside the app",
+          "Sign out and sign in to the existing account",
+          "Family play, invalid invitation and Back",
+          "Enter Family play and return from lobby Options",
+          "Create a private room and leave",
+          "Join by invitation and leave",
+          "Final signed-in Main"
+        ],
+        "extraPages": 0,
+        "topLevelDepartures": 0,
+        "build": "a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37",
+        "socketsClosed": 3,
+        "sameDocument": true,
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "browser": "156.0.8078.79",
+    "status": "PASS"
+  },
+  "installed": {
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "results": [
+      {
+        "surface": "installed",
+        "viewport": {
+          "width": 1018,
+          "height": 630
+        },
+        "steps": [
+          "Create account and return to Main",
+          "Recover the account inside the app",
+          "Sign out and sign in to the existing account",
+          "Family play, invalid invitation and Back",
+          "Enter Family play and return from lobby Options",
+          "Create a private room and leave",
+          "Join by invitation and leave",
+          "Final signed-in Main"
+        ],
+        "extraPages": 0,
+        "topLevelDepartures": 0,
+        "build": "a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37",
+        "socketsClosed": 3,
+        "sameDocument": true,
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "install": {
+      "manifestId": "https://cs2.capstere.com/",
+      "scope": "https://cs2.capstere.com/play/fps/",
+      "ownWindow": true,
+      "standalone": true
+    },
+    "browser": "156.0.8078.79",
+    "status": "PASS"
+  },
+  "public": {
+    "entry": "https://ago-recognize-mix-jazz.trycloudflare.com/play/fps/",
+    "results": [
+      {
+        "surface": "desktop",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "steps": [
+          "Create account and return to Main",
+          "Recover the account inside the app",
+          "Sign out and sign in to the existing account",
+          "Family play, invalid invitation and Back",
+          "Enter Family play and return from lobby Options",
+          "Create a private room and leave",
+          "Join by invitation and leave",
+          "Final signed-in Main"
+        ],
+        "extraPages": 0,
+        "topLevelDepartures": 0,
+        "build": "a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37",
+        "socketsClosed": 3,
+        "sameDocument": true,
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "browser": "156.0.8078.79",
+    "status": "PASS"
+  }
+}

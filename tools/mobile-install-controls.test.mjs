@@ -3,7 +3,7 @@ import test from 'node:test';
 
 for (const [title,secure,standalone,canInstall,pathname='/fps/',worker=secure] of [
   ['standalone launch',true,true,false],['insecure LAN',false,false,false],['supported browser',true,false,true],
-  ['account Solo',true,false,false,'/play/fps/',false]
+  ['canonical game',true,false,true,'/play/fps/'],['installed canonical game',true,true,false,'/play/fps/']
 ])test(title+' offers only a usable install action and retains worker updates',async t=>{
   const globals=['window','navigator','matchMedia','document','location'];
   const originals=Object.fromEntries(globals.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));

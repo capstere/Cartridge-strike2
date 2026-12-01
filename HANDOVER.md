@@ -1,5 +1,9 @@
 # Cartridge-Strike 3 development
 
+## Unified game and account registration
+
+[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) brings account and private room navigation into the full game at `/play/fps/`. The [player journey and verification](docs/cartridge-strike-3/unified-app/README.md) include the one-time transfer from a Pages installation. Production remains on the approved #81 release during review.
+
 ## Cartridge-Strike 3 menu follow-up
 
 The [Family play and menu return follow-up](docs/cartridge-strike-3/menu-flow-fixes/README.md) builds on merged PR #80. It records the player journey, browser checks and separate Pages and Pi revisions.

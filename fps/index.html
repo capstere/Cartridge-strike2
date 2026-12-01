@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Cartridge-Strike 3</title>
+  <script>
+    // Keep an installed Pages entry inside its original scope during the move.
+    if (location.origin === 'https://capstere.github.io' && location.pathname.startsWith('/Cartridge-strike2/fps/')) {
+      document.documentElement.hidden = true;
+      location.replace('./move.html' + location.search + location.hash);
+    }
+  </script>
   <link rel="manifest" crossorigin="use-credentials" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#07090d"><link rel="stylesheet" href="style.css?asset=7452e4cf038a0c5c">
+  <link rel="stylesheet" href="../ui/app-transfer.css?asset=7c23832801897ce3">
   <link rel="stylesheet" href="focus-hud.css?asset=3903bef280f0a401">
   <link rel="stylesheet" href="../ui/cs-theme.css?asset=adfcfef760cf3b6b">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="type.css?asset=ac608a62bf65c455">
@@ -93,11 +101,11 @@
   "../furniture-editor/wall-mounts.mjs": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../furniture-editor/wall-mounts.mjs?v=5.8.0": "../furniture-editor/wall-mounts.mjs?asset=4df0b847d675ba1b",
   "../shared/multiplayer/access-english.mjs": "../shared/multiplayer/access-english.mjs?asset=d260c29c40767623",
-  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=d6c84bc18500028b",
+  "../shared/multiplayer/build.mjs": "../shared/multiplayer/build.mjs?asset=d4145afec327e9bd",
   "../shared/multiplayer/collision-contract.mjs": "../shared/multiplayer/collision-contract.mjs?asset=3df890db42aab83e",
   "../shared/multiplayer/family-room.mjs": "../shared/multiplayer/family-room.mjs?asset=fa8f3fd9b12bfe0b",
   "../shared/multiplayer/input.mjs": "../shared/multiplayer/input.mjs?asset=f3ba8fc9aca4f865",
-  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=f88cb8219d84a8ab",
+  "../shared/multiplayer/map-build.mjs": "../shared/multiplayer/map-build.mjs?asset=70168413c6394348",
   "../shared/multiplayer/maps.mjs": "../shared/multiplayer/maps.mjs?asset=f470de327e30edab",
   "../shared/multiplayer/protocol.mjs": "../shared/multiplayer/protocol.mjs?asset=38835ea83f7f095e",
   "../shared/multiplayer/replay.mjs": "../shared/multiplayer/replay.mjs?asset=e9b420f7a8faa9c4",
@@ -105,7 +113,7 @@
   "../shared/multiplayer/world.mjs": "../shared/multiplayer/world.mjs?asset=7c4e29a5642ca402",
   "../shared/sha256.mjs": "../shared/sha256.mjs?asset=6056498b69ba1127",
   "../src/floor5-data.js": "../src/floor5-data.js?asset=5f1e306072124f99",
-  "../src/fps/account-profile.mjs": "../src/fps/account-profile.mjs?asset=8bd41e10e6b7f207",
+  "../src/fps/account-profile.mjs": "../src/fps/account-profile.mjs?asset=4b1cc42bb5308113",
   "../src/fps/action-audio.mjs": "../src/fps/action-audio.mjs?asset=5e850ea2d7d770a9",
   "../src/fps/action-models.mjs": "../src/fps/action-models.mjs?asset=d028e27fc8b792c0",
   "../src/fps/action-rules.mjs": "../src/fps/action-rules.mjs?asset=68c6458df2933fa5",
@@ -113,7 +121,7 @@
   "../src/fps/action-visuals.mjs?v=6.1.2": "../src/fps/action-visuals.mjs?asset=3978f4e7fc097652",
   "../src/fps/actor-occlusion.mjs": "../src/fps/actor-occlusion.mjs?asset=db572c0238a05d3c",
   "../src/fps/adaptive-resolution.mjs": "../src/fps/adaptive-resolution.mjs?asset=15742f0305f6a9a7",
-  "../src/fps/app.mjs": "../src/fps/app.mjs?asset=ca465b0be4378384",
+  "../src/fps/app.mjs": "../src/fps/app.mjs?asset=cb0e84ae269452cb",
   "../src/fps/appearance-package.mjs": "../src/fps/appearance-package.mjs?asset=04c3e0c4db8f1b32",
   "../src/fps/arsenal-menu.mjs": "../src/fps/arsenal-menu.mjs?asset=18d0b16d03393db4",
   "../src/fps/arsenal-preview.mjs": "../src/fps/arsenal-preview.mjs?asset=e51369f2e322a1ab",
@@ -199,7 +207,7 @@
   "../src/fps/materials.mjs": "../src/fps/materials.mjs?asset=5a286f41dfd8a299",
   "../src/fps/materials.mjs?v=5.5.0": "../src/fps/materials.mjs?asset=5a286f41dfd8a299",
   "../src/fps/menu-interactions.mjs": "../src/fps/menu-interactions.mjs?asset=24e1cabf03f793fa",
-  "../src/fps/menu-navigation.mjs": "../src/fps/menu-navigation.mjs?asset=3960ddeb6b1f9a54",
+  "../src/fps/menu-navigation.mjs": "../src/fps/menu-navigation.mjs?asset=24a065a988c7332d",
   "../src/fps/minimap-cache.mjs": "../src/fps/minimap-cache.mjs?asset=c3124eea4cb11291",
   "../src/fps/mobile-controls.mjs": "../src/fps/mobile-controls.mjs?asset=5e152197de014d31",
   "../src/fps/mobile-layout.mjs": "../src/fps/mobile-layout.mjs?asset=bc567c02a0cb5697",
@@ -210,22 +218,23 @@
   "../src/fps/movement.mjs": "../src/fps/movement.mjs?asset=d58c1d58054e1c0d",
   "../src/fps/navigation.mjs": "../src/fps/navigation.mjs?asset=7597f6c7ee9cf892",
   "../src/fps/network/connection.mjs": "../src/fps/network/connection.mjs?asset=3389db75c38de0c8",
-  "../src/fps/network/menu.mjs": "../src/fps/network/menu.mjs?asset=0b9a177477420640",
-  "../src/fps/network/room-invitation.mjs": "../src/fps/network/room-invitation.mjs?asset=9dd20dcee5d38943",
+  "../src/fps/network/menu.mjs": "../src/fps/network/menu.mjs?asset=54f6afad38431424",
+  "../src/fps/network/room-invitation.mjs": "../src/fps/network/room-invitation.mjs?asset=33f78f853e6c21e2",
   "../src/fps/network/room-moderation.mjs": "../src/fps/network/room-moderation.mjs?asset=aa285bfcfc0b5dfe",
-  "../src/fps/network/room-ui.mjs": "../src/fps/network/room-ui.mjs?asset=20f2b87ada77addf",
+  "../src/fps/network/room-ui.mjs": "../src/fps/network/room-ui.mjs?asset=fd84d8c1e1601fbe",
   "../src/fps/network/session.mjs": "../src/fps/network/session.mjs?asset=01d41897c0366259",
   "../src/fps/operator-equipment.mjs": "../src/fps/operator-equipment.mjs?asset=3e0a456b18e2ff44",
   "../src/fps/operator-locomotion.mjs": "../src/fps/operator-locomotion.mjs?asset=18d8e7eddca0a39b",
   "../src/fps/operator-outfits.mjs": "../src/fps/operator-outfits.mjs?asset=eef9305f6b106761",
-  "../src/fps/options-menu.mjs": "../src/fps/options-menu.mjs?asset=dcd18edc29a28225",
+  "../src/fps/options-menu.mjs": "../src/fps/options-menu.mjs?asset=5834803190804d05",
   "../src/fps/physics.mjs": "../src/fps/physics.mjs?asset=4290cf6b646d3739",
   "../src/fps/physics.mjs?v=5.5.0": "../src/fps/physics.mjs?asset=4290cf6b646d3739",
   "../src/fps/player-names.mjs": "../src/fps/player-names.mjs?asset=bd539a2978407fed",
   "../src/fps/presentation-hands.mjs": "../src/fps/presentation-hands.mjs?asset=13a42f4b93b36b54",
   "../src/fps/presentation-lightfield.mjs": "../src/fps/presentation-lightfield.mjs?asset=4449c3740608563d",
   "../src/fps/presentation-motion.mjs": "../src/fps/presentation-motion.mjs?asset=e3034fc59b5ee28d",
-  "../src/fps/private-character-store.mjs": "../src/fps/private-character-store.mjs?asset=79935c5d1f06ee15",
+  "../src/fps/private-character-store.mjs": "../src/fps/private-character-store.mjs?asset=2c068eddbaca2996",
+  "../src/fps/private-room-panel.mjs": "../src/fps/private-room-panel.mjs?asset=c28a77d8451757bd",
   "../src/fps/project-batches.mjs": "../src/fps/project-batches.mjs?asset=9832c7e04a8c3e29",
   "../src/fps/project-visibility.mjs": "../src/fps/project-visibility.mjs?asset=09d88a90a172ac02",
   "../src/fps/reference-environment.mjs": "../src/fps/reference-environment.mjs?asset=107261780988f2be",
@@ -247,7 +256,7 @@
   "../src/fps/render.mjs?v=floor5-environment-1": "../src/fps/render.mjs?asset=ab566c356d669795",
   "../src/fps/replay-playback.mjs": "../src/fps/replay-playback.mjs?asset=1aafa6755ca40a22",
   "../src/fps/replay-render.mjs": "../src/fps/replay-render.mjs?asset=0ecec4348439f879",
-  "../src/fps/riposte-audio.mjs": "../src/fps/riposte-audio.mjs?asset=069c4f8c9e814770",
+  "../src/fps/riposte-audio.mjs": "../src/fps/riposte-audio.mjs?asset=1be7b383206749f9",
   "../src/fps/riposte-cues.mjs": "../src/fps/riposte-cues.mjs?asset=85f4ef786cb73eb9",
   "../src/fps/riposte-fps-math.mjs": "../src/fps/riposte-fps-math.mjs?asset=6ab19915fca0fcbd",
   "../src/fps/riposte-fx-pool.mjs": "../src/fps/riposte-fx-pool.mjs?asset=eea8b5a0a319705d",
@@ -297,8 +306,10 @@
   "../src/fps/zombies.mjs": "../src/fps/zombies.mjs?asset=a42c314a5bd6381d",
   "../src/world.js": "../src/world.js?asset=1ebcd89ac4e7f803",
   "../src/world.js?v=5.5.0": "../src/world.js?asset=1ebcd89ac4e7f803",
-  "../ui/cs-install.mjs": "../ui/cs-install.mjs?asset=a96a0ec6300bf1d6",
-  "../ui/cs-mobile.mjs": "../ui/cs-mobile.mjs?asset=ca3297bd161a81dd",
+  "../ui/app-transfer.mjs": "../ui/app-transfer.mjs?asset=9b64c7e385cfa8e3",
+  "../ui/cs-install.mjs": "../ui/cs-install.mjs?asset=345b176a41e67e7a",
+  "../ui/cs-mobile.mjs": "../ui/cs-mobile.mjs?asset=ad71dd0c7586a4d7",
+  "../ui/local-saves.mjs": "../ui/local-saves.mjs?asset=20d0c16eb76f07d6",
   "../vendor/colyseus/colyseus.js": "../vendor/colyseus/colyseus.js?asset=e5a315d6c7c8d09a",
   "../vendor/qrcode-generator/qrcode.mjs": "../vendor/qrcode-generator/qrcode.mjs?asset=ea91d7118a539528",
   "../vendor/three/addons/geometries/RoundedBoxGeometry.js": "../vendor/three/addons/geometries/RoundedBoxGeometry.js?asset=c1b7c9bd2cddff2e",
@@ -318,9 +329,9 @@
   "three/addons/utils/BufferGeometryUtils.js": "../vendor/three/addons/utils/BufferGeometryUtils.js?asset=fda7e946b8e0b5ab"
  }
 }</script>
-  <link rel="stylesheet" href="network.css?asset=a104c6ce8a6be121">
-  <link rel="stylesheet" href="account.css?asset=8b5ee364817ca9ee">
-  <link rel="stylesheet" href="routes.css?asset=d937eda13a3d327b">
+  <link rel="stylesheet" href="network.css?asset=36e97666a9389cda">
+  <link rel="stylesheet" href="account.css?asset=9336f880ff2ff037">
+  <link rel="stylesheet" href="routes.css?asset=f7067edc877ee383">
   <link rel="stylesheet" href="options.css?asset=9c678ebc823d2fb4">
   <link rel="stylesheet" href="menu-interactions.css?asset=6a98bdb263e9e01b">
 <meta name="robots" content="noindex,nofollow">
@@ -335,9 +346,9 @@
       <a class="lb-brand" href="?screen=main" aria-label="Cartridge-Strike"><span class="lb-mark" aria-hidden="true"><i></i></span><span>CARTRIDGE<b>//STRIKE</b> 3</span></a>
       <button type="button" id="route-back" class="route-back" hidden>← Back</button>
       <div class="lb-tools account-tools">
-        <div id="guest-account"><span>Guest</span><span aria-hidden="true">·</span><button type="button" id="account-sign-in" data-go="profile">Sign in</button><a id="account-server-sign-in" target="_blank" rel="noopener" hidden>Sign in</a></div>
+        <div id="guest-account"><span>Guest</span><span aria-hidden="true">·</span><button type="button" id="account-sign-in" data-go="profile">Sign in</button></div>
         <details id="account-menu" hidden>
-          <summary id="account-summary"><span data-profile-name></span><span aria-hidden="true">⌄</span></summary>
+          <summary id="account-summary"><span class="account-identity"><span data-profile-name></span><small data-account-username hidden></small></span><span aria-hidden="true">⌄</span></summary>
           <div class="account-menu-actions"><button type="button" data-go="profile">Manage account</button><button type="button" id="account-sign-out">Sign out</button><p id="account-menu-status" role="status"></p></div>
         </details>
       </div>
@@ -350,7 +361,7 @@
           <button type="button" data-go="play" class="home-play">Play <span aria-hidden="true">→</span></button>
           <button type="button" data-go="classes">Loadout</button>
           <button type="button" data-go="options">Options</button>
-          <a class="main-family-link" data-family-link hidden>Family play</a>
+          <a class="main-family-link" id="home-family" data-family-link hidden>Family play</a>
         </nav>
       </div>
     </section>
@@ -366,11 +377,26 @@
     <section data-menu-transition class="route-panel sub-panel" data-panel="friends" aria-labelledby="friends-title" hidden>
       <h1 id="friends-title" tabindex="-1">With friends</h1>
       <div class="route-cards">
-        <a class="route-card image-floor" data-family-link hidden><strong>Family room</strong><span>Join with the family password or remembered access.</span></a>
-        <a class="route-card" data-join-code hidden><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
-        <a class="route-card image-arena" data-private-link hidden><strong>Create room</strong><span>Host a private match for friends.</span></a>
+        <a id="friends-family" class="route-card image-floor" data-family-link hidden><strong>Family room</strong><span>Join with the family password or remembered access.</span></a>
+        <a id="friends-join" class="route-card" data-join-code hidden><strong>Join room</strong><span>Enter an invitation code from your host.</span></a>
+        <a id="friends-create" class="route-card image-arena" data-private-link hidden><strong>Create room</strong><span>Host a private match for friends.</span></a>
         <a class="route-card" href="?network=local" data-lan-link><strong>LAN server</strong><span>Play on this local server.</span></a>
       </div>
+    </section>
+
+    <section data-menu-transition id="private-room-panel" class="route-panel sub-panel" data-panel="private-room" aria-labelledby="private-room-title" hidden>
+      <h1 id="private-room-title" tabindex="-1">Private room</h1>
+      <form class="network-form room-gate" data-pilot-form method="post" hidden>
+        <label>Server invite code<input id="server-invite" name="invite" type="password" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <button type="submit">Continue</button>
+      </form>
+      <form class="network-form room-gate" data-exchange-form method="post" hidden>
+        <label>Room invitation code<input id="join-invitation" name="code" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <button type="submit">Continue</button>
+      </form>
+      <p data-room-notice role="status" aria-live="polite"></p>
+      <button type="button" class="route-back" data-room-retry hidden>Retry</button>
+      <div data-room-form></div>
     </section>
 
     <section data-menu-transition class="route-panel sub-panel" data-panel="classes" aria-labelledby="classes-title" hidden>
@@ -420,6 +446,10 @@
       <p>Choose Solo or With friends from Play. Open Family room under With friends. Your saved characters are available in Solo setup.</p></article>
     </section>
 
+    <section data-menu-transition class="route-panel sub-panel" data-panel="credits" aria-labelledby="credits-title" hidden>
+      <h1 id="credits-title" tabindex="-1">Credits and licenses</h1>
+      <div class="route-details" data-credits-body></div>
+    </section>
     <section class="lb-left" data-panel="setup" hidden>
       <header class="lb-intro intro">
         <p class="lb-tag eyebrow"><span class="status-dot"></span>Floor 5 Laboratory</p>
@@ -496,7 +526,7 @@
       <div id="menu-settings"></div>
     </section>
 
-    <footer class="lb-foot"><span id="game-version">Cartridge-Strike 3</span><button type="button" class="footer-link" data-go="news">What’s new</button><a href="../credits.html" target="_blank" rel="noopener">Credits</a></footer>
+    <footer class="lb-foot"><span id="game-version">Cartridge-Strike 3</span><button type="button" class="footer-link" data-go="news">What’s new</button><button type="button" class="footer-link" data-go="credits">Credits</button></footer>
   </main>
   <div id="hud" hidden>
     <div id="deployment-countdown" role="status" aria-live="polite" aria-atomic="true" hidden><small>Match begins in</small><strong></strong></div>
@@ -572,10 +602,10 @@
   </aside>
   <div id="fatal" hidden><h2>The game could not start</h2><pre></pre><p>Reload the page or open the game in a separate browser tab.</p><a id="fatal-menu-back" href="/play/fps/" hidden>Back to menu</a></div>
   <script type="module" src="../src/fps/menu-interactions.mjs?asset=24e1cabf03f793fa"></script>
-  <script type="module" src="../src/fps/menu-navigation.mjs?asset=3960ddeb6b1f9a54"></script>
+  <script type="module" src="../src/fps/menu-navigation.mjs?asset=24a065a988c7332d"></script>
   <script type="module" async src="../src/fps/match-flow.mjs?asset=8eedff985d33f277"></script>
-  <script type="module" src="../src/fps/app.mjs?asset=ca465b0be4378384"></script>
+  <script type="module" src="../src/fps/app.mjs?asset=cb0e84ae269452cb"></script>
   <script type="module" src="../src/fps/lobby-stage.mjs?asset=14c257e09bd74c87"></script>
-  <script type="module" src="../ui/cs-mobile.mjs?asset=ca3297bd161a81dd"></script>
+  <script type="module" src="../ui/cs-mobile.mjs?asset=ad71dd0c7586a4d7"></script>
   <script type="module" src="../src/fps/hud-shell.mjs?asset=1995b7b423fa1a4d"></script>
 </body></html>
