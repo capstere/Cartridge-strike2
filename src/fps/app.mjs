@@ -963,6 +963,7 @@ function loadingControllerFrame(){
  pollMenuController();
  raf=requestAnimationFrame(loadingControllerFrame);
 }
+let lastWaitingBackdrop=null;
 function frame(now){try{
  if(exitingInternetRoom){if(unifiedApp)raf=requestAnimationFrame(frame);return;}
  checkTouchOrientation();
@@ -994,7 +995,16 @@ function frame(now){try{
    if(renderer.visualDepth)renderer.visualDepth.enabled=settings.ambientOcclusion;
    if(replayFrame?.stage==='replay')drawReplay(renderer,replayFrame);
    else if(!replayFrame){
-     tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),renderDt);presentViewEffects();
+     // Keep one backdrop under the full-window waiting room. Reference maps
+     // keep animating their authored scenery, e.g. Meltem's moored boats.
+     const covered=unifiedApp&&!world.referenceId&&modal==='online'&&networkSession?.room?.state.phase==='waiting'&&!$('online-room').hidden;
+     const backdrop=covered?[networkJoinGeneration,networkSession.worldRevision,innerWidth,innerHeight,devicePixelRatio,
+       settings.graphics,settings.fieldOfView,settings.ambientOcclusion,settings.dynamicResolution].join(':'):null;
+     if(!covered||backdrop!==lastWaitingBackdrop){
+       tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),renderDt);
+     }
+     lastWaitingBackdrop=backdrop;
+     presentViewEffects();
    }
  }
  if(now-hudAt>100){updateHud();hudAt=now;}
@@ -1092,7 +1102,7 @@ $('start').addEventListener('cs-start-match',launchMatch);
 $('mobile-controls').addEventListener('pointerdown',()=>{
  if(holdingDeployment() && audio?.volume>0 && audio.context?.state!=='running')audio.unlock();
 },{capture:true});
-document.addEventListener('webglcontextrestored',()=>renderBudget.invalidate(),true);
+document.addEventListener('webglcontextrestored',()=>{lastWaitingBackdrop=null;renderBudget.invalidate();},true);
 $('countdown-look').onclick=()=>{if(modal)return;audio.unlock();requestMouse();};
 $('death-restart').onclick=restartMatch;$('resume').onclick=resume;$('restart').onclick=newMatch;$('new-match').onclick=newMatch;$('close-buy').onclick=closeBuy;$('return-buy').onclick=closeBuy;
 $('fullscreen-toggle').onclick=()=>{window.__csFlow?.fullscreen?.toggle();syncFullscreenToggle();};
