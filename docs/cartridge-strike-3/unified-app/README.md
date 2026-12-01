@@ -11,9 +11,9 @@ The candidate uses `/play/fps/` as its full app on the game server. Main, the ac
 
 ## Play and watch
 
-[Open the isolated HTTPS preview](https://ago-recognize-mix-jazz.trycloudflare.com/play/fps/) or [watch the continuous walkthrough](journey.mp4). The preview serves revision `f3579324c50d194183f1426be8e575fbd8c81aa5`, build `a8bde4522c7e91b1e875e454a121a4a8edfc37bd78071ad9a27251abab9b1f37`. Its server invitation and family password were supplied separately to the owner.
+[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) links the current isolated HTTPS preview and its release revision. The owner has the preview's server invitation and family password. [Watch the continuous walkthrough](journey.mp4).
 
-The 2 min 3 s silent recording follows a disposable account from Main through registration, recovery, sign-in and the three room entries. It also shows Solo deployment, a later private match and the final signed-in Main. Its account codes belong to the temporary local fixture.
+The 2 min 3 s silent recording on revision `f3579324` (build `a8bde452`) follows a disposable account from Main through registration, recovery, sign-in and the three room entries. It also shows Solo deployment, a later private match and the final signed-in Main. Its account codes belong to the temporary local fixture.
 
 ## Verification
 
@@ -27,8 +27,10 @@ The full journey driver is `tools/unified-app-browser.mjs`. Its receipt records 
 | Installed Linux Chromium app | 1018 × 630 | 0 | 0 | 3 |
 | Public HTTPS preview, desktop | 1280 × 720 | 0 | 0 | 3 |
 
-Each run kept its original game document and finished at signed-in Main. Desktop additionally deployed into Solo after leaving the third room, then started another online match. Both game clocks advanced while the game canvas drew new frames. [Full browser receipts](browser-journeys.json)
+These five recorded runs used build `a8bde452`. Each kept its original game document and finished at signed-in Main. Desktop additionally deployed into Solo after leaving the third room, then started another online match. Both game clocks advanced while the game canvas drew new frames. [Full browser receipts](browser-journeys.json)
 
 The file transfer retained source saves, imported settings into a new installation, preserved existing choices by default and handled a conflicting model ID. A compatible private model was loaded and selected in Solo after reload. An unreadable legacy model was named and left on the source device. The legacy installed Pages branch was exercised with a simulated standalone signal. Physical iOS and Android installation behavior remains unverified. [Save transfer receipt](local-saves.json)
+
+The subsequent WebKit family-room check exposed an audio preload continuing as a legacy room link left its document. The updated cue queue cancels on departure and resumes unfinished clips on return. The family check also compares each client build with the authority across restart. The current preview and final check results are tracked in [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82).
 
 Production recovery starts from the approved #81 revision `3c5605142dc7e35987b7fd02ed10983521a1cba1` and build `863a7826d4b53fd2980a71deb060867c85c9e8f8ea73bdd9104b40d668085efa`. This preview uses an isolated server, account database, room settings and access codes.

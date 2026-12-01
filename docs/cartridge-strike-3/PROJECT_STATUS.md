@@ -2,7 +2,7 @@
 
 ## Unified game and account registration
 
-[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) previews the full game at `/play/fps/`. The isolated preview uses source revision `f3579324c50d194183f1426be8e575fbd8c81aa5`. The [walkthrough and verification](unified-app/README.md) cover the account panel, private rooms, installed window and one-time Pages save transfer. The next step is review of the focused PR.
+[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) previews the full game at `/play/fps/`. The PR lists the current isolated preview, exact runtime revision and hosted checks. The recorded walkthrough uses `f3579324c50d194183f1426be8e575fbd8c81aa5`. The [walkthrough and verification](unified-app/README.md) cover the account panel, private rooms, installed window and one-time Pages save transfer. The next step is review of the focused PR.
 
 Production runs the [#81 menu follow-up](menu-flow-fixes/README.md) at `3c5605142dc7e35987b7fd02ed10983521a1cba1` on Pages and Pi. The earlier [menu candidate](menu-account-polish/README.md) and [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) retain their measured evidence.
 

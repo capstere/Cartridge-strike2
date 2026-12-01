@@ -84,6 +84,6 @@ try{
   await page.locator('[data-account-profile] form:visible input[name=username]').waitFor();
   await open();await page.locator('[data-outfit=issued][aria-pressed=true]').waitFor();
   assert.equal(await page.locator('[data-outfit]').count(),5);assert.deepEqual(errors,[]);
-  const result={publicRegistration:true,distinctPortraits:11,earned:ids,worn,logoutFallback:'issued',physicalDevice:false,browser:browser.version()};
+  const result={seededAccountSignIn:true,distinctPortraits:11,earned:ids,worn,logoutFallback:'issued',physicalDevice:false,browser:browser.version()};
   await writeFile(join(output,'wardrobe.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 }finally{await browser?.close();await fixture.close();}

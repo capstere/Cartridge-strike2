@@ -172,7 +172,7 @@ async function open(mobile,roomId){
 }
 async function observeFeedback(page){
  await page.evaluate(async()=>{
-  const {Mesh,Matrix4}=await import('/vendor/three/three.module.js');
+  const {Mesh,Matrix4}=await import('three');
   const {AudioSystem}=await import('/play/src/fps/riposte-audio.mjs');
   const feedback=window.competitiveFeedback={audio:[],marker:[],liveHits:[],hitLabels:[],warnings:[],batches:{},timing:[]};
   const replayTitle=()=>{

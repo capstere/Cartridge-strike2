@@ -48,7 +48,10 @@ async function run(input) {
     await page.waitForURL('**/fps/');
     await page.locator('#home-title').waitFor();
     progress('Main ready');
-    await page.getByRole('link',{name:'Credits'}).waitFor();
+    await press(page.getByRole('button',{name:'Credits',exact:true}));
+    await page.locator('[data-panel=credits] [data-credits-body]').filter({hasText:'Riposte'}).waitFor();
+    await back();await page.locator('#home-title').waitFor();
+    assert.equal(context.pages().length,1);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await route(),'main');
     assert.ok(await page.locator('.cs-rotate').isHidden());
@@ -62,7 +65,9 @@ async function run(input) {
     await go('play'); assert.equal(await route(),'play');
     assert.equal(await page.getByRole('button',{name:/Public matches/}).count(),0);
     await go('friends'); assert.equal(await route(),'friends');
-    assert.equal(new URL(await page.locator('[data-panel="friends"] [data-family-link]').getAttribute('href'),page.url()).pathname,'/room/JESPERS-ROOM');
+    const family=new URL(await page.locator('[data-panel="friends"] [data-family-link]').getAttribute('href'),page.url());
+    assert.equal(family.pathname,'/play/fps/');
+    assert.equal(family.searchParams.get('screen'),'family');
     await back(); await page.locator('#play-title').waitFor();
     assert.equal(await page.evaluate(() => document.activeElement.dataset.go),'friends');
     await back(); await page.locator('#home-title').waitFor();

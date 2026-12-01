@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {experienceCueTiming,impactSurface,menuClickFile,riposteCueUrl,stepSurface} from './riposte-cues.mjs';
-import {AudioSystem} from './riposte-audio.mjs';
+import {AudioSystem,RIPOSTE_AUDIO_FILES} from './riposte-audio.mjs';
 import {FloorAudio} from './floor-audio.mjs';
 
 const repository=new URL('../../',import.meta.url);
@@ -21,6 +21,36 @@ test('every selected donor take is byte-identical and has documented CC0 source 
     if(!timing.has(pack))timing.set(pack,JSON.parse(read('frontline/source/assets/sfx/'+pack+'/meta.json')).s);
     assert.deepEqual(frames,timing.get(pack)[id],file);
   }
+});
+
+test('a cancelled preload stops the cue queue and resumes missing clips while reporting genuine failures',async t=>{
+  const audio=new AudioSystem(null,{});
+  audio.initializeContext=()=>true;
+  audio.context={decodeAudioData:async()=>({sampleRate:48000,length:1,getChannelData:()=>new Float32Array(1)})};
+  const known=RIPOSTE_AUDIO_FILES[0], missing=RIPOSTE_AUDIO_FILES[1];
+  audio.reuseBuffers.set(known,{});
+  audio.extraTakes.add('armes/g_far_rifle-2.mp3');
+  const requests=[];
+  const fetch=t.mock.method(globalThis,'fetch',(url,{signal})=>{
+    requests.push(url.href);
+    if(requests.length===1)return Promise.reject(Error('Load request cancelled'));
+    return new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
+  });
+  audio.prepareRiposteAudio();
+  await audio.reuseLoad;
+  assert.equal(requests.length,3,'Only the three in-flight requests were started');
+  assert.match(audio.errors.join(' '),/Load request cancelled/);
+
+  fetch.mock.mockImplementation(async url=>{
+    requests.push(url.href);
+    return url.href===riposteCueUrl(missing).href ? new Response(null,{status:404}) : new Response(new Uint8Array(4));
+  });
+  audio.resumeCueLoads();
+  await audio.reuseLoad;
+  assert(!requests.includes(riposteCueUrl(known).href),'The previously decoded clip was retained');
+  assert(audio.reuseBuffers.has('armes/g_far_rifle-2.mp3'),'The previously requested alternate shot also resumes');
+  assert.equal(audio.reuseBuffers.size,new Set([...RIPOSTE_AUDIO_FILES,...audio.extraTakes]).size-1);
+  assert.match(audio.errors.join(' '),/HTTP 404/);
 });
 
 test('world surfaces select the established donor banks',()=>{

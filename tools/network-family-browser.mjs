@@ -66,7 +66,24 @@ async function open(browser, id, preset, viewport) {
   const client = {id, page, context, engine: browser.browserType().name(), version: browser.version(), viewports: {},
     touch: !!preset.hasTouch, ws: {connections: 0, sent: 0, received: 0}, exceptions: [], codesInUrls: 0};
   clients.push(client);
-  page.on('pageerror', e => client.exceptions.push(e.name));
+  const publicPath = raw => {
+    try {
+      const url = new URL(raw,fixture.origin);
+      return url.origin === fixture.origin ? url.pathname : url.protocol;
+    } catch { return '[unknown URL]'; }
+  };
+  const withoutSecrets = raw => String(raw)
+    .replace(/https?:\/\/[^\s)]+/g, publicPath)
+    .replaceAll(fixture.invite,'[redacted]').replaceAll(fixture.familyPassword,'[redacted]').replaceAll(incorrect,'[redacted]');
+  page.on('pageerror', e => {
+    client.exceptions.push(withoutSecrets((e.stack || e.message || e.name).split('\n')[0]));
+    if(process.env.FPS_DEBUG_REQUESTS)console.log(client.id, 'pageerror', publicPath(page.url()), withoutSecrets(e.stack || e.message));
+  });
+  if(process.env.FPS_DEBUG_REQUESTS){
+    page.on('requestfailed', req => console.log(client.id, 'requestfailed', req.resourceType(),publicPath(req.url()),withoutSecrets(req.failure()?.errorText)));
+    page.on('response',res => { if(res.status()>=400)console.log(client.id,'response', res.status(),publicPath(res.url())); });
+    page.on('console',msg => { if(msg.type()==='error')console.log(client.id,'console', withoutSecrets(msg.text())); });
+  }
   page.on('request', req => {
     if ([fixture.invite, fixture.familyPassword, incorrect].some(code => req.url().includes(code))) client.codesInUrls++;
   });
@@ -184,6 +201,7 @@ async function enter(client, name, wrongFirst = false) {
   assert(await page.getByRole('dialog', {name: 'Rotate your screen'}).isHidden(), 'The waiting room is usable in portrait');
   assert.equal((await page.locator('#room-identity').innerText()).trim(), alias);
   await page.locator('#room-roster tr').filter({hasText: name}).waitFor();
+  client.buildHash = await page.evaluate(async ()=>(await import('../shared/multiplayer/build.mjs')).CONTRACT.buildHash);
   client.renderer = await page.locator('#game').evaluate(canvas => {
     const gl = canvas.getContext('webgl2');
     if (!gl || gl.isContextLost()) throw Error('Floor 5 renderer unavailable');
@@ -304,7 +322,8 @@ try {
   await desktop.page.locator('#menu[data-screen=main] #home-title').waitFor();
   await revisit(desktop, true);
   const finished = await verifyEmpty();
-  for (const {exceptions, ws, codesInUrls} of clients) {
+  for (const {buildHash, exceptions, ws, codesInUrls} of clients) {
+    assert.equal(buildHash,active.contract.buildHash,'Browser and both authority instances use the same release');
     assert.deepEqual(exceptions, []);
     assert.equal(codesInUrls, 0);
     assert(ws.connections > 0 && ws.received > 0 && ws.sent > 0, 'A real two-way WSS channel reached each browser');
@@ -313,8 +332,8 @@ try {
     buildHash: active.contract.buildHash, protocolVersion: active.contract.protocolVersion,
     manifestSha256: createHash('sha256').update(await readFile(new URL('../build-info.json', import.meta.url))).digest('hex'),
     physicalDevices: false, osPasswordManagerTested: false, sharedLink: landingPath, deviceScaleFactor: 1,
-    clients: clients.map(({id, engine, version, renderer, touch, touchCapabilities, viewports, ws}) =>
-      ({id, engine, version, renderer, touch, touchCapabilities, viewports, ws})),
+    clients: clients.map(({id, engine, version, renderer, buildHash, touch, touchCapabilities, viewports, ws}) =>
+      ({id, engine, version, renderer, buildHash, touch, touchCapabilities, viewports, ws})),
     emptyWindows: {before, departed, restarted, finished}, waitingPlayers: waiting.players, activeTick: active.matches[0].tick,
     authorityProcesses: authorityStarts, restoredSettings: {mode: 'classic', fillBots: false}, optionsPreservedWaitingRoom: true,
     inviteRejection: 403, passwordRejection: 403, sameProfileRevisit: ['iphone-webkit', 'desktop-chromium']};

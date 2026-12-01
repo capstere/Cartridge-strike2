@@ -635,11 +635,13 @@ if(internetMode)document.addEventListener('cs-exit-private-room',event=>{
  event.preventDefault();void leaveInternetRoom();
 });
 window.addEventListener('pagehide',event=>{
+ audio?.suspendCueLoads();
  if(internetMode)exitingInternetRoom=true;
  if(internetMode || !event.persisted)disposeGamePage();
 });
 window.addEventListener('pageshow',event=>{
  if(internetMode&&event.persisted&&pageDisposed)location.replace(roomMain());
+ else if(event.persisted)audio?.resumeCueLoads();
 });
 async function joinNetwork(options){
  if(!networkMode)throw Error('Open a multiplayer lobby first.');
@@ -1157,6 +1159,7 @@ window.addEventListener('mousemove',e=>{if(document.pointerLockElement!==$('game
 document.addEventListener('mousedown',e=>{if(replayFrame&&e.button===0&&document.pointerLockElement===$('game')){skipReplay();e.preventDefault();return;}if(e.target!==$('game')||e.button!==0||modal||teamRadioOpen)return;if(document.pointerLockElement!==$('game')){resume();return;}if(holdingDeployment())return;if(!fire)recordFirePress();fire=true;});window.addEventListener('mouseup',e=>{if(e.button===0)fire=false;});window.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerlockerror',()=>{if(pendingSoloMouse){pendingSoloMouse=false;return;}if(!mobile.enabled&&!modal){showPause();$('pause-note').textContent='Mouse capture failed. Open the game in its own tab and select Resume again.';}});
 window.addEventListener('offline',()=>networkSession?.interruptConnection());
+window.addEventListener('online',()=>audio?.resumeCueLoads());
 document.addEventListener('pointerlockchange',()=>{if(mobile.enabled)return;if(document.pointerLockElement=== $('game')){const awaitingLoad=modal==='menu'&&pendingSoloMouse;pendingSoloMouse=false;if(modal&&!awaitingLoad){unlockMouse();return;}}if(document.pointerLockElement!==$('game')){pendingSoloMouse=false;clearInput();if(!modal&&game.player?.alive)showPause();}});window.addEventListener('blur',()=>{deployment.suspend();clearInput();if(!modal)showPause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){deployment.suspend();clearInput();if(!modal)showPause();}});
 
 function updateMode(){
