@@ -4,7 +4,7 @@ export const CONTRACT = Object.freeze({
   "protocolVersion": 23,
   "protocolHash": "d641d7ae4590b0fa3de0d2cd2b856eafe1566fe92eff43b3542a470b0f39ec3c",
   "configHash": "aa077167c090b3a48b20467c80a58063923c2c6fad05ff1e74a5bd5aec13eab6",
-  "buildHash": "5f244a59088c92ac723b08113a64b7342fb0878cfead910142152394dd19d370",
+  "buildHash": "bf92fdd87693a8f09a8a67e0fd590503ad272ff1428ae792140c2bb60b58392b",
   "tickRate": 60,
   "patchMs": 50,
   "mapId": "floor5-prepared",
