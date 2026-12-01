@@ -75,6 +75,7 @@ try {
   await dialog.waitFor();
   assert.equal(new URL(p.url()).origin+new URL(p.url()).pathname,canonical);
   assert.equal(context.pages().length,1);
+  const build=await p.evaluate(async()=>(await import('../shared/multiplayer/build.mjs')).CONTRACT.buildHash);
   // Give an already-saved character the incoming UUID with different content.
   await p.evaluate(async id=>{
     const s = await import('../src/fps/private-character-store.mjs');
@@ -181,8 +182,8 @@ try {
   assert.equal(legacy.pages().length,1);
   assert.deepEqual(errors,[]); assert.deepEqual(external,[]); assert.deepEqual(privatePosts,[]);
   await legacy.close();
-  const report={status:'PASS',browser:browser.version(),transport:'Two local TLS origins, canonical production paths',
-    savedBytes:'Fitted operator export rendered in Solo, distinct conflicting operator preserved, SHA-256 verified',preferredIdRemapped:true,
+  const report={status:'PASS',build,browser:browser.version(),transport:'Two local TLS origins, canonical production paths',
+    savedBytes:'Fitted operator export loaded and selected in Solo, distinct conflicting operator preserved, SHA-256 verified',preferredIdRemapped:true,
     defaultPreservedConflicts:true,pristineDefaultsImported:true,skippedUnusableCopy:true,explicitOverwriteWorked:true,repeatedImportIdempotent:true,
     truncatedFileRejected:true,originalStillPresent:true,sameTab:true,privateDataUploaded:false,
     installedLegacyBranch:'Simulated navigator.standalone; no out-of-scope link exposed'};
