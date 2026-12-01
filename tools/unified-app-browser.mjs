@@ -11,6 +11,8 @@ import {resumeDesktop} from './network-browser-resume.mjs';
 const output=process.env.CS3_APP_EVIDENCE||'test-results/unified-app';
 const surfaces=(process.env.CS3_APP_SURFACES||'desktop,portrait,landscape').split(',');
 const publicPreview=process.env.CS3_APP_PREVIEW;
+const idleMs=Number(process.env.CS3_APP_LOBBY_IDLE_MS || 0);
+assert(Number.isInteger(idleMs)&&idleMs>=0&&idleMs<=30000,'Use a lobby idle duration of 0–30000 ms');
 const target=publicPreview?JSON.parse(await readFile(publicPreview,'utf8')):
   await startPilotFixture({familyRoom:true,host:'cs2.capstere.com',mirrorPages:true});
 if (publicPreview) assert(/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(target.origin),'Use a disposable project preview for the account journey');
@@ -20,8 +22,9 @@ const evidence={entry,results:[],errors:[]};
 await mkdir(output,{recursive:true});
 const installed=surfaces.includes('installed');
 assert(!installed||surfaces.length===1,'Run the installed profile separately');
+const foreground=['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'];
 const launch={executablePath:process.env.CHROMIUM_PATH||undefined,channel:process.env.CHROMIUM_PATH?undefined:'chromium',
-  args:[...(target.args||[]),...(process.env.WAYLAND_DISPLAY&&installed?['--ozone-platform=wayland']:[]),
+  args:[...(target.args||[]),...(!installed?foreground:[]),...(process.env.WAYLAND_DISPLAY&&installed?['--ozone-platform=wayland']:[]),
     '--use-angle='+(process.env.FPS_NETWORK_ANGLE||(process.platform==='darwin'?'metal':'swiftshader'))]};
 let browser,persistent;
 async function profileWindow(){
@@ -40,12 +43,37 @@ async function profileWindow(){
   await initial.close();evidence.install={manifestId:manifest.id,scope:manifest.scope,ownWindow:true,standalone:true};
   return {page:app,uninstall:()=>cdp.send('PWA.uninstall',params)};
 }
+// Observe the browser close event without persisting an address or payload.
+function observeNativeSockets(){
+  const stats=window.__journeyNativeSockets=[];
+  const now=()=>Math.round(performance.now());
+  window.WebSocket=new Proxy(window.WebSocket,{
+    construct(target,args,newTarget){
+      const socket=Reflect.construct(target,args,newTarget);
+      const item={createdAt:now(),visibilityAtCreation:document.visibilityState,received:0,maxDispatchGapMs:0};
+      stats.push(item);
+      socket.addEventListener('open',()=>{item.openedAt=now();});
+      socket.addEventListener('message',()=>{
+        const at=now();item.received++;
+        item.maxDispatchGapMs=Math.max(item.maxDispatchGapMs,at-(item.lastMessageAt??item.openedAt));
+        item.lastMessageAt=at;
+      });
+      socket.addEventListener('close',event=>{
+        item.closedAt=now();item.closeCode=event.code;item.wasClean=event.wasClean;
+        item.visibilityAtClose=document.visibilityState;
+      });
+      return socket;
+    }
+  });
+}
 async function run(surface,installedPage){
   const touch=surface==='portrait'||surface==='landscape';
   const viewport=surface==='portrait'?{width:390,height:844}:surface==='landscape'?{width:844,height:390}:{width:1280,height:720};
   const record=!!process.env.CS3_APP_RECORD&&surface==='desktop';
   const context=installedPage?.context()||await browser.newContext({viewport,screen:viewport,hasTouch:touch,isMobile:touch,deviceScaleFactor:1,
     ...(record?{recordVideo:{dir:output,size:viewport}}:{})});
+  if(installedPage)await installedPage.evaluate(observeNativeSockets);
+  else await context.addInitScript(observeNativeSockets);
   const verifyMatches=surface==='desktop' && !publicPreview && !!process.env.CS3_APP_VERIFY_MATCHES;
   if(verifyMatches)await context.addInitScript(()=>{
     window.__journeyDraws=0;
@@ -62,7 +90,39 @@ async function run(surface,installedPage){
   const step=name=>{result.steps.push(name);console.log(surface,name);};
   context.on('page',()=>{result.extraPages++;});
   page.on('pageerror',err=>evidence.errors.push(err.name+': '+err.message));
-  const sockets=[];page.on('websocket',s=>sockets.push(s));
+  const sockets=[],network=result.network={admissions:[],sockets:[],lobby:[],idleMs};
+  const started=performance.now(),at=()=>Math.round(performance.now()-started);
+  function authority(){
+    if(!target.authority)return undefined;
+    return [...target.authority.rooms].map(room=>({phase:room.state.phase,tick:room.state.tick,
+      peers:room.clients.length,seats:room.seats.size,acknowledged:[...room.seats.values()].filter(s=>s.ready&&s.connected).length,
+      drops:room.metrics.drops,reconnects:room.metrics.reconnects,backpressure:room.metrics.backpressure}));
+  }
+  page.on('request',req=>{
+    if(req.method()!=='POST')return;
+    const method=/^\/matchmake\/(create|joinById|joinOrCreate)\//.exec(new URL(req.url()).pathname)?.[1];
+    if(method)network.admissions.push({at:at(),method});
+  });
+  page.on('websocket',socket=>{
+    sockets.push(socket);
+    const stats={openedAt:at(),reconnect:new URL(socket.url()).searchParams.has('reconnectionToken'),
+      incoming:0,statePatches:0,outgoing:0,maxIncomingGapMs:0};
+    network.sockets.push(stats);
+    socket.on('framereceived',({payload})=>{
+      const now=at();stats.incoming++;
+      stats.maxIncomingGapMs=Math.max(stats.maxIncomingGapMs,now-(stats.lastIncomingAt??stats.openedAt));
+      stats.lastIncomingAt=now;
+      // Colyseus encodes ROOM_STATE_PATCH as 15 in the low five protocol bits.
+      if(Buffer.isBuffer(payload)&&(payload[0]&31)===15)stats.statePatches++;
+    });
+    socket.on('framesent',()=>stats.outgoing++);
+    socket.on('close',()=>{stats.closedAt=at();stats.authorityAtClose=authority();});
+  });
+  function checkpoint(label){
+    const active=network.sockets.at(-1);
+    network.lobby.push({label,at:at(),admissions:network.admissions.length,sockets:sockets.length,
+      incoming:active?.incoming,statePatches:active?.statePatches,authority:authority()});
+  }
   let monitorDocument=false;
   page.on('framenavigated',frame=>{if(monitorDocument&&frame===page.mainFrame()&&!frame.url().startsWith(entry))result.topLevelDepartures++;});
   const press=async loc=>{if(touch)await loc.tap();else await loc.click();if(record)await page.waitForTimeout(340);};
@@ -81,9 +141,22 @@ async function run(surface,installedPage){
   async function submitGate(){const gate=page.locator('[data-pilot-form]:visible');await gate.getByLabel('Server invite code',{exact:true}).fill(target.invite);await press(gate.locator('button[type=submit]'));}
   async function enterRoom(create=false){await page.locator('#network-name').fill('Cartridge Scout');const code=page.locator('#network-code');if(await code.isVisible())await code.fill(create?'studio-roster-604':target.familyPassword);
     await hit(create?'[data-create=true]':'[data-create=false]');await page.locator('#room-ready:enabled').waitFor();}
-  async function checkLobby(){const roster=page.locator('#room-roster');const before=await roster.innerText(),klass=await page.locator('#room-class').inputValue(),role=await page.locator('#room-start').isVisible();assert.match(before,/\byou\b/i);
-    const count=sockets.length;await hit('#room-local-options');await page.locator('#room-local-settings').waitFor();await hit('#room-options-back');
-    assert.equal(await roster.innerText(),before);assert.equal(await page.locator('#room-class').inputValue(),klass);assert.equal(await page.locator('#room-start').isVisible(),role);assert.equal(sockets.length,count);}
+  async function checkLobby(){
+    const roster=page.locator('#room-roster');
+    const before=await roster.innerText(),klass=await page.locator('#room-class').inputValue(),role=await page.locator('#room-start').isVisible();
+    assert.match(before,/\byou\b/i);
+    const count=sockets.length,admissions=network.admissions.length;
+    checkpoint('before Options');
+    await hit('#room-local-options');await page.locator('#room-local-settings').waitFor();
+    checkpoint('Options visible');
+    if(idleMs)await page.waitForTimeout(idleMs);
+    checkpoint('before Back');
+    await hit('#room-options-back');
+    checkpoint('after Back');
+    assert.equal(await roster.innerText(),before);assert.equal(await page.locator('#room-class').inputValue(),klass);
+    assert.equal(await page.locator('#room-start').isVisible(),role);assert.equal(sockets.length,count);
+    assert.equal(network.admissions.length,admissions,'Options preserves the original room admission');
+  }
   async function leave(){const active=sockets.at(-1);assert(active&&!active.isClosed());await hit('#room-leave');await signed();assert(active.isClosed());}
   async function observeMatch(label){
     const sample=()=>page.evaluate(()=>({draws:window.__journeyDraws,clock:document.querySelector('#timer').textContent}));
@@ -150,7 +223,10 @@ async function run(surface,installedPage){
     result.socketsClosed=sockets.length;result.sameDocument=true;result.status='PASS';
     await page.screenshot({path:join(output,surface+'-main.jpg'),type:'jpeg'});
   }catch(error){await page.screenshot({path:join(output,surface+'-failure.jpg'),type:'jpeg'}).catch(()=>{});throw error;}
-  finally{if(!installedPage){await context.close();if(video){await video.saveAs(join(output,'journey.webm'));await video.delete();}}}
+  finally{
+    network.native=await page.evaluate(()=>window.__journeyNativeSockets).catch(()=>null);
+    if(!installedPage){await context.close();if(video){await video.saveAs(join(output,'journey.webm'));await video.delete();}}
+  }
 }
 try{
   if(installed){const {page,uninstall}=await profileWindow();try{await run('installed',page);}finally{await uninstall();}}
