@@ -20,6 +20,34 @@ const familyAdmission = '/matchmake/joinOrCreate/' + FAMILY_ROOM_ALIAS;
 const roomSocket = /^\/[\w-]{1,64}\/[\w-]{1,32}\?[^#\s]{1,512}$/;
 const readMethod = method => method === 'GET' || method === 'HEAD';
 
+// Compatibility entry points are GET-only, with all destinations staying in the
+// installed app's scope. Browsers preserve a shared invitation fragment across
+// this redirect without sending that secret to the server.
+function appEntry(path, url, familyEnabled) {
+  const app = '/play/fps/';
+  if (path === '/profile' || path === '/fps/account.html' || path === '/play/fps/account.html') return app+'?screen=profile';
+  if (path === '/join') return app+'?screen=join';
+  if (path === FAMILY_ROOM_PATH && familyEnabled) return app+'?screen=family';
+  const legacy = path === '/' || path === '/fps/' || path === '/fps/index.html' || path === app+'index.html';
+  if (!legacy && path !== app) return null;
+  const query = new URL(url,'http://local').searchParams;
+  if (!legacy && !query.has('network')) return null;
+  if (query.get('network') === 'internet' || query.has('family') || query.has('room') || query.get('intent') === 'create') {
+    const route = new URLSearchParams();
+    if (familyEnabled && query.get('family') === FAMILY_ROOM_ALIAS) route.set('screen','family');
+    else if (query.has('room')) {
+      route.set('screen','join');
+      const room = query.get('room');
+      if (/^[A-Za-z0-9_-]{1,32}$/.test(room)) route.set('room',room);
+    } else route.set('screen','create');
+    for (const flag of ['test','realtime']) if (query.has(flag)) route.set(flag,'1');
+    return app+'?'+route.toString();
+  }
+  query.delete('return');
+  query.delete('network');
+  return app + (query.size ? '?'+query.toString() : '');
+}
+
 // The pilot only listens on loopback behind an explicitly configured HTTPS origin.
 export async function createLocalServer(options={}) {
   const config=hostingConfig(options),{host,port,lan}=config,testMatch=options.testMatch;
@@ -231,6 +259,21 @@ export async function createLocalServer(options={}) {
         }
         if(pilot){
           pilotAuthorized=access.authenticated;
+          if (accounts && readMethod(req.method)) {
+            const route = appEntry(path, req.url, !!family);
+            if (route) { res.writeHead(303, {Location:route}); res.end(); return; }
+          }
+          if (accounts && path === '/api/pilot/session') {
+            if (req.method === 'GET') {
+              const {rooms} = accounts.context(req,access.origin);
+              res.writeHead(200, {'Content-Type':'application/json', 'Cache-Control':'private, no-store'});
+              res.end(JSON.stringify({authenticated:pilotAuthorized,rooms}));
+            } else if (req.method === 'POST') {
+              const denied = await pilot.login(req,res,access.origin,!!family,true);
+              if (denied) rejectHttp(res,...denied);
+            } else rejectHttp(res,405,'Method not allowed.');
+            return;
+          }
           if(accounts&&(admission||path==='/profile'||path==='/join'||path==='/fps/account.css'||path==='/src/fps/account-profile.mjs'||path.startsWith('/api/')||!pilotAuthorized)){
             ctx=accounts.context(req,access.origin);
             ctx.pilotSession=access.session;
@@ -250,9 +293,6 @@ export async function createLocalServer(options={}) {
             if(req.headers['transfer-encoding']||Number(req.headers['content-length'])>0)return rejectHttp(res,400,'Unexpected request body.');
             const file=playPath.endsWith('/')?playPath+'index.html':playPath;
             if(!publicFiles.has(file))return rejectHttp(res,404,'Unknown route.');
-            if(file==='/fps/index.html'&&new URL(req.url,'http://local').searchParams.has('network')){
-              return rejectHttp(res,404,'Open private multiplayer from With friends.');
-            }
             // Only the existing public distribution is available under this alias.
             // The private entry, API routes, reservations and sockets keep their own gates.
             const original=req.url;

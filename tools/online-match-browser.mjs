@@ -27,7 +27,7 @@ async function open(mobile,room=''){
  const context=await browser.newContext({viewport:mobile?{width:844,height:390}:{width:960,height:540},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:.75});
  const page=await context.newPage();pages.push(page);page.setDefaultTimeout(45000);page.on('pageerror',e=>errors.push(e.name));
  await page.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0,autoReload:false,mobileAutoFire:false})));
- await page.goto(fixture.origin+(room?'/fps/?network=internet&room='+room:''));await page.locator('[name=invite]').fill(' '+fixture.invite+' ');await page.locator('button[type=submit]').click();
+ await page.goto(fixture.origin+(room?'/fps/?network=internet&room='+room:'/play/fps/?screen=create'));await page.locator('[name=invite]').fill(' '+fixture.invite+' ');await page.locator('[data-pilot-form] button[type=submit]').click();
  await page.locator('#network-name').waitFor();return page;
 }
 async function roomRead(page){
@@ -190,13 +190,14 @@ try{
  await friend.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:()=>new Promise((resolve,reject)=>{window.rejectPendingShare=reject;})}));
  await friend.locator('#room-invite-tools > summary').tap();
  await friend.locator('#room-share').tap();
- await friend.evaluate(()=>addEventListener('pagehide',()=>{
-   window.rejectPendingShare(Error('share cancelled after departure'));
-   sessionStorage.setItem('test-share-settled','yes');
- },{once:true}));
+ const shareDocument=await friend.locator('#menu').elementHandle();
+ await friend.waitForFunction(()=>typeof window.rejectPendingShare==='function');
  await friend.locator('#room-leave').tap();
  await friend.locator('#menu[data-screen=main] #home-title').waitFor();
- assert.equal(await friend.evaluate(()=>sessionStorage.getItem('test-share-settled')),'yes');
+ assert(await shareDocument.evaluate(el=>el===document.querySelector('#menu')), 'Pending share survived in the original app document');
+ await shareDocument.dispose();
+ await friend.evaluate(()=>window.rejectPendingShare(Error('Share cancelled after departure')));
+ await friend.waitForFunction(()=>document.querySelector('#menu').dataset.screen==='main' && document.querySelector('#room-link').hidden);
  await until(()=>fixture.authority.rooms.size===0,'room cleanup');assert.deepEqual(errors,[]);
  // A session lost on server restart must offer a working login, not trap the player.
  await friend.goto(fixture.origin+'/fps/?network=internet&room='+roomId);
@@ -205,7 +206,7 @@ try{
  await friend.locator('#network-status[data-error-id=pilotExpired]').waitFor();
  await friend.getByText('Sign in again',{exact:true}).waitFor({state:'visible'});
  await friend.getByText('Sign in again',{exact:true}).tap();await friend.locator('[name=invite]').waitFor();
- await friend.locator('[name=invite]').fill(fixture.invite);await friend.locator('button[type=submit]').tap();
+ await friend.locator('[name=invite]').fill(fixture.invite);await friend.locator('[data-pilot-form] button[type=submit]').tap();
  await friend.locator('#network-name').waitFor();assert.equal(await friend.locator('#network-room').inputValue(),roomId);
  const result={status:'PASS',mapId,buildHash:CONTRACT.buildHash,browser:browsers[0].version(),bots:0,date:new Date().toISOString(),renderedClients:2,protocolOnlyClients:0,physicalDevices:false,transport:'HTTPS/WSS pinned loopback fixture',scoreResult,timeResult:timed,drawResult:draw,sharedRoomLogin:true,expiredLoginRecovery:true,bothMovementControls:true,touchFire:true,deathRespawn:true,sameRoomRematch:true,teamChange:true,ownerTransfer:true,cleanup:true};
  await mkdir(output,{recursive:true});await writeFile(output+'/rendered-match.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

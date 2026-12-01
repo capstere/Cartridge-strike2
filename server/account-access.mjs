@@ -1,6 +1,5 @@
-import {randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {FAMILY_ROOM_ALIAS,roomMenuPath} from '../shared/multiplayer/family-room.mjs';
+import {FAMILY_ROOM_ALIAS} from '../shared/multiplayer/family-room.mjs';
 import {AccountStore} from './account-store.mjs';
 import {readJson} from './access.mjs';
 import {publicRooms} from './public-rooms.mjs';
@@ -15,7 +14,6 @@ const actions={
   invites:['room'],exchange:['code'],forget:['room'],revoke:['room'],
 };
 const assets=new Map([
-  ['/profile',['../fps/account.html','text/html; charset=utf-8']],
   ['/fps/account.css',['../fps/account.css','text/css; charset=utf-8']],
   ['/src/fps/account-profile.mjs',['../src/fps/account-profile.mjs','text/javascript; charset=utf-8']],
   ...['fps/type.css','fps/menu-interactions.css','ui/cs-theme.css'].map(path=>['/'+path,['../'+path,'text/css; charset=utf-8']]),
@@ -29,52 +27,7 @@ function json(res,value){
   res.end(JSON.stringify(value));
 }
 export const roomScope=room=>room.familyRoom?FAMILY_ROOM_ALIAS:room.roomId;
-export const destination=scope=>'/fps/?network=internet&'+(scope===FAMILY_ROOM_ALIAS?'family=':'room=')+encodeURIComponent(scope);
-
-function joinPage(res,head,fromPages=false){
-  const back=roomMenuPath(fromPages?'pages':null);
-  const nonce=randomBytes(16).toString('base64');
-  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer',
-    'Content-Security-Policy':"default-src 'none'; connect-src 'self'; script-src 'nonce-"+nonce+"' 'self'; style-src 'self'; media-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"});
-  res.end(head?undefined:`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join a private room · Cartridge-Strike 3</title>
-<link rel="stylesheet" href="/fps/type.css"><link rel="stylesheet" href="/fps/account.css"><link rel="stylesheet" href="/fps/menu-interactions.css">
-<script type="module" src="/src/fps/menu-interactions.mjs"></script>
-<main data-menu-interactions data-menu-transition><a class="account-back" href="${back}">← Back to menu</a><h1>Join a private room</h1>
-<form><label>Room invitation code <input required name="code" type="password" maxlength="64" autocomplete="off" spellcheck="false"></label>
-<button>Join room</button></form><p role="status" aria-live="polite"></p></main><script nonce="${nonce}">
-const form=document.querySelector('form'),status=document.querySelector('[role=status]');
-let request,latest=0;
-async function enter(code){
-  const intent=++latest;
-  request?.abort();request=new AbortController();
-  form.querySelector('button').disabled=true;status.textContent='Checking invitation…';
-  try{
-    const response=await fetch('/api/room/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),signal:request.signal});
-    const value=await response.json();
-    if(intent!==latest)return;
-    if(!response.ok)throw Error(value.error);
-    location.replace(value.destination+'${fromPages?'&return=pages':''}');
-  }catch(error){if(intent===latest)status.textContent=error.message;}
-  finally{if(intent===latest)form.querySelector('button').disabled=false;}
-}
-function readInvitation(){
-  const code=location.hash.slice(1);
-  if(!code)return;
-  history.replaceState(null,'',location.pathname+location.search);
-  form.reset();enter(code);
-}
-function cancel(){++latest;request?.abort();form.querySelector('button').disabled=false;status.textContent='';}
-document.querySelector('.account-back').addEventListener('click',event=>{
-  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();cancel();location.replace(event.currentTarget.href);
-});
-window.addEventListener('pagehide',cancel);
-window.addEventListener('hashchange',readInvitation);
-form.addEventListener('submit',event=>{event.preventDefault();const code=form.elements.code.value.trim();form.reset();enter(code);});
-readInvitation();
-</script></html>`);
-}
+export const destination=scope=>scope===FAMILY_ROOM_ALIAS ? '/play/fps/?screen=family' : '/play/fps/?screen=join&room='+encodeURIComponent(scope);
 
 export function accountAccess(config,active){
   const store=new AccountStore(config.accountDb);
@@ -85,7 +38,7 @@ export function accountAccess(config,active){
     store.db.prepare('DELETE FROM grants WHERE room<>?').run(FAMILY_ROOM_ALIAS);
     store.db.prepare('DELETE FROM invites WHERE room<>?').run(FAMILY_ROOM_ALIAS);
   });
-  const features={publicMatches:!!directory,registrationOpen:false};
+  const features={publicMatches:!!directory,registrationOpen:true};
   function context(req,origin){
     const token=cookie(req,accountCookie),roomToken=cookie(req,roomCookie);
     const device=store.deviceFor(roomToken,origin);
@@ -126,7 +79,6 @@ export function accountAccess(config,active){
         'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"});
       res.end(req.method==='HEAD'?undefined:body);return true;
     }
-    if(path==='/join'&&read){joinPage(res,req.method==='HEAD',new URL(req.url,'http://local').searchParams.get('return')==='pages');return true;}
     if(!path.startsWith('/api/'))return false;
     const user=store.userFor(ctx.token,ctx.origin);
     if(req.method==='GET'){
@@ -176,7 +128,6 @@ export function accountAccess(config,active){
       return true;
     }
     if(!Object.hasOwn(actions,action)||(['invites','exchange','forget','revoke'].includes(action)!==(group==='room')))fail(404,'Unknown route.');
-    if(action==='register'&&!features.registrationOpen)fail(403,'New account creation is paused.');
     const input=await readJson(req);
     if(Object.keys(input).some(k=>!actions[action].includes(k)))fail(400,'Invalid request fields.');
     if(group==='room'){

@@ -44,15 +44,29 @@ try {
   const account = host.locator('[data-account-profile]'), form = account.locator('form:visible');
   let password = secret();
   const credentials = {username,password,displayName:'Test operator'};
-  const {recoveryCode:firstRecovery} = await fixture.seedAccount(credentials);
-  assert(await account.getByRole('button',{name:'Create account',exact:true}).isDisabled());
-  await signInFixtureAccount(host,credentials);
-  await account.getByRole('heading',{name:'Test operator'}).waitFor();
+  assert.equal(new URL(host.url()).pathname,'/play/fps/');
+  async function manageAccount() {
+    await host.locator('#menu[data-screen="main"] #account-summary').click();
+    await host.locator('#account-menu [data-go="profile"]').click();
+    await account.getByRole('heading',{name:credentials.displayName}).waitFor();
+  }
+  await account.locator('[data-action="register"]').click();
+  await form.getByRole('button',{name:'Create account'}).click();
+  await account.getByRole('status').filter({hasText:'Enter your username.'}).waitFor();
+  assert(await form.getByLabel('Username',{exact:true}).evaluate(input=>input===document.activeElement && input.getAttribute('aria-invalid')==='true'));
+  await form.getByLabel('Username',{exact:true}).fill(username);
+  await form.getByLabel('Display name',{exact:true}).fill(credentials.displayName);
+  await form.getByLabel('Password',{exact:false}).fill(password);
+  await form.getByRole('button',{name:'Create account'}).click();
+  const firstRecovery = await account.getByLabel('Your recovery code').inputValue();
+  assert.equal(firstRecovery.length,27);
+  await account.getByRole('button',{name:'I saved my code'}).click();
+  await manageAccount();
   assert.equal(await host.evaluate(()=>document.cookie),'');
   const denied = await host.evaluate(async () => (await fetch('/src/fps/network/session.mjs',{cache:'no-store'})).status);
   assert.equal(denied,401);
   await account.getByRole('button',{name:'Sign out'}).click();
-  await account.getByRole('heading',{name:'Local guest'}).waitFor();
+  await account.locator('[data-action=login]').waitFor();
   await account.getByRole('button',{name:'Recover account',exact:true}).click();
   await form.getByLabel('Username').fill(username);
   await form.getByLabel('Recovery code').fill(firstRecovery);
@@ -62,16 +76,17 @@ try {
   await account.getByRole('heading',{name:'Save your recovery code'}).waitFor();
   assert((await account.getByLabel('Your recovery code').inputValue())!==firstRecovery,'recovery rotates the code');
   await account.getByRole('button',{name:'I saved my code'}).click();
+  await manageAccount();
   await account.getByRole('button',{name:'Sign out'}).click();
   await form.getByLabel('Username').fill(username);
   await form.getByLabel('Password').fill(password);
   await form.getByRole('button',{name:'Sign in'}).click();
-  await account.getByRole('heading',{name:'Test operator'}).waitFor();
+  await manageAccount();
   await screenshot(host,'profile');
-  report.scenarios.push('Registration was disabled. An existing account signed in, recovered its password, signed out and signed back in through the standalone profile. Account alone denied private assets.');
+  report.scenarios.push('Created an account in the game, saved its recovery code, recovered the password, signed out and signed back in. Account alone denied private assets.');
   await host.goto(fixture.origin+'/room/JESPERS-ROOM');
   await host.locator('input[name=invite]').fill(fixture.invite);
-  await host.locator('button[type=submit]').click();
+  await host.locator('[data-pilot-form] button[type=submit]').click();
   await host.locator('#network-name').fill('Test host');
   await host.locator('#network-code').fill(fixture.familyPassword);
   await host.locator('[data-create=false]').click();
@@ -82,7 +97,7 @@ try {
   await invite.locator('canvas').waitFor();
   const destination = await invite.getByLabel('Invitation link').inputValue();
   const short = await invite.locator('strong').textContent();
-  assert(new URL(destination).origin===fixture.origin && new URL(destination).pathname==='/join' && !new URL(destination).search && new URL(destination).hash.length>40);
+  assert(new URL(destination).origin===fixture.origin && new URL(destination).pathname==='/play/fps/' && new URL(destination).search==='?screen=join' && new URL(destination).hash.length>40);
   assert(short.length===10);
   if (process.env.CS3_QR_DECODER) {
     const data = await invite.locator('canvas').evaluate(canvas=>canvas.toDataURL().split(',')[1]);
@@ -93,7 +108,7 @@ try {
   const guest = await page(true);
   await guest.goto(fixture.origin+'/join');
   await guest.getByLabel('Room invitation code').fill(short);
-  await guest.getByRole('button',{name:'Join room'}).tap();
+  await guest.locator('[data-exchange-form] button[type=submit]').tap();
   await guest.waitForFunction(()=>document.querySelector('#network-code')?.required===false);
   assert(!new URL(guest.url()).hash,'guest URL cleared the fragment');
   await guest.locator('#network-name').fill('Touch guest');

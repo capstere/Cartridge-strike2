@@ -6,7 +6,7 @@ const COMPACT = '(max-width: 700px), (pointer: coarse)';
 const FOCUS_ATTRIBUTES = [
   'data-setting','data-keyboard-binding','data-bonus-binding','data-options-category',
   'data-options-heading','data-options-all','data-options-focus','data-layout-edit',
-  'data-look-reset','data-install-game','id'
+  'data-look-reset','data-install-game','data-import-saves','id'
 ];
 
 export function captureOptionsFocus(panel) {
@@ -89,6 +89,13 @@ export function layoutOptions(panel, {touch = false, controller = false, mountKe
   const game = sections.get('game');
   addControls(game, ['autoReload','grenadeGuide','grenadeWarning','hudMode']);
   move(game, ['.focus-session-summary','[data-install-game]','[data-install-note]']);
+  if (panel.id === 'menu-settings' && doc.location.pathname.startsWith('/play/fps/')) {
+    const transfer = doc.createElement('button');
+    transfer.type = 'button';
+    transfer.dataset.importSaves = '';
+    transfer.textContent = 'Import local saves';
+    game.append(transfer);
+  }
 
   const controls = sections.get('controls');
   const primary = controller ? 'controller' : touch ? 'touch' : 'keyboard';

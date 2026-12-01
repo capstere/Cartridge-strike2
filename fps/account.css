@@ -30,7 +30,6 @@
   color:#ecf1f3; background:#253340; cursor:pointer;
 }
 .account-box button:disabled { background:#202a33; border-color:#465460; color:#a5afb8; cursor:default }
-.account-box .account-registration-note { color:#b6c4d2; font-size:14px }
 .account-box .account-primary, body:has(> main > form input[name=code]) button { background:#82bfff; color:#15191d; border-color:#82bfff }
 .account-box :is(button,input,a,summary):focus-visible, .room-invitation :focus-visible { outline:3px solid #a4d3ff; outline-offset:2px }
 .account-box [role=status] { color:#cbe5ff }

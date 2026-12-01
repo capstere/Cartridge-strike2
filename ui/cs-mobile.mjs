@@ -1,4 +1,5 @@
 import {installAppControls} from './cs-install.mjs';
+import {installSaveImport} from './app-transfer.mjs';
 // Cartridge-Strike game-only mobile orientation support.
 import {isFamilyRoomLink} from '../shared/multiplayer/family-room.mjs';
 
@@ -24,6 +25,7 @@ function rotatePrompt() {
 function init() {
   rotatePrompt();
   installAppControls();
+  installSaveImport();
   const menu = document.getElementById('menu');
   const sync = () => html.classList.toggle('cs-in-match', menu.hidden);
   new MutationObserver(sync).observe(menu, {attributes:true, attributeFilter:['hidden']});

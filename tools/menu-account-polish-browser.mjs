@@ -187,19 +187,22 @@ async function guestToSolo(page,mobile,label){
   }
 }
 async function checkRegistration(page,box,mobile){
-  const button=box.getByRole('button',{name:'Create account',exact:true});
+  const button=box.locator('[data-action=register]');
   await button.waitFor();
-  assert(await button.isDisabled());
-  await box.getByText('New account creation is paused.',{exact:true}).waitFor();
-  const bounds=await button.boundingBox();
-  const point=[bounds.x+bounds.width/2,bounds.y+bounds.height/2];
-  if(mobile)await page.touchscreen.tap(...point);
-  else await page.mouse.click(...point);
-  await box.locator('[data-action=login]').focus();
-  await page.keyboard.press('Tab');
-  assert(await box.locator('[data-action=recover]').evaluate(el=>el===document.activeElement));
-  assert.equal(await box.locator('input[name=displayName]').count(),0);
-  assert.equal(await box.locator('form button[type=submit]').innerText(),'Sign in');
+  assert(await button.isEnabled());
+  if(mobile)await button.tap();
+  else {
+    await box.locator('[data-action=login]').focus();
+    await page.keyboard.press('Tab');
+    assert(await button.evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Enter');
+  }
+  await box.getByLabel('Display name').waitFor();
+  await box.locator('form button[type=submit]')[mobile?'tap':'click']();
+  await box.getByRole('status').filter({hasText:'Enter your username.'}).waitFor();
+  assert.equal(await box.getByLabel('Username').getAttribute('aria-invalid'),'true');
+  await box.locator('[data-action=login]')[mobile?'tap':'click']();
+  await box.locator('form button[type=submit]').filter({hasText:'Sign in'}).waitFor();
 }
 async function atMenu(page){
   await waitScreen(page,'main');
@@ -211,19 +214,19 @@ async function openFamily(page,mobile){
 }
 async function familyGates(page,mobile){
   const press=locator=>locator[mobile?'tap':'click']();
-  const back=()=>press(page.getByRole('link',{name:/Back to menu/i}).or(page.getByRole('button',{name:/Back to menu/i})).filter({visible:true}));
+  const back=()=>press(page.locator('#route-back'));
   // Start at Main even if the previous Solo scenario ended inside a match.
   await coldMenu(page,fixture.origin+'/play/fps/');await atMenu(page);
-  await openFamily(page,mobile);await page.locator('[name=invite]').waitFor();
+  await openFamily(page,mobile);await page.locator('#server-invite').waitFor();
   await back();await atMenu(page);
-  await openFamily(page,mobile);await page.locator('[name=invite]').fill('invalid-test-code');
-  await press(page.locator('button[type=submit]'));
-  await page.getByRole('alert').waitFor();
+  await openFamily(page,mobile);await page.locator('#server-invite').fill('invalid-test-code');
+  await press(page.locator('[data-pilot-form] button'));
+  await page.locator('[data-room-notice]').filter({hasText:/not accepted|incorrect|invalid/i}).waitFor();
   await screenshot(page,(mobile?'mobile':'desktop')+'-invite-error');
   await back();await atMenu(page);
   await openFamily(page,mobile);
-  await page.locator('[name=invite]').fill(fixture.invite);
-  await press(page.locator('button[type=submit]'));
+  await page.locator('#server-invite').fill(fixture.invite);
+  await press(page.locator('[data-pilot-form] button'));
   await page.locator('#network-name').fill('Returning player');
   await page.locator('#network-code').fill('incorrect-family-password');
   await press(page.locator('[data-create=false]'));
@@ -292,21 +295,20 @@ async function pagesReturn(){
     // Both canonical hostnames resolve to independent origins on the fixture's TLS edge.
     context.setDefaultTimeout(65000);
     const main=await context.newPage();
-    await coldMenu(main,pages+'fps/');await waitScreen(main,'main');
-    const [separate]=await Promise.all([context.waitForEvent('page'),
-      main.getByRole('link',{name:'Family play',exact:true}).click({modifiers:['ControlOrMeta']})]);
-    await separate.locator('[name=invite]').waitFor();
-    assert.equal(new URL(separate.url()).origin,fixture.origin);
-    assert.equal(new URL(separate.url()).searchParams.get('return'),'pages');
-    await separate.locator('[name=invite]').fill(fixture.invite);
-    await separate.locator('button[type=submit]').click();
-    await separate.locator('#network-code').waitFor();
-    assert.equal(new URL(separate.url()).searchParams.get('return'),'pages');
-    await separate.getByRole('button',{name:/Back to menu/}).click();
-    await waitScreen(separate,'main');await waitScreen(main,'main');
-    assert.equal(new URL(separate.url()).origin+new URL(separate.url()).pathname,pages+'fps/');
-    await separate.close();
-    report.pages={candidateMirroredAtPagesPath:true,openInNewTab:true,originTabRetained:true,backAfterInvite:true};
+    let extraPages=0;
+    context.on('page',()=>extraPages++);
+    await main.goto(pages+'fps/');
+    await main.getByRole('link',{name:'Open game',exact:true}).click();
+    await atMenu(main);await ready(main);
+    await openFamily(main,false);
+    await main.locator('#server-invite').fill(fixture.invite);
+    await main.locator('[data-pilot-form] button').click();
+    await main.locator('#network-code').waitFor();
+    await main.locator('#route-back').click();
+    await atMenu(main);
+    assert.equal(extraPages,0,'The Pages handoff and canonical menu use the same tab');
+    assert.equal(context.pages().length,1);
+    report.pages={candidateMirroredAtPagesPath:true,handoffInSameTab:true,backAfterInvite:true};
   }finally{await context.close();}
 }
 async function enterFamily(page,name,mobile){
@@ -339,7 +341,8 @@ try{
   await mkdir(output,{recursive:true});
   const seeder=await newPage(false);
   await seeder.goto(fixture.origin+'/profile');
-  await checkRegistration(seeder,seeder.locator('[data-standalone]'),false);
+  await waitScreen(seeder,'profile');
+  await checkRegistration(seeder,seeder.locator(profile),false);
   await fixture.seedAccount(signInData);
   await account(seeder,'login',{username:signInData.username,password:signInData.password});
   await account(seeder,'arsenal',{profile:defaultArsenal()});

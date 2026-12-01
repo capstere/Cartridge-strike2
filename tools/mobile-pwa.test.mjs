@@ -24,7 +24,7 @@ function worker(scope,respond,cacheOverrides={}){
   return {stores,reads,requestOptions,lifecycle,navigation,get claimed(){return claimed;}};
 }
 const offline=()=>{throw Error('Network disconnected');};
-for(const path of ['/fps/','/Cartridge-strike2/fps/']){
+for(const path of ['/fps/','/Cartridge-strike2/fps/','/play/fps/']){
   test('public offline shell and live-only private requests at '+path,async()=>{
     const scope='https://example.test'+path;
     let connected=true;

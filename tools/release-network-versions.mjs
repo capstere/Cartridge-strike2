@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 import {startPilotFixture} from './network-pilot-fixture.mjs';
 import {authority} from './release-network-stage.mjs';
@@ -27,10 +28,14 @@ try{
     const signIn=await page.context().newPage();
     try {
       await signIn.goto(edge.origin+'/room/JESPERS-ROOM');
-      await signIn.locator('input[name=invite]').fill(edge.invite);
-      const [res]=await Promise.all([signIn.waitForResponse(r=>new URL(r.url()).pathname==='/pilot/session'),
-        signIn.locator('button[type=submit]').click({noWaitAfter:true})]);
-      assert.equal(res.status(),303);
+      const unified=new URL(signIn.url()).pathname==='/play/fps/';
+      const endpoint=unified?'/api/pilot/session':'/pilot/session';
+      const form=signIn.locator(unified?'[data-pilot-form]':'form[action^="/pilot/session"]');
+      await form.locator('input[name=invite]').fill(edge.invite);
+      const [res]=await Promise.all([signIn.waitForResponse(r=>r.request().method()==='POST' && new URL(r.url()).pathname===endpoint),
+        form.locator('button[type=submit]').click({noWaitAfter:true})]);
+      assert.equal(res.status(),unified?200:303);
+      assert((await context.cookies(edge.origin)).some(c=>c.name==='__Host-cs2_pilot'&&c.secure&&c.httpOnly));
     } finally {await signIn.close();}
   }
   async function client(){
@@ -68,12 +73,19 @@ try{
   report.previousSessionStatus=await page.evaluate(async()=>(await fetch('/shared/multiplayer/build.mjs',{cache:'no-store'})).status);
   assert.equal(report.previousSessionStatus,401);
   stage='authenticated stale build';await login();
-  const mismatch=await page.evaluate(async code=>{
+  const freshRoot=resolve(current);
+  const {checkContract}=await import(pathToFileURL(join(freshRoot,'shared/multiplayer/protocol.mjs')));
+  const {CONTRACT}=await import(pathToFileURL(join(freshRoot,'shared/multiplayer/build.mjs')));
+  const stale=await page.evaluate(()=>window.testContract);
+  let expected;
+  try {checkContract(stale,CONTRACT);}catch(error){expected=error.message;}
+  assert.match(expected||'',/^Incompatible /,'The staged authorities must ship incompatible builds.');
+  const mismatch=await page.evaluate(async ({code,expected})=>{
     try {const room=await window.testClient.create('private-fps',{contract:window.testContract,code,name:'Version guest',fillBots:false});
       await room.leave();return {rejected:false};}
-    catch(error){return {rejected:true,reason:String(error.message).includes('Incompatible protocolVersion')?'Incompatible protocolVersion':'unexpected'};}
-  },probeCode);
-  assert.deepEqual(mismatch,{rejected:true,reason:'Incompatible protocolVersion'});report.authenticatedPreviousBuild=mismatch;
+    catch(error){return {rejected:true,reason:String(error.message).includes(expected)?expected:'unexpected'};}
+  },{code:probeCode,expected});
+  assert.deepEqual(mismatch,{rejected:true,reason:expected});report.authenticatedPreviousBuild=mismatch;
   stage='fresh release';report.current=await client();
   assert.notEqual(report.current.build,report.previous.build);
   await connect();const health=await (await fetch(edge.authority.url+'/health')).json();

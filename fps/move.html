@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090d">
+  <meta name="referrer" content="no-referrer">
+  <title>Move your game · Cartridge-Strike 3</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="../ui/app-transfer.css">
+</head>
+<body class="cs-move">
+  <main class="save-panel" aria-labelledby="move-title">
+    <img src="icon-192.png" alt="" width="56" height="56">
+    <h1 id="move-title">Cartridge-Strike 3 has moved</h1>
+    <p>Solo, your account and multiplayer now share one app at <strong>cs2.capstere.com</strong>.</p>
+    <div id="move-browser" hidden>
+      <a id="open-full-game" class="save-primary" rel="noreferrer">Open game</a>
+    </div>
+    <div id="move-installed" hidden>
+      <p>Open the address in your browser and choose Install app. On iPhone or iPad, use Safari’s Share → Add to Home Screen. The new icon opens the full game.</p>
+      <label for="move-address">Game address</label>
+      <input id="move-address" type="text" readonly spellcheck="false">
+      <button id="copy-game-address" type="button">Copy game address</button>
+    </div>
+    <section aria-labelledby="move-saves">
+      <h2 id="move-saves">Bring your local saves</h2>
+      <p>Download your characters, guest loadout and settings here. In the new app, open <strong>Options → Game → Import local saves</strong> and select the file. Keep this old installation until you have checked your saves in the new one.</p>
+      <button id="download-local-saves" type="button">Download local saves</button>
+      <p id="move-status" role="status"></p>
+    </section>
+    <noscript>Enable JavaScript to transfer your local saves. Open https://cs2.capstere.com/play/fps/ in your browser for the full game.</noscript>
+  </main>
+  <script type="module" src="../ui/app-transfer.mjs"></script>
+</body>
+</html>

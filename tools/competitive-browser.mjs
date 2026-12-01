@@ -122,7 +122,7 @@ async function inspectScope({jpeg,optic,label}){
  const mean=sum/count;
  return {size:[c.width,c.height],mask,accentFraction:copper*4/edge.length,mean,variance:squares/count-mean*mean};
 }
-async function open(mobile){
+async function open(mobile,roomId){
  const browser=await chromium.launch({channel:native?undefined:'chromium',executablePath:native||undefined,
   headless:process.env.FPS_NETWORK_HEADED!=='1',args:[...fixture.args,'--use-gl=angle','--use-angle='+angle,
   '--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',
@@ -162,24 +162,24 @@ async function open(mobile){
  const credentials={username:'cs3_'+randomBytes(7).toString('hex'),displayName:name,password:randomBytes(22).toString('hex')};
  await fixture.seedAccount(credentials);
  await p.goto(fixture.origin+'/profile');
- const card=p.locator('[data-account-profile]');
+ const summary=p.locator('#account-summary');
  await signInFixtureAccount(p,credentials,mobile);
- await card.getByRole('heading',{name,exact:true}).waitFor();
- progress(name+' signed in');await p.goto(fixture.origin+'/fps/?network=internet');
- await p.locator('[name=invite]').fill(fixture.invite);await p.locator('button[type=submit]').click();
+ await summary.getByText(name,{exact:true}).waitFor();
+ progress(name+' signed in');await p.goto(fixture.origin+'/play/fps/?'+new URLSearchParams(roomId?{screen:'join',room:roomId}:{screen:'create'}));
+ await p.locator('[name=invite]').fill(fixture.invite);await p.locator('[data-pilot-form] button[type=submit]').click();
  await p.locator('#network-name').fill(name);await p.locator('#network-code').fill(code);
  return p;
 }
 async function observeFeedback(page){
  await page.evaluate(async()=>{
   const {Mesh,Matrix4}=await import('/vendor/three/three.module.js');
-  const {AudioSystem}=await import('/src/fps/riposte-audio.mjs');
+  const {AudioSystem}=await import('/play/src/fps/riposte-audio.mjs');
   const feedback=window.competitiveFeedback={audio:[],marker:[],liveHits:[],hitLabels:[],warnings:[],batches:{},timing:[]};
   const replayTitle=()=>{
    const overlay=document.querySelector('#replay-view');
    return overlay&&!overlay.hidden&&overlay.dataset.stage==='replay'?document.querySelector('#replay-stage').textContent:'';
   };
-  const {ReplayPlayback}=await import('/src/fps/replay-playback.mjs');
+  const {ReplayPlayback}=await import('/play/src/fps/replay-playback.mjs');
   const advance=ReplayPlayback.prototype.update;
   ReplayPlayback.prototype.update=function(scope,now=performance.now()){
    const packet=this.packet,prior=this.lastClipTime,previousAt=this.lastPresentedAt;
@@ -275,7 +275,7 @@ try{
  await host.locator('#network-map').selectOption('compact-arena');await host.locator('#network-mode').selectOption('ffa');
  await host.locator('#network-fill-bots').uncheck();await host.locator('[data-create=true]').click();
  await host.locator('#room-ready').waitFor();const roomId=await host.locator('#network-room').inputValue();
- const touch=await open(true);await touch.locator('#network-team').selectOption('analysts');await touch.locator('#network-room').fill(roomId);await touch.locator('[data-create=false]').tap();
+ const touch=await open(true,roomId);await touch.locator('#network-team').selectOption('analysts');assert.equal(await touch.locator('#network-room').inputValue(),roomId);await touch.locator('[data-create=false]').tap();
  await touch.locator('#room-ready').waitFor();await until(()=>host.locator('#room-roster tr').count().then(n=>n===2),'both signed accounts in lobby');
  const r=[...fixture.authority.rooms].find(r=>r.roomId===roomId);assert(r);
  const seats=[...r.seats.values()],shooter=seats.find(s=>s.name==='Coast'),victim=seats.find(s=>s.name==='Harbor');

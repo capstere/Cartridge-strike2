@@ -4,10 +4,11 @@ import {CONTRACT} from '../../shared/multiplayer/build.mjs';
 import {accountChanged, accountGame, accountRequest, mountAccountProfile} from './account-profile.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
 import {loadSoloManifest, resolveSoloSelection, soloCatalog, soloMapURL} from './solo-maps.mjs';
-import {FAMILY_ROOM_PATH,roomMenuPath} from '../../shared/multiplayer/family-room.mjs';
+import {roomMenuPath} from '../../shared/multiplayer/family-room.mjs';
+import {mountPrivateRoomPanel,privateScreens} from './private-room-panel.mjs';
 import {createFullscreenController} from './fullscreen.mjs';
 
-const routes = ['main', 'play', 'friends', 'solo', 'maps', 'classes', 'outfits', 'profile', 'options', 'news'];
+const routes = ['main', 'play', 'friends', 'solo', 'maps', 'classes', 'outfits', 'profile', 'options', 'news', 'credits', ...privateScreens];
 const loadout = name => name === 'classes' || name === 'outfits';
 const peers = (a,b) => loadout(a) && loadout(b);
 const parentRoute = {play:'main', friends:'play', solo:'play', maps:'solo', classes:'main', outfits:'main', profile:'main', options:'main', news:'main'};
@@ -41,6 +42,7 @@ function mountMenu() {
   const setup = menu.querySelectorAll('[data-panel="setup"]');
   const panels = menu.querySelectorAll('.route-panel');
   const back = document.getElementById('route-back');
+  const unified = location.pathname.startsWith('/play/fps/');
   const internet = query.get('network') === 'internet';
   const roomMain = roomMenuPath(query.get('return'));
   if (internet) {
@@ -64,37 +66,40 @@ function mountMenu() {
   const accountSummary = document.getElementById('account-summary');
   const accountExit = document.getElementById('account-sign-out');
   const accountStatus = document.getElementById('account-menu-status');
-  const accountLink = document.getElementById('account-server-sign-in');
   const profileTitle = document.getElementById('profile-title');
-  const fromPages = location.hostname.endsWith('.github.io');
-  const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'), {cancel:previous, authenticated:previous, identity:displayIdentity});
+  const roomPanel = mountPrivateRoomPanel(document.getElementById('private-room-panel'),{
+    leave:previous,openRoom:room=>enterRoom({room,family:room==='JESPERS-ROOM'},true),
+  });
+  const profile = mountAccountProfile(menu.querySelector('[data-account-profile]'), {
+    cancel:previous, authenticated:previous, identity:displayIdentity, enterRoom,
+  });
+  function enterRoom({room,family},replace=false){
+    const target=family?'family':'join';
+    const url=screenURL(target);
+    if(!family)url.searchParams.set('room',room);
+    if(replace)history.replaceState({...history.state,csMenu:{...history.state?.csMenu,name:target}},'',url);
+    else history.pushState({csMenu:{name:target,parent:screen}},'',url);
+    show(target);
+  }
+  function endRoom(destination){
+    const url=screenURL(destination);
+    history.replaceState({csMenu:{name:destination}},'',url);show(destination);
+  }
+  document.addEventListener('cs-leave-unified-room',()=>endRoom('main'));
   function displayIdentity(user) {
     guest.hidden = !!user;
     accountMenu.hidden = !user;
     if (!user) accountMenu.open = false;
-    menu.querySelector('[data-profile-name]').textContent = user?.displayName || '';
+    const name=user?.displayName||user?.username||'',username=user?.username||'';
+    const handle=menu.querySelector('[data-account-username]');
+    menu.querySelector('[data-profile-name]').textContent=name;
+    handle.hidden=!username||name===username;
+    handle.textContent=handle.hidden?'':'@'+username;
+    accountSummary.title=handle.hidden?name:name+' · @'+username;
     profileTitle.textContent = user ? 'Player profile' : 'Sign in';
   }
   window.addEventListener('cs-profile-identity',event=>displayIdentity(event.detail.user));
   window.addEventListener('cs-account-changed',event=>displayIdentity(event.detail.user));
-  if (fromPages) {
-    document.getElementById('account-sign-in').hidden = true;
-    accountLink.hidden = false;
-    accountLink.href = accountGame+'?screen=profile';
-    accountLink.addEventListener('click', () => {
-      const url = new URL(accountGame);
-      url.searchParams.set('screen','profile');
-      url.searchParams.set('return',screen === 'profile' ? 'main' : screen);
-      if (screen === 'solo' || screen === 'maps') {
-        const level = new URL(location.href).searchParams.get('level');
-        if (level && level !== 'preview' && /^[a-z0-9-]{1,48}$/.test(level)) url.searchParams.set('level',level);
-        url.searchParams.set('team',menu.dataset.side);
-        url.searchParams.set('mode',mode.value);
-        url.searchParams.set('seed',document.getElementById('seed').value);
-      }
-      accountLink.href = url;
-    });
-  }
   accountExit.onclick = async () => {
     accountExit.disabled = true;
     accountStatus.textContent = '';
@@ -110,20 +115,57 @@ function mountMenu() {
   });
 
   menu.querySelector('[data-news-build]').textContent = 'Cartridge-Strike 3 · Build '+CONTRACT.buildHash.slice(0,12);
+  const credits=menu.querySelector('[data-credits-body]');
+  let creditsRequest;
+  async function showCredits(){
+    if(creditsRequest)return;
+    const source=new URL('../credits.html',location.href);
+    credits.textContent='Loading credits…';
+    creditsRequest=fetch(source).then(async response=>{
+      if(!response.ok)throw Error();
+      const page=new DOMParser().parseFromString(await response.text(),'text/html');
+      const nodes=page.body.querySelectorAll(':scope > section,:scope > p,:scope > ul,:scope > pre');
+      const content=document.createElement('div');
+      for(const node of nodes)content.append(document.importNode(node,true));
+      for(const link of content.querySelectorAll('a[href]')){
+        const href=new URL(link.getAttribute('href'),source);
+        if(href.origin!==source.origin){
+          link.replaceWith(document.createTextNode(link.textContent+' ('+href.href+')'));continue;
+        }
+        const details=document.createElement('details'),summary=document.createElement('summary'),text=document.createElement('pre');
+        summary.textContent=link.textContent;details.append(summary,text);link.replaceWith(details);
+        details.addEventListener('toggle',async()=>{
+          if(!details.open||details.dataset.loaded)return;
+          details.dataset.loaded='1';text.textContent='Loading…';
+          try{
+            const license=await fetch(href);if(!license.ok)throw Error();
+            text.textContent=await license.text();
+          }catch{delete details.dataset.loaded;text.textContent='Unable to load this license. Close and reopen to retry.';}
+        });
+      }
+      credits.replaceChildren(content);
+    }).catch(()=>{
+      creditsRequest=null;credits.textContent='Unable to load the credits. ';
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=showCredits;credits.append(retry);
+    });
+  }
   let screen;
 
-
   function show(name, focus = true, restore = '') {
+    if (privateScreens.includes(screen)) roomPanel.reset();
     if (screen === 'profile' && name !== screen) profile.reset();
     screen = name;
     accountMenu.open = false;
     if (name === 'profile') profile.open();
+    if (name === 'credits') void showCredits();
     menu.dataset.screen = name;
-    for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
+    for (const panel of panels) panel.hidden = panel.dataset.panel !== (privateScreens.includes(name)?'private-room':name);
     for (const panel of setup) panel.hidden = name !== 'solo' && name !== 'network';
     document.getElementById('solo-rules').hidden = name !== 'solo';
     back.hidden = name === 'main';
-    back.textContent = internet && name === 'network' ? '← Back to menu' : '← Back';
+    const origin=history.state?.csMenu?.parent;
+    back.textContent = internet && name === 'network' ? '← Back to menu' : privateScreens.includes(name) ?
+      origin==='friends'?'← Back to With friends':origin==='profile'?'← Back to profile':'← Back to menu' : '← Back';
     if (['solo','network'].includes(name)) document.getElementById('setup-title').textContent = name === 'network' ? 'Private multiplayer' : 'Solo match';
     if (focus) {
       const restored = document.getElementById(restore);
@@ -132,11 +174,13 @@ function mountMenu() {
       const target = accountOpener || menu.querySelector('.route-panel:not([hidden]) h1') || document.getElementById('setup-title');
       target?.focus({preventScroll:true});
     }
+    if(privateScreens.includes(name))roomPanel.show(name);
     menu.dispatchEvent(new CustomEvent('cs-menu-screen', {detail:{screen:name}}));
   }
 
   const screenURL = name => {
     const url = new URL(location.href);
+    if(unified){url.searchParams.delete('room');url.hash='';}
     if (name === 'network') url.searchParams.delete('screen');
     else url.searchParams.set('screen', name);
     return url;
@@ -162,6 +206,12 @@ function mountMenu() {
 
   function previous() {
     if (screen === 'main') return;
+    if (privateScreens.includes(screen)) {
+      roomPanel.reset();
+      if(history.state?.csMenu?.parent)history.back();
+      else endRoom('main');
+      return;
+    }
     if (internet && screen === 'network') { exitRoom(); return; }
     const current = history.state?.csMenu;
     if (current?.name === screen && current.parent) {
@@ -290,16 +340,23 @@ function mountMenu() {
 
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) ||
     /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(location.hostname) || location.hostname.endsWith('.local');
-  const production = location.hostname === 'cs2.capstere.com' || location.pathname.startsWith('/play/fps/') || query.get('network') === 'internet';
-  // Set real link targets only once the serving origin is known. A newly
-  // painted Pi menu must never send a fast click or a new tab to another host.
+  const production = unified || location.hostname === 'cs2.capstere.com' || internet;
   const roomOrigin = production ? location.origin : new URL(accountGame).origin;
-  const fromPublicMenu = !production || query.get('return') === 'pages';
-  const returnMarker = fromPublicMenu ? '?return=pages' : '';
-  for (const link of menu.querySelectorAll('[data-family-link]')) link.href = roomOrigin + FAMILY_ROOM_PATH + returnMarker;
-  menu.querySelector('[data-join-code]').href = roomOrigin + '/join' + returnMarker;
-  menu.querySelector('[data-private-link]').href = roomOrigin + '/fps/?network=internet&intent=create' + (fromPublicMenu ? '&return=pages' : '');
-  for (const link of menu.querySelectorAll('[data-family-link],[data-join-code],[data-private-link]')) link.hidden = false;
+  const actions=[['[data-family-link]','family'],['[data-join-code]','join'],['[data-private-link]','create']];
+  for(const [selector,name] of actions){
+    for(const link of menu.querySelectorAll(selector)){
+      link.href=new URL('/play/fps/?screen='+name,roomOrigin);
+      link.hidden=false;
+      if(unified)link.onclick=event=>{
+        if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();go(name,link);
+      };
+    }
+  }
+  if(unified)menu.querySelector('.lb-brand').onclick=event=>{
+    if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();endRoom('main');
+  };
   menu.querySelector('[data-lan-link]').hidden = !local || production;
   fullscreenButton.hidden = !fullscreen.supported;
   fullscreenButton.onclick = () => fullscreen.toggle();
@@ -328,8 +385,8 @@ function mountMenu() {
     event.preventDefault();
     buttons[(i + d + buttons.length) % buttons.length].focus();
   }, true);
-  addEventListener('pagehide',profile.reset);
-  addEventListener('pageshow', e => { if (e.persisted && screen === 'profile') profile.open(); });
+  addEventListener('pagehide',()=>{profile.reset();roomPanel.reset();});
+  addEventListener('pageshow', e => { if(e.persisted && (privateScreens.includes(screen)||screen==='profile'))show(initialScreen(new URL(location.href)),false); });
   const initial = initialScreen(new URL(location.href));
   if (history.state?.csMenu?.name !== initial) history.replaceState({csMenu:{name:initial}},'');
   show(initial, false);

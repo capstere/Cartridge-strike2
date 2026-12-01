@@ -503,9 +503,16 @@ jobs:
       - run: npm ci --prefix frontline/source/tools/dev
       - run: node frontline/source/tools/dev/node_modules/playwright-core/cli.js install chromium
       - run: node tools/experience-menu-browser.mjs
+      - name: Register, sign in and use all private room routes in one Windows tab
+        if: startsWith(github.head_ref, 'cs3/menu-')
+        env:
+          CS3_APP_SURFACES: desktop
+        run: node tools/unified-app-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: experience-windows-desktop
-          path: test-results/experience-menu
+          path: |
+            test-results/experience-menu/
+            test-results/unified-app/
           if-no-files-found: error

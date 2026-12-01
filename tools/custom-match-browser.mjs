@@ -54,7 +54,7 @@ async function open(name, touch = false) {
   await page.goto(landing, {waitUntil:'domcontentloaded'});
   const client = {name, touch, viewport, page, context};
   await page.getByLabel('Server invite code', {exact:true}).fill(fixture.invite);
-  await press(client, page.locator('button[type=submit]'));
+  await press(client, page.locator('[data-pilot-form] button[type=submit]'));
   return client;
 }
 async function enter(client, {remembered = false} = {}) {
@@ -238,7 +238,7 @@ try {
   // The authoritative session restarts. A durable room grant on the same
   // device admits this family member without either legacy credential.
   await enter(mobile, {remembered:true});
-  assert.equal(await mobile.page.getByLabel('Server invite code', {exact:true}).count(), 0);
+  assert(await mobile.page.getByLabel('Server invite code', {exact:true}).isHidden(), 'The restored grant skips the server invite');
   assert.equal(room().state.mapId, compact);
   await displayed(mobile, custom, true);
   await switchMap(mobile, floor, [mobile]);

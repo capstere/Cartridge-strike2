@@ -88,11 +88,11 @@ function stats(raw) {
 // Observe completed Three.js frames, resource ownership and world identity.
 async function observe(withAudio) {
   const path = performance.getEntriesByType('resource').find(r=>new URL(r.name).pathname.endsWith('/src/fps/render.mjs'))?.name;
-  const {Renderer} = await import(path || '/src/fps/render.mjs?v=floor5-environment-1');
+  const {Renderer} = await import(path || '../src/fps/render.mjs?v=floor5-environment-1');
   const observed = window.mapProbe = {frames:[], collecting:false, renderers:[], gameCanvases:[], last:null};
   if(withAudio){
     const loaded=performance.getEntriesByType('resource').find(r=>new URL(r.name).pathname.endsWith('/src/fps/coastal-ambience.mjs'));
-    const {CoastalAmbience}=await import(loaded?.name||'/src/fps/coastal-ambience.mjs');
+    const {CoastalAmbience}=await import(loaded?.name||'../src/fps/coastal-ambience.mjs');
     const sample=observed.audio={peakVoices:0,peakBytes:0,opened:[],closed:[],audibleMaps:[],decodeErrors:[]};
     const owners=new WeakMap();
     const update=CoastalAmbience.prototype.update,dispose=CoastalAmbience.prototype.dispose;
@@ -338,10 +338,10 @@ try {
     if(message.type()==='error'&&/shader error|WebGLProgram:|GL_INVALID/i.test(message.text()))errors.push(message.text());
   });
   page.setDefaultTimeout(90000); page.on('pageerror',err=>errors.push(err.message));
-  const entry=spec.family?'/room/JESPERS-ROOM':'/';
+  const entry=spec.family?'/room/JESPERS-ROOM':'/play/fps/?screen=create';
   await page.goto(fixture.origin+entry,{waitUntil:'domcontentloaded'});
   await page.locator('[name=invite]').fill(fixture.invite);
-  const login=performance.now(); await page.locator('button[type=submit]').click();
+  const login=performance.now(); await page.locator('[data-pilot-form] button[type=submit]').click();
   await page.locator('#network-code').waitFor(); result.signInToFormMs=Math.round(performance.now()-login);
   await page.evaluate(observe,audible);
   if(profileHeap)await page.evaluate(installRetentionProbe);
@@ -528,18 +528,12 @@ try {
     await acknowledge(floor);
     result.damagedMapRejected=true; result.retryMap=room.state.mapId;
   }
-  if (audible && spec.reference) {
-    // Capture the disposed owners before the new menu document replaces the probe.
-    await page.evaluate(()=>addEventListener('pagehide',()=>{
-      sessionStorage.setItem('test-departed-map-audio',JSON.stringify(mapProbe.audio));
-    },{once:true}));
-  }
   await page.locator('#room-leave').click();
   await page.locator('#menu[data-screen=main] #home-title').waitFor();
   for(const p of peers) await p.pages()[0].evaluate(()=>mapPeerRoom.leave());
   await until(()=>fixture.authority.rooms.size===0,'All sockets and simulation released');
   if(audible&&spec.reference){
-    result.audio=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('test-departed-map-audio')));
+    result.audio=await page.evaluate(()=>mapProbe.audio);
     assert.ok(result.audio.peakBytes>0&&result.audio.peakVoices>0);
     assert.deepEqual(result.audio.decodeErrors,[]);
     assert.ok(result.audio.closed.length>0);

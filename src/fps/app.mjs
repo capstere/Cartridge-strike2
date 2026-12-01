@@ -39,13 +39,15 @@ import { PlayerRecoil } from './riposte-recoil.mjs';
 import { TacticalControls } from './tactical-controls.mjs';
 import {englishPublishedFixtures} from '../../furniture-editor/build/environment-art.mjs';
 import {parseProject} from '../../furniture-editor/build/level-project.mjs?v=5.9.0';
+import {registerRoomRuntime} from './private-room-panel.mjs';
 import {isFamilyRoomLink,roomMenuPath} from '../../shared/multiplayer/family-room.mjs';
 
 const $=id=>document.getElementById(id),testMode=new URLSearchParams(location.search).has('test');
 const networkTransport=new URLSearchParams(location.search).get('network');
-const internetMode=networkTransport==='internet';
-const networkMode=internetMode||['local','lan'].includes(networkTransport);
-const familyRoomLink=isFamilyRoomLink(location.search);
+const unifiedApp=location.pathname.startsWith('/play/fps/')&&!networkTransport;
+let internetMode=networkTransport==='internet';
+let networkMode=internetMode||['local','lan'].includes(networkTransport);
+let familyRoomLink=isFamilyRoomLink(location.search);
 import {networkMap} from '../../shared/multiplayer/maps.mjs';
 import {sha256} from '../../shared/sha256.mjs';
 let NetworkSession;
@@ -253,7 +255,7 @@ tactical=new TacticalControls({settings,mobile,getGame:()=>game,getModal:()=>mod
 const combatHud=new CombatHUD(settings);
 focusHud=new FocusHud({
  settings,mobile,getGame:()=>game,getModal:()=>modal||teamRadioOpen||holdingDeployment(),onMap:toggleMap,onStats:showPause,onInspect:()=>renderer?.requestInspect(game),
- onRadio:networkMode?toggleTeamRadio:null,networkMode
+ onRadio:(unifiedApp||networkMode)?toggleTeamRadio:null,networkMode
 });
 applyTouchLayout(mobile.root,settings.touchLayout);
 function selectTeamRadio(index){
@@ -360,7 +362,7 @@ function settingsPanel(target){
      const output=input.parentElement.querySelector('output');if(output)output.value=String(settings[key]);
    }
    for(const help of document.querySelectorAll('[data-touch-help]'))help.textContent=touchHelp(settings);
-   if(key==='mobileAutoFire'){mobile.setAutoFire(settings.mobileAutoFire);tactical.syncTrigger();resetAutoAim();}
+   if(key==='mobileAutoFire'){storedSettings.mobileAutoFire=settings.mobileAutoFire;mobile.setAutoFire(settings.mobileAutoFire);tactical.syncTrigger();resetAutoAim();}
    saveSettings();
    if(key==='touchMode'){
      settingsPanel(target);
@@ -539,6 +541,77 @@ function disposeGamePage(){
  grenadeAssist?.dispose();audio?.dispose();renderer?.dispose();
  return left;
 }
+// The public shell shares its account and menu document with the private client.
+// Keep the CPU-side Solo world, and rebuild its renderer only when it is needed again.
+let soloBeforeRoom=null,internalAttempt=0,restoringSolo=false;
+const sessionLabels=[
+ ['#pause .eyebrow',accessEnglish.matchContinues],['#pause-main h2',accessEnglish.menu],
+ ['#scoreboard .small',accessEnglish.scoreboardHint],['#map-legend'],['#buy h2'],['[data-mobile-action="buy"]'],
+];
+async function joinInternalRoom(options,status){
+ const attempt=++internalAttempt;
+ const [module]=await Promise.all([import('./network/session.mjs'),presentationQueue]);
+ if(attempt!==internalAttempt||pageDisposed)throw Error('Join cancelled.');
+ if(!soloBeforeRoom){
+  soloBeforeRoom={world,game,team,labels:sessionLabels.map(([selector])=>document.querySelector(selector).textContent),
+   buyLabel:document.querySelector('[data-mobile-action="buy"]').getAttribute('aria-label'),mapLabel:$('minimap').getAttribute('aria-label'),
+   autoFire:settings.mobileAutoFire};
+  for(const [selector,label] of sessionLabels){if(label)document.querySelector(selector).textContent=label;}
+  if(!Object.hasOwn(storedSettings,'mobileAutoFire')){settings.mobileAutoFire=false;mobile.setAutoFire(false);}
+ }
+ networkMode=internetMode=true;familyRoomLink=!!options.family;
+ document.documentElement.classList.add('network-session-ui');focusHud.networkMode=true;
+ networkUi={status};NetworkSession=module.NetworkSession;
+ return joinNetwork(options);
+}
+function cancelInternalRoom(){
+ ++internalAttempt;
+ if(!soloBeforeRoom)return;
+ const saved=soloBeforeRoom;soloBeforeRoom=null;
+ ++networkJoinGeneration;
+ const session=networkSession;networkSession=null;
+ const left=session?.dispose();
+ onlineRoomUi?.hide();presentReplay(null);clearNetworkOutfits();foregroundCountdown.suspend();deployment.reset();countdownSession=null;
+ clearInput();setMapExpanded(false);recoil.reset();audio.reset();mobile.show(false);unlockMouse();
+ networkMode=internetMode=familyRoomLink=false;networkUi=null;focusHud.networkMode=false;
+ game=saved.game;team=saved.team;modal='menu';lastRound=game.state.round;lastPhase=game.phase;feed=[];lastFrame=0;
+ for(const id of ['pause','buy','match-end','scoreboard','hud','countdown-look'])$(id).hidden=true;
+ document.documentElement.classList.remove('network-session-ui','online-classic','cs-family-lobby');
+ delete $('hud').dataset.matchPhase;
+ sessionLabels.forEach(([selector],index)=>{document.querySelector(selector).textContent=saved.labels[index];});
+ document.querySelector('[data-mobile-action="buy"]').setAttribute('aria-label',saved.buyLabel);
+ $('minimap').setAttribute('aria-label',saved.mapLabel);
+ if(!Object.hasOwn(storedSettings,'mobileAutoFire')){settings.mobileAutoFire=saved.autoFire;mobile.setAutoFire(settings.mobileAutoFire);}
+ syncKeyboardHelp();setPrivateCharacterActors(privateCharacterDraft?[team+'-0']:[]);
+ $('menu').hidden=false;restoringSolo=true;$('start').disabled=true;
+ const restore=async()=>{
+  if(pageDisposed)return;
+  if(world!==saved.world||!renderer){releaseWorldPresentation();world=saved.world;audio.world=world;}
+  restoringSolo=false;
+  if($('menu').dataset.screen==='solo')await restoreSoloRenderer();
+  else $('start').disabled=characterSelectionFailed||!renderer;
+ };
+ presentationQueue=presentationQueue.then(restore).catch(fatal);
+ return left;
+}
+let preparingSolo=null;
+async function restoreSoloRenderer(){
+ if(renderer||preparingSolo||!world||networkMode||restoringSolo||pageDisposed)return preparingSolo;
+ $('start').disabled=true;
+ preparingSolo=(async()=>{
+  renderer=new Renderer($('game'),world,settings);audio.world=world;
+  await Promise.all([renderer.assetsReady,audio.prepareFloorAudio()]);
+  if(pageDisposed)return;
+  grenadeAssist=new GrenadeAssist(renderer,settings);renderBudget.invalidate();
+  $('start').disabled=characterSelectionFailed;
+ })();
+ try{await preparingSolo;}finally{preparingSolo=null;}
+}
+$('menu').addEventListener('cs-menu-screen',event=>{
+ if(unifiedApp&&event.detail.screen==='solo'&&world&&!networkMode&&!restoringSolo&&!renderer){
+  presentationQueue=presentationQueue.then(restoreSoloRenderer).catch(fatal);
+ }
+});
 function roomMain(){return roomMenuPath(new URLSearchParams(location.search).get('return'));}
 async function leaveInternetRoom(){
  if(exitingInternetRoom)return;
@@ -546,13 +619,16 @@ async function leaveInternetRoom(){
  $('loading').textContent='Returning to menu…';$('loading').hidden=false;
  let timer;
  try{
-  const left=disposeGamePage();
+  const left=unifiedApp?cancelInternalRoom():disposeGamePage();
   // Give the authority time to confirm a consented leave, including mobile connections.
   // An offline transport may only release its seat when the reconnect grace expires.
   if(left)await Promise.race([left,new Promise(resolve=>{timer=setTimeout(resolve,1500);})]);
  }finally{
   clearTimeout(timer);
-  location.replace(roomMain());
+  if(unifiedApp){
+   exitingInternetRoom=false;$('loading').hidden=true;
+   document.dispatchEvent(new Event('cs-leave-unified-room'));
+  }else location.replace(roomMain());
  }
 }
 if(internetMode)document.addEventListener('cs-exit-private-room',event=>{
@@ -566,7 +642,7 @@ window.addEventListener('pageshow',event=>{
  if(internetMode&&event.persisted&&pageDisposed)location.replace(roomMain());
 });
 async function joinNetwork(options){
- if(!networkMode)throw Error('Open the local multiplayer lobby first.');
+ if(!networkMode)throw Error('Open a multiplayer lobby first.');
  if(exitingInternetRoom)throw Error('Join cancelled.');
  presentReplay(null);soloReplays=null;
  const generation=++networkJoinGeneration;
@@ -586,7 +662,7 @@ async function joinNetwork(options){
  },onLoading:id=>{
   if(networkSession!==session)return;
   networkUi?.status(accessEnglish.loadingMap(networkMap(id).name));if(game===session.view)onlineRoomUi?.update(session);
- },onMatch:()=>{if(networkSession===session&&game===session.view)networkPhase();},onConnection:status=>{if(networkSession!==session)return;countdownSession=null;deployment.suspend();clearInput();audio.reset();renderer?.resetTransient();recoil.reset();if(status==='reconnecting')showPause();$('pause-note').textContent=status==='reconnecting'?accessEnglish.reconnectingHelp:accessEnglish.reconnected;},onDisconnect:message=>{if(networkSession!==session)return;newMatch();networkUi?.status(connectionMessage(message),connectionFailure(message));}});
+ },onMatch:()=>{if(networkSession===session&&game===session.view)networkPhase();},onConnection:status=>{if(networkSession!==session)return;countdownSession=null;deployment.suspend();clearInput();audio.reset();renderer?.resetTransient();recoil.reset();if(status==='reconnecting')showPause();$('pause-note').textContent=status==='reconnecting'?accessEnglish.reconnectingHelp:accessEnglish.reconnected;},onDisconnect:message=>{if(networkSession!==session)return;const ui=networkUi;if(unifiedApp)cancelInternalRoom();else newMatch();ui?.status(connectionMessage(message),connectionFailure(message));}});
  networkSession=session;
  try{
   await session.connect({...options,arsenalProfile:localArsenalProfile()});
@@ -660,7 +736,7 @@ function networkPhase(){
  }
 }
 function restartMatch(){if(networkMode){newMatch();return;}window.__csFlow?.fullscreen?.start();audio.unlock();start(team,{deploymentSeconds:testMode?0:MATCH_DEFAULTS.countdownSeconds});requestMouse();}
-function newMatch(){presentReplay(null);soloReplays=null;clearNetworkOutfits();foregroundCountdown.suspend();deployment.reset();countdownSession=null;$('countdown-look').hidden=true;if(networkMode){networkJoinGeneration++;setMapExpanded(false);document.documentElement.classList.toggle('cs-family-lobby',familyRoomLink);}onlineRoomUi?.hide();if(networkSession){networkSession.dispose();networkSession=null;game=new Game(world);game.network=true;lastRound=game.state.round;lastPhase=game.phase;} window.__csFlow?.fullscreen?.exit();clearInput();recoil.reset();game.pause(true);audio.reset();renderer?.resetTransient();modal='menu';mobile.show(false);unlockMouse();for(const id of ['pause','buy','match-end','scoreboard','hud'])$(id).hidden=true;$('menu').hidden=false;settingsPanel('menu-settings');}
+function newMatch(){if(unifiedApp&&networkMode){cancelInternalRoom();return;}presentReplay(null);soloReplays=null;clearNetworkOutfits();foregroundCountdown.suspend();deployment.reset();countdownSession=null;$('countdown-look').hidden=true;if(networkMode){networkJoinGeneration++;setMapExpanded(false);document.documentElement.classList.toggle('cs-family-lobby',familyRoomLink);}onlineRoomUi?.hide();if(networkSession){networkSession.dispose();networkSession=null;game=new Game(world);game.network=true;lastRound=game.state.round;lastPhase=game.phase;} window.__csFlow?.fullscreen?.exit();clearInput();recoil.reset();game.pause(true);audio.reset();renderer?.resetTransient();modal='menu';mobile.show(false);unlockMouse();for(const id of ['pause','buy','match-end','scoreboard','hud'])$(id).hidden=true;$('menu').hidden=false;settingsPanel('menu-settings');}
 function viewActor(){if(game.state.mode==='ffa'||game.player?.alive||renderer?.actionVisuals?.finishingFlightFor(game.player))return game.player;const alive=game.actors.filter(a=>a.alive&&a.team===game.team);return alive[spectateIndex%Math.max(1,alive.length)]||game.player;}
 function timer(value){const sec=Math.max(0,Math.ceil(value));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
 function scoreboard(){
@@ -886,10 +962,10 @@ function loadingControllerFrame(){
  raf=requestAnimationFrame(loadingControllerFrame);
 }
 function frame(now){try{
- if(exitingInternetRoom)return;
+ if(exitingInternetRoom){if(unifiedApp)raf=requestAnimationFrame(frame);return;}
  checkTouchOrientation();
  pollMenuController();
- if(networkMode&&(!renderer||!grenadeAssist||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view))){
+ if(!renderer||!grenadeAssist||restoringSolo||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view)){
   presentReplay(null);lastFrame=now;raf=requestAnimationFrame(frame);return;
  }
  // The empty lobby has a fixed camera and simulation time. Retain its
@@ -1160,6 +1236,7 @@ try{
   await Promise.all([renderer.assetsReady,audio.prepareFloorAudio()]);grenadeAssist=new GrenadeAssist(renderer,settings);
  }
  await arsenalAccountReady;
+ if(unifiedApp)registerRoomRuntime({join:joinInternalRoom,cancel:cancelInternalRoom});
  loadingStage('ready');$('loading').hidden=true;$('start').disabled=characterSelectionFailed||networkMode;
  claimControllerForGame();raf=requestAnimationFrame(frame);if(testMode){globalThis.__fps={stopFrameLoop(){cancelAnimationFrame(raf);raf=0;},get game(){return game;},get network(){return networkSession;},joinNetwork,get world(){return world;},get renderer(){return renderer;},audio,settings,start(selected,config={},autoplay=false){start(selected,config,autoplay);return this.snapshot();},step(controls=null,dt=1/60){tactical.update(dt);game.update(dt,controls??input(dt));yaw=game.player.yaw;pitch=game.player.pitch;consumeEvents();tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),dt);presentViewEffects();updateHud();return this.snapshot();},snapshot(){return JSON.parse(JSON.stringify({...game.state,player:game.player,actors:game.actors.map(({bot,...rest})=>rest),hostages:game.hostages},(k,v)=>k==='bot'?undefined:v));},render(){tactical.render(renderer);grenadeAssist.update(game,viewActor(),modal);renderer.render(game,viewActor(),1/60);updateHud();},pause(value){game.pause(value);},input,showBuy,newMatch,get modal(){return modal;},mobile,recoil,tactical,get grenadeAssist(){return grenadeAssist;},focusHud,renderBudget,minimapCache};}}
 catch(error){fatal(error);}

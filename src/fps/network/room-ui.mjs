@@ -163,7 +163,8 @@ export function roomUi({leave,resume,activate,settings}){
   const shareHelp=$('room-share-help'),normalShareHelp=shareHelp.textContent;
   let shareContext='';
   const invitation=roomInvitation(root),moderation=roomModeration(root);
-  const privateAccess=new URLSearchParams(location.search).get('network')==='internet';
+  const inApp=location.pathname.startsWith('/play/fps/');
+  const privateAccess=inApp||new URLSearchParams(location.search).get('network')==='internet';
   function close(){
     showOptions(false,false);
     moderation.update(null);invitation.update('');
@@ -228,9 +229,13 @@ export function roomUi({leave,resume,activate,settings}){
   $('room-share').onclick=async()=>{
     const current=session;if(!current?.room)return;
     const publicRoom=moderation.isPublished();
-    const link=new URL(publicRoom?'/profile':current.familyAlias?FAMILY_ROOM_PATH:location.pathname,location.origin);
+    const link=new URL(inApp?'/play/fps/':publicRoom?'/profile':current.familyAlias?FAMILY_ROOM_PATH:location.pathname,location.origin);
+    if(inApp){
+      link.searchParams.set('screen',publicRoom?'profile':current.familyAlias?'family':'join');
+      if(!publicRoom&&!current.familyAlias)link.searchParams.set('room',current.room.roomId);
+    }
     if(publicRoom) link.hash='public-matches/'+encodeURIComponent(current.room.roomId);
-    else if(!current.familyAlias){
+    else if(!inApp&&!current.familyAlias){
       link.searchParams.set('network',new URLSearchParams(location.search).get('network')||'internet');
       link.searchParams.set('room',current.room.roomId);
     }
