@@ -23,23 +23,29 @@ test('every selected donor take is byte-identical and has documented CC0 source 
   }
 });
 
-test('a cancelled preload stops the cue queue and resumes missing clips while reporting genuine failures',async t=>{
+const decodedClip=()=>({sampleRate:48000,length:1,getChannelData:()=>new Float32Array(1)});
+function audioForPreload(decodeAudioData=decodedClip){
   const audio=new AudioSystem(null,{});
-  audio.initializeContext=()=>true;
-  audio.context={decodeAudioData:async()=>({sampleRate:48000,length:1,getChannelData:()=>new Float32Array(1)})};
+  audio.context={decodeAudioData,state:'running',close(){this.state='closed';}};
+  audio.initializeContext=()=>!audio.disposed;
+  return audio;
+}
+
+test('suspending the cue bank aborts transfers, and resuming retains decoded clips and alternate shots',async t=>{
+  const audio=audioForPreload();
   const known=RIPOSTE_AUDIO_FILES[0], missing=RIPOSTE_AUDIO_FILES[1];
   audio.reuseBuffers.set(known,{});
   audio.extraTakes.add('armes/g_far_rifle-2.mp3');
   const requests=[];
   const fetch=t.mock.method(globalThis,'fetch',(url,{signal})=>{
     requests.push(url.href);
-    if(requests.length===1)return Promise.reject(Error('Load request cancelled'));
     return new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
   });
   audio.prepareRiposteAudio();
+  audio.suspendCueLoads();
   await audio.reuseLoad;
   assert.equal(requests.length,3,'Only the three in-flight requests were started');
-  assert.match(audio.errors.join(' '),/Load request cancelled/);
+  assert.deepEqual(audio.errors,[]);
 
   fetch.mock.mockImplementation(async url=>{
     requests.push(url.href);
@@ -52,6 +58,55 @@ test('a cancelled preload stops the cue queue and resumes missing clips while re
   assert.equal(audio.reuseBuffers.size,new Set([...RIPOSTE_AUDIO_FILES,...audio.extraTakes]).size-1);
   assert.match(audio.errors.join(' '),/HTTP 404/);
 });
+
+for(const failures of [1,2]){
+  test('a live page finishes the other cues automatically with '+failures+' failed transfer(s)',async t=>{
+    const audio=audioForPreload(),cue=RIPOSTE_AUDIO_FILES[0];
+    const urls=[];
+    let attempts=0;
+    t.mock.method(globalThis,'fetch',async url=>{
+      urls.push(url.href);
+      if(url.href===riposteCueUrl(cue).href && ++attempts<=failures)throw Error('Transfer interrupted');
+      return new Response(new Uint8Array(4));
+    });
+    audio.prepareRiposteAudio();
+    await audio.reuseLoad;
+    assert.equal(attempts,2,'Only one retry is allowed');
+    assert.equal(urls.at(-1),riposteCueUrl(cue).href,'Other assets receive priority');
+    assert.equal(audio.reuseBuffers.size,new Set(RIPOSTE_AUDIO_FILES).size-(failures===2?1:0));
+    assert.equal(audio.errors.length,failures);
+  });
+}
+
+for(const release of ['suspend','dispose']){
+  test(release+' during cue decode prevents stale completions from populating the bank',async t=>{
+    const decoders=[];
+    let started;
+    const pending=new Promise(resolve=>{started=resolve;});
+    const audio=audioForPreload(()=>new Promise(resolve=>{
+      decoders.push(resolve);
+      if(decoders.length===3)started();
+    }));
+    const fetch=t.mock.method(globalThis,'fetch',async()=>new Response(new Uint8Array(4)));
+    audio.prepareRiposteAudio();
+    const oldBank=audio.reuseLoad;
+    await pending;
+    if(release==='dispose')await audio.dispose();
+    else audio.suspendCueLoads();
+    const stale=decodedClip();
+    for(const finish of decoders)finish(stale);
+    await oldBank;
+    assert.equal(fetch.mock.callCount(),3);
+    assert.equal(audio.reuseBuffers.size,0);
+    audio.context.decodeAudioData=decodedClip;
+    audio.resumeCueLoads();
+    await audio.reuseLoad;
+    const count=release==='dispose'?0:new Set(RIPOSTE_AUDIO_FILES).size;
+    assert.equal(audio.reuseBuffers.size,count);
+    assert.equal(audio.reuseStats.loaded,count);
+    assert(!Array.from(audio.reuseBuffers.values()).includes(stale));
+  });
+}
 
 test('world surfaces select the established donor banks',()=>{
   assert.equal(stepSurface('ash'),'dirt');

@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "date": "2026-12-01T18:19:01.081Z",
+  "scope": "loopback TLS with generated fixtures",
+  "buildHash": "81e1d5857484a12c95ef48a5f6e5b774ff9deb58e50bc286097d005316643953",
+  "protocolVersion": 23,
+  "manifestSha256": "0eb909b0d8b009ef5f2434c30fdc35855690a8aacc4a8aed7d61477296776744",
+  "physicalDevices": false,
+  "osPasswordManagerTested": false,
+  "sharedLink": "/room/JESPERS-ROOM",
+  "deviceScaleFactor": 1,
+  "clients": [
+    {
+      "id": "iphone-webkit",
+      "engine": "webkit",
+      "version": "26.6",
+      "renderer": "Apple GPU",
+      "buildHash": "81e1d5857484a12c95ef48a5f6e5b774ff9deb58e50bc286097d005316643953",
+      "touch": true,
+      "touchCapabilities": {
+        "points": 0,
+        "touchStart": true,
+        "coarse": true
+      },
+      "viewports": {
+        "invite": [
+          390,
+          844
+        ],
+        "family-form": [
+          390,
+          844
+        ],
+        "lobby": [
+          390,
+          844
+        ],
+        "share": [
+          390,
+          844
+        ],
+        "room-options": [
+          390,
+          844
+        ],
+        "waiting-landscape": [
+          844,
+          390
+        ],
+        "match-rotation": [
+          390,
+          844
+        ],
+        "match": [
+          844,
+          390
+        ]
+      },
+      "ws": {
+        "connections": 1,
+        "sent": 141,
+        "received": 1743
+      }
+    },
+    {
+      "id": "android-chromium",
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "buildHash": "81e1d5857484a12c95ef48a5f6e5b774ff9deb58e50bc286097d005316643953",
+      "touch": true,
+      "touchCapabilities": {
+        "points": 1,
+        "touchStart": true,
+        "coarse": true
+      },
+      "viewports": {
+        "invite": [
+          412,
+          915
+        ],
+        "family-form": [
+          412,
+          915
+        ],
+        "lobby": [
+          412,
+          915
+        ],
+        "waiting-landscape": [
+          915,
+          412
+        ],
+        "match": [
+          915,
+          412
+        ]
+      },
+      "ws": {
+        "connections": 1,
+        "sent": 464,
+        "received": 721
+      }
+    },
+    {
+      "id": "desktop-chromium",
+      "engine": "chromium",
+      "version": "156.0.8078.79",
+      "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "buildHash": "81e1d5857484a12c95ef48a5f6e5b774ff9deb58e50bc286097d005316643953",
+      "touch": false,
+      "touchCapabilities": {
+        "points": 0,
+        "touchStart": false,
+        "coarse": false
+      },
+      "viewports": {
+        "invite": [
+          1280,
+          720
+        ],
+        "family-form": [
+          1280,
+          720
+        ],
+        "lobby": [
+          1280,
+          720
+        ],
+        "share": [
+          1280,
+          720
+        ]
+      },
+      "ws": {
+        "connections": 1,
+        "sent": 6,
+        "received": 198
+      }
+    }
+  ],
+  "emptyWindows": {
+    "before": {
+      "samples": 6,
+      "milliseconds": 1222,
+      "rooms": 0,
+      "players": 0,
+      "matches": 0
+    },
+    "departed": {
+      "samples": 6,
+      "milliseconds": 1215,
+      "rooms": 0,
+      "players": 0,
+      "matches": 0
+    },
+    "restarted": {
+      "samples": 6,
+      "milliseconds": 1215,
+      "rooms": 0,
+      "players": 0,
+      "matches": 0
+    },
+    "finished": {
+      "samples": 6,
+      "milliseconds": 1259,
+      "rooms": 0,
+      "players": 0,
+      "matches": 0
+    }
+  },
+  "waitingPlayers": 2,
+  "activeTick": 4614,
+  "authorityProcesses": 2,
+  "restoredSettings": {
+    "mode": "classic",
+    "fillBots": false
+  },
+  "optionsPreservedWaitingRoom": true,
+  "inviteRejection": 403,
+  "passwordRejection": 403,
+  "sameProfileRevisit": [
+    "iphone-webkit",
+    "desktop-chromium"
+  ]
+}

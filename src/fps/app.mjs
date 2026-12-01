@@ -1160,6 +1160,7 @@ document.addEventListener('mousedown',e=>{if(replayFrame&&e.button===0&&document
 document.addEventListener('pointerlockerror',()=>{if(pendingSoloMouse){pendingSoloMouse=false;return;}if(!mobile.enabled&&!modal){showPause();$('pause-note').textContent='Mouse capture failed. Open the game in its own tab and select Resume again.';}});
 window.addEventListener('offline',()=>networkSession?.interruptConnection());
 window.addEventListener('online',()=>audio?.resumeCueLoads());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)audio?.resumeCueLoads();});
 document.addEventListener('pointerlockchange',()=>{if(mobile.enabled)return;if(document.pointerLockElement=== $('game')){const awaitingLoad=modal==='menu'&&pendingSoloMouse;pendingSoloMouse=false;if(modal&&!awaitingLoad){unlockMouse();return;}}if(document.pointerLockElement!==$('game')){pendingSoloMouse=false;clearInput();if(!modal&&game.player?.alive)showPause();}});window.addEventListener('blur',()=>{deployment.suspend();clearInput();if(!modal)showPause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){deployment.suspend();clearInput();if(!modal)showPause();}});
 
 function updateMode(){

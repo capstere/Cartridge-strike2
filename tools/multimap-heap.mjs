@@ -72,7 +72,7 @@ export async function readRetained(cdp,page) {
 // arrays or DOM handles alive between measurements.
 export async function countLivePrototypes(cdp) {
   const classes={
-    Game:"(await import('/src/fps/game.mjs')).Game",
+    Game:"(await import(new URL('../src/fps/game.mjs',location.href))).Game",
     NetworkSession:"(await import(new URL('../src/fps/network/session.mjs',location.href))).NetworkSession",
     AudioSystem:"(await import(new URL('../src/fps/riposte-audio.mjs',location.href))).AudioSystem",
     threeRenderers:'window.mapProbe.last.deref().renderer.constructor',

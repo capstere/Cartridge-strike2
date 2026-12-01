@@ -42,11 +42,8 @@ export class AudioSystem extends ExistingAudio {
       if(response.ok)bytes=await response.arrayBuffer();
     } catch(error) {
       if(this.disposed||signal?.aborted)return;
-      // WebKit can cancel an in-flight request before pagehide. Do not start
-      // another fetch in a departing document. A later unlock can retry.
-      requests?.abort();
       this.errors.push('Riposte '+name+' · '+error.message);
-      return;
+      return 'transport-error';
     }
     try {
       if(!response.ok)throw Error('HTTP '+response.status);
@@ -66,11 +63,32 @@ export class AudioSystem extends ExistingAudio {
     // A resumed document keeps decoded clips and restarts only the unfinished work.
     const requests=this.cueRequests=new AbortController();
     const requested=new Set([...RIPOSTE_AUDIO_FILES,...this.extraTakes]);
-    const queue=Array.from(requested).filter(name=>!this.reuseBuffers.has(name)).values();
+    const names=Array.from(requested).filter(name=>!this.reuseBuffers.has(name));
+    const queue=names.values(),retried=new Set();
+    let pendingNavigation=null;
+    const waitForNavigation=()=>new Promise(resolve=>{
+      const finish=()=>{
+        clearTimeout(timer);
+        requests.signal.removeEventListener('abort',finish);
+        pendingNavigation=null;
+        resolve();
+      };
+      const timer=setTimeout(()=>{
+        if(globalThis.document?.hidden || globalThis.navigator?.onLine===false)requests.abort();
+        else finish();
+      },250);
+      requests.signal.addEventListener('abort',finish,{once:true});
+    });
     const worker=async()=>{
       for(const name of queue){
+        if(pendingNavigation)await pendingNavigation;
         if(requests.signal.aborted)break;
-        await this.loadTake(name,requests);
+        if(await this.loadTake(name,requests)!=='transport-error'||requests.signal.aborted)continue;
+        // A live page can lose one transfer. Finish the other takes first and
+        // retry this one at most once. WebKit also cancels transfers before
+        // pagehide, so all three workers yield before starting another fetch.
+        if(!retried.has(name)){retried.add(name);names.push(name);}
+        pendingNavigation??=waitForNavigation();
       }
     };
     this.reuseLoad=Promise.all([worker(),worker(),worker()]);

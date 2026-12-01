@@ -482,6 +482,7 @@ try {
           await snapshotDetachedCanvases(cdp,out);
         for(const sample of [...result.transitions,...result.parked].filter(row=>row.livePrototypes)){
           const counts=sample.livePrototypes;
+          assert.ok(counts.Game > 0,'The active network game must be visible to the heap observer');
           assert.equal(counts.detachedGameCanvases,0,'A retired game canvas still owns a WebGL context');
           for(const key of ['Game','NetworkSession','AudioSystem','threeRenderers','glContexts','canvases'])
             assert.equal(counts[key],first[key],'Stable same-map live '+key);
