@@ -77,8 +77,8 @@ export class NetworkRoom extends Room {
     this.inputs=this.defineInput(NetworkInput,{bufferMaxSize:12});
     this.onMessage('prepare-seat',(client,message)=>{
       const seat=this.seats.get(client.sessionId);
-      if(!seat?.connected||seat.client!==client||message?.worldRevision!==this.state.worldRevision||
-          !Number.isSafeInteger(message.serial)||message.serial<=0||message.serial<=(seat.preparationSerial||0))return;
+      if(!seat?.connected||seat.client!==client||(seat.ready&&this.state.phase!=='waiting')||
+          message?.worldRevision!==this.state.worldRevision||!Number.isSafeInteger(message.serial)||message.serial<=0||message.serial<=(seat.preparationSerial||0))return;
       seat.preparationSerial=message.serial;
       const kit=this.spawnKit(seat,message);
       seat.offeredKit={serial:message.serial,key:JSON.stringify(kit)};

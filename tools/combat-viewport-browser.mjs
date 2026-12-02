@@ -7,7 +7,8 @@ const out=process.env.CS3_VIEWPORT_EVIDENCE||'/tmp/cs3-combat-calibration';
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',
   args:['--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl','--enable-gpu','--disable-software-rasterizer']});
-const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:2});
+const context=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:2});
+const page=await context.newPage();
 const report={revision:execFileSync('git',['-C',process.env.CS3_SOURCE_ROOT||'.','rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   date:new Date().toISOString(),browser:browser.version(),viewport:[],clarity:[],errors:[]};
 page.on('pageerror',e=>report.errors.push(e.message));
@@ -32,34 +33,69 @@ try{
         fullscreen:!!document.fullscreenElement,quality:__fps.settings.graphics,scale:r.resScale,
         ratio:r.renderer.getPixelRatio(),dpr:devicePixelRatio,renderer:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)};
     };
-    window.surfaceEvents=[];for(const event of ['pageshow','resize','visibilitychange','fullscreenchange'])
+    window.surfaceEvents=[];for(const event of ['pageshow','resize','orientationchange','visibilitychange','fullscreenchange'])
       (event==='fullscreenchange'||event==='visibilitychange'?document:window).addEventListener(event,()=>surfaceEvents.push([event,document.visibilityState]));
+    for(const event of ['freeze','resume'])document.addEventListener(event,()=>surfaceEvents.push([event,document.visibilityState]));
     visualViewport.addEventListener('resize',()=>surfaceEvents.push(['visualViewport.resize',document.visibilityState]));
   });
   const clean=await page.addStyleTag({content:'body > :not(#game){visibility:hidden!important}'});
   async function capture(label){
-    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{calibrate();r();}))));
+    await page.evaluate(()=>new Promise(resolve=>{
+      let frames=0;
+      const paint=()=>{
+        calibrate();if(++frames===3)resolve();
+        window.calibrationCapture=requestAnimationFrame(paint);
+      };
+      window.calibrationCapture=requestAnimationFrame(paint);
+    }));
     const row=await page.evaluate(()=>viewSample());row.label=label;
     const filename=join(out,label+'.png');
-    await page.screenshot({path:filename,scale:'css'});
-    row.disc=JSON.parse(execFileSync('python3',['-c',
-      'from PIL import Image; import sys,json; im=Image.open(sys.argv[1]).convert("RGB"); mask=im.split(); from PIL import ImageChops as C; box=C.multiply(C.multiply(mask[0].point(lambda x:255 if x>195 else 0),mask[2].point(lambda x:255 if x>195 else 0)),mask[1].point(lambda x:255 if x<80 else 0)).getbbox(); assert box, "calibration disc missing"; print(json.dumps([box[2]-box[0],box[3]-box[1]]))',filename],{encoding:'utf8'}));
+    try{await page.screenshot({path:filename,scale:'css'});}
+    finally{await page.evaluate(()=>cancelAnimationFrame(window.calibrationCapture));}
+    Object.assign(row,JSON.parse(execFileSync('python3',['-c',`
+from PIL import Image,ImageChops
+from math import hypot,sqrt
+import sys,json
+red,green,blue=Image.open(sys.argv[1]).convert('RGB').split()
+mask=ImageChops.multiply(ImageChops.multiply(red.point(lambda x:255 if x>195 else 0),blue.point(lambda x:255 if x>195 else 0)),green.point(lambda x:255 if x<80 else 0))
+box=mask.getbbox()
+assert box, "calibration disc missing"
+left,top,right,bottom=box
+cx,cy=(left+right)/2,(top+bottom)/2
+radius=(right-left+bottom-top)/4
+observations=[]
+for y in range(top,bottom):
+    if abs(y+.5-cy)>.72*radius:
+        continue
+    l,_,r,_=mask.crop((0,y,mask.width,y+1)).getbbox()
+    observations.extend(hypot(x-cx,y+.5-cy) for x in (l,r))
+mean=sum(observations)/len(observations)
+print(json.dumps({'disc':[right-left,bottom-top],
+    'edgeRmsPx':round(sqrt(sum((v-mean)**2 for v in observations)/len(observations)),3)}))
+`,filename],{encoding:'utf8'})));
     report.viewport.push(row);
   }
-  await capture('landscape');
+  const cdp=await page.context().newCDPSession(page);
+  async function orient(width,height,type,angle){
+    await page.setViewportSize({width,height});
+    await cdp.send('Emulation.setDeviceMetricsOverride',{width,height,mobile:true,deviceScaleFactor:2,
+      screenWidth:width,screenHeight:height,screenOrientation:{type,angle}});
+  }
+  await orient(844,390,'landscapePrimary',90);await capture('landscape');
   // Simulate a display-surface reflow independent of layout-viewport rotation.
   // This is a controlled mismatch challenge, separately labelled from real mobile chrome.
   await page.evaluate(()=>document.getElementById('game').style.height='84%');await capture('surface-reflow');
   await page.evaluate(()=>document.getElementById('game').style.height='');
-  await page.setViewportSize({width:390,height:844});await capture('portrait');
-  await page.setViewportSize({width:844,height:390});await capture('landscape-return');
+  await orient(390,844,'portraitPrimary',0);await capture('portrait');
+  await orient(844,390,'landscapePrimary',90);await capture('landscape-return');
   await page.evaluate(()=>document.documentElement.requestFullscreen().catch(()=>{}));await capture('fullscreen');
   await page.evaluate(()=>document.fullscreenElement&&document.exitFullscreen());
-  const cdp=await page.context().newCDPSession(page);
+  const other=await page.context().newPage();await other.bringToFront();
+  report.backgroundTabHidden=await page.evaluate(()=>document.hidden);
+  await page.bringToFront();await other.close();
   await cdp.send('Page.setWebLifecycleState',{state:'frozen'});await cdp.send('Page.setWebLifecycleState',{state:'active'});
   await capture('resume');await cdp.detach();
   report.events=await page.evaluate(()=>surfaceEvents);
-  await clean.evaluate(node=>node.remove());
   for(const scale of [.55,.7,1,.7,.55]){
     const sample=await page.evaluate(async scale=>{
       const r=__fps.renderer,g=__fps.game;coldFrame();
@@ -77,21 +113,33 @@ try{
     report.clarity.push(sample);
     if(!report.clarity.slice(0,-1).some(previous=>previous.scale===scale)){
       const filename=join(out,'floor5-low-'+Math.round(scale*100)+'.jpg');
-      await page.screenshot({path:filename,type:'jpeg',quality:90,scale:'css'});
-      const cover=await page.addStyleTag({content:'body > :not(#game){visibility:hidden!important}'});
+      // Chromium may discard a one-off WebGL canvas frame after compositing.
+      // Keep presenting the fixed world pose through the actual screenshot.
+      await page.evaluate(()=>{
+        const draw=()=>{__fps.renderer.render(__fps.game,__fps.game.player,1/60);window.qualityCapture=requestAnimationFrame(draw);};
+        draw();
+      });
+      try{
+        await page.screenshot({path:filename,type:'jpeg',quality:90,scale:'css'});
+        execFileSync('python3',['-c',
+          'from PIL import Image,ImageStat; import sys; assert ImageStat.Stat(Image.open(sys.argv[1])).stddev[0]>12, "world image missing"',filename]);
+      }finally{await page.evaluate(()=>cancelAnimationFrame(window.qualityCapture));}
       await capture('density-'+Math.round(scale*100));
-      await cover.evaluate(node=>node.remove());
     }
   }
+  await clean.evaluate(node=>node.remove());
   if(process.env.CS3_CONTEXT_RECOVERY==='1'){
     const context=await page.evaluate(async()=>{
       const r=__fps.renderer,c=document.getElementById('game'),gl=r.renderer.getContext(),ext=gl.getExtension('WEBGL_lose_context');
       if(!ext)throw Error('Context recovery extension unavailable');
-      const old=r.contextRevision,restore=new Promise(resolve=>c.addEventListener('webglcontextrestored',resolve,{once:true}));
+      await r.prepareSpawnFrame(__fps.game,new AbortController().signal);
+      const old=r.contextRevision,preparedBefore=r.readyForSpawn(__fps.game);
+      if(!preparedBefore)throw Error('Missing prepared generation before simulated context loss');
+      const restore=new Promise(resolve=>c.addEventListener('webglcontextrestored',resolve,{once:true}));
       await new Promise(resolve=>{c.addEventListener('webglcontextlost',resolve,{once:true});ext.loseContext();});
       const invalidated=!r.spawnFramePrepared && !r.preparedSpawnKey;
       await new Promise(resolve=>setTimeout(resolve,200));ext.restoreContext();await restore;
-      return {old,invalidated};
+      return {old,preparedBefore,invalidated};
     });
     await page.waitForFunction(()=>__fps.renderer.spawnFramePrepared&&!__fps.renderer.renderer.getContext().isContextLost(),null,{timeout:115000});
     report.recovery={...context,...await page.evaluate(()=>({generation:__fps.renderer.contextRevision,prepared:!!__fps.renderer.preparedSpawnKey}))};

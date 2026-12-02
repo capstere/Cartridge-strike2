@@ -101,6 +101,27 @@ test('a cancelled reservation cannot publish its prepared world or enable admiss
   assert.equal(publish,0);assert.equal(owner.worldRevision,0);assert.equal(actor.ready,false);
 });
 
+test('a reserved seat requests the next map kit again when the private reply is lost on the old connection',async()=>{
+  const {NetworkSession}=await import('../src/fps/network/session.mjs');
+  const state={mapId:'compact-arena',worldRevision:2,phase:'waiting',mode:'tdm'};
+  const requests=[],published=[],world={};
+  const session=new NetworkSession(null,{loadWorld:async()=>world,prepareSeat(){}});
+  session.room={state,send:(type,message)=>requests.push([type,message.serial])};session.worldRevision=1;
+  session.resetWorldBindings=()=>{};session.snapshot=()=>published.push(session.worldRevision);
+  session.prepareConfirmedKit=async(world,signal)=>session.requestKit(signal);
+  session.prepareRoomWorld(state);await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(requests,[['prepare-seat',1]]);const stale=session.pendingKit;
+  session.beginReconnect();clearTimeout(session.reconnectTimer);
+  stale.resolve({serial:1,kit:{}});await new Promise(resolve=>setImmediate(resolve));
+  session.prepareRoomWorld(state);assert.equal(session.worldRevision,1);assert.deepEqual(published,[]);
+  assert.equal(requests.length,1);
+  session.awaitingSnapshot=true;
+  session.prepareRoomWorld(state);await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(requests,[['prepare-seat',1],['prepare-seat',2]]);
+  session.pendingKit.resolve({serial:2,kit:{}});await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(published,[2]);assert.equal(session.admissionKit.serial,2);
+});
+
 test('a replacement room world waits for the matching local camera actor or a closed seat',async()=>{
   const {NetworkSession}=await import('../src/fps/network/session.mjs');
   const actor={id:'analysts-0',ready:true};

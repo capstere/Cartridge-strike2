@@ -53,5 +53,9 @@ test('admission and lobby Ready use the server-confirmed mode, team, class and l
   const selected=await offer();assert.equal(selected.weapon,'shotgun');ready();await until(()=>own(r).playerReady,'prepared selected kit');
   match('start',{preparedSerial:serial});await until(()=>r.state.phase==='active','start with the prepared kit');
   assert.equal(own(r).weapon,selected.weapon);assert.equal(own(r).pistol,selected.pistol.id);
+  const next=serial+1,tick=r.state.tick;
+  r.send('prepare-seat',{serial:next,worldRevision:r.state.worldRevision});
+  await until(()=>r.state.tick>=tick+8,'active room advanced after the unwarranted repeat request');
+  assert.equal(offers.has(next),false);assert.equal(seat.preparationSerial,serial);
   await r.leave();
 });

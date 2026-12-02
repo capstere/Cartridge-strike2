@@ -20,7 +20,8 @@ async function main(){
    const result={mobile,viewport,ids:[],errors:[]};report.scenes.push(result);page.on('pageerror',e=>result.errors.push(e.message));
    await page.addInitScript(mobile=>{localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',dynamicResolution:false,autoReload:false,mobileAutoFire:false,volume:0,fieldOfView:76,reducedMotion:mobile}));},mobile);
    await page.goto(origin+'/fps/?test&screen=solo&seed=42',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>window.__fps||!document.querySelector('#fatal').hidden,null,{timeout:120000});
+   await Promise.race([page.waitForFunction(()=>window.__fps||!document.querySelector('#fatal').hidden,null,{timeout:90000}),
+     page.waitForEvent('pageerror',{timeout:90000}).then(e=>{throw Error(e.stack||e.message);})]);
    assert(await page.locator('#fatal').isHidden());
    result.match=await page.evaluate(async()=>{
     const f=__fps;f.stopFrameLoop();f.start('analysts',{mode:'endless',firefight:true,loadout:'smg',wanderers:false,botFire:false});

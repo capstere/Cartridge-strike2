@@ -380,7 +380,7 @@ export class NetworkSession {
   }
   prepareRoomWorld(state){
     const {mapId,worldRevision}=state;
-    if(this.loadingRevision===worldRevision)return;
+    if(this.loadingRevision===worldRevision||(this.connectionState==='reconnecting'&&!this.awaitingSnapshot))return;
     const contract=Object.hasOwn(MAP_CONTRACTS,mapId)&&MAP_CONTRACTS[mapId];
     if(!contract||worldRevision<1||(this.worldRevision&&!this.awaitingSnapshot&&state.phase!=='waiting')){
       this.disconnect('Incompatible room world. Reload the game.');return;
@@ -769,6 +769,11 @@ export class NetworkSession {
   }
   beginReconnect(){
     if(this.closed||this.connectionState==='reconnecting')return;
+    if(this.loadingRevision&&this.pendingKit){
+      // A server-confirmed seat can reconnect while loading the host's next
+      // map. Its private reply might have been lost with the old transport.
+      this.mapAbort.abort();this.loadingRevision=null;
+    }
     this.lobbyPreparation?.abort();this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
     discardSlideRequest(this);
     this.replay.reset();this.progression=null;

@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
-import {startPilotFixture} from './network-pilot-fixture.mjs';
+const root=process.env.CS3_SOURCE_ROOT;
+const fixtureModule=root?pathToFileURL(resolve(root,'tools/network-pilot-fixture.mjs')).href:'./network-pilot-fixture.mjs';
+const {startPilotFixture}=await import(fixtureModule);
 
 const out=process.env.CS3_LATE_EVIDENCE||'/tmp/cs3-combat-family';
 await mkdir(out,{recursive:true});
@@ -11,7 +15,7 @@ const fixture=await startPilotFixture({familyRoom:true,host:'127.0.0.1',testMatc
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',
   args:['--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl','--enable-gpu','--disable-software-rasterizer',
     '--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-background-timer-throttling',...fixture.args]});
-const evidence={browser:browser.version(),clients:[],errors:[]};
+const evidence={revision:execFileSync('git',['-C',root||'.','rev-parse','HEAD'],{encoding:'utf8'}).trim(),browser:browser.version(),clients:[],errors:[]};
 async function family(name){
   const ctx=await browser.newContext({viewport:{width:720,height:405},isMobile:true,hasTouch:true,deviceScaleFactor:1,ignoreHTTPSErrors:true});
   await ctx.addInitScript(joiner=>{
@@ -33,6 +37,11 @@ async function until(test,message){
   const end=Date.now()+15000;
   while(Date.now()<end){if(test())return;await delay(60);}
   throw Error(message);
+}
+function timing(values,threshold){
+  const sorted=[...values].sort((a,b)=>a-b);
+  const percentile=p=>sorted[Math.ceil(p*sorted.length)-1];
+  return {count:sorted.length,p50Ms:percentile(.5),p95Ms:percentile(.95),maxMs:sorted.at(-1),overThreshold:sorted.filter(ms=>ms>threshold).length,thresholdMs:threshold};
 }
 try{
   const host=await family('Host');await submit(host);await host.locator('#room-ready').waitFor();
@@ -71,8 +80,21 @@ try{
   const classicAnchor=room.sim.game.world.anchors[hostSeat.actor.team][hostSeat.actor.index];
   assert.equal(preparedClassicSpawn.x,classicAnchor.x);assert.equal(preparedClassicSpawn.z,classicAnchor.z);
   evidence.lobby={classOffer,classicOffer,preparedClassicSpawn,reconnectedBeforeReady:true,sameSeat:hostSeat.id===originalHostId};
+  // Drop the reply itself before the previously admitted host can prepare the
+  // new revision. The reconnected transport must request a fresh private offer.
+  const oldClient=hostSeat.client,send=oldClient.send;
+  let lostOffer;
+  oldClient.send=function(type,message,...args){
+    if(type==='seat-kit'&&message.kit.worldRevision>1&&!lostOffer){lostOffer=message.serial;return;}
+    return send.call(this,type,message,...args);
+  };
   await host.locator('#room-map').selectOption('compact-arena');
+  await until(()=>lostOffer,'new-map offer was not requested');oldClient.send=send;
+  oldClient.ref.terminate();
   await host.waitForFunction(()=>__fps.network?.worldRevision===__fps.network?.room.state.worldRevision&&__fps.network?.room.state.mapId==='compact-arena'&&document.getElementById('cs-loading').hidden);
+  assert.equal(hostSeat.id,originalHostId);
+  assert(hostSeat.preparationSerial>lostOffer&&hostSeat.ready);
+  evidence.lobby.mapOfferReconnect={lostSerial:lostOffer,freshSerial:hostSeat.preparationSerial,worldRevision:room.state.worldRevision};
   await host.locator('#room-mode').selectOption('tdm');
   await host.waitForFunction(()=>__fps.network.room.state.mode==='tdm');await host.locator('#room-ready').tap();
   await host.getByRole('button',{name:'Unready',exact:true}).waitFor();await host.locator('#room-start').tap();
@@ -104,10 +126,28 @@ try{
   assert(after>before&&last.tick-first.tick>=20&&last.matchId===matchId&&!last.ready&&!last.enabled&&!last.ownsActiveActor);
   await guest.screenshot({path:join(out,'guest-preparing.jpg'),type:'jpeg',quality:81});
   await host.screenshot({path:join(out,'host-playing.jpg'),type:'jpeg',quality:81});
+  const durations=[],intervals=[],fixedTick=room.fixedTick;
+  let previousTick;
+  room.fixedTick=function(...args){
+    const stamp=performance.now();if(previousTick!==undefined)intervals.push(stamp-previousTick);previousTick=stamp;
+    try{return fixedTick.apply(this,args);}finally{durations.push(performance.now()-stamp);}
+  };
+  await host.evaluate(()=>{
+    let previous,raf;const samples=[];
+    const frame=stamp=>{if(previous!==undefined)samples.push(stamp-previous);previous=stamp;raf=requestAnimationFrame(frame);};
+    raf=requestAnimationFrame(frame);window.finishFrames=()=>{cancelAnimationFrame(raf);return samples;};
+  });
+  const began=performance.now(),tickBefore=room.sim.tickNumber;
   await guest.evaluate(()=>releaseGuest());await pending;
   await guest.locator('#hud[data-match-phase=active]').waitFor();
   await until(()=>seat.ready&&seat.enabled,'Authority did not admit the prepared seat');
   const accepted=inspect();assert.equal(accepted.matchId,matchId);assert(accepted.ownsActiveActor);
+  const frameSamples=await host.evaluate(()=>finishFrames());
+  room.fixedTick=fixedTick;
+  evidence.actualPreparation={wallMs:performance.now()-began,ticks:room.sim.tickNumber-tickBefore,
+    hostClientFrames:timing(frameSamples,250),serverTick:timing(durations,1000/60),serverTickInterval:timing(intervals,25),
+    latestHostRttMs:hostSeat.rtt??null};
+  assert(evidence.actualPreparation.ticks>0&&frameSamples.length>0);
   const offered=await guest.evaluate(()=>__fps.network.lastPreparedKit);
   assert.equal(offered.weapon,'sniper');assert.equal(seat.actor.weapon,offered.weapon);
   assert.equal(seat.actor.inventory.pistol.id,offered.pistol.id);
