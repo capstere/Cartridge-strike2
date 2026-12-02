@@ -48,7 +48,7 @@ html #hud #killfeed>div{display:flex;align-items:baseline;gap:.45em;background:v
 #killfeed .analysts{color:#9bcaff} #killfeed .counterAnalysts{color:#efc887}
 html #hud #killfeed>[data-local=source]{border-right-color:#76b7ff}
 html #hud #killfeed>[data-local=victim]{border-right-color:#fd8078}
-@keyframes feed-life{0%{opacity:0;transform:translateX(6px)}4%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes feed-life{0%{opacity:1;transform:translateX(3px)}4%,88%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes h-slide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
 html #hud #notification{background:var(--h-plate)!important;border-radius:0!important;border-top:1px solid var(--h-ac);color:var(--h-wh)!important;font-family:var(--h-disp);font-weight:600;font-size:14px!important;letter-spacing:.08em;text-transform:uppercase}
 html #hud #prompt{background:var(--h-plate)!important;border-radius:0!important;font-family:var(--h-disp);font-weight:600;letter-spacing:.06em;font-size:14px!important}
@@ -500,7 +500,7 @@ html:has(#pause:not([hidden])) #flash-overlay { display:none }
   font:500 11px/1.15 var(--h-body);color:#f3f6fa;animation:reward-life 2.2s both}
 #combat-rewards b{font:700 16px/1 var(--h-disp)}
 #combat-rewards small{font-size:10px;color:#b9d1ee} #combat-rewards [data-kind=xp]{border-left-color:#cddced}
-@keyframes reward-life{0%{opacity:0;transform:translateY(3px)}8%,83%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes reward-life{0%{opacity:1;transform:translateY(2px)}8%,83%{opacity:1;transform:none}100%{opacity:0}}
 #damage-direction{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 #damage-direction i{position:absolute;left:50%;top:50%;width:clamp(94px,30vmin,240px);
   aspect-ratio:1;border:clamp(3px,.6vmin,6px) solid transparent;border-top-color:#ff685c;border-radius:50%}
@@ -519,6 +519,8 @@ html:has(#hud[hidden]) #damage-direction{display:none}
   #combat-rewards{gap:1px;left:calc(50% + 31px);top:calc(50% + 8px);max-width:19vw}
   #combat-rewards>div{padding:2px 4px;font-size:10px} #combat-rewards b{font-size:13px}
   #combat-rewards small{display:none}
+  #combat-rewards>div:last-child small{display:block;flex-basis:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  html #hud #killfeed>div:nth-last-child(n+3){display:none}
   #combat-hit-label{top:calc(50% + 21px)}
   #hitmarker{--stroke:9px} #hitmarker[data-kind=head]{--stroke:12px} #hitmarker[data-kind=kill]{--stroke:14px}
 }

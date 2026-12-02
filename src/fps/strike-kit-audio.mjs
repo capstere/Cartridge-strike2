@@ -99,7 +99,7 @@ export class AudioSystem extends CombatAudio{
     const cue=RELOAD_CUES[r.stage++];
     if(!audible || (cue.emptyOnly&&!r.empty) || (f-cue.at)*duration>.15)continue;
     if(Number.isFinite(previous)&&at+cue.at*duration<=previous)continue;
-    this.kitSample(cue.id,{type:'reload',actorId:a.id,weapon:a.weapon,x:a.x,y:a.y,z:a.z},cue.id==='in'?.38:.27,0,WEAPONS[a.weapon].reload/duration);
+    this.kitSample(cue.id,{type:'reload',actorId:a.id,weapon:a.weapon,x:a.x,y:a.y,z:a.z},cue.id==='in'?.38:.27,0,(r.empty?WEAPONS[a.weapon].reloadEmpty??WEAPONS[a.weapon].reload:WEAPONS[a.weapon].reload)/duration);
     this.kitStats.foley++;
    }
   }

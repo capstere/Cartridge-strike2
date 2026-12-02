@@ -84,7 +84,7 @@ export class ReloadFoley {
         this.seen.add(key);if(this.seen.size>256)this.seen.delete(this.seen.values().next().value);
       }
       const actor=game?.actors.find(a=>a.id===actorId);
-      if(actor?.alive && actor.weapon===weapon && !actor.reloadUntil)this.pending.set(actorId,{
+      if(actor?.alive && actor.weapon===weapon && actor.boltUntil!==0 && !actor.reloadUntil)this.pending.set(actorId,{
         weapon,marker,life:actor.lifeId,epoch:actor.controlEpoch,round:game.state.round,at:(event.time??time)+marker.at
       });
     }
@@ -111,7 +111,7 @@ export class ReloadFoley {
         const shell=actor.reloadPhase==='shell',end=actor.reloadPhase==='shellEnd'&&actor.reloadEmpty;
         if(!shell&&!end)continue;
         const phaseDuration=actor.reloadPhaseDuration;
-        const index=Math.max(0,Math.round((actor.reloadPhaseAt-start)/phaseDuration))%3;
+        const index=Math.max(0,Math.round((actor.reloadPhaseAt-start)/phaseDuration-.32/.46))%3;
         const marker=shell?cues[index]:cues[3], at=actor.reloadPhaseAt+phaseDuration*marker.at;
         if(previous<at&&time>=at&&time-at<=.12)this.play(audio,actor,marker,actor.reloadUntil-time);
         continue;
@@ -123,7 +123,7 @@ export class ReloadFoley {
         if (at<=previous || at>time || time-at>.12) continue;
         const empty=actor.reloadEmpty??(actor.inventory?.primary?.ammo===0);
         if ((cue.emptyOnly && !empty) || (cue.loadedOnly && empty)) continue;
-        this.play(audio,actor,cue,actor.reloadUntil-time,WEAPONS[actor.weapon].reload/duration);
+        this.play(audio,actor,cue,actor.reloadUntil-time,(actor.reloadEmpty?WEAPONS[actor.weapon].reloadEmpty??WEAPONS[actor.weapon].reload:WEAPONS[actor.weapon].reload)/duration);
       }
     }
   }

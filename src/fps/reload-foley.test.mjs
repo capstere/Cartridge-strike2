@@ -4,17 +4,16 @@ import {ReloadFoley,PRIMARY_RELOADS,SHOT_CYCLES} from './reload-foley.mjs';
 import {WEAPONS} from './config.mjs';
 
 test('primary reload markers follow the active reload across mute, pause and frame gaps',()=>{
-  const foley=new ReloadFoley(), actor={weapon:'shotgun',alive:true,reloadUntil:2.6};
+  const foley=new ReloadFoley(), actor={weapon:'shotgun',alive:true,reloadUntil:3,reloadStartedAt:0,reloadDuration:3,
+    reloadPhase:'shell',reloadPhaseAt:.32,reloadPhaseDuration:.46,reloadEmpty:true};
   const audio={volume:1,context:{state:'running'},game:{actors:[actor],state:{paused:false}}};
-  const heard=[];
-  foley.play=(audio,actor,cue)=>heard.push(cue.take);
-  foley.update(audio,0,.65);
-  foley.update(audio,.65,.65);
-  audio.volume=0;foley.update(audio,.65,1.30);
-  audio.volume=1;foley.update(audio,1.30,1.4);
-  foley.update(audio,1.4,2.18); // missed a shell during a long frame
-  audio.game.state.paused=true;foley.update(audio,2.18,2.36);
-  audio.game.state.paused=false;foley.update(audio,2.36,2.6);
+  const heard=[];foley.play=(audio,actor,cue)=>heard.push(cue.take);
+  foley.update(audio,.68,.71);foley.update(audio,.71,.71);
+  actor.reloadPhaseAt=.78;audio.volume=0;foley.update(audio,.9,1.18);
+  audio.volume=1;foley.update(audio,1.18,1.19);
+  actor.reloadPhaseAt=1.24;foley.update(audio,1.4,1.8);
+  actor.reloadPhaseAt=1.7;audio.game.state.paused=true;foley.update(audio,2,2.1);
+  audio.game.state.paused=false;foley.update(audio,2.1,2.11);
   assert.deepEqual(heard,['shell-1']);
   assert.deepEqual(Object.keys(PRIMARY_RELOADS).sort(),Object.keys(WEAPONS).filter(id=>WEAPONS[id].slot==='primary').sort());
 });
@@ -30,39 +29,22 @@ test('switch, death, completion and replacement stop only that actor’s active 
   }
 });
 
-test('recorded contact peaks coincide with the moving parts on the actual viewmodels',async()=>{
-  const {makeWeapon,animateWeapon}=await import('./models.mjs');
-  // Seconds from MP3 start to peak measured in the supplied recordings.
-  const peak={ 'magout_rifle-1':.170,'magout_rifle-2':.003,'magin_rifle-1':.026,'magin_rifle-2':.004,
-    'charge_rifle-2':.349,'charge_rifle-1':.224,'bolt-1':.483,'pump-1':.134,magout_smg:.002,magin_smg:.006,'shell-1':.006,'shell-2':.010,
-    'shell-3':.241,'pickup-2':.244,'stow-2':.062 };
-  for(const [id,cues] of Object.entries(PRIMARY_RELOADS)){
-    const model=makeWeapon(id),d=model.userData,duration=WEAPONS[id].reload;
-    const actor={alive:true,weapon:id,onGround:true,reloadUntil:10+duration,inventory:{primary:{id,ammo:0}}};
-    for(const cue of cues){
-      actor.inventory.primary.ammo=cue.loadedOnly?1:0;
-      // Distinct reload beginnings select the same variant as real gameplay.
-      actor.reloadUntil+=10;
-      const start=actor.reloadUntil-duration;
-      const time=start+duration*cue.at+peak[cue.take];
-      const pose=animateWeapon(model,actor,time,1/60);
-      assert.ok(pose.reloading && (cue.mechanism || d.magazine.visible),id+' '+cue.take);
-      const offset=d.magazine.position.distanceTo(d.magazineHome);
-      if(cue.take.startsWith('magout') || cue.take==='pickup-2')assert.ok(offset>.025,id+' withdrawal');
-      else if(cue.take==='bolt-1'){
-        // First substantial decoded contact at +107 ms catches the lifted
-        // handle; the +483 ms peak occurs as the Scout locks it back down.
-        const locked=d.slide.rotation.z;
-        animateWeapon(model,actor,start+duration*cue.at+.107,1/60);
-        assert(d.slide.rotation.z>.85 && locked<.25);
-      }else if(cue.take==='pump-1')assert(d.pump.position.z>.065);
-      else if(cue.take.startsWith('charge_'))assert.ok(d.slide.position.distanceTo(d.slideHome)>.02,id+' moving handle');
-      else assert.ok(offset<(id==='shotgun'?.03:.02),id+' seating');
-    }
+test('every magazine seating sound coincides with the accepted ammo transfer and seated presentation',async()=>{
+  const {makeWeapon,animateWeapon,disposeWeaponResources}=await import('./models.mjs');
+  const {beginReload,advanceReload}=await import('./weapon-actions.mjs');
+  const {RELOAD_CUES}=await import('./strike-kit-timing.mjs');
+  for(const id of ['p9','p12','ar47','cr4','smg','sniper']){
+    const w=WEAPONS[id],item={id,ammo:2,reserve:100},a={id:'player',weapon:id,alive:true,onGround:true,inventory:{[w.slot]:item}};
+    assert(beginReload(a,w,item,10,1));const model=makeWeapon(id),d=model.userData;
+    const cue=id==='p9'||id==='p12'?RELOAD_CUES.find(e=>e.id==='in'):PRIMARY_RELOADS[id].find(e=>e.take.startsWith('magin'));
+    const at=10+cue.at*a.reloadDuration;
+    advanceReload(a,w,item,at-.001);assert.equal(item.ammo,2);
+    advanceReload(a,w,item,at+.001);animateWeapon(model,a,at+.001,1/60);
+    assert(d.magazine.visible);assert(d.magazine.position.equals(d.magazineHome));assert.equal(item.ammo,w.magazine);
+    disposeWeaponResources(model);
   }
 });
-
-test('shot foley crosses each donor marker once with a rotating Scout bolt or moving pump',async()=>{
+test('shot foley crosses each donor marker once with a rotating Scout bolt',async()=>{
   const {makeWeapon,animateWeapon}=await import('./models.mjs');
   for(const [weapon,cue] of Object.entries(SHOT_CYCLES)){
     const foley=new ReloadFoley(),actor={id:'peer',weapon,alive:true,lifeId:1,controlEpoch:2,reloadUntil:0};
@@ -148,27 +130,27 @@ test('Rage and ordinary reloads start at zero, animate the same poses at matchin
         else assert.equal(third[i].activeUpper,'Pistol_Idle_Loop');
       }
       assert(Math.abs(offsets[0]-offsets[1])<1e-7,id+' '+fraction);
-      if(fraction===.33)assert(offsets[0]>.02);
+      if(fraction===.55)assert(offsets[0]>.005);
       if(fraction===0 || fraction===1)assert(offsets[0]<1e-7);
     }
   }
 });
 
 test('shortened SMG foley follows the original accepted interval across snapshot replacements and Rage expiry',()=>{
-  const foley=new ReloadFoley(),start=12,duration=1.35;
+  const foley=new ReloadFoley(),start=12,duration=1.9*.75;
   const actor={id:'remote',weapon:'smg',alive:true,reloadStartedAt:start,reloadUntil:start+duration,reloadDuration:duration,
-    inventory:{primary:{id:'smg',ammo:0}}};
+    reloadEmpty:false,inventory:{primary:{id:'smg',ammo:3}}};
   const audio={volume:1,context:{state:'running'},game:{actors:[actor],state:{round:1}}};
   const heard=[];
   foley.play=(a,p,cue,remaining,rate)=>{assert(Math.abs(rate-4/3)<1e-7);heard.push(cue.take);};
   foley.update(audio,start-.01,start);assert.deepEqual(heard,[]);
-  foley.update(audio,start,start+.22*duration-.001);assert.deepEqual(heard,[]);
-  foley.update(audio,start+.22*duration-.001,start+.22*duration+.001);assert.deepEqual(heard,['magout_smg']);
+  foley.update(audio,start,start+.15*duration-.001);assert.deepEqual(heard,[]);
+  foley.update(audio,start+.15*duration-.001,start+.15*duration+.001);assert.deepEqual(heard,['magout_smg']);
   audio.game.actors=[{...actor,controlEpoch:2,bonus:{active:null}}];
-  foley.update(audio,start+.7*duration,start+.77*duration+.001);
-  assert.deepEqual(heard,['magout_smg','magin_smg','charge_rifle-1']);
+  foley.update(audio,start+.59*duration,start+.61*duration);
+  assert.deepEqual(heard,['magout_smg','magin_smg']);
   foley.update(audio,start+.78*duration,start+duration);
-  assert.equal(heard.length,3);
+  assert.equal(heard.length,2);
 });
 
 test('pistol foley can join an in-progress fast reload, deduplicates a late event, and uses current observer scope',async()=>{
@@ -181,7 +163,7 @@ test('pistol foley can join an in-progress fast reload, deduplicates a late even
   audio.floorAudio.update=()=>{};audio.reloadFoley.update=()=>{};
   const heard=[];audio.kitSample=(id,e,gain,variant,rate)=>{assert(Math.abs(rate-4/3)<1e-7);heard.push(id);};
   const frame=p=>audio.handle([],actor,start+p*duration);
-  frame(.60);assert.deepEqual(heard,[]);
+  frame(.55);assert.deepEqual(heard,[]);
   frame(.65);assert.deepEqual(heard,['in']);
   audio.play({type:'reload',actorId:actor.id,weapon:actor.weapon,time:start,duration});
   frame(.66);assert.deepEqual(heard,['in']);

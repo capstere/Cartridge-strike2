@@ -9,7 +9,7 @@ import {BASE_ENTITLEMENTS,equipmentKey,resolveClass} from '../src/fps/arsenal.mj
 import {copyWeaponHandling} from '../src/fps/weapon-actions.mjs';
 import {WEAPONS} from '../src/fps/config.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
-import {onlinePrimaries,respawnActor} from '../src/fps/action-rules.mjs';
+import {equipEndless,onlinePrimaries,respawnActor} from '../src/fps/action-rules.mjs';
 import {zombiePosition} from '../src/fps/zombie-poses.mjs';
 import {projectClassic} from './classic-round.mjs';
 import {DEFAULT_NETWORK_BOT_DIFFICULTY,ROOM_CAPACITY,RECONNECT_SECONDS,copyPose,safeName} from '../shared/multiplayer/rules.mjs';
@@ -75,12 +75,25 @@ export class NetworkRoom extends Room {
     // Reliable WS input has its own monotonic wire sequence. Do not introduce a
     // second sequence/ack counter; dropping a queued frame still advances its ack.
     this.inputs=this.defineInput(NetworkInput,{bufferMaxSize:12});
+    this.onMessage('prepare-seat',(client,message)=>{
+      const seat=this.seats.get(client.sessionId);
+      if(!seat?.connected||seat.client!==client||message?.worldRevision!==this.state.worldRevision||
+          !Number.isSafeInteger(message.serial)||message.serial<=0||message.serial<=(seat.preparationSerial||0))return;
+      seat.preparationSerial=message.serial;
+      const kit=this.spawnKit(seat,message);
+      seat.offeredKit={serial:message.serial,key:JSON.stringify(kit)};
+      client.send('seat-kit',{serial:message.serial,kit});
+    });
     this.onMessage('ready',(client,message)=>{
       const seat=this.seats.get(client.sessionId);if(!seat||seat.ready||!seat.connected||seat.client!==client)return;
       // A slow previous load can finish after the room adopted another map.
       if((message?.worldRevision??1)!==this.state.worldRevision)return;
       try{checkContract(message,MAP_CONTRACTS[this.state.mapId]);}catch(e){client.send('problem',e.message);client.leave(4009);return;}
-      seat.outfitId = publicOutfitId(message?.outfitId,this.outfitRights?.(seat));
+      if(seat.offeredKit&&!this.validPreparedKit(seat,message)){
+        client.send('prepare-again',{worldRevision:this.state.worldRevision});return;
+      }
+      const selected=this.admissionSelection(seat,message);
+      seat.outfitId=selected.outfitId;
       if(seat.pending&&['waiting','countdown'].includes(this.state.phase)){
         // A new Classic seat may finish loading before the first live tick.
         // Keep its bot until this acknowledgement or the next round boundary.
@@ -89,11 +102,10 @@ export class NetworkRoom extends Room {
         seat.pending=false;seat.waitId=seat.id;
         this.state.actors.set(seat.id,new ActorState({id:seat.id,sessionId:client.sessionId,name:seat.name,team:seat.id.split('-')[0]}));
       }
-      const actor=structuredClone(this.templates.get(seat.id));
-      Object.assign(actor,{name:seat.name,alive:false,lifeId:this.lives.get(seat.id)||0,controlEpoch:seat.epoch,respawnAt:null});
-      if(onlinePrimaries(actor.team).includes(seat.loadout))actor.loadout=seat.loadout;
-      const profile=Object.hasOwn(seat,'arsenalProfile')?seat.arsenalProfile:(message.arsenalProfile??this.savedArsenal?.(seat));
-      if(profile)try{this.applySeatClass(seat,actor,profile);}catch(error){client.send('notice',error.message);}
+      const {actor,draft,notice}=selected;
+      if(Object.hasOwn(draft,'arsenalProfile'))seat.arsenalProfile=draft.arsenalProfile;
+      if(draft.loadout)seat.loadout=draft.loadout;
+      if(notice)client.send('notice',notice);
       if(seat.pending)actor.id=seat.waitId;
       else this.sim.game.actors.push(actor);
       if(this.classic)this.prepareClassicActor(actor,!seat.pending);
@@ -216,6 +228,30 @@ export class NetworkRoom extends Room {
     actor.action=null;
     if(dropBomb&&g.bomb.carrierId===actor.id)Object.assign(g.bomb,{status:'dropped',carrierId:null,x:actor.x,y:actor.y,z:actor.z});
     for(const h of g.hostages)if(h.escortId===actor.id){h.escortId=null;h.path=[];}
+  }
+  admissionSelection(seat,message){
+    const actor=structuredClone(this.templates.get(seat.id)),draft={...seat};
+    Object.assign(actor,{name:seat.name,alive:false,lifeId:this.lives.get(seat.id)||0,controlEpoch:seat.epoch,respawnAt:null});
+    if(onlinePrimaries(actor.team).includes(seat.loadout))actor.loadout=seat.loadout;
+    const profile=Object.hasOwn(seat,'arsenalProfile')?seat.arsenalProfile:(message.arsenalProfile??this.savedArsenal?.(seat));
+    let notice;
+    if(profile)try{this.applySeatClass(draft,actor,profile);}catch(error){notice=error.message;}
+    return {actor,draft,notice,outfitId:publicOutfitId(message.outfitId,this.outfitRights?.(seat))};
+  }
+  spawnKit(seat,message){
+    const selection=seat.ready&&seat.actor?{actor:seat.actor,outfitId:seat.outfitId}:this.admissionSelection(seat,message);
+    // Equip a detached actor with the same routines as the impending spawn.
+    // Classic round starts issue a sidearm even when a primary class is saved.
+    const actor={...selection.actor};
+    if(this.classic)this.prepareClassicActor(actor,true);
+    else equipEndless(this.sim.game,actor);
+    const item=value=>value?{id:value.id,fittings:equipmentKey(value)}:null;
+    return {worldRevision:this.state.worldRevision,matchId:this.state.matchId,epoch:seat.epoch,team:actor.team,mode:this.state.mode,
+      classId:actor.arsenalClass?.id??null,outfitId:selection.outfitId||'issued',weapon:actor.weapon,
+      primary:item(actor.inventory.primary),pistol:item(actor.inventory.pistol)};
+  }
+  validPreparedKit(seat,message){
+    return seat.offeredKit?.serial===message.preparedSerial&&seat.offeredKit.key===JSON.stringify(this.spawnKit(seat,message));
   }
   applySeatClass(seat,actor,profile){
     const rights=this.arsenalRights?.(seat)??BASE_ENTITLEMENTS;

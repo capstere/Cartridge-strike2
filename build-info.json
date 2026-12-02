@@ -1391,8 +1391,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 43686,
-      "sha256": "dd08df7c1af93efe801037f69535a26c6e79439610af288141acb7e24f6bed11"
+      "bytes": 43874,
+      "sha256": "ae8f44581cec4c5adb8686f87f1df3dc991c5772a66e7ae2714e6cfb266b96b5"
     },
     {
       "path": "fps/icon-192.png",
@@ -1407,7 +1407,7 @@
     {
       "path": "fps/index.html",
       "bytes": 57735,
-      "sha256": "f67e360f42d3ba20b432db9405f4c15112d90943e010a3632d66921348e8eac9"
+      "sha256": "5fc805e42a0fdbfe04eaed3827efa59e85dd8aa6dab4685a460a586c2cc7c74e"
     },
     {
       "path": "fps/lobby.css",
@@ -2757,7 +2757,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "9069cbf4ce3976b9d8684417ab6d61fd7f546fe533b72e39fbbf4c03c5ea16d6"
+      "sha256": "7e69bb81836c13b022da717c2bae003072fbf4cfee9e2d3e80b4c7ee521a72d6"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2777,7 +2777,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "6899677239577af6dd3d2035219b26d3481b7a04eeb7fc73be2f54ce529128cc"
+      "sha256": "c43485ae43d538153e323081c514e18e052b8b04391e092f787cbd92680ef284"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2831,8 +2831,8 @@
     },
     {
       "path": "src/fps/action-rules.mjs",
-      "bytes": 15203,
-      "sha256": "fe813cc842843bf6be56c5888bd52da50c490902614e72c0129e9888121f3698"
+      "bytes": 15210,
+      "sha256": "236535822c5e5153b23e08f2db6a3824b0221337e01f71d9814a545709951599"
     },
     {
       "path": "src/fps/action-visuals.mjs",
@@ -2851,8 +2851,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 91303,
-      "sha256": "1c701235b67799da34e8cbb9e102f7146553aab57dcc2064d4d90e05c0ca1483"
+      "bytes": 91415,
+      "sha256": "6e43da15fc3638fa6b5907afe6bb9ecfa545976d976814eb442b1da677aa5357"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3046,8 +3046,8 @@
     },
     {
       "path": "src/fps/effects.mjs",
-      "bytes": 10304,
-      "sha256": "99eea20e5591f50adb30a500b6487cde89d6713ddee93f9e9a99b917975a1520"
+      "bytes": 10371,
+      "sha256": "984a5ef40c7ab1cc0f713ac19a311ed7f0770f1bd3f9e60c622fc0bb752005e8"
     },
     {
       "path": "src/fps/english-ui.mjs",
@@ -3296,8 +3296,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 50364,
-      "sha256": "554068aad14bbf3bed6ddb029a240a2387e5d7109ee43ac15a7450a835d71797"
+      "bytes": 52774,
+      "sha256": "bbf597bc97d521ed18d2da39cc79ba87b97bc799c8fa18efd8a02863ccd9eebb"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3331,8 +3331,8 @@
     },
     {
       "path": "src/fps/presentation-hands.mjs",
-      "bytes": 10112,
-      "sha256": "52d06f97492b8dd1571a5b7efd28d90090ff5c22280a454774840a61c234c795"
+      "bytes": 10381,
+      "sha256": "002166191404ddeeac3ab9469b8b0fe0b5327ffc5ff68c00d9bf60869b1404f2"
     },
     {
       "path": "src/fps/presentation-lightfield.mjs",
@@ -3421,8 +3421,8 @@
     },
     {
       "path": "src/fps/reload-foley.mjs",
-      "bytes": 8014,
-      "sha256": "9866e835dad71a0477fe23fd85a025b5692b20b5e16d3d668f5f6a2c787cf7fe"
+      "bytes": 8129,
+      "sha256": "e7a063ce6b39af2c8cca7024fedecfd1e399d6703ad2af4d27da5a38ac50e3ee"
     },
     {
       "path": "src/fps/render-budget.mjs",
@@ -3456,8 +3456,8 @@
     },
     {
       "path": "src/fps/riposte-action-pose.mjs",
-      "bytes": 6377,
-      "sha256": "7ee1f7ab58bfc2b76352fc54157ceb14b148a518c3a82fc5e33f2c5d375d265a"
+      "bytes": 6800,
+      "sha256": "49a5eddfdde892424ca56421ee1bc906d57d5399dd853fa2c8bdaa17c7085a41"
     },
     {
       "path": "src/fps/riposte-action-tracks.mjs",
@@ -3486,8 +3486,8 @@
     },
     {
       "path": "src/fps/riposte-model-families.mjs",
-      "bytes": 49189,
-      "sha256": "ca6720df3d3aad7c446261b20e70d92add05f67c974c3c47d2a7c6b9d5b56607"
+      "bytes": 49255,
+      "sha256": "a5a21bd24e0a7e523fb060e4b3e107bb40a059e90be58469ecc2d6fc9e18f46a"
     },
     {
       "path": "src/fps/riposte-model-fittings.mjs",
@@ -3586,8 +3586,8 @@
     },
     {
       "path": "src/fps/strike-kit-audio.mjs",
-      "bytes": 7369,
-      "sha256": "d124112ce24b890299a6968f2d3f9f8baa316ac80a410f6528a96d2d90a81ad8"
+      "bytes": 7435,
+      "sha256": "f522248e5a952d32ec7a675c599455491fb472d6a0d8575a932cab452ddb1764"
     },
     {
       "path": "src/fps/strike-kit-environment.mjs",
@@ -3611,8 +3611,8 @@
     },
     {
       "path": "src/fps/tactical-controls.mjs",
-      "bytes": 12541,
-      "sha256": "c52bedc712c00a5306d5873ed0b94d99d56a20dc11460a46e1de4b7ca5d733c8"
+      "bytes": 12512,
+      "sha256": "7be33de8b51d52c99883baa42bccbcf405c64599e32dfa1ccfbfc18f5d95875d"
     },
     {
       "path": "src/fps/tactical-map.mjs",
@@ -3990,7 +3990,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82589954,
+  "bytes": 82593648,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

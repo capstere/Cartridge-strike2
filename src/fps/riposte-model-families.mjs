@@ -114,14 +114,16 @@ export function buildServicePistol(c){
     part(sl, dotG, M.dot, sx * 0.0151, 0.0244, 0.0039, 0.0003, 0.0011, 0.0011);
   }
 
+  // Keep the donor slide and eye relief. Separate rear ears leave a real
+  // opening and the narrow raised foresight stays readable on the low buffer.
+  const sightY=.063;
   if (!c.optic) {
-    prof(sl, D, [[-0.0001, 0.0445, 0], [0.0025, 0.0468, 0.001], [0.0069, 0.0468, 0.0005], [0.0069, 0.0445, 0]], 0.019, 0, 0.0006, 0.001);
     for (const sx of sx2) {
-      prof(sl, D, [[0.0012, 0.0465, 0], [0.0032, 0.0496, 0.0006], [0.0069, 0.0496, 0.0005], [0.0069, 0.0465, 0]], 0.0072, sx * 0.0058, 0.0005, 0.0006);
-      part(sl, dotG, M.dotW, sx * 0.0058, 0.0483, 0.007, 0.001, 0.001, 0.0004);
+      prof(sl,D,[[.0012,.0445,0],[.0032,sightY,.0006],[.0069,sightY,.0005],[.0069,.0445,0]],.0033,sx*.0095,.0005,.0006);
+      part(sl,dotG,M.dotW,sx*.0095,sightY-.0015,.007,.0008,.0008,.0004);
     }
-    prof(sl, D, [[-0.1755, 0.0442, 0], [-0.172, 0.0496, 0.001], [-0.1665, 0.0496, 0.0005], [-0.1665, 0.0442, 0]], 0.0035, 0, 0.0005, 0.0008);
-    part(sl, dotG, M.dotW, 0, 0.0483, -0.1663, 0.0011, 0.0011, 0.0005);
+    prof(sl,D,[[-.1755,.0442,0],[-.172,sightY,.001],[-.1665,sightY,.0005],[-.1665,.0442,0]],.0023,0,.0005,.0008);
+    part(sl,dotG,M.dotW,0,sightY-.001,-.1663,.0009,.0009,.0005);
   }
 
   cz(g, M.metal, 0, by, -0.1225, 0.0066, 0.125);
@@ -162,7 +164,7 @@ export function buildServicePistol(c){
   info.magAxis = new V3(0, -0.976, 0.218); info.magGrip = new V3(0, -0.092, 0.018);
   info.gripR.set(0, -0.05, 0.015); info.gripL.set(-0.02, -0.06, 0.005);
 
-  info.sightY = 0.0496; info.adsZ = 0.41 + 0.0069;
+  info.sightY = sightY; info.adsZ = 0.41 + 0.0069;
   info.mount.optic = { y: 0.0445, z: -0.018, len: 0.08, D: 0.4, slide: sl };
   info.mount.muzzle = { x: 0, y: by, z: -0.185, r: 0.0066 };
   info.mount.side = { x: 0, y: 0.0092, z: -0.13, under: true };
@@ -198,12 +200,16 @@ export function buildHeavyPistol(c){
 
   for (let k = 0; k < 8; k++) { const q = P(1290 + k * 40, 272); for (const sx of sx2) bx(sl, K, sx * (w / 2 + 0.0002), q[1], q[0], 0.0012, 0.0158, 0.0018, -0.38); }
 
+  const sightY=Py(120)+.015;
   if (!c.optic) {
-    prof(sl, B, [P(1424, 149), P(1434, 120, 0.0008), P(1478, 120, 0.0008), P(1500, 149)], 0.02, 0, 0.0006, 0.001);
-    bx(sl, K, 0, Py(127), Pz(1456), 0.0032, 0.0034, 0.0062);
-    for (const sx of sx2) part(sl, dotG, M.dotW, sx * 0.0058, Py(130), Pz(1478) + 0.0001, 0.0011, 0.0011, 0.0004);
-    prof(sl, B, [P(262, 149), P(266, 118, 0.0008), P(299, 118, 0.0008), P(320, 149)], 0.0036, 0, 0.0005, 0.001);
-    part(sl, dotG, M.dotW, 0, Py(126), Pz(299) + 0.0001, 0.0011, 0.0011, 0.0004);
+    // The closed donor rear plate obscures the centre on the phone buffer.
+    // Its two shoulders now frame the same raised front mark.
+    for (const sx of sx2) {
+      prof(sl,B,[[Pz(1424),yT,0],[Pz(1434),sightY,.0008],[Pz(1478),sightY,.0008],[Pz(1500),yT,0]],.0038,sx*.0095,.0006,.001);
+      part(sl,dotG,M.dotW,sx*.0095,sightY-.0015,Pz(1478)+.0001,.00085,.00085,.0004);
+    }
+    prof(sl,B,[[Pz(262),yT,0],[Pz(266),sightY,.0008],[Pz(299),sightY,.0008],[Pz(320),yT,0]],.0024,0,.0005,.001);
+    part(sl,dotG,M.dotW,0,sightY-.001,Pz(299)+.0001,.0009,.0009,.0004);
   }
 
   cz(g, M.metal, 0, by, Pz(188) + 0.006, 0.0068, 0.012);
@@ -266,7 +272,7 @@ export function buildHeavyPistol(c){
   info.magAxis = new V3(0, -Math.cos(ma), Math.sin(ma)); info.magGrip = new V3(0, Py(1126), Pz(1407));
   info.gripR.set(0, -0.05, 0.015); info.gripL.set(-0.02, -0.06, 0.005);
 
-  info.sightY = Py(120); info.adsZ = 0.41 + Pz(1478);
+  info.sightY = sightY; info.adsZ = 0.41 + Pz(1478);
   info.mount.optic = { y: yT, z: Pz(1250), len: 0.07, D: 0.4, slide: sl };
   info.mount.muzzle = { x: 0, y: by, z: Pz(188), r: 0.0068 };
   info.mount.side = { x: 0, y: Py(441) + 0.0018, z: Pz(460), under: true };
@@ -426,10 +432,10 @@ export function buildRifle(c){
   cy(g, M.metal, 0, 0.032, (-0.205 + tip) / 2, 0.0085, Math.abs(tip + 0.205));
   if (!c.A.muzzle) { cy(g, M.dark, 0, 0.032, tip + 0.012, 0.0098, 0.024); bx(g, M.metal, 0, 0.0415, tip + 0.012, 0.012, 0.004, 0.02, -0.3); }
 
-  info.sightY = 0.088; info.adsZ = 0.012;
+  info.sightY = 0.109; info.adsZ = 0.012;
   if (!c.optic) {
 
-    const y = info.sightY, nw = ironW(c, -0.198, 0.05), sw = 0.011 - nw / 2;
+    const y = info.sightY, nw = ironW(c, -0.198, 0.064), sw = .0028;
     rb(g, M.dark, 0, 0.068, -0.222, 0.018, 0.011, 0.05, 0.0015);
     rb(g, M.dark, 0, 0.0785, -0.198, 0.022, 0.009, 0.008, 0.0015);
     for (const sx of [-1, 1]) bx(g, M.dark, sx * (nw / 2 + sw / 2), (0.0825 + y) / 2, -0.198, sw, y - 0.0825, 0.008);

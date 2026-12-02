@@ -92,16 +92,20 @@ export class MatchLifecycle {
       m?.kind==='class'?['kind','matchId','controlEpoch','profile']:
       m?.kind==='settings'?['kind','matchId','controlEpoch',...lobbySettingKeys]:
       m?.kind==='residents'?['kind','matchId','controlEpoch','zombies','danceman']:
-      ['kind','matchId','controlEpoch','ready','team','primary','zombies','danceman','friendlyFire'];
+      ['kind','matchId','controlEpoch','ready','team','primary','zombies','danceman','friendlyFire',...(m?.kind==='ready'||m?.kind==='start'?['preparedSerial']:[])];
     if(r.changingMap||!s?.ready||!s.connected||s.client!==client||(r.familyRoom&&s.revoked)||!m||m.matchId!==state.matchId||m.controlEpoch!==s.epoch||
       Object.keys(m).some(k=>!keys.includes(k)))return;
     const lobbyHost=state.phase==='waiting'&&state.ownerId===client.sessionId;
     if(m.kind==='class'&&['waiting','active'].includes(state.phase)){
-      r.applySeatClass(s,s.actor,m.profile);r.sendClass(s);
+      r.applySeatClass(s,s.actor,m.profile);if(state.phase==='waiting')s.playerReady=false;r.sendClass(s);
     }else if(!r.classic&&m.kind==='loadout'&&['waiting','active'].includes(state.phase)&&onlinePrimaries(s.actor.team).includes(m.primary)){
+      if(state.phase==='waiting')s.playerReady=false;
       s.actor.loadout=m.primary;s.loadout=m.primary;s.arsenalProfile=null;s.actor.arsenalClass=null;r.sendClass(s);
     }
-    else if(m.kind==='ready'&&state.phase==='waiting'&&typeof m.ready==='boolean')s.playerReady=m.ready;
+    else if(m.kind==='ready'&&state.phase==='waiting'&&typeof m.ready==='boolean'){
+      if(m.ready&&s.offeredKit&&!r.validPreparedKit(s,m))throw Error('Your loadout changed. Select Ready to prepare it.');
+      s.playerReady=m.ready;
+    }
     else if(m.kind==='team'&&state.phase==='waiting')r.changeTeam(client,m.team);
     else if(m.kind==='settings'){
       if(!lobbyHost||!lobbySettingKeys.some(key=>Object.hasOwn(m,key)))return;
@@ -137,6 +141,7 @@ export class MatchLifecycle {
       state.botDifficulty=m.botDifficulty;
     }else if(m.kind==='start'&&state.phase==='waiting'){
       if(state.ownerId!==client.sessionId)throw Error('Only the room host can start the match.');
+      if(s.offeredKit&&!r.validPreparedKit(s,m))throw Error('Your loadout changed. Select Ready again.');
       if(!this.eligible())throw Error(state.mode===FFA?'Free-for-All needs two combatants and all connected players ready.':
         'Both teams need a player, and all connected players must be ready.');
       this.resetActors();

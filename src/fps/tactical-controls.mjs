@@ -191,7 +191,7 @@ export class TacticalControls {
     const hold=scoped&&steady&&!this.breathBlocked;
     this.breath=clamp01(this.breath+(hold?-dt/4:dt/5));
     if(!this.breath)this.breathBlocked=true;
-    const k=!scoped||this.settings.reducedMotion?0:hold?.08:1;
+    const k=!scoped?0:hold?.08:1;
     const t=game?.state.time||0;
     this.breathYaw=(Math.sin(t*.83)*.0065+Math.sin(t*1.91)*.003)*k;
     this.breathPitch=(Math.sin(t*1.13)*.005+Math.cos(t*.57)*.0035)*k;

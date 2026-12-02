@@ -59,7 +59,8 @@ test('a cancelled reservation cannot publish its prepared world or enable admiss
   const rendezvous=new Promise(resolve=>started=resolve);
   const owner={worldRevision:0,room:{state,sessionId:actor.sessionId},view:{config:{}},
     resetWorldBindings(){},onLoading(){},loadWorld:async()=>({anchors:{analysts:[{x:2,y:0,z:1}]}}),
-    selectedClass:()=>({primary:{id:'smg'},secondary:{id:'p9'}}),snapshot(){publish++;},
+    requestKit:async()=>({serial:1,kit:{worldRevision:1,epoch:0,team:'analysts',mode:'tdm',outfitId:'issued',weapon:'smg',primary:{id:'smg',fittings:''},pistol:{id:'p9',fittings:''}}}),
+    prepareConfirmedKit:NetworkSession.prototype.prepareConfirmedKit,snapshot(){publish++;},
     async prepareSeat(display,signal){
       assert.equal(display.worldRevision,1);assert.equal(display.player.weapon,'smg');assert.equal(display.player.x,2);
       started();await new Promise(resolve=>resume=resolve);assert(signal.aborted);

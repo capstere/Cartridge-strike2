@@ -111,6 +111,11 @@ function fingers(hand, curl, trigger, pressure = 0, pinch = 0) {
     state.pressure = pressure;
   }
 }
+// Adapt the reference keyframed hand shapes to the selected CS3 character rig.
+export function poseActionFingers(hand, key, grip, right) {
+  const curl=[grip.curl,.96,.85,.25,.35,.92,grip.curl,.52][key]??grip.curl;
+  fingers(hand,curl,right&&key===6,0,key===5?1:0);
+}
 export function poseViewHands(model, magazineAmount = 0, action = 0, shot = 0, release = 0, throwAmount = 0) {
   const d = model.userData, state = d.handPose;
   if (!state) return;

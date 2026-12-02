@@ -45,7 +45,8 @@ export class CombatEffects{
   if(e.type==='shot' && !['knife','bomb','smoke','flash','he','bazooka'].includes(e.weapon)){
     const actor=game.actors.find(a=>a.id===e.actorId);
     if(!actor)continue;
-    // Riposte 06-weapons pump stroke and 06d-reload BOLT_CYCLE marker.
+    // The automatic families eject on the shot, L96 on its accepted bolt cycle.
+    if(e.weapon==='sniper'&&actor.boltUntil===0)continue;
     const delay=e.weapon==='sniper'?.56:0;
     if(delay)this.pendingCasings.set(actor.id,{game,weapon:e.weapon,life:actor.lifeId,epoch:actor.controlEpoch,
       round:game.state.round,at:time+delay,spin:e.serial||1});

@@ -44,7 +44,7 @@ export function prepareActionRound(g){
 }
 export const defaultOnlineCartridge='he';
 export const onlinePrimaries=team=>['smg',team==='analysts'?'ar47':'cr4','shotgun','sniper','bazooka'];
-function equipEndless(g,a){
+export function equipEndless(g,a){
  if(a.arsenalClass){
   const kit=a.arsenalClass;
   a.inventory=g.startInventory(a.team);

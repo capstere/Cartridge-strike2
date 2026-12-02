@@ -1,9 +1,15 @@
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import * as T from '../../vendor/three/three.module.js';
 import {makeWeapon,makeActor,animateActor,animateWeapon,syncWeaponFittings,releaseWeaponFittings} from './models.mjs';
 import {ATTACHMENTS,CAMOS,weaponFits} from './arsenal.mjs';
 
+function vertexSignature(root){
+  const hash=createHash('sha256');
+  root.traverse(node=>{if(node.isMesh){const a=node.geometry.attributes.position.array;hash.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));}});
+  return hash.digest('hex');
+}
 const findPaint=m=>{let painted; m.traverse(o=>{if(o.material?.name.startsWith('arsenal-finish-'))painted=o.material;});return painted;};
 test('first-person sights, real mechanisms and templates survive custom kit changes',()=>{
   for(const id of ['ar47','cr4','smg','shotgun','p9','p12']) {
@@ -36,8 +42,8 @@ test('world, workshop and actor fittings isolate finish references, geometry and
   syncWeaponFittings(other,spec);animateActor(actor,p,3,.016);
   assert.equal(findPaint(base),undefined);assert.strictEqual(findPaint(other),findPaint(actor.userData.weaponModel));
   const bounds=m=>new T.Box3().setFromObject(m.userData.weapon);
-  assert.ok(bounds(other).max.z<bounds(base).max.z-.12);assert.ok(bounds(other).min.z>bounds(base).min.z+.05);
-  assert.ok(other.userData.magazine.getObjectByName('fitting-xmag'));
+  assert.ok(bounds(other).max.z<bounds(base).max.z-.12);assert(other.userData.muzzle.z>base.userData.muzzle.z+.05);
+  assert(new T.Box3().setFromObject(other.userData.magazine).min.y<new T.Box3().setFromObject(base.userData.magazine).min.y-.04);
   let disposed=0;findPaint(other).addEventListener('dispose',()=>disposed++);
   const receiverGeometry=m=>m.userData.weapon.getObjectByName('receiver').children.filter(o=>o.isMesh).map(o=>o.geometry.uuid);
   releaseWeaponFittings(other);assert.equal(disposed,0);
@@ -48,7 +54,7 @@ test('world, workshop and actor fittings isolate finish references, geometry and
 });
 test('every eligible external fitting and finish reaches the real model factory',()=>{
   for(const id of ['ar47','cr4','smg','shotgun','sniper','p9','p12','bazooka']) {
-    const m=makeWeapon(id,{viewmodel:false});
+    const m=makeWeapon(id,{viewmodel:false}),bare=vertexSignature(m.userData.weapon);
     for(const camo of Object.keys(CAMOS)){
       syncWeaponFittings(m,{id,camo});
       assert.equal(findPaint(m)?.name,'arsenal-finish-'+camo,id+' / '+camo);
@@ -57,6 +63,7 @@ test('every eligible external fitting and finish reaches the real model factory'
       syncWeaponFittings(m,{id,attachments:[a]});
       const d=m.userData;
       if(['hp','slug'].includes(a))assert.equal(m.getObjectByName('fitting-'+a),undefined,'internal ammunition');
+      else if(d.donorKey)assert.notEqual(vertexSignature(d.weapon),bare,id+' / '+a+' changed the donor mesh');
       else if(a==='short'||a==='nostock')assert.ok(d.arsenalEquipment.attachments.includes(a));
       else assert.ok(m.getObjectByName('fitting-'+a)?.children.length>0,id+' / '+a);
     }

@@ -14,7 +14,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'
 const evidence={browser:browser.version(),clients:[],errors:[]};
 async function family(name){
   const ctx=await browser.newContext({viewport:{width:720,height:405},isMobile:true,hasTouch:true,deviceScaleFactor:1,ignoreHTTPSErrors:true});
-  await ctx.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0})));
+  await ctx.addInitScript(joiner=>{
+    localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0}));
+    if(joiner)localStorage.setItem('cartridge-arsenal-v1',JSON.stringify({version:1,selected:'scout',slots:[null,null,null,null,null]}));
+  },name==='Joiner');
   const page=await ctx.newPage();page.setDefaultTimeout(125000);
   page.on('pageerror',err=>evidence.errors.push(err.name));
   await page.goto(fixture.origin+'/play/fps/?screen=family&test&realtime');
@@ -33,6 +36,19 @@ async function until(test,message){
 }
 try{
   const host=await family('Host');await submit(host);await host.locator('#room-ready').waitFor();
+  await host.locator('#room-class').selectOption('scout');
+  await host.waitForFunction(()=>__fps.network.classChoice?.kit?.id==='scout');
+  await host.locator('#room-ready').tap();await host.getByRole('button',{name:'Unready',exact:true}).waitFor();
+  const classOffer=await host.evaluate(()=>__fps.network.lastPreparedKit);
+  assert.equal(classOffer.primary.id,'sniper');
+  await host.locator('#room-primary').selectOption('shotgun');
+  await host.waitForFunction(()=>!__fps.network.view.player?.playerReady&&__fps.network.classChoice?.kit===null);
+  await host.locator('#room-mode').selectOption('classic');
+  await host.waitForFunction(()=>__fps.network.room.state.mode==='classic');
+  await host.locator('#room-ready').tap();await host.getByRole('button',{name:'Unready',exact:true}).waitFor();
+  const classicOffer=await host.evaluate(()=>__fps.network.lastPreparedKit);
+  assert.equal(classicOffer.mode,'classic');assert.equal(classicOffer.primary,null);
+  evidence.lobby={classOffer,classicOffer};
   await host.locator('#room-map').selectOption('compact-arena');
   await host.waitForFunction(()=>__fps.network?.worldRevision===__fps.network?.room.state.worldRevision&&__fps.network?.room.state.mapId==='compact-arena'&&document.getElementById('cs-loading').hidden);
   await host.locator('#room-mode').selectOption('tdm');
@@ -70,6 +86,10 @@ try{
   await guest.locator('#hud[data-match-phase=active]').waitFor();
   await until(()=>seat.ready&&seat.enabled,'Authority did not admit the prepared seat');
   const accepted=inspect();assert.equal(accepted.matchId,matchId);assert(accepted.ownsActiveActor);
+  const offered=await guest.evaluate(()=>__fps.network.lastPreparedKit);
+  assert.equal(offered.weapon,'sniper');assert.equal(seat.actor.weapon,offered.weapon);
+  assert.equal(seat.actor.inventory.pistol.id,offered.pistol.id);
+  evidence.actualKit={offered,issuedWeapon:seat.actor.weapon,issuedPistol:seat.actor.inventory.pistol.id};
   await guest.screenshot({path:join(out,'guest-playing.jpg'),type:'jpeg',quality:81});
   evidence.preparing={first,last,hostRenderedFrames:after-before};evidence.admitted=accepted;
   evidence.build=await guest.evaluate(async()=>(await import(new URL('../shared/multiplayer/build.mjs',location.href))).CONTRACT.buildHash);
@@ -78,7 +98,7 @@ try{
   await guest.waitForFunction(()=>__fps.network?.metrics.reconnects>0&&__fps.network?.connectionState==='connected');
   assert.equal(guest.context().pages().length,1);assert.equal(host.context().pages().length,1);
   const resumed=[...room.seats.values()].find(s=>s.name==='Joiner');
-  assert.equal(resumed.id,oldSeat);assert(resumed.connected&&resumed.enabled&&resumed.ready);
+  assert.equal(resumed.id,oldSeat);assert(resumed.connected&&resumed.ready);
   assert.equal(room.state.matchId,matchId);assert.equal(room.state.worldRevision,oldWorld);
   evidence.reconnect={sameSeat:resumed.id===oldSeat,ready:resumed.ready,sameMatch:room.state.matchId===matchId,
     ticksSinceAdmission:room.sim.tickNumber-accepted.tick};

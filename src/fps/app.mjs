@@ -679,8 +679,11 @@ async function joinNetwork(options){
  if(generation!==networkJoinGeneration)throw Error('Join cancelled.');
  clearInput();audio.reset();renderer?.resetTransient();combatHud.reset();recoil.reset();
  const session=new NetworkSession(null,{outfitId:currentOutfit().id,loadWorld:loadRoomWorld,
-  prepareSeat:(view,signal)=>renderer.prepareSpawnFrame(view,signal,stage=>window.__csFlow?.flow.roomStage(stage)),
-  selectedClass:side=>selectedArsenal(side),onCombatAudio(event,serverTime){
+  prepareSeat:(view,signal,lobby)=>{
+   if(renderer.readyForSpawn(view))return;
+   if(lobby)session.onLoading(session.room.state.mapId);
+   return renderer.prepareSpawnFrame(view,signal,stage=>window.__csFlow?.flow.roomStage(stage));
+  },onCombatAudio(event,serverTime){
   if(networkSession!==session || game!==session.view)return false;
   if(replayFrame||session.replay?.frame)return true;
   const view=viewActor();
@@ -993,7 +996,7 @@ function frame(now){try{
  if(exitingInternetRoom){if(unifiedApp)raf=requestAnimationFrame(frame);return;}
  checkTouchOrientation();
  pollMenuController();
- if(preparingLaunch||preparingContext||!renderer||!grenadeAssist||restoringSolo||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view)){
+ if(preparingLaunch||preparingContext||networkSession?.lobbyPreparation||!renderer||!grenadeAssist||restoringSolo||networkSession&&(!networkSession.view.player||networkSession.worldRevision!==networkSession.room?.state.worldRevision||game!==networkSession.view)){
   presentReplay(null);lastFrame=now;raf=requestAnimationFrame(frame);return;
  }
  // The empty lobby has a fixed camera and simulation time. Retain its

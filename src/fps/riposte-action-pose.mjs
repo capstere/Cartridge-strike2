@@ -2,7 +2,7 @@
 // the current action at absolute simulation time, including on reconnect.
 import * as T from '../../vendor/three/three.module.js';
 import {ACTION_TRACKS as tracks} from './riposte-action-tracks.mjs';
-import {poseViewHands} from './presentation-hands.mjs';
+import {poseViewHands,poseActionFingers} from './presentation-hands.mjs';
 import {reloadPhase,reloadIsEmpty} from './strike-kit-timing.mjs';
 import {WEAPONS} from './config.mjs';
 
@@ -10,7 +10,7 @@ const hip={rifle:[.13,-.15,-.28,.07,.12,-.04],smg:[.13,-.14,-.28,.06,.12,-.04],
   sniper:[.14,-.16,-.26,.015,.08,-.02],shotgun:[.13,-.144,-.27,.02,.09,-.03],pistol:[.1,-.088,-.38,.03,.06,-.02]};
 const actionHip={rifle:[.12,-.117,-.36],smg:[.12,-.112,-.35],sniper:[.13,-.124,-.32],shotgun:[.12,-.12,-.33]};
 const magazinePalm=new T.Quaternion(), temp=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),inv=new T.Matrix4();
-const palmOffset=new T.Vector3(0,.012,-.032);
+const palmOffset=new T.Vector3(0,.012,-.032),shellOffset=new T.Vector3(.0305,.0331,-.032);
 const clamp=T.MathUtils.clamp;
 function interval(keys,t){
   let i=0;while(i+1<keys.length&&keys[i+1][0]<=t)i++;
@@ -68,7 +68,9 @@ function handTrack(model,track,t,right){
     const grip=d.handPose.grips[right?0:1];
     magazinePalm.copy(grip.rotation).slerp(target,T.MathUtils.lerp(leftRow[5],rightRow[5],f));
     hand.quaternion.copy(magazinePalm);
-    hand.position.copy(a).sub(temp.copy(palmOffset).applyQuaternion(magazinePalm));
+    const palm=leftRow[7]&&d.kind==='shotgun'&&!right?shellOffset:palmOffset;
+    hand.position.copy(a).sub(temp.copy(palm).applyQuaternion(magazinePalm));
+    poseActionFingers(hand,leftRow[6],grip,right);
   }
   return {carry:leftRow[7],contactTarget};
 }
@@ -103,6 +105,10 @@ export function animateDonorWeapon(model,actor,t,options={},world=false){
     }else{
       const locked=sample?.track.slideHoldUntil>sample?.time;
       let travel=locked?1:shot;
+      if(sample?.reload&&['rifle','smg'].includes(d.kind)){
+        const caught=sample.track.ev.find(e=>e[1]==='catch');
+        if(caught)travel=Math.max(travel,1-T.MathUtils.smoothstep(Math.abs(sample.time-caught[0]),0,.13));
+      }
       if(d.kind==='shotgun'&&sample?.track===tracks.shotgun.shellEnd){
         const phase=sample.time/sample.track.duration;
         travel=Math.sin(Math.PI*clamp((phase-.12)/.76,0,1));
