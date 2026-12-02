@@ -1407,7 +1407,7 @@
     {
       "path": "fps/index.html",
       "bytes": 57768,
-      "sha256": "799d48af099c55ef00ec031865b47afd282f6ab7486efcb5c2a1416e6105e159"
+      "sha256": "30c7ec8c9f599afabd26b58a7be9eebfe9e3f30ac6a9175e9154d437624525c8"
     },
     {
       "path": "fps/lobby.css",
@@ -2757,7 +2757,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "68768219ca9431fe24c56cca7caa38f44430aa69ddd7608a9621109390d6559e"
+      "sha256": "64fc5e433cf303a9524ecda5ac28679234d368c5e53b8228de91c2afab7b967e"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2777,7 +2777,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "0747c0205f04243788eb265eddec88ef42e6e3d37d9027bb04ea3232b314b295"
+      "sha256": "fd0b1a091784962354ed23e10a2cc10ff469be17e47854f92dd8e613f8f8a2cc"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3571,8 +3571,8 @@
     },
     {
       "path": "src/fps/spawn-preparation.mjs",
-      "bytes": 9701,
-      "sha256": "fe0276e35e8e4d21f8337de252d416418686da496b574fbdc7d519c1fd8e21db"
+      "bytes": 12578,
+      "sha256": "d6afb2a201d88e5b0fb97586654088d1575e7672b082365661ff55bc8b1f7cb4"
     },
     {
       "path": "src/fps/start-elevators.mjs",
@@ -3990,7 +3990,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82597820,
+  "bytes": 82600697,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

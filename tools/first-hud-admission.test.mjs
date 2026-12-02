@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Renderer} from '../src/fps/render.mjs';
 import {createReplayHitMarker,replayLighting} from '../src/fps/replay-render.mjs';
-import {Group, PointLight, SpotLight, HemisphereLight, DirectionalLight, Scene, PerspectiveCamera, Mesh, BoxGeometry, MeshBasicMaterial, Vector4} from '../vendor/three/three.module.js';
+import {Group, PointLight, SpotLight, HemisphereLight, DirectionalLight, Scene, PerspectiveCamera, Mesh, SkinnedMesh, BoxGeometry, MeshBasicMaterial, MeshPhysicalMaterial, DoubleSide, Texture, Vector4} from '../vendor/three/three.module.js';
 
 function fixture(t,{fail=false}={}){
   const events=new EventTarget();
@@ -57,6 +57,34 @@ test('a material outside the proposed spawn frustum is submitted and restored on
   assert.equal(mesh.parent,scene);assert.equal(mesh.layers.mask,mask);assert.equal(mesh.children,children);
   assert.equal(f.owner.spawnPreparation.stagedMaterials,1);assert.equal(f.owner.spawnPreparation.glass,false);
   mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('a software driver draws the real spawn transmission, issued skin, firearm and sidearm ahead of control',async t=>{
+  const f=fixture(t),world=f.owner.scene,gpu=f.owner.renderer,gl=gpu.getContext();
+  gl.getExtension=()=>({UNMASKED_RENDERER_WEBGL:1});gl.getParameter=()=>'ANGLE (Google, Vulkan SwiftShader Device)';
+  const texture=new Texture(),geometry=new BoxGeometry(),solid=new MeshBasicMaterial({map:texture});
+  const glass=new MeshPhysicalMaterial({transmission:.9,side:DoubleSide});
+  const operator=new SkinnedMesh(geometry,solid),sourcePane=new Mesh(geometry,glass);
+  operator.visible=false;world.add(operator,sourcePane);
+  const uploaded=[];gpu.initTexture=map=>uploaded.push(map);gpu.properties={get:()=>({currentProgram:{id:4}})};
+  gpu.compile=()=>assert.fail('precompiling unrelated world combinations exhausts software room reservations');
+  const draw=f.owner.nativeRender;let preparedSkin=0,transmission=0;
+  f.owner.nativeRender=function(view,camera){
+    if(view!==world&&view.children.includes(operator))preparedSkin++;
+    if(view===world&&view.children.length===3){
+      const forced=view.children.at(-1);
+      assert.equal(forced.geometry,geometry);assert.equal(forced.material,glass);assert.equal(camera,this.camera);
+      assert.equal(forced.frustumCulled,false);transmission++;
+    }
+    return draw.call(this,view,camera);
+  };
+  await f.prepare();
+  assert.equal(preparedSkin,1);assert.equal(transmission,1);assert.deepEqual(uploaded,[texture]);
+  assert.deepEqual(world.children,[operator,sourcePane]);assert.equal(operator.visible,false);
+  assert.deepEqual(f.visible,['weapons','world','weapons','weapons','world','weapons']);
+  assert.equal(f.deleted,1);assert(f.owner.spawnFramePrepared);
+  await f.prepare();assert.equal(transmission,1);
+  texture.dispose();geometry.dispose();solid.dispose();glass.dispose();
 });
 
 test('finishing an aborted lobby preparation reports its own loading generation and suppresses Ready',async()=>{

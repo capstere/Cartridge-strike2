@@ -279,7 +279,7 @@ jobs:
   multiplayer-gameplay:
     if: github.event_name != 'push'
     runs-on: macos-15
-    timeout-minutes: 22
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -338,7 +338,8 @@ jobs:
           retention-days: 3
 
       - name: Full Floor 5 gameplay, jitter and 24 rendered lifecycle cycles
-        timeout-minutes: 10
+        # Both scenarios admit two real clients and prepare the view on every rejoin.
+        timeout-minutes: 16
         env:
           FPS_NETWORK_LAN: '1'
           FPS_NETWORK_ANGLE: metal

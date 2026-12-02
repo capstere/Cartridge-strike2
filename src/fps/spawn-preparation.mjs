@@ -43,6 +43,67 @@ function drawRepresentatives(owner,nodes,lights){
   }
 }
 
+function drawSpawnGlass(owner,panes){
+  const {scene,camera,renderer:gpu}=owner;
+  const source=panes[0],pane=new T.Mesh(source.geometry,source.material);
+  pane.frustumCulled=false;pane.scale.setScalar(.03);
+  pane.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),.3);
+  const sides=new Map(),cameraViewport=camera.viewport;
+  for(const node of panes)for(const m of [].concat(node.material))sides.set(m,m.side);
+  scene.add(pane);
+  try{withDrawState(gpu,()=>owner.nativeRender(scene,camera));}
+  finally{
+    pane.removeFromParent();camera.viewport=cameraViewport;
+    for(const [material,side] of sides)if(material.side!==side){material.side=side;material.needsUpdate=true;}
+  }
+}
+
+const softwareContexts=new WeakMap();
+function softwareGraphics(gl){
+  if(!softwareContexts.has(gl)){
+    const info=gl.getExtension?.('WEBGL_debug_renderer_info');
+    const renderer=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
+    softwareContexts.set(gl,/swiftshader|llvmpipe|softpipe|(?:^|\W)warp(?:$|\W)|microsoft basic render driver/i.test(renderer));
+  }
+  return softwareContexts.get(gl);
+}
+
+// The map loader already compiles the scene and prepares network operators.
+// A CPU rasterizer must draw the real foreground, shared glass background and
+// issued skinned kit before admission. Submitting every unseen object to both
+// framebuffer formats exhausts the room's reservation on these drivers.
+async function prepareSoftwareWorld(owner,check,yieldWork){
+  const {scene,camera,renderer:gpu}=owner,panes=[],lights=[],maps=new Set(),variants=new Map();
+  scene.traverseVisible(node=>{if(node.isLight&&node.layers.test(camera.layers))lights.push(node);});
+  function addTexture(value){if(value?.isTexture&&!value.isRenderTargetTexture)maps.add(value);}
+  scene.traverse(node=>{
+    const materials=[].concat(node.material||[]);
+    if(materials.some(material=>material.transmission>0))panes.push(node);
+    for(const material of materials){
+      for(const value of Object.values(material))addTexture(value);
+      for(const uniform of Object.values(material.uniforms||{})){
+        if(Array.isArray(uniform.value))uniform.value.forEach(addTexture);else addTexture(uniform.value);
+      }
+      if(!node.isSkinnedMesh)continue;
+      const program=gpu.properties.get(material).currentProgram;
+      const key=[program?.id??material.uuid,material.side,material.transparent,material.vertexColors,
+        Object.keys(node.geometry.attributes).sort().join(','),node.skeleton?.uuid].join('/');
+      if(!variants.has(key))variants.set(key,node);
+    }
+  });
+  let count=0;
+  for(const map of maps){
+    check();gpu.initTexture(map);
+    if(++count%32===0)await yieldWork();
+  }
+  const models=[...new Set(variants.values())];
+  for(let i=0;i<models.length;i+=16){
+    check();drawRepresentatives(owner,models.slice(i,i+16),lights);await yieldWork();
+  }
+  if(panes.length){check();drawSpawnGlass(owner,panes);}
+  return {glass:!!panes.length,stagedMaterials:models.length,textures:maps.size};
+}
+
 // Three r180 draws opaque and skinned geometry again into a linear, multisample
 // target when a pane first enters the frustum. Thick panes also have a back pass.
 async function prepareWorldMaterials(owner,check,yieldBatch){
@@ -93,19 +154,7 @@ async function prepareWorldMaterials(owner,check,yieldBatch){
     for(let i=0;i<opaque.length;i+=48){
       check();drawRepresentatives(owner,opaque.slice(i,i+48),lights);await yieldBatch();
     }
-    if(panes.length){
-      const source=panes[0],pane=new T.Mesh(source.geometry,source.material);
-      pane.frustumCulled=false;pane.scale.setScalar(.03);
-      pane.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),.3);
-      const sides=new Map(),cameraViewport=camera.viewport;
-      for(const node of panes)for(const m of [].concat(node.material))sides.set(m,m.side);
-      scene.add(pane);
-      try{withDrawState(gpu,()=>owner.nativeRender(scene,camera));}
-      finally{
-        pane.removeFromParent();camera.viewport=cameraViewport;
-        for(const [material,side] of sides)if(material.side!==side){material.side=side;material.needsUpdate=true;}
-      }
-    }
+    if(panes.length)drawSpawnGlass(owner,panes);
     return {glass:!!target,stagedMaterials:nodes.length};
   }finally{target?.dispose();}
 }
@@ -142,8 +191,15 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     if(performance.now()>deadline)throw Error('Preparing visuals took too long. Return to the game and retry.');
   }
   const yieldBatch=async()=>{await preparationFrame(signal);check();};
+  check();const software=softwareGraphics(gl);
+  // The named stages still paint. A slow compositor need not repaint twice
+  // for every driver poll while the visible stage stays the same.
+  const yieldWork=software?async()=>{
+    if(!document.hidden)await new Promise(resolve=>setTimeout(resolve,8));
+    if(document.hidden)await preparationFrame(signal);
+    check();
+  }:yieldBatch;
   const key=spawnProfile(owner,game);
-  check();
   onStage('characters');
   await yieldBatch();
   for(const actor of game.actors)owner.actorModel(actor);
@@ -161,8 +217,9 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
   await yieldBatch();
   if(owner.preparedSpawnKey!==key){
     const started=performance.now();
-    const variants=materialProfile(owner,game);
-    const materials=variants===owner.preparedMaterialProfile?owner.spawnPreparation:await prepareWorldMaterials(owner,check,yieldBatch);
+    const variants=software?key:materialProfile(owner,game);
+    const prepare=software?prepareSoftwareWorld:prepareWorldMaterials;
+    const materials=variants===owner.preparedMaterialProfile?owner.spawnPreparation:await prepare(owner,check,yieldWork);
     check();
     // The view scene, equipped attachments and sidearm use the actual texture
     // upload and draw paths. Keep the flash program ready without firing a shot.
@@ -172,7 +229,7 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
       const old=muzzle.visible;
       try{muzzle.visible=true;withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));}
       finally{muzzle.visible=old;}
-      await yieldBatch();
+      await yieldWork();
     }
     if(owner.replayHitMarker)withDrawState(gpu,()=>owner.nativeRender(owner.replayHitMarker.scene,owner.replayHitMarker.camera));
     let drawnProfile;
@@ -187,7 +244,7 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
         try{
           gl.flush();
           let state;
-          do{await yieldBatch();state=gl.clientWaitSync(fence,0,0);}while(state===gl.TIMEOUT_EXPIRED);
+          do{await yieldWork();state=gl.clientWaitSync(fence,0,0);}while(state===gl.TIMEOUT_EXPIRED);
           if(state===gl.WAIT_FAILED){check();gl.finish();}
         }finally{gl.deleteSync(fence);}
       }else{check();gl.finish();}
@@ -195,7 +252,7 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     }while(drawnProfile!==spawnProfile(owner,game));
     owner.preparedSpawnKey=drawnProfile;
     owner.preparedMaterialProfile=variants;
-    owner.spawnPreparation={milliseconds:performance.now()-started,glass:materials.glass,stagedMaterials:materials.stagedMaterials,
+    owner.spawnPreparation={...(software?{software:true,textures:materials.textures}:{}),milliseconds:performance.now()-started,glass:materials.glass,stagedMaterials:materials.stagedMaterials,
       programs:gpu.info.programs.length,spawn:{x:player.x,y:player.y,z:player.z,yaw:player.yaw}};
   }
   check();owner.spawnFramePrepared=true;
