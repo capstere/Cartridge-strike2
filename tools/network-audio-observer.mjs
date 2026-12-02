@@ -48,7 +48,7 @@ async function observeVoices(page) {
   await page.waitForFunction(() => {
     const audio = window.roomAudioProbe.system;
     return audio?.context?.state === 'running' && audio.volume > 0 &&
-      ['armes/g_glock_pov-1.mp3','armes/g_glock_near-1.mp3','armes/g_far_pistol-1.mp3']
+      ['armes/g_pistol_pov-1.mp3','armes/g_pistol_near-1.mp3','armes/g_far_pistol-1.mp3']
         .every(take=>audio.reuseBuffers.has(take));
   });
 }
@@ -69,7 +69,7 @@ export async function verifyRoomAudio({desktop,mobile,room,host,guest,until}) {
     await until(() => host.weapon === 'p9', 'normal pistol selection for acoustic comparison');
     await desktop.waitForFunction(() => reviewSession.view.player.weapon === 'p9');
     const results = [];
-    for (const [label,nominal,bank] of [['near',8,'g_glock_near'],['far',48,'g_far_pistol']]) {
+    for (const [label,nominal,bank] of [['near',8,'g_pistol_near'],['far',48,'g_far_pistol']]) {
       // Park the registered listener on a real walkable Floor 5 node. Neither
       // input, firing, propagation nor audio buffers are synthesized here.
       const nodes = game.world.navigation.nodes;
@@ -102,7 +102,7 @@ export async function verifyRoomAudio({desktop,mobile,room,host,guest,until}) {
       }));
       for (const rows of samples) assert.equal(rows.length,1,'one started firearm voice for this action per seat');
       const [[own],[remote]] = samples;
-      assert.match(own.take,/^armes\/g_glock_pov-[12]\.mp3$/);
+      assert.match(own.take,/^armes\/g_pistol_pov-[12]\.mp3$/);
       assert(remote.take.startsWith('armes/'+bank+'-'));
       assert(own.predicted && !remote.predicted && Number.isSafeInteger(remote.tick));
       assert(Math.abs(own.delay)<.01);

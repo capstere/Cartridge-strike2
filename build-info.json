@@ -370,6 +370,26 @@
       "sha256": "57238190ff0c016e3616abfa18472b1f0c27c35979526bb13fc86e25a0d62efc"
     },
     {
+      "path": "assets/fps/audio/riposte-g_pistol45_near-1.mp3",
+      "bytes": 13965,
+      "sha256": "cc2b2a79dab7d9047053530b5ef980168e3fc3a21b27f9c306699ec1f8ff956f"
+    },
+    {
+      "path": "assets/fps/audio/riposte-g_pistol45_near-2.mp3",
+      "bytes": 13293,
+      "sha256": "44fc8cb5631475112cfc5479356cf781b678dfaee81eca16564f60c0902208c1"
+    },
+    {
+      "path": "assets/fps/audio/riposte-g_pistol45_pov-1.mp3",
+      "bytes": 12333,
+      "sha256": "b55409e6cbe73f204cd18311ea3b10daeb06812ff81f92f55dee06883efb11c8"
+    },
+    {
+      "path": "assets/fps/audio/riposte-g_pistol45_pov-2.mp3",
+      "bytes": 11061,
+      "sha256": "87fea35a3cb1560da96026e43929b6503e14eeec50145c7507bec4555320edf7"
+    },
+    {
       "path": "assets/fps/audio/riposte-g_pistol_near-1.mp3",
       "bytes": 13725,
       "sha256": "1a64cb02ecde5c7303682dd3b13db828a9653d142d80bf77c984cc5efea04c73"
@@ -1341,8 +1361,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 18583,
-      "sha256": "1c2a495eeb5f796f70a489ad3f43b60e20e81ad84888a5af03113470897c0764"
+      "bytes": 19151,
+      "sha256": "dd15ac36ab20f6ca3523e11555274a75642bdeffba09d8895c7819e7e6a90448"
     },
     {
       "path": "docs/fps-furniture-library.md",
@@ -1366,13 +1386,13 @@
     },
     {
       "path": "fps/focus-hud.css",
-      "bytes": 18232,
-      "sha256": "3903bef280f0a401fea358477129c240292e9cab7c0acab47447b230b95358a5"
+      "bytes": 17527,
+      "sha256": "87189927f3f107959bbd76c0f81d3a801547f3e52fdfb03a6b923f3981c730c0"
     },
     {
       "path": "fps/hud.css",
-      "bytes": 40001,
-      "sha256": "b5e318cd1cc94f9810ec8098dd0d2679f9eb56b77ce862e3666d902bd0e4944a"
+      "bytes": 43874,
+      "sha256": "ae8f44581cec4c5adb8686f87f1df3dc991c5772a66e7ae2714e6cfb266b96b5"
     },
     {
       "path": "fps/icon-192.png",
@@ -1386,8 +1406,8 @@
     },
     {
       "path": "fps/index.html",
-      "bytes": 56358,
-      "sha256": "e3d1772f29e67df87508a76a50029f02db0c7fd448b7b1f2c4988398c73de7ae"
+      "bytes": 57768,
+      "sha256": "30c7ec8c9f599afabd26b58a7be9eebfe9e3f30ac6a9175e9154d437624525c8"
     },
     {
       "path": "fps/lobby.css",
@@ -1396,8 +1416,8 @@
     },
     {
       "path": "fps/match-loading.css",
-      "bytes": 8705,
-      "sha256": "70c892858f5abc49a58c5c47191fd2f2fb9445519293f80c75ca2d6e18f93549"
+      "bytes": 9434,
+      "sha256": "fcae9c93a69b0181f5f46d32dcc241aadaec3d8d5edba041b1e35d1ea9f7cf7f"
     },
     {
       "path": "fps/menu-interactions.css",
@@ -1436,8 +1456,8 @@
     },
     {
       "path": "fps/style.css",
-      "bytes": 29940,
-      "sha256": "7452e4cf038a0c5c7261bff4d8a83c622f04d96836027dd60cc67b2aacca6565"
+      "bytes": 28708,
+      "sha256": "ffd3b7c6e2de9b0b3b5f28020ec4a8d61e714068386bd2167214e61420e98056"
     },
     {
       "path": "fps/sw.js",
@@ -2737,7 +2757,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "d4145afec327e9bd3314d96cb0ad3b8e982bef5423ff1867f4bc600925fdfbba"
+      "sha256": "64fc5e433cf303a9524ecda5ac28679234d368c5e53b8228de91c2afab7b967e"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2757,7 +2777,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "70168413c63943480d29be0b8821ae0bac7e040a1f3eef0532a320d02ceb66a8"
+      "sha256": "fd0b1a091784962354ed23e10a2cc10ff469be17e47854f92dd8e613f8f8a2cc"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2777,7 +2797,7 @@
     {
       "path": "shared/multiplayer/rules.mjs",
       "bytes": 4990,
-      "sha256": "9253d6c544aca4bc856f39639b3fee4bd53b1ba6d893436d9054546d21ba69a1"
+      "sha256": "611c99e30604f36b7a9effe2ac0ce89eee54060c66fcb816909b91ecc4d17037"
     },
     {
       "path": "shared/multiplayer/world.mjs",
@@ -2811,8 +2831,8 @@
     },
     {
       "path": "src/fps/action-rules.mjs",
-      "bytes": 15120,
-      "sha256": "68c6458df2933fa569da2fe6dcd2ba653b3464db1375ea1ecd9bb3146ea471d4"
+      "bytes": 15210,
+      "sha256": "236535822c5e5153b23e08f2db6a3824b0221337e01f71d9814a545709951599"
     },
     {
       "path": "src/fps/action-visuals.mjs",
@@ -2831,8 +2851,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 88998,
-      "sha256": "cb0e84ae269452cba138a9a5403367bd0a5d15c57a2a19ea00bc8310de820595"
+      "bytes": 91551,
+      "sha256": "0d93d8c245a53ab879c674852ee1e8efdcb143f31e5ab229fc0bb5ea5c574801"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -2851,8 +2871,8 @@
     },
     {
       "path": "src/fps/arsenal.mjs",
-      "bytes": 11774,
-      "sha256": "65fa258f7783aa3c654715812247ea4b86da70a0fed231bd43988064ab5dabde"
+      "bytes": 12412,
+      "sha256": "a74df188baf88c00ba92e446432f5425da5d067dcd94e107b88ed9674a3a77d9"
     },
     {
       "path": "src/fps/audio.mjs",
@@ -2871,8 +2891,8 @@
     },
     {
       "path": "src/fps/bonus-hud.mjs",
-      "bytes": 3875,
-      "sha256": "83f91eecfb3d96447123110dcaea85121460256fbed7ad06ab76d70b4a9a38fc"
+      "bytes": 4203,
+      "sha256": "e8586a9a81b83b7e008d7357114e079205e85cb2854e669ca03778d7f3f78d83"
     },
     {
       "path": "src/fps/bonuses.mjs",
@@ -2961,13 +2981,13 @@
     },
     {
       "path": "src/fps/combat-flow.mjs",
-      "bytes": 8472,
-      "sha256": "2f1e712b29ba496af3a2799a4f928d36ebb0a951d6a1ab0bf0436986b07c087f"
+      "bytes": 8484,
+      "sha256": "66f54ff7bd4be95f98e2d7564aefafad1ad6679c87f210b988b91c614f0f7737"
     },
     {
       "path": "src/fps/combat-hud.mjs",
-      "bytes": 5654,
-      "sha256": "203e69daad903bf738f431bf71499f311d7f91888923cc942b7cb5437ae8ae8b"
+      "bytes": 11841,
+      "sha256": "151519c1f773393a3b85533dc2ff36b8aa40e0ea06346747803aa92e8b387072"
     },
     {
       "path": "src/fps/combat-visuals.mjs",
@@ -2976,8 +2996,8 @@
     },
     {
       "path": "src/fps/config.mjs",
-      "bytes": 5756,
-      "sha256": "f0c390760b69cc6d140827548366206f8bad9e566db3f702394a9ae5f567473a"
+      "bytes": 7266,
+      "sha256": "da43acab024fda484a7c881120e9546fdf1193d5ed8e6044f13cf2595a7db6ff"
     },
     {
       "path": "src/fps/control-deployment.mjs",
@@ -3026,13 +3046,13 @@
     },
     {
       "path": "src/fps/effects.mjs",
-      "bytes": 10301,
-      "sha256": "3496bae6cdb260987add13a4c05014f3c74da8d431a4301371e3ff9399aeecf3"
+      "bytes": 10496,
+      "sha256": "61bc84a149e641b121cd9b6f4c534e7a6694f4f9c46a79cf2fd78a40e1ac9d4f"
     },
     {
       "path": "src/fps/english-ui.mjs",
-      "bytes": 1129,
-      "sha256": "b835bf6e8a1e0cf3097fa116e5db1cd378a1b1880e74888fd958a4aa175afd6a"
+      "bytes": 1233,
+      "sha256": "dacf952fba11faa758dbfe555eae08091091fa425c092bf73522972e4e8c2844"
     },
     {
       "path": "src/fps/facility-assets.mjs",
@@ -3071,8 +3091,8 @@
     },
     {
       "path": "src/fps/focus-hud.mjs",
-      "bytes": 8480,
-      "sha256": "3e5a7f588ebc82a96ad03d8406aefceb74de05c6259735e24fa830666b025420"
+      "bytes": 8496,
+      "sha256": "5c39b10829e7f7fcf9084972b9d4a28418c2d16c1e9c025d35877e67bacab96f"
     },
     {
       "path": "src/fps/frame-time-window.mjs",
@@ -3101,13 +3121,13 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 51307,
-      "sha256": "f92c887d2fc0e8627f01b8fee278b6a3267b6b1c9f4b96d52b76e8d4f451b60c"
+      "bytes": 51949,
+      "sha256": "c68a2e5e718a2e61e3439577a428fa802e4f2881268f23790d4236332ba179f4"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
-      "bytes": 6450,
-      "sha256": "ee58557439e9341b3bf1a823deccb894ebb66d10a6132d947e07c33b9001a95a"
+      "bytes": 6466,
+      "sha256": "ccb21caaa42b7545d777496e9c61fa16851b355bf2551e16c48a3897f583c7c0"
     },
     {
       "path": "src/fps/glass-visuals.mjs",
@@ -3176,8 +3196,8 @@
     },
     {
       "path": "src/fps/match-flow.mjs",
-      "bytes": 13885,
-      "sha256": "8eedff985d33f2774993d70ab823b4ca27381446a7a5966b9ff21c20225a40e4"
+      "bytes": 17033,
+      "sha256": "337647cea3e289aaa78b8480c2c05f0eb34cb3f0ae0947b7fe86f0bf5aec3998"
     },
     {
       "path": "src/fps/match-modes.mjs",
@@ -3186,8 +3206,13 @@
     },
     {
       "path": "src/fps/match-presentation.mjs",
-      "bytes": 1350,
-      "sha256": "b7a705768ec20343d96d3eab83db66cf10bd680c56e85d4f06b19f555bd0ffcf"
+      "bytes": 1448,
+      "sha256": "078f38695a3bab403c695fe8e78d80ba771ebd2b105e49d9a188a748035e3e1b"
+    },
+    {
+      "path": "src/fps/match-readiness.mjs",
+      "bytes": 979,
+      "sha256": "d952493109b29e17f2e275ae00cba5230a5482323581a20800da06a752eda121"
     },
     {
       "path": "src/fps/materials.mjs",
@@ -3211,8 +3236,8 @@
     },
     {
       "path": "src/fps/mobile-controls.mjs",
-      "bytes": 13433,
-      "sha256": "5e152197de014d312fe795794dc53edb910834c8d931c57601b72b3c199873fe"
+      "bytes": 14359,
+      "sha256": "853ed0a28a69bebfd74fb339270b3bac04c3bad449be93e2363c7303b02c1b60"
     },
     {
       "path": "src/fps/mobile-layout.mjs",
@@ -3226,13 +3251,13 @@
     },
     {
       "path": "src/fps/model-primitives.mjs",
-      "bytes": 50997,
-      "sha256": "bde446a7f327316d587597407b3a2516b6242479ef2de9fcbfa4ce66f90f3348"
+      "bytes": 52095,
+      "sha256": "66689b6cb3a0247440859fb2e063df89f2ffe3db98507d55842f469216492ed7"
     },
     {
       "path": "src/fps/models.mjs",
-      "bytes": 11128,
-      "sha256": "68c973d0dc56a59253c5c8916f85aa62cd58283203a7e2cbdefad190b2b659cf"
+      "bytes": 11852,
+      "sha256": "fac70ce520c185a17d0783eb4d7c55c620710df7e5c78519dbc5478f1b971b50"
     },
     {
       "path": "src/fps/movement.mjs",
@@ -3271,8 +3296,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 48061,
-      "sha256": "01d41897c0366259d1ed3a6161a58a92cb3a0643900d02ba8d754ffd37d1c9d8"
+      "bytes": 53260,
+      "sha256": "fa3279ea75e892caabbd3dae5afcf8441f1fbb240d5a0feda8568fc9a895758e"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3306,8 +3331,8 @@
     },
     {
       "path": "src/fps/presentation-hands.mjs",
-      "bytes": 9683,
-      "sha256": "13a42f4b93b36b54e4c2cc64dffe85e7077d0738bee11d829cba7f8518b22abb"
+      "bytes": 10381,
+      "sha256": "002166191404ddeeac3ab9469b8b0fe0b5327ffc5ff68c00d9bf60869b1404f2"
     },
     {
       "path": "src/fps/presentation-lightfield.mjs",
@@ -3396,8 +3421,8 @@
     },
     {
       "path": "src/fps/reload-foley.mjs",
-      "bytes": 7457,
-      "sha256": "9dabd4fea8650bb9c08f26f58abd73d8b628a29df5e4cf4bad33e08875251145"
+      "bytes": 8203,
+      "sha256": "852e4c8e698539c2a3d450cb48d936ac1787ee1aafa99b0ca0fb42d32133bef0"
     },
     {
       "path": "src/fps/render-budget.mjs",
@@ -3406,13 +3431,18 @@
     },
     {
       "path": "src/fps/render-engine.mjs",
-      "bytes": 36105,
-      "sha256": "ebdb6917f6a3c75f8ed52f9a17943709e11050af9697800f12c127285d0a7d39"
+      "bytes": 35940,
+      "sha256": "298e25f4c235a7749a1be8d64cf610e254937e9f0660bc193821327779e1da7c"
+    },
+    {
+      "path": "src/fps/render-surface.mjs",
+      "bytes": 2651,
+      "sha256": "48ae2f34018d46732af8cac19656b94d4320a1102e3b7fac1645bce55c30b49e"
     },
     {
       "path": "src/fps/render.mjs",
-      "bytes": 35788,
-      "sha256": "ab566c356d66979570594d23a2ee0137d1484a4afd8580fa307f311c2a8b0bff"
+      "bytes": 31371,
+      "sha256": "bf974151474c40782ed9b419c659d1754d627a6749ed278109338bb5f9e94e58"
     },
     {
       "path": "src/fps/replay-playback.mjs",
@@ -3421,8 +3451,18 @@
     },
     {
       "path": "src/fps/replay-render.mjs",
-      "bytes": 7257,
-      "sha256": "0ecec4348439f879a40c772420cb1ec35d78c1e11ed4ce36bd1248a18fd3b0f8"
+      "bytes": 7265,
+      "sha256": "c1edecccf680ecb2746c674dce2039c3627f4587f1caef2616dc865e4342e4f6"
+    },
+    {
+      "path": "src/fps/riposte-action-pose.mjs",
+      "bytes": 6884,
+      "sha256": "a9f7cee088a7dcebd41f0f22f26bbd7a0bae9c426bfd5a96efb3304260093bc5"
+    },
+    {
+      "path": "src/fps/riposte-action-tracks.mjs",
+      "bytes": 12918,
+      "sha256": "bfa4d11042f0f19a30ed6da26b5222015cb5023209e0e7ed615005d9f5a0760f"
     },
     {
       "path": "src/fps/riposte-audio.mjs",
@@ -3445,6 +3485,26 @@
       "sha256": "eea8b5a0a319705de7bfb6a538c16fe637dd02975fac4b5b68b1fdb7811f34a2"
     },
     {
+      "path": "src/fps/riposte-model-families.mjs",
+      "bytes": 49255,
+      "sha256": "a5a21bd24e0a7e523fb060e4b3e107bb40a059e90be58469ecc2d6fc9e18f46a"
+    },
+    {
+      "path": "src/fps/riposte-model-fittings.mjs",
+      "bytes": 17805,
+      "sha256": "9b1ef6e1788c48a97a45565d32575d0c8c45b19faa4ff9aa20ede72500abcc13"
+    },
+    {
+      "path": "src/fps/riposte-model-geometry.mjs",
+      "bytes": 14836,
+      "sha256": "e5ff582a34d972ba78c2b3977301e32446e607b346b903b33876d10e15413cc7"
+    },
+    {
+      "path": "src/fps/riposte-models.mjs",
+      "bytes": 6336,
+      "sha256": "1f6b142563bec4f8cf26549eff8520ed5514cc0d42a3fd3fd9ddf1c653b8b83c"
+    },
+    {
       "path": "src/fps/riposte-pbr-materials.mjs",
       "bytes": 1853,
       "sha256": "74419ceca80e1bb8bdf2d805a105f9ae3aa6a9f43e7ecab1bc4e31618f87828e"
@@ -3461,8 +3521,8 @@
     },
     {
       "path": "src/fps/riposte-recoil.mjs",
-      "bytes": 4292,
-      "sha256": "f57bcfc66cbef3cb9c138633a716b039eab72483a28c806131a4081d2c97695a"
+      "bytes": 4301,
+      "sha256": "4e18cab23aad1256248e8cc3a46244ae3514da82710353d79d0814a876d6be1e"
     },
     {
       "path": "src/fps/room-visuals.mjs",
@@ -3476,13 +3536,13 @@
     },
     {
       "path": "src/fps/shot-audio.mjs",
-      "bytes": 2477,
-      "sha256": "576da9a1b84070edc7ba4308d40f4034fa83437deb2dbeeb4f2faed987d33062"
+      "bytes": 2483,
+      "sha256": "14a85af0ed4325460bd45e03c00aa1ef8daa33afd0d51ac055d3428186ca7dd6"
     },
     {
       "path": "src/fps/shot-timing.mjs",
-      "bytes": 1392,
-      "sha256": "34aa3ec1c5b87f737cad9a7f53bea5385e00edcbedcb913ac717041cf744b0dc"
+      "bytes": 1404,
+      "sha256": "c545d3e86f9d183513c716bbb49efe2bfb78db461b17ae538d687d10f4131ae8"
     },
     {
       "path": "src/fps/skin-sampler.mjs",
@@ -3510,6 +3570,11 @@
       "sha256": "2aa93c04023541d73324f1a31c5020b2e23673ee6d0d56e2b59408d668dc4eb4"
     },
     {
+      "path": "src/fps/spawn-preparation.mjs",
+      "bytes": 12578,
+      "sha256": "d6afb2a201d88e5b0fb97586654088d1575e7672b082365661ff55bc8b1f7cb4"
+    },
+    {
       "path": "src/fps/start-elevators.mjs",
       "bytes": 2526,
       "sha256": "b23e866b245439e2553a07ea66ebc38d1f16012287697c86c292bac53b220d12"
@@ -3521,8 +3586,8 @@
     },
     {
       "path": "src/fps/strike-kit-audio.mjs",
-      "bytes": 7354,
-      "sha256": "af2ad20890fcc6ae4bb773b6ae388cbf9aaadb7fa3c00c281ea5bddd28148001"
+      "bytes": 7435,
+      "sha256": "f522248e5a952d32ec7a675c599455491fb472d6a0d8575a932cab452ddb1764"
     },
     {
       "path": "src/fps/strike-kit-environment.mjs",
@@ -3542,12 +3607,12 @@
     {
       "path": "src/fps/strike-kit-timing.mjs",
       "bytes": 2081,
-      "sha256": "61fe62bc139392926370ee706deb9ca42217d17f1194a02013106667c2875f7a"
+      "sha256": "88bc89b69da470cceb393aa401c97febe9564d723c54450917e1d4e66cf362e7"
     },
     {
       "path": "src/fps/tactical-controls.mjs",
-      "bytes": 10473,
-      "sha256": "f0b28e867c28aac4ce6f33c7ddd4555df0b8722136ed04e67ffde96ab1bf2f19"
+      "bytes": 12512,
+      "sha256": "7be33de8b51d52c99883baa42bccbcf405c64599e32dfa1ccfbfc18f5d95875d"
     },
     {
       "path": "src/fps/tactical-map.mjs",
@@ -3556,8 +3621,8 @@
     },
     {
       "path": "src/fps/tactical-rules.mjs",
-      "bytes": 4917,
-      "sha256": "d32206328ce89df49ceea7b957c3f797f18dfcc7032fa4fc435f49df225904ce"
+      "bytes": 6631,
+      "sha256": "4482bf89757e48fc4a06d7e998c82cddea89a43f8fc4de468810b5a2a93e1c3c"
     },
     {
       "path": "src/fps/tephra-ambience.mjs",
@@ -3605,14 +3670,19 @@
       "sha256": "ac68116643d4e88b571334a8abedf1d98d5d148bfb5e7415b6a25fe638df1d0d"
     },
     {
+      "path": "src/fps/weapon-actions.mjs",
+      "bytes": 4120,
+      "sha256": "57bd20eaaac995d1a6f081afb3fad1a724af2a4078a732c4ca93a3ce29b7a0fb"
+    },
+    {
       "path": "src/fps/weapon-camo.mjs",
       "bytes": 10130,
       "sha256": "0c7b5eeed7306f3b6211b6e4b0016937ab22a8fc3eee132917a956ac72bcbc9d"
     },
     {
       "path": "src/fps/weapon-fittings.mjs",
-      "bytes": 9903,
-      "sha256": "1a2dce4d05cbceaa9ae7c9d29704db2fc5f8a6c870721d3b190634e59442823b"
+      "bytes": 11255,
+      "sha256": "690127aa0b3c3ed16349e29060548e5651792edebfc9fbbccf80499d65d566f7"
     },
     {
       "path": "src/fps/world.mjs",
@@ -3920,7 +3990,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82391473,
+  "bytes": 82600697,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",
@@ -4317,7 +4387,7 @@
   },
   "contentCatalog": {
     "version": 1,
-    "digest": "556f2d42aa2da2d051479cca2cacdd4782553d38ec97431034e419b43bbe51ba",
+    "digest": "9ce044aee7fbec70bad06447b17a8acb6d39087e9ffa6b2b104e3dfa7a13702d",
     "entries": 201,
     "managedFiles": [
       "assets/fps/audio/riposte-b_fall-1.mp3",

@@ -7,7 +7,7 @@ export const smooth = x => { x=saturate(x);return x*x*(3-2*x); };
 export const envelope = (t,a,b,c,d) => smooth((t-a)/(b-a))*(1-smooth((t-c)/(d-c)));
 export const RELOAD_CUES = Object.freeze([
  Object.freeze({at:.12,id:'release'}), Object.freeze({at:.25,id:'out'}),
- Object.freeze({at:.64,id:'in'}), Object.freeze({at:.83,id:'action',emptyOnly:true})
+ Object.freeze({at:.60,id:'in'}), Object.freeze({at:.83,id:'action',emptyOnly:true})
 ]);
 export function reloadPose(progress, {empty=false,rifle=false}={}) {
  const p=saturate(progress),lift=envelope(p,0,.12,.81,1);

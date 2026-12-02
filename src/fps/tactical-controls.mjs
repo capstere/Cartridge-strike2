@@ -2,23 +2,25 @@ import {equippedDefinition} from './arsenal.mjs';
 import {normalizeTouchProfile} from './mobile-profile.mjs';
 import {rushReady} from './rush.mjs';
 import { WEAPONS } from './config.mjs';
-import { advanceAim, canAim, aimFov, aimFriction, EmptyMagazineReload, nextWeapon, clamp01 } from './tactical-rules.mjs';
+import { advanceAim, canAim, aimFov, shotSpread, aimFriction, EmptyMagazineReload, nextWeapon, clamp01 } from './tactical-rules.mjs';
 
 /** Input/presentation adapter; Game still owns ammo, shots, damage and reloads. */
 export class TacticalControls {
-  constructor({ settings, mobile, getGame, getModal, isInteracting, onAimChange }) {
-    Object.assign(this, { settings, mobile, getGame, getModal, isInteracting, onAimChange });
+  constructor({ settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding }) {
+    Object.assign(this, { settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding });
     normalizeTouchProfile(settings);
     settings.autoReload = settings.autoReload !== false;
     settings.mobileAimAssist = settings.mobileAimAssist !== false;
     this.reload = new EmptyMagazineReload();
+    this.breath=1; this.breathYaw=0; this.breathPitch=0; this.breathBlocked=false;
     this.wanted = false; this.amount = 0; this.game = null; this.weapon = null;
     this.round = 0; this.tap = null; this.previousTap = null;
     this.scope = document.createElement('div');
     this.scope.id = 'precision-scope'; this.scope.hidden = true;
     this.scope.setAttribute('aria-hidden', 'true');
-    this.scope.innerHTML = '<div class="precision-lens"><i></i><b></b><span>PRECISION</span></div>';
+    this.scope.innerHTML = '<div class="precision-lens"><i></i><b></b><span></span></div>';
     document.body.append(this.scope);
+    this.scopeLabel=this.scope.querySelector('.precision-lens span');
     if (mobile.root) {
       this.button = document.createElement('button');
       this.button.type = 'button'; this.button.className = 'mobile-button mobile-aim';
@@ -125,7 +127,8 @@ export class TacticalControls {
     this.wanted = false; this.padAim=false; this.amount = 0; this.tap = this.previousTap = null;
     this.reload.reset();
     const p = this.getGame()?.player;
-    if (p) { p.aiming = false; p.aimAmount = 0; }
+    this.breath=1;this.breathYaw=this.breathPitch=0;this.breathBlocked=false;
+    this.mobile.setScopeSteady?.(false);
     this.scope.hidden = true; document.body.classList.remove('fps-aiming', 'fps-scoped');
     this.onAimChange?.(); this.updateButton();
   }
@@ -141,9 +144,8 @@ export class TacticalControls {
     }
     if (!canAim(p.weapon) || p.reloadUntil || p.action) this.wanted = false;
     this.reload.tick(g, this.settings.autoReload, this.isInteracting());
-    const target = (this.wanted || (this.padAim && canAim(p.weapon) && !p.action)) && !p.reloadUntil && rushReady(p) ? 1 : 0;
-    this.amount = this.settings.reducedMotion ? target : advanceAim(this.amount,target,dt/(equippedDefinition(p)?.adsTime||1));
-    p.aimAmount = clamp01(this.amount); p.aiming = target === 1;
+    const target = (this.wanted || (this.padAim && canAim(p.weapon) && !p.action)) && !p.reloadUntil && !(p.equipUntil>g.state.time) && rushReady(p) ? 1 : 0;
+    this.amount = advanceAim(this.amount,target,dt,equippedDefinition(p));
     this.updateButton();
     this.syncTrigger();
   }
@@ -175,9 +177,29 @@ export class TacticalControls {
   lookScale(touch, yaw, pitch) {
     const p = this.getGame()?.player;
     const base=this.settings.fieldOfView;
-    const fov=base+(aimFov(p?.weapon,equippedDefinition(p)?.zoom)-base)*this.amount;
+    const fov=base+(aimFov(p?.weapon,equippedDefinition(p)?.zoom,base)-base)*this.amount;
     const zoomScale=(.35+.65*fov/base)*(1+(this.settings.zoomSensitivity-1)*this.amount);
     return zoomScale * (touch && this.settings.mobileAimAssist && this.playing() ? aimFriction(this.getGame(), yaw, pitch) : 1);
+  }
+
+  // The returned angular offsets go into the same local/network input as look.
+  // Never accumulate these on raw input: release must return to the unswayed aim.
+  scopeInput(dt,sprint,steady=sprint){
+    const game=this.getGame(),p=game?.player;
+    const scoped=this.playing()&&p?.weapon==='sniper'&&this.amount>.9&&!p.reloadUntil;
+    if(!steady)this.breathBlocked=false;
+    const hold=scoped&&steady&&!this.breathBlocked;
+    this.breath=clamp01(this.breath+(hold?-dt/4:dt/5));
+    if(!this.breath)this.breathBlocked=true;
+    const k=!scoped?0:hold?.08:1;
+    const t=game?.state.time||0;
+    this.breathYaw=(Math.sin(t*.83)*.0065+Math.sin(t*1.91)*.003)*k;
+    this.breathPitch=(Math.sin(t*1.13)*.005+Math.cos(t*.57)*.0035)*k;
+    if(scoped){
+      const label=hold?'Steady':this.breathBlocked?'Catch your breath':'Hold '+(this.steadyBinding?.()||'Rush')+' to steady';
+      if(this.scopeLabel.textContent!==label)this.scopeLabel.textContent=label;
+    }
+    return {sprint:sprint&&!scoped,yaw:this.breathYaw,pitch:this.breathPitch};
   }
 
   cycleWeapon() {
@@ -193,14 +215,28 @@ export class TacticalControls {
     const p = this.getGame()?.player;
     const amount = this.playing() && canAim(p?.weapon) ? this.amount : 0;
     const base=this.settings.fieldOfView;
-    const fov=base+(aimFov(p?.weapon,equippedDefinition(p)?.zoom)-base)*amount;
+    const fov=base+(aimFov(p?.weapon,equippedDefinition(p)?.zoom,base)-base)*amount;
     if (Math.abs(renderer.camera.fov - fov) > .005) {
       renderer.camera.fov = fov; renderer.camera.updateProjectionMatrix();
     }
+    const d=renderer.weaponModel?.userData;
+    const viewFov=d?.donorKey?(d.aimViewFov===44?58-14*amount:
+      Math.atan((1-amount)*Math.tan(58*Math.PI/360)+amount*Math.tan(d.aimViewFov*Math.PI/360))*360/Math.PI):60;
+    if(renderer.viewCamera&&Math.abs(renderer.viewCamera.fov-viewFov)>.005){
+      renderer.viewCamera.fov=viewFov;renderer.viewCamera.updateProjectionMatrix();
+    }
     const scoped = p?.weapon === 'sniper' && amount > .92;
     this.scope.hidden = !scoped;
+    this.mobile.setScopeSteady?.(scoped);
     const crosshair=document.getElementById('crosshair');
-    const opacity=Math.max(0,1-(p?.rushWeight||0)*2).toFixed(2);
+    const fade=1-Math.min(1,amount/.80);
+    const opacity=(Math.max(0,1-(p?.rushWeight||0)*2)*fade).toFixed(2);
+    if(crosshair&&p){
+      const h=renderer.renderer.domElement.clientHeight;
+      const radius=shotSpread(p,equippedDefinition(p))*h/(2*Math.tan(fov*Math.PI/360));
+      const gap=Math.min(h*.18,Math.max(2,radius)).toFixed(1)+'px';
+      if(this.spreadGap!==gap){crosshair.style.setProperty('--spread-px',gap);this.spreadGap=gap;}
+    }
     if(crosshair && crosshair.style.opacity!==opacity)crosshair.style.opacity=opacity;
     document.body.classList.toggle('fps-scoped', scoped);
     document.body.classList.toggle('fps-aiming', amount > .1);

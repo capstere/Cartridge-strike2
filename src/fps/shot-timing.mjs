@@ -1,7 +1,7 @@
 // Original PCM length and attack peak in 48 kHz samples, from the vendored armes/meta.json.
 export const shotTiming = Object.freeze({
-  'g_glock_pov-1': [36417, 117],
-  'g_glock_near-1': [38301, 92],
+  'g_pistol45_pov-1': [67200, 119],
+  'g_pistol45_near-1': [74397, 87],
   'g_pistol_pov-1': [67200, 118],
   'g_pistol_near-1': [74234, 93],
   'g_rifle_pov-1': [76800, 131],
@@ -19,8 +19,8 @@ export const shotTiming = Object.freeze({
   'g_far_smg-1': [79521, 123],
   'g_far_shotgun-1': [81370, 98],
   'g_far_sniper-1': [109752, 82],
-  'g_glock_pov-2': [32437, 105],
-  'g_glock_near-2': [40838, 95],
+  'g_pistol45_pov-2': [67200, 116],
+  'g_pistol45_near-2': [73911, 90],
   'g_pistol_pov-2': [67200, 110],
   'g_pistol_near-2': [73288, 93],
   'g_rifle_pov-2': [76800, 116],

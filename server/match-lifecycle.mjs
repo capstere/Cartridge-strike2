@@ -1,5 +1,6 @@
 import {FFA,DOMINATION,DOMINATION_LIMIT,simulationMode,modeWinner,rankFFA,modeReachedTarget,resetModeObjectives} from '../src/fps/match-modes.mjs';
 import {createBonusState,clearActorBonus} from '../src/fps/bonuses.mjs';
+import {resetWeaponHandling} from '../src/fps/weapon-actions.mjs';
 import {resetRush} from '../src/fps/rush.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
 import {BOT_DIFFICULTY_IDS,CLASSIC_NETWORK_CONFIG,MATCH_DEFAULTS,NETWORK_CONFIG,RECONNECT_SECONDS} from '../shared/multiplayer/rules.mjs';
@@ -91,16 +92,20 @@ export class MatchLifecycle {
       m?.kind==='class'?['kind','matchId','controlEpoch','profile']:
       m?.kind==='settings'?['kind','matchId','controlEpoch',...lobbySettingKeys]:
       m?.kind==='residents'?['kind','matchId','controlEpoch','zombies','danceman']:
-      ['kind','matchId','controlEpoch','ready','team','primary','zombies','danceman','friendlyFire'];
+      ['kind','matchId','controlEpoch','ready','team','primary','zombies','danceman','friendlyFire',...(m?.kind==='ready'||m?.kind==='start'?['preparedSerial']:[])];
     if(r.changingMap||!s?.ready||!s.connected||s.client!==client||(r.familyRoom&&s.revoked)||!m||m.matchId!==state.matchId||m.controlEpoch!==s.epoch||
       Object.keys(m).some(k=>!keys.includes(k)))return;
     const lobbyHost=state.phase==='waiting'&&state.ownerId===client.sessionId;
     if(m.kind==='class'&&['waiting','active'].includes(state.phase)){
-      r.applySeatClass(s,s.actor,m.profile);r.sendClass(s);
+      r.applySeatClass(s,s.actor,m.profile);if(state.phase==='waiting')s.playerReady=false;r.sendClass(s);
     }else if(!r.classic&&m.kind==='loadout'&&['waiting','active'].includes(state.phase)&&onlinePrimaries(s.actor.team).includes(m.primary)){
+      if(state.phase==='waiting')s.playerReady=false;
       s.actor.loadout=m.primary;s.loadout=m.primary;s.arsenalProfile=null;s.actor.arsenalClass=null;r.sendClass(s);
     }
-    else if(m.kind==='ready'&&state.phase==='waiting'&&typeof m.ready==='boolean')s.playerReady=m.ready;
+    else if(m.kind==='ready'&&state.phase==='waiting'&&typeof m.ready==='boolean'){
+      if(m.ready&&s.offeredKit&&!r.validPreparedKit(s,m))throw Error('Your loadout changed. Select Ready to prepare it.');
+      s.playerReady=m.ready;
+    }
     else if(m.kind==='team'&&state.phase==='waiting')r.changeTeam(client,m.team);
     else if(m.kind==='settings'){
       if(!lobbyHost||!lobbySettingKeys.some(key=>Object.hasOwn(m,key)))return;
@@ -136,6 +141,7 @@ export class MatchLifecycle {
       state.botDifficulty=m.botDifficulty;
     }else if(m.kind==='start'&&state.phase==='waiting'){
       if(state.ownerId!==client.sessionId)throw Error('Only the room host can start the match.');
+      if(s.offeredKit&&!r.validPreparedKit(s,m))throw Error('Your loadout changed. Select Ready again.');
       if(!this.eligible())throw Error(state.mode===FFA?'Free-for-All needs two combatants and all connected players ready.':
         'Both teams need a player, and all connected players must be ready.');
       this.resetActors();
@@ -241,7 +247,7 @@ export class MatchLifecycle {
       results:JSON.stringify({matchId:this.state.matchId,winner,reason,score:{...score},players:players.map(a=>({id:a.id,name:a.name,team:a.team,kills:a.kills,deaths:a.deaths,points:a.combat?.points??0,captures:a.combat?.captures??0}))})});
     r.finishAccountMatch?.(winner);
     g.state.paused=true;g.state.projectiles=[];g.state.grenades=[];g.state.smokes=[];g.state.drops=[];
-    for(const actor of g.actors){clearActorBonus(actor);resetRush(actor);clearFlash(actor);actor.reloadUntil=actor.reloadStartedAt=actor.reloadDuration=0;actor.cartridge=null;actor.waitTriggerRelease=false;}
+    for(const actor of g.actors){clearActorBonus(actor);resetRush(actor);clearFlash(actor);resetWeaponHandling(actor);actor.cartridge=null;actor.waitTriggerRelease=false;}
     for(const [sid,seat] of r.seats){seat.enabled=false;seat.holdThrow=false;r.inputs.get(sid).clear();}
   }
 }

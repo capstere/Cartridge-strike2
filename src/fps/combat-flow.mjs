@@ -75,7 +75,7 @@ export function combatEvent(g,e){
   if(record.recent.length>128)record.recent.splice(0,record.recent.length-128);
   c.incoming[source.id]=record; // at most ten actor keys per life
  }
- if(e.type==='damage'&&hostile(g,source,victim)){
+ if(e.type==='damage'&&e.amount>0&&hostile(g,source,victim)){
   source.combat.damage+=e.amount;source.combat.hits++;
   const head=e.head;
   if(head)source.combat.headHits++;

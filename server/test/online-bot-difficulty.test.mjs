@@ -154,7 +154,9 @@ test('each online profile changes real bot reaction and hits, with Casual limite
     assert(reaction>=profile.reactionMin-1e-8&&reaction<=profile.reactionMax+1e-8);
     assert(firstShot.time>=firstShot.reactionAt-1e-8);
     times.push(firstShot.time-firstShot.detectedAt);
-    assert.equal(hit.amount,WEAPONS[hit.weapon].damage*profile.humanDamage);
+    const gun=WEAPONS[hit.weapon];
+    const region=hit.head?gun.headMultiplier:hit.zone==='legs'?gun.legMultiplier:1;
+    assert.equal(hit.amount,gun.damage*region*profile.humanDamage);
 
     if(id==='casual'){
       player.hp=100;player.armor=50;

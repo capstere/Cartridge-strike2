@@ -1,0 +1,229 @@
+{
+  "revision": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+  "browser": "156.0.8078.79",
+  "clients": [
+    {
+      "sameDocument": true,
+      "worldRevision": 2,
+      "active": "active",
+      "viewport": {
+        "cause": "graphics",
+        "rect": [
+          720,
+          405
+        ],
+        "buffer": [
+          308,
+          173
+        ],
+        "inner": [
+          720,
+          405
+        ],
+        "visual": [
+          720,
+          405
+        ],
+        "cameras": [
+          1.7777777777777777,
+          1.7777777777777777
+        ],
+        "dpr": 1,
+        "quality": "low",
+        "scale": 0.55
+      }
+    },
+    {
+      "sameDocument": true,
+      "worldRevision": 2,
+      "active": "active",
+      "viewport": {
+        "cause": "mount",
+        "rect": [
+          720,
+          405
+        ],
+        "buffer": [
+          561,
+          315
+        ],
+        "inner": [
+          720,
+          405
+        ],
+        "visual": [
+          720,
+          405
+        ],
+        "cameras": [
+          1.7777777777777777,
+          1.7777777777777777
+        ],
+        "dpr": 1,
+        "quality": "low",
+        "scale": 1
+      }
+    }
+  ],
+  "errors": [],
+  "lobby": {
+    "classOffer": {
+      "worldRevision": 1,
+      "matchId": 1,
+      "epoch": 1,
+      "team": "analysts",
+      "mode": "tdm",
+      "classId": "scout",
+      "outfitId": "issued",
+      "weapon": "sniper",
+      "primary": {
+        "id": "sniper",
+        "fittings": ""
+      },
+      "pistol": {
+        "id": "p9",
+        "fittings": ""
+      }
+    },
+    "classicOffer": {
+      "worldRevision": 1,
+      "matchId": 1,
+      "epoch": 1,
+      "team": "analysts",
+      "mode": "classic",
+      "classId": null,
+      "outfitId": "issued",
+      "weapon": "p9",
+      "primary": null,
+      "pistol": {
+        "id": "p9",
+        "fittings": ""
+      }
+    },
+    "preparedClassicSpawn": {
+      "x": -20.541,
+      "y": 0,
+      "z": -30.03999,
+      "yaw": 3.141592653589793
+    },
+    "reconnectedBeforeReady": true,
+    "sameSeat": true,
+    "mapOfferReconnect": {
+      "lostSerial": 5,
+      "freshSerial": 6,
+      "worldRevision": 2
+    }
+  },
+  "actualPreparation": {
+    "wallMs": 4677.6896470000065,
+    "ticks": 281,
+    "hostClientFrames": {
+      "count": 156,
+      "p50Ms": 16.70000000001164,
+      "p95Ms": 66.80000000000291,
+      "maxMs": 200,
+      "overThreshold": 0,
+      "thresholdMs": 250
+    },
+    "serverTick": {
+      "count": 282,
+      "p50Ms": 1.7302469999995083,
+      "p95Ms": 6.562172999998438,
+      "maxMs": 13.706199000007473,
+      "overThreshold": 0,
+      "thresholdMs": 16.666666666666668
+    },
+    "serverTickInterval": {
+      "count": 281,
+      "p50Ms": 16.31795000001148,
+      "p95Ms": 19.400943000000552,
+      "maxMs": 40.9664300000004,
+      "overThreshold": 7,
+      "thresholdMs": 25
+    },
+    "latestHostRttMs": 0
+  },
+  "actualKit": {
+    "offered": {
+      "worldRevision": 2,
+      "matchId": 1,
+      "epoch": 0,
+      "team": "counterAnalysts",
+      "mode": "tdm",
+      "classId": "scout",
+      "outfitId": "issued",
+      "weapon": "sniper",
+      "primary": {
+        "id": "sniper",
+        "fittings": ""
+      },
+      "pistol": {
+        "id": "p12",
+        "fittings": ""
+      }
+    },
+    "issuedWeapon": "sniper",
+    "issuedPistol": "p12",
+    "renderPreparation": {
+      "spawn": {
+        "x": 27.4,
+        "y": 0,
+        "z": 10.25,
+        "yaw": 1.570796
+      },
+      "draw": {
+        "milliseconds": 2815.7999999523163,
+        "glass": true,
+        "stagedMaterials": 312,
+        "programs": 87,
+        "spawn": {
+          "x": 27.4,
+          "y": 0,
+          "z": 10.25,
+          "yaw": 1.570796
+        }
+      }
+    },
+    "issuedSpawn": {
+      "x": 27.4,
+      "y": 0,
+      "z": 10.25,
+      "yaw": 1.570796
+    }
+  },
+  "preparing": {
+    "first": {
+      "tick": 3732,
+      "phase": "active",
+      "matchId": 1,
+      "ready": false,
+      "enabled": false,
+      "ownsActiveActor": false
+    },
+    "last": {
+      "tick": 3807,
+      "phase": "active",
+      "matchId": 1,
+      "ready": false,
+      "enabled": false,
+      "ownsActiveActor": false
+    },
+    "hostRenderedFrames": 86
+  },
+  "admitted": {
+    "tick": 4104,
+    "phase": "active",
+    "matchId": 1,
+    "ready": true,
+    "enabled": true,
+    "ownsActiveActor": true
+  },
+  "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+  "reconnect": {
+    "sameSeat": true,
+    "ready": true,
+    "sameMatch": true,
+    "ticksSinceAdmission": 64
+  },
+  "roomsAfter": 0
+}

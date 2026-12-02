@@ -10,7 +10,7 @@ const bank=(weapon,x,y=1.6,actorId='remote')=>shotSound({weapon,actorId,x,y,z:0}
 
 test('each local weapon uses its own POV immediately and far observers use the matching family',()=>{
   for(const [weapon,near,far] of [
-    ['cr4','rifle','rifle'],['ar47','ak','rifle'],['p9','glock','pistol'],['p12','pistol','pistol'],
+    ['cr4','rifle','rifle'],['ar47','ak','rifle'],['p9','pistol','pistol'],['p12','pistol45','pistol'],
     ['shotgun','shotgun','shotgun'],['smg','smg','smg'],['sniper','sniper','sniper'],
   ]) {
     assert.deepEqual(bank(weapon,60,1.6,'me'),{bank:'g_'+near+'_pov',gain:.55,delay:0});
@@ -48,10 +48,11 @@ test('all shipped takes are byte-identical to the cataloged donor recordings',()
   const root=new URL('../../',import.meta.url);
   const {files}=JSON.parse(readFileSync(new URL('docs/cartridge-strike-3/evidence/audio/donor-takes.json',root)));
   const {s}=JSON.parse(readFileSync(new URL('frontline/source/assets/sfx/armes/meta.json',root)));
-  assert.equal(files.length,38);
+  const added=JSON.parse(readFileSync(new URL('docs/cartridge-strike-3/combat-readability/weapons/pistol45-recordings.json',root))).files;
+  const ledger=[...files,...added];
   assert.deepEqual(Object.keys(shotTiming).sort(),[...shotTakes].sort());
-  for(const [i,take] of shotTakes.entries()){
-    const f=files[i], source=readFileSync(new URL(f.source,root)),shipped=readFileSync(new URL(f.file,root));
+  for(const take of shotTakes){
+    const f=ledger.find(entry=>entry.file.endsWith('/riposte-'+take+'.mp3')), source=readFileSync(new URL(f.source,root)),shipped=readFileSync(new URL(f.file,root));
     assert.equal(f.credit,'ffsl_tirs');assert(f.file.endsWith('riposte-'+take+'.mp3'));
     assert.deepEqual(shipped,source);assert.deepEqual(shotTiming[take],s[take]);
     assert.equal(createHash('sha256').update(shipped).digest('hex'),f.sha256);

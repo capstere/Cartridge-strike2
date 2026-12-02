@@ -13,7 +13,10 @@ export const UI_EN = Object.freeze({
     preview: 'Private level preview',
   },
   loading: {
-    level: 'Loading the map',
+    level: 'Loading map',
+    characters: 'Preparing characters',
+    weapons: 'Preparing weapons',
+    visuals: 'Preparing visuals',
     renderer: 'Preparing the scene',
     assets: 'Loading models and audio',
     ready: 'Ready to deploy',

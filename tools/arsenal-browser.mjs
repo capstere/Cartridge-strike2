@@ -65,7 +65,7 @@ try{
     assert(await page.locator('[data-class-equip]').isHidden());
   }
   await slot('scout').click();
-  assert.match(await page.locator('[data-class-stats]').innerText(),/24°/);
+  assert.match(await page.locator('[data-class-stats]').innerText(),/Aim field of view\s+20\.5°/);
   const primary=await waitImage('primary'),sidearm=await waitImage('secondary');
   assert.notEqual(primary.hash,sidearm.hash);
   await page.locator('[data-class-turn="1"]').click();

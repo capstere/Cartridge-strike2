@@ -109,3 +109,9 @@ html.cs-deploy-ready .csl-status,html.cs-deploy-ready .csl-grade{display:none}
 #csl-deploy{min-height:44px;padding:0 24px;color:#0a1018;background:#efbd62;border:0;font:700 18px var(--l-disp);cursor:pointer}
 html.cs-deploy-ready .csl-cancel{color:#eef2f7}
 #csl-location{font:600 13px var(--l-body);margin:0;color:#d6e2ee}
+/* Each completed preparation phase advances the rail. The moving tip indicates
+   live work inside the current phase, including an unknown-length asset fetch. */
+.csl-bar[data-step]>i{width:100%;transform-origin:left;transform:scaleX(var(--progress));animation:none;transition:transform .18s ease-out}
+.csl-bar[data-step]:not([data-step=ready])::after{content:"";position:absolute;inset:0 auto 0 calc(var(--progress)*100%);width:16%;background:linear-gradient(90deg,transparent,var(--l-ac));animation:csl-pulse 1.2s ease-in-out infinite alternate}
+@keyframes csl-pulse{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.csl-bar[data-step]:not([data-step=ready])::after{animation:none}.csl-bar[data-step]>i{transition:none}}

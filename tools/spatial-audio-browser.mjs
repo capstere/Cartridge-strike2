@@ -11,12 +11,17 @@ try {
   await page.route('**/__audio-probe',route=>route.fulfill({contentType:'text/html',body:
     '<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>'}));
   await page.goto(new URL('/__audio-probe',origin).href);
+  const buildHash=await page.evaluate(async ()=>(await import('/shared/multiplayer/build.mjs')).CONTRACT.buildHash);
   const rows=await page.evaluate(async()=>{
     const {AudioSystem}=await import('/src/fps/riposte-audio.mjs');
     const runs=[];
-    for(const weapon of ['cr4','p9'])for(const distance of [0,8,48]){
-      const bank=weapon==='cr4'?'rifle':'glock';
-      const key=distance>=40?'g_far_'+(weapon==='cr4'?'rifle':'pistol'):'g_'+bank+'_'+(distance?'near':'pov');
+    const profiles=[
+      ['p9','pistol','pistol'], ['p12','pistol45','pistol'],
+      ['cr4','rifle','rifle'], ['ar47','ak','rifle'], ['smg','smg','smg'],
+      ['shotgun','shotgun','shotgun'], ['sniper','sniper','sniper'],
+    ];
+    for(const [weapon,bank,family] of profiles)for(const distance of [0,8,48]){
+      const key=distance>=40?'g_far_'+family:'g_'+bank+'_'+(distance?'near':'pov');
       const audio=new AudioSystem(null,{volume:1});
       const rate=48000,ctx=new OfflineAudioContext(2,rate*2,rate);
       audio.context=ctx;audio.master=ctx.createGain();audio.master.connect(ctx.destination);
@@ -27,6 +32,7 @@ try {
       const original=audio.track.bind(audio);
       audio.track=(source,channel,duration,offset)=>{
         const name=[...audio.reuseBuffers].find(([,buffer])=>buffer===source.buffer)?.[0];
+        if(!name)throw Error(`Expected ${weapon} recording ${key} at ${distance} m`);
         starts.push({name,time:channel.when,offset,channels:source.buffer.numberOfChannels});
         original(source,channel,duration,offset);
       };
@@ -185,7 +191,7 @@ try {
     assert(peak>0 && secondPeak>0);
     assert(firstPcmMs>=expected*1000-1 && firstPcmMs<expected*1000+40);
   }
-  const receipt={browser:browser.version(),sampleRate:48000,rows,latch,flash,worldTone,cancelled};
+  const receipt={buildHash,browser:browser.version(),sampleRate:48000,rows,latch,flash,worldTone,cancelled};
   if(process.env.CS3_AUDIO_RESULT)await writeFile(process.env.CS3_AUDIO_RESULT,JSON.stringify(receipt,null,2)+'\n');
   console.log(JSON.stringify(receipt));
 }finally{await browser.close();}

@@ -1,0 +1,33 @@
+{
+  "credits": "licenses/riposte-sfx-credits.json",
+  "files": [
+    {
+      "file": "assets/fps/audio/riposte-g_pistol45_pov-1.mp3",
+      "source": "frontline/source/assets/sfx/armes/g_pistol45_pov-1.mp3",
+      "credit": "ffsl_tirs",
+      "sha256": "b55409e6cbe73f204cd18311ea3b10daeb06812ff81f92f55dee06883efb11c8",
+      "bytes": 12333
+    },
+    {
+      "file": "assets/fps/audio/riposte-g_pistol45_pov-2.mp3",
+      "source": "frontline/source/assets/sfx/armes/g_pistol45_pov-2.mp3",
+      "credit": "ffsl_tirs",
+      "sha256": "87fea35a3cb1560da96026e43929b6503e14eeec50145c7507bec4555320edf7",
+      "bytes": 11061
+    },
+    {
+      "file": "assets/fps/audio/riposte-g_pistol45_near-1.mp3",
+      "source": "frontline/source/assets/sfx/armes/g_pistol45_near-1.mp3",
+      "credit": "ffsl_tirs",
+      "sha256": "cc2b2a79dab7d9047053530b5ef980168e3fc3a21b27f9c306699ec1f8ff956f",
+      "bytes": 13965
+    },
+    {
+      "file": "assets/fps/audio/riposte-g_pistol45_near-2.mp3",
+      "source": "frontline/source/assets/sfx/armes/g_pistol45_near-2.mp3",
+      "credit": "ffsl_tirs",
+      "sha256": "44fc8cb5631475112cfc5479356cf781b678dfaee81eca16564f60c0902208c1",
+      "bytes": 13293
+    }
+  ]
+}

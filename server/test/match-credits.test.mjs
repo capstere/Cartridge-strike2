@@ -30,17 +30,17 @@ test('only eligible authority events award private player and weapon XP once acr
   const e=kill({head:true});
   credits.observe(room,[e]);
   kill({head:true});
-  emit('combat-medal',assist.actor,{kind:'assist',targetId:'b',targetLifeId:1});
+  emit('combat-medal',assist.actor,{kind:'assist',targetId:'b',targetLifeId:1,time:10.25});
   emit('combat-medal',assist.actor,{kind:'assist',targetId:'b',targetLifeId:1});
   target.actor.lifeId++;
   kill({sourceLifeId:0});
   target.actor.lifeId++;
   target.actor.controlEpoch++;source.actor.crouching=false;source.actor.slideUntil=13;
   kill({time:12});
-  assert.deepEqual(messages.map(m=>[m.id,m.payload.kind,m.payload.xp,m.payload.weaponXp]),
-    [['a','headshot',15,150],['c','assist',5,0],['a','kill',10,100]]);
+  assert.deepEqual(messages.map(m=>[m.id,m.payload.kind,m.payload.xp,m.payload.weaponXp,m.payload.time]),
+    [['a','headshot',15,150,10],['c','assist',5,0,10.25],['a','kill',10,100,12]]);
   for(const {payload} of messages){
-    assert.deepEqual(Object.keys(payload).sort(),['actorId','controlEpoch','kind','lifeId','matchId','round','serial','weapon','weaponXp','worldRevision','xp'].sort());
+    assert.deepEqual(Object.keys(payload).sort(),['actorId','controlEpoch','kind','lifeId','matchId','round','serial','time','weapon','weaponXp','worldRevision','xp'].sort());
     assert.equal(payload.round,0);
   }
   const results=credits.finish('analysts',room);

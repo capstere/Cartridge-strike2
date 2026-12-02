@@ -214,7 +214,8 @@ async function reloadCheck(page,roomId,actorId){
  assert(result.otherHumanAlive,'reload fixture must leave the other human alive for the deliberate lethal volley');
  assert(result.ammo.length>0&&result.attempts>0,'held fire was submitted with the reload action: '+JSON.stringify(result));
  assert(result.serverAttempts>0,'authority consumes held-fire attempts during its active reload: '+JSON.stringify(result));
- assert(result.ammo.every(v=>v===result.ammo[0]),'authoritative ammo cannot fall during reload');
+ assert(result.ammo.every((value,index,all)=>index===0 || value>=all[index-1]),'authoritative ammo cannot fall during reload');
+ assert(result.ammo.includes(30),'the magazine seats on a patch while the trigger is still locked');
  assert.equal(result.full,30,'reload restores magazine before further firing');
  return result;
  }finally{buffer.next=next;}

@@ -81,7 +81,7 @@ test('owner-only UAV survives reconnect, rejects stale commands and clears on de
   send(host,{reloadId:1});
   await until(()=>[host,enemy].every(p=>p.state.actors.get(owner.id)?.handling.reloadDuration>0),'accepted reload carries authoritative timing to owner and observer');
   const {reloadStartedAt,reloadDuration,reloadUntil}=owner;
-  assert(Math.abs(reloadDuration-1.35)<1e-8);
+  assert(Math.abs(reloadDuration-1.9*.75)<1e-8);
   for(const p of [host,enemy]){
     const a=p.state.actors.get(owner.id);
     assert.equal(a.handling.reloadStartedAt,reloadStartedAt);

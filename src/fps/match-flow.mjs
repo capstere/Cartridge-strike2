@@ -1,3 +1,4 @@
+import {enginePreparation,preparationFrame} from './match-readiness.mjs';
 import {installLobbyController} from './gamepad-controls.mjs';
 import {soundLevels} from './sound-levels.mjs';
 import {UI_EN, selectedMapName} from './english-ui.mjs';
@@ -33,7 +34,7 @@ const music = {
     try { return (localStorage.getItem(MUSIC_KEY) ?? sessionStorage.getItem(MUSIC_KEY)) !== 'off'; }
     catch { return true; }
   })(),
-  allowed() { return this.wanted && !menu.hidden && !flow.active && !document.hidden; },
+  allowed() { return this.wanted && !menu.hidden && !flow.active && !flow.room && !document.hidden; },
   stop() { track.pause(); },
   sync() {
     if (!this.allowed()) return this.stop();
@@ -91,13 +92,47 @@ function buildOverlay() {
   for (const id of ['map', 'mode', 'team', 'shield', 'brief', 'tip', 'status', 'error', 'err-title', 'err-text', 'retry', 'back', 'cancel']) ui[id.replace(/-(\w)/, (_, c) => c.toUpperCase())] = $('csl-' + id);
   ui.root = el;
   ui.retry.onclick = () => flow.retry();
-  ui.back.onclick = ui.cancel.onclick = () => flow.toLobby();
+  ui.back.onclick = ui.cancel.onclick = () => flow.room ? flow.room.cancel() : flow.toLobby();
 }
 
-const engineReady = () => engineNote.hidden;
+const engineReady = () => enginePreparation.ready;
 const engineFailed = () => !fatalBox.hidden;
 
+const phases=['level','characters','weapons','visuals','ready'];
+function stageLabel(stage) {
+  const index=phases.indexOf(stage);
+  setStatus(UI_EN.loading[stage]||UI_EN.loading.level);
+  const bar=ui.root.querySelector('.csl-bar');
+  if(index<0){bar.removeAttribute('data-step');bar.style.removeProperty('--progress');return;}
+  bar.dataset.step=stage;bar.style.setProperty('--progress',index/(phases.length-1));
+}
+
 const flow = {
+  showRoom({id,name,mode,team,cancel,owner}) {
+    if(this.room)this.roomDone();
+    const modeId=mode==='tdm'?'endless':mode;
+    this.room={cancel,owner};clearTimeout(this.exitTimer);
+    ui.root.classList.toggle('csl-floor5',id==='floor5-prepared');ui.root.classList.remove('is-error','is-out');
+    ui.team.closest('.csl-team').hidden=modeId==='ffa';ui.team.textContent=team==='counterAnalysts'?'Counter Analysts':'Analysts';
+    ui.shield.textContent=team==='counterAnalysts'?'CA':'A';html.dataset.csLoadTeam=team;
+    ui.map.textContent=name;ui.mode.textContent=mode==='tdm'?'TEAM DEATHMATCH':(UI_EN.modes[modeId]?.name||modeId).toUpperCase();
+    ui.brief.textContent=MODE_GUIDES[mode]||'';ui.tip.textContent=mapTip;ui.error.hidden=true;
+    const admissionCancel=$('network-cancel');
+    const existing=admissionCancel&&!admissionCancel.hidden?admissionCancel:(!$('online-room')?.hidden?$('room-leave'):null);
+    if(existing&&!existing.hidden){
+      this.room.button=existing;this.room.marker=document.createComment('room cancel');
+      existing.before(this.room.marker);ui.cancel.before(existing);existing.classList.add('csl-cancel');ui.cancel.hidden=true;
+    }else ui.cancel.hidden=false;
+    ui.root.hidden=false;html.classList.add('cs-loading-open');menu.inert=true;music.stop();ui.root.focus();
+    stageLabel('level');
+  },
+  roomStage(stage){if(this.room)stageLabel(stage);},
+  roomDone(owner){
+    if(!this.room || (owner && this.room.owner!==owner))return;
+    const {button,marker}=this.room;
+    if(button){button.classList.remove('csl-cancel');marker.replaceWith(button);}
+    this.room=null;ui.root.hidden=true;menu.inert=false;html.classList.remove('cs-loading-open');
+  },
   active: false, failed: false, attempt: 0, slowTimer: 0, hardTimer: 0, exitTimer: 0,
   snapshot() {
     const team = document.querySelector('.team-option.selected')?.dataset.team || menu.dataset.side || 'analysts';
@@ -112,6 +147,7 @@ const flow = {
   begin(retryChoice) {
     if (this.active) return;                    // duplicate clicks / Enter presses
     clearTimeout(this.exitTimer);
+    this.control?.abort();this.control=new AbortController();this.preparing=false;
     this.active = true; this.failed = false; this.attempt++;
     const s = this.snapshot();
     this.request=retryChoice?{retryChoice}:{};
@@ -131,26 +167,36 @@ const flow = {
     const limit = Number(new URLSearchParams(location.search).get('loadTimeout')) || 120;
     this.slowTimer = setTimeout(() => { if (this.active && !engineReady()) setStatus(`${engineText()} · taking longer than usual`); }, Math.min(20, limit / 2) * 1000);
     clearTimeout(this.hardTimer);
-    this.hardTimer = setTimeout(() => { if (this.active && !this.failed && !engineReady()) this.fail('The map is taking too long to load. Check your connection and retry.'); }, limit * 1000);
+    this.hardTimer = setTimeout(() => { if (this.active && !this.failed) this.fail('The map is taking too long to load. Check your connection and retry.'); }, limit * 1000);
     this.status();
   },
   status() {
-    if (!this.active || this.failed) return;
+    if (!this.active || this.failed || this.preparing) return;
     if (engineFailed()) return this.fail();
     if (!engineReady()) {
       ui.map.textContent = this.snapshot().map;
-      setStatus(engineText());
+      stageLabel(enginePreparation.stage);
       return;
     }
     if (document.hidden) { setStatus(UI_EN.loading.waiting); return; }
     if (startBtn.disabled) return this.fail($('character-status').textContent);
-    clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
+    clearTimeout(this.slowTimer);
     if (!this.request.kit) startBtn.dispatchEvent(new CustomEvent('cs-solo-config',{detail:this.request}));
     if (!this.request.kit) return this.fail('No class is available for this match.');
-    const launch = this.request;
-    this.request = null;
-    startBtn.dispatchEvent(new CustomEvent('cs-start-match', {detail:launch}));
-    if (menu.hidden && !$('hud').hidden) this.done();
+    this.preparing=true;
+    const signal=this.control.signal,launch=this.request;
+    this.deploy(launch,signal).catch(error=>{if(!signal.aborted)this.fail(error.message);});
+  },
+  async deploy(launch,signal){
+    stageLabel('characters');await preparationFrame(signal);
+    const task={...launch,signal,stage:stageLabel};
+    startBtn.dispatchEvent(new CustomEvent('cs-prepare-match',{detail:task}));
+    if(!task.ready)throw Error('The deployment could not be prepared. Try again.');
+    const prepared=await task.ready;
+    signal.throwIfAborted();stageLabel('ready');await preparationFrame(signal);
+    signal.throwIfAborted();this.request=null;
+    startBtn.dispatchEvent(new CustomEvent('cs-start-match',{detail:{...launch,prepared,signal}}));
+    if(menu.hidden&&!$('hud').hidden)this.done();
     else this.fail('The match could not start. Try again.');
   },
   done() {
@@ -161,7 +207,7 @@ const flow = {
     this.active = false;
   },
   fail(msg) {
-    clearTimeout(this.slowTimer); clearTimeout(this.hardTimer); this.failed = true;
+    clearTimeout(this.slowTimer); clearTimeout(this.hardTimer); this.failed = true;this.control?.abort();this.preparing=false;
     startBtn.dispatchEvent(new Event('cs-start-cancel'));
     const detail = msg || (fatalBox.querySelector('pre')?.textContent || '').split('\n')[0] || 'A game asset could not be loaded.';
     ui.errText.textContent = /WebGL context/i.test(detail)
@@ -192,7 +238,7 @@ const flow = {
   toLobby(restoreFocus = true) {
     fullscreen.exit();
     clearTimeout(this.slowTimer); clearTimeout(this.hardTimer);
-    this.active = false; this.failed = false; this.request = null;
+    this.control?.abort();this.preparing=false;this.active = false; this.failed = false; this.request = null;
     startBtn.dispatchEvent(new Event('cs-start-cancel'));
     ui.root.hidden = true; html.classList.remove('cs-loading-open','cs-deploy-ready');
     menu.inert = false;
@@ -240,6 +286,7 @@ function init() {
     music.stop();
   });
   addEventListener('pageshow', e => { if (e.persisted) music.sync(); });
+  addEventListener('keydown',e=>{if(flow.room&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();flow.room.cancel();}},true);
   addEventListener('keydown', e => { if (flow.active && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); flow.toLobby(); } }, true);
   const updates = new MutationObserver(() => flow.status());
   updates.observe(engineNote, { attributes: true, attributeFilter: ['hidden','data-stage','data-map-name'], childList: true, subtree: true });

@@ -168,6 +168,7 @@ exclude:
   - "src/fps/view-character-appearance.test.mjs"
   - "src/fps/view-grips.test.mjs"
   - "src/fps/walk-start.test.mjs"
+  - "src/fps/weapon-actions.test.mjs"
   - "src/fps/weapon-fittings.test.mjs"
   - "tools"
   - "vendor/three/addons/exporters"

@@ -41,7 +41,14 @@ html.hud-map-open #hud .map-panel{background:#05070bf2!important;border-color:va
 html.hud-map-open #hud .map-panel p::after{content:"  ·  TACTICAL MAP";color:var(--h-ac);font-family:var(--h-mono);font-size:9px;letter-spacing:.2em}
 
 /* Kill feed + notifications */
-html #hud #killfeed>div{background:var(--h-plate)!important;border:0!important;border-right:2px solid var(--h-ac)!important;border-radius:0!important;font-family:var(--h-disp);font-weight:600;font-size:13px;letter-spacing:.04em;padding:4px 10px!important;animation:h-slide .25s var(--h-ease) both}
+html #hud #killfeed>div{display:flex;align-items:baseline;gap:.45em;background:var(--h-plate);border:0;border-right:2px solid transparent;border-radius:0;font:600 13px/1.2 var(--h-disp);padding:4px 8px;animation:feed-life 6.2s both}
+#killfeed span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#killfeed i{font:500 10px var(--h-body);color:#e4e9f2;white-space:nowrap}
+#killfeed .feed-head{color:#aacfff;font:700 9px var(--h-body);text-transform:uppercase}
+#killfeed .analysts{color:#9bcaff} #killfeed .counterAnalysts{color:#efc887}
+html #hud #killfeed>[data-local=source]{border-right-color:#76b7ff}
+html #hud #killfeed>[data-local=victim]{border-right-color:#fd8078}
+@keyframes feed-life{0%{opacity:1;transform:translateX(3px)}4%,88%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes h-slide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
 html #hud #notification{background:var(--h-plate)!important;border-radius:0!important;border-top:1px solid var(--h-ac);color:var(--h-wh)!important;font-family:var(--h-disp);font-weight:600;font-size:14px!important;letter-spacing:.08em;text-transform:uppercase}
 html #hud #prompt{background:var(--h-plate)!important;border-radius:0!important;font-family:var(--h-disp);font-weight:600;letter-spacing:.06em;font-size:14px!important}
@@ -72,9 +79,8 @@ html #hud #weapon-slots span b{font-family:var(--h-mono);color:var(--h-dim)!impo
 html #hud #weapon-slots .selected{color:var(--h-wh)!important;border-bottom-color:var(--h-ac)!important}
 html #hud #money{font-family:var(--h-mono);color:var(--h-ok)!important;letter-spacing:.06em}
 
-/* Crosshair + hitmarker stay thin and neutral */
+/* The hip-fire reticle follows the weapon adapter. */
 html #hud #crosshair i{background:var(--h-wh)!important;box-shadow:0 0 0 1px #0008}
-html #hud #hitmarker{color:var(--h-wh)!important;font-weight:300}
 
 /* Round result: a horizontal band, never a box — doesn't block the view */
 html #hud #round-result{width:min(640px,92vw)!important;top:26%!important;padding:18px 24px!important;background:linear-gradient(90deg,transparent,#05070be6 18%,#05070be6 82%,transparent)!important;border:0!important;animation:h-band .45s var(--h-ease) both}
@@ -324,23 +330,7 @@ html #hud #control-state,html #hud #control-card footer{font-family:var(--h-mono
 html #hud #combat-session{background:var(--h-plate)!important;border-left:2px solid var(--h-ac)!important;border-radius:0!important;color:var(--h-wh)!important}
 html #hud #combat-session>span{color:var(--h-mu)!important;font-family:var(--h-mono)}
 html #hud #combat-session small{color:var(--h-mu)!important}
-html #hud #combat-medal,
-html[data-hud=clean] #hud #combat-medal{
-  background:var(--h-plate)!important;
-  border:1px solid var(--h-ln)!important;
-  border-top:2px solid var(--h-amber)!important;
-  border-radius:0!important;
-  color:var(--h-wh)!important;
-  font-family:var(--h-disp);
-}
-html #hud #combat-medal[data-kind=capture]{border-top-color:var(--h-ac)!important}
-html #hud #combat-medal small{color:var(--h-amber)!important;font-family:var(--h-mono)}
-html #hud #combat-medal[data-kind=capture] small{color:var(--h-ac)!important}
-html #hud #combat-medal span{color:var(--h-mu)!important}
 html #hud #combat-warning{background:#20140feb!important;border-left:2px solid var(--h-red)!important;border-radius:0!important;color:#ffd4ca!important;font-family:var(--h-mono)}
-html #hud #combat-recap{background:var(--h-plate)!important;border-left:2px solid var(--h-amber)!important;border-radius:0!important;color:var(--h-wh)!important}
-html #hud #combat-recap small{color:var(--h-amber)!important;font-family:var(--h-mono)}
-html #hud #combat-recap span{color:var(--h-mu)!important}
 html #hud #radio-caption,
 html #hud #grenade-preview-note{
   background:var(--h-plate)!important;
@@ -483,3 +473,58 @@ html body #flash-overlay {
 }
 html:has(#hud[hidden]) #flash-overlay { display:none }
 html:has(#pause:not([hidden])) #flash-overlay { display:none }
+
+/* Adapted from Riposte 5.6.0's four-stroke marker and damage arcs.
+   Copyright (c) 2026 BenDBSS, licenses/riposte-MIT.txt. */
+#hitmarker {
+  position:absolute; left:50%; top:50%; width:0; height:0; pointer-events:none;
+  color:#fff; --stroke:14px; --weight:2px; --gap:5px;
+}
+#hitmarker i { position:absolute; left:0; top:0; width:var(--stroke); height:var(--weight);
+  margin-top:calc(var(--weight) / -2); transform-origin:0 50%; background:currentColor;
+  box-shadow:0 0 2px #13171d; transform:rotate(var(--angle)) translateX(var(--gap)); }
+#hitmarker i:nth-child(1){--angle:45deg} #hitmarker i:nth-child(2){--angle:135deg}
+#hitmarker i:nth-child(3){--angle:225deg} #hitmarker i:nth-child(4){--angle:315deg}
+#hitmarker[data-kind=head], #combat-hit-label[data-kind=head]{color:#87bdff}
+#hitmarker[data-kind=head]{--stroke:18px;--gap:7px}
+#hitmarker[data-kind=kill], #combat-hit-label[data-kind=kill]{color:#ff796f}
+#hitmarker[data-kind=kill]{--stroke:18px;--weight:3px;--gap:7px}
+#hitmarker b { position:absolute;left:-18px;top:-18px;width:36px;height:36px;
+  border:1.5px solid currentColor;border-radius:50%;opacity:0; }
+#hitmarker[data-kind=kill] b{opacity:.55} #hitmarker[data-kind=kill][data-head] b{color:#87bdff}
+#combat-hit-label{top:calc(50% + 28px);font:700 10px/1.2 var(--h-disp);letter-spacing:.13em}
+#combat-rewards{position:absolute;left:calc(50% + clamp(32px,5vw,76px));top:calc(50% + 8px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:none;max-width:23vw}
+#combat-rewards>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;
+  background:#080f1ac9;border-left:2px solid #88bfff;padding:3px 6px;
+  font:500 11px/1.15 var(--h-body);color:#f3f6fa;animation:reward-life 2.2s both}
+#combat-rewards b{font:700 16px/1 var(--h-disp)}
+#combat-rewards small{font-size:10px;color:#b9d1ee} #combat-rewards [data-kind=xp]{border-left-color:#cddced}
+@keyframes reward-life{0%{opacity:1;transform:translateY(2px)}8%,83%{opacity:1;transform:none}100%{opacity:0}}
+#damage-direction{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#damage-direction i{position:absolute;left:50%;top:50%;width:clamp(94px,30vmin,240px);
+  aspect-ratio:1;border:clamp(3px,.6vmin,6px) solid transparent;border-top-color:#ff685c;border-radius:50%}
+html:has(#hud[hidden]) #damage-direction{display:none}
+#health-meter,#armor-meter{display:block;width:100%;height:2px;margin-top:2px;appearance:none;border:0;
+  --fill:#e2ebf5;background:#425160;color:var(--fill)}
+#armor-meter{--fill:#82b8ff} #health-meter[data-recovering]{--fill:#8cddaa}
+#health-meter::-webkit-progress-bar,#armor-meter::-webkit-progress-bar{background:#425160}
+#health-meter::-webkit-progress-value,#armor-meter::-webkit-progress-value{background:var(--fill)}
+#health-meter::-moz-progress-bar,#armor-meter::-moz-progress-bar{background:var(--fill)}
+#ammo-pips{display:block;position:relative;width:100%;height:3px;margin:2px 0;background:#435163;
+  mask-image:repeating-linear-gradient(to right,#000 0 calc(100% / var(--segments) - 1px),transparent 0 calc(100% / var(--segments)))}
+#ammo-pips::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--remaining);background:#d6e5f7}
+.hud-low-ammo #ammo-pips::before{background:#ff997f}
+@media (max-height:520px) {
+  #combat-rewards{gap:1px;left:calc(50% + 31px);top:calc(50% + 8px);max-width:19vw}
+  #combat-rewards>div{padding:2px 4px;font-size:10px} #combat-rewards b{font-size:13px}
+  #combat-rewards small{display:none}
+  #combat-rewards>div:last-child small{display:block;flex-basis:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  html #hud #killfeed>div:nth-last-child(n+3){display:none}
+  #combat-hit-label{top:calc(50% + 21px)}
+  #hitmarker{--stroke:9px} #hitmarker[data-kind=head]{--stroke:12px} #hitmarker[data-kind=kill]{--stroke:14px}
+}
+@media (prefers-reduced-motion:reduce){#combat-rewards>div{animation:none}}
+#bonus-controls button { border-radius:2px; font:600 11px/1.1 var(--h-body); font-variant-numeric:tabular-nums }
+#bonus-controls kbd { font:600 10px var(--h-mono); color:#c6e0ff }
+@media (pointer:fine){#bonus-controls button{min-height:32px}#bonus-controls button[data-state=ready]{display:grid;grid-template-columns:1fr auto;column-gap:5px}#bonus-controls kbd{grid-column:2;grid-row:1/3;align-self:center}}

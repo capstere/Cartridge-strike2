@@ -14,8 +14,8 @@ function fixture(weapon='sniper'){
   return {effects,actor,game,ejections,shoot};
 }
 
-test('one physical casing follows each local prediction and only one confirmed bolt or pump cycle',()=>{
-  for(const [weapon,lag] of [['p9',0],['cr4',0],['shotgun',.30],['sniper',.44]]){
+test('one physical casing follows each local prediction and only one accepted automatic or delayed bolt cycle',()=>{
+  for(const [weapon,lag] of [['p9',0],['cr4',0],['shotgun',0],['sniper',.56]]){
     const {effects,game,ejections,shoot}=fixture(weapon);
     for(let id=1;id<=2;id++){
       const start=game.state.time,actionId='player:1:1:'+id;
@@ -39,7 +39,17 @@ test('a delayed casing cannot cross a weapon change, death, life, control, round
     ({effects,game,actor})=>effects.handle([{type:'switch',actorId:actor.id}],game)
   ]){
     const f=fixture();f.shoot({serial:1});change(f);
-    f.effects.advanceCasings(10.5);
+    f.effects.advanceCasings(10.6);
     assert.equal(f.ejections.length,0);assert.equal(f.effects.pendingCasings.size,0);
   }
+});
+
+test('a final L96 shot does not start a fictitious unlocking or eject animation',()=>{
+  const f=fixture();f.actor.boltUntil=9.91;f.shoot({serial:11});f.effects.advanceCasings(10.7);
+  assert.deepEqual(f.ejections,[]);assert.equal(f.effects.pendingCasings.size,0);
+});
+
+test('a local predicted shot may receive its accepted bolt interval after the muzzle event',()=>{
+  const f=fixture();f.actor.boltUntil=0;f.shoot({actionId:'first',predicted:true});
+  f.actor.boltUntil=11.05;f.effects.advanceCasings(10.56);assert.deepEqual(f.ejections,[[f.actor.id,10.56]]);
 });

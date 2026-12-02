@@ -279,7 +279,7 @@ jobs:
   multiplayer-gameplay:
     if: github.event_name != 'push'
     runs-on: macos-15
-    timeout-minutes: 22
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -338,7 +338,8 @@ jobs:
           retention-days: 3
 
       - name: Full Floor 5 gameplay, jitter and 24 rendered lifecycle cycles
-        timeout-minutes: 10
+        # Both scenarios admit two real clients and prepare the view on every rejoin.
+        timeout-minutes: 16
         env:
           FPS_NETWORK_LAN: '1'
           FPS_NETWORK_ANGLE: metal
@@ -360,7 +361,7 @@ jobs:
           - os: macos-15
             mobile: webkit
     runs-on: ${{ matrix.runner || matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - name: Keep committed bytes for compatibility hashes on Windows
         if: runner.os == 'Windows'
@@ -386,8 +387,9 @@ jobs:
           FPS_NETWORK_DPR: ${{ runner.os == 'Windows' && '0.25' || '0.5' }}
           FPS_LAN_PROTOCOL_PEER: ${{ runner.os == 'Windows' && '1' || '0' }}
         run: npm run test:lan --prefix server
+      # Software runners prepare two real clients successively before testing input.
       - name: Normal desktop launch with real keys and pointer lock
-        timeout-minutes: 3
+        timeout-minutes: 6
         env:
           FPS_NETWORK_LAN: '1'
           FPS_NETWORK_ANGLE: ${{ runner.os == 'macOS' && 'metal' || 'swiftshader' }}

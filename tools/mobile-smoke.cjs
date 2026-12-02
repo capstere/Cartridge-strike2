@@ -43,10 +43,21 @@ async function openOriginal(browser, mobile, mode = 'classic') {
   await page.locator('#lb-mode-seg [data-value=' + mode + ']').click();
   await page.locator('#start').click({ timeout: 30000 });
   if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
-  await page.waitForFunction(() => !!globalThis.__fps && globalThis.__fps.modal === null, null,
-    { timeout: 20000, polling: 100 });
+  // The production loading screen owns a bounded two-minute preparation. Surface
+  // a real loading failure immediately, including on hosted software renderers.
+  await page.waitForFunction(() => globalThis.__fps?.modal === null || !document.querySelector('#csl-error').hidden,
+    null, {timeout: 130000, polling: 100});
+  assert.equal(await page.locator('#csl-error').isVisible(), false, await page.locator('#csl-err-text').textContent());
   if (mobile) await page.waitForTimeout(900);
-  else await page.evaluate(() => __fps.render());
+  else {
+    await page.evaluate(() => __fps.render());
+    // Cold preparation keeps the pointer available to Cancel. Once play is
+    // ready the first canvas gesture captures it if the Start gesture expired.
+    if (!await page.evaluate(() => window.__pointerLockAttempts)) {
+      await page.locator('#cs-loading').waitFor({state:'hidden'});
+      await page.locator('#game').click({position:{x:210,y:310}});
+    }
+  }
   const state = await page.evaluate(() => ({
     mobile: __fps.mobile.enabled,
     controlsVisible: !document.getElementById('mobile-controls').hidden,

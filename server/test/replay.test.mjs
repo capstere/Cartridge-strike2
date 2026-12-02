@@ -35,7 +35,7 @@ test('bounded ring sends only two historical poses and confirmed shooter shots t
   assert.equal(f.received.killer.length+f.received.bystander.length,0);
   const [type,p]=f.received.victim[0];assert.equal(type,'replay');
   assert.equal(p.clip.victim.outfitId,'tempest');assert.ok(validReplayClip(p.clip));assert.ok(p.clip.samples.length<=REPLAY_FRAMES);
-  assert.ok(p.clip.samples.every(s=>Math.abs(s.k.opticalFov-52/1.55)<.001&&s.v.opticalFov===undefined));
+  assert.ok(p.clip.samples.every(s=>Math.abs(s.k.opticalFov-76*.72/1.55)<.001&&s.v.opticalFov===undefined));
   assert.doesNotMatch(JSON.stringify(p),/acog|attachments|inventory/);
   assert.ok(p.clip.samples.at(-1).t<=REPLAY_SECONDS+.001);assert.equal(p.clip.shots.length,1);
   assert.ok(f.manager.history.frames.length<=REPLAY_FRAMES);assert.ok(f.manager.history.shots.length<=96);
@@ -50,7 +50,7 @@ test('card → historical scope, legitimate respawn, timeout, skip and disconnec
   f.death(2.1);f.manager.flush();const [,packet]=f.received.victim[0];
   for(const changed of [{alive:true},{lifeId:2},{controlEpoch:5},{worldRevision:2},{round:2},{matchId:8},{actorId:'stranger'},{connected:false}]){
     const p=new ReplayPlayback();assert.ok(p.receive(packet,f.scope(),0));
-    assert.equal(p.frame.stage,'card');assert.equal(p.update(f.scope(),1200).scoped,true);assert.equal(p.frame.camera.opticalFov,24);
+    assert.equal(p.frame.stage,'card');assert.equal(p.update(f.scope(),1200).scoped,true);assert.equal(p.frame.camera.opticalFov,20.52);
     assert.equal(p.update({...f.scope(),...changed},1201),null);
     assert.equal(p.receive(packet,{...f.scope(),...changed},1300),false);
   }

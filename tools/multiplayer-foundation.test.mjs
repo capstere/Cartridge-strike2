@@ -86,15 +86,18 @@ for (const networkSlice of [false, true]) {
    for(let i=0;i<100;i++)game.stepActors();
    assert.equal(pistol.ammo,full-1,'switching away cancels the transfer');
    assert(game.select('pistol',player));
+   assert.equal(game.reload(player),false,'cannot reload during equip');
+   while(game.state.time < player.equipUntil) game.stepActors();
    assert(game.reload(player));
-   while(game.state.time+game.config.fixedStep+1e-8<player.reloadUntil)game.stepActors();
+   while(game.state.time+game.config.fixedStep+1e-8<player.reloadPhaseAt+player.reloadPhaseDuration)game.stepActors();
    assert.equal(pistol.ammo,full-1);
    assert.equal(pistol.reserve,reserve);
    game.stepActors();
    assert.equal(game.phase,'buy');
    assert.equal(pistol.ammo,full);
    assert.equal(pistol.reserve,reserve-1);
-   assert.equal(player.reloadUntil,0);
+   assert.equal(player.reloadPhase,'seated','magazine inserts before the weapon unlocks');
+   while(player.reloadUntil)game.stepActors();
    assert.equal(game.reload(player),false);
  });
 }

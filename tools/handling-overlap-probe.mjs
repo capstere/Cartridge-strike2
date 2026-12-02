@@ -41,7 +41,7 @@ export async function captureFlashOverlap(page,out){
     const fire={...await center('[data-mobile-action=fire]'),id:2};
     await send('touchStart',[fire]);await send('touchEnd',[]);
     const before=await advance(5);
-    assert.equal(before.rounds,6);assert.equal(before.hint,'RELOAD');assert(before.low);
+    assert.equal(before.rounds,6);assert.equal(before.hint,'Tap Reload');assert(before.low);
     await page.locator('#mobile-more').tap();
     await page.getByRole('button',{name:'Toggle tactical map'}).tap();
     const records=[];
@@ -71,7 +71,7 @@ export async function captureFlashOverlap(page,out){
       if(!reduced)await page.screenshot({path:join(out,'v6-warning.png')});
       const n=Math.ceil((cast.deadline-pre.time)*60-1e-5)+1;
       const peak=await advance(n);assert(peak.flash>.4 && peak.flashZ<peak.hudZ);
-      assert(peak.mapVisible && peak.fireVisible && peak.hint==='RELOAD' && peak.magazine.startsWith('6 /') && peak.low);
+      assert(peak.mapVisible && peak.fireVisible && peak.hint==='Tap Reload' && peak.magazine.startsWith('6 /') && peak.low);
       assert(peak.hintOnscreen && peak.scoreClearOfMap,JSON.stringify(peak));
       assert(Math.abs(peak.opacity/peak.flash-(reduced?.45:.94))<1e-5);
       if(!reduced)await page.screenshot({path:join(out,'v6-flash.png')});
@@ -87,7 +87,7 @@ export async function captureFlashOverlap(page,out){
       assert(moving.rush>.60 && moving.flash>0 && moving.rounds===6,JSON.stringify(stride));
       if(!reduced)await page.screenshot({path:join(out,'v6-rush.png')});
       await send('touchEnd',[]);
-      const end=await advance(168);assert(end.flash===0 && end.opacity===0 && end.hint==='RELOAD');
+      const end=await advance(168);assert(end.flash===0 && end.opacity===0 && end.hint==='Tap Reload');
       records.push({reduced,cast,pre,peak,stride,moving,end});
     }
     await page.locator('[data-mobile-action=reload]').tap();const reload=await advance(3);

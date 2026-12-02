@@ -1,0 +1,350 @@
+{
+  "browser": "156.0.8078.79",
+  "baseline": false,
+  "scenes": [
+    {
+      "mobile": false,
+      "viewport": {
+        "width": 1120,
+        "height": 630
+      },
+      "ids": [
+        {
+          "id": "smg",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "smg",
+          "zoom": 60.800000205801936,
+          "viewFov": 44.00000018955441,
+          "gunCentreX": 1.7601480861717535e-9,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 28
+          }
+        },
+        {
+          "id": "cr4",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "cr4",
+          "zoom": 54.720017694931144,
+          "viewFov": 44.00001164140207,
+          "gunCentreX": 1.0809873348338606e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 32
+          }
+        },
+        {
+          "id": "ar47",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "ar47",
+          "zoom": 54.72009494314345,
+          "viewFov": 44.00006246259438,
+          "gunCentreX": 5.800098049069113e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 38
+          }
+        },
+        {
+          "id": "p9",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "p9",
+          "zoom": 64.60000000317999,
+          "viewFov": 44.00000000390526,
+          "gunCentreX": 2.7894686560614446e-11,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 38
+          }
+        },
+        {
+          "id": "p12",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "p12",
+          "zoom": 64.60000001378451,
+          "viewFov": 44.000000016928354,
+          "gunCentreX": 1.20916787693659e-10,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 44
+          }
+        },
+        {
+          "id": "shotgun",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "shotgun",
+          "zoom": 62.32001137531287,
+          "viewFov": 44.00001164140207,
+          "gunCentreX": 1.0809873348338606e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 100
+          }
+        },
+        {
+          "id": "sniper",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "sniper",
+          "zoom": 20.530678392624417,
+          "viewFov": 44.00269461962404,
+          "gunCentreX": 0.000026946196240413834,
+          "scope": true,
+          "hidden": true
+        }
+      ],
+      "errors": [],
+      "match": {
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "map": "Unit 05",
+        "encounter": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "dist": 8,
+          "enemy": "counterAnalysts-0"
+        },
+        "eye": {
+          "x": 20,
+          "y": 1.58,
+          "z": -5.4
+        },
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "buffer": [
+          952,
+          535
+        ]
+      },
+      "pad": {
+        "aim": true,
+        "sprint": false,
+        "forward": 0,
+        "breath": 0.9375,
+        "caption": "Steady",
+        "blocked": true,
+        "recovered": 0.1,
+        "releaseSprint": false
+      },
+      "scopedShot": {
+        "target": "counterAnalysts-0",
+        "enemy": "counterAnalysts-0",
+        "spent": 1,
+        "damage": 100
+      },
+      "optics": [
+        {
+          "optic": "red",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "mounted": true,
+          "overlay": null,
+          "damage": 32,
+          "worldFov": 49.74548246436867,
+          "viewFov": 44.00001488750961
+        },
+        {
+          "optic": "holo",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "mounted": true,
+          "overlay": null,
+          "damage": 32,
+          "worldFov": 45.600027497512926,
+          "viewFov": 44.00001488750961
+        },
+        {
+          "optic": "acog",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "mounted": true,
+          "overlay": true,
+          "damage": 32,
+          "worldFov": 35.30322580650098,
+          "viewFov": 10.400980503658326
+        }
+      ],
+      "wall": {
+        "distance": 5.864386672778965,
+        "target": null,
+        "enemyHp": 100
+      }
+    },
+    {
+      "mobile": true,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "ids": [
+        {
+          "id": "smg",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "smg",
+          "zoom": 60.800000205801936,
+          "viewFov": 44.00000018955441,
+          "gunCentreX": 1.7601480861717535e-9,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 28
+          }
+        },
+        {
+          "id": "cr4",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "cr4",
+          "zoom": 54.720017694931144,
+          "viewFov": 44.00001164140207,
+          "gunCentreX": 1.0809873348338606e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 32
+          }
+        },
+        {
+          "id": "ar47",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "ar47",
+          "zoom": 54.72009494314345,
+          "viewFov": 44.00006246259438,
+          "gunCentreX": 5.800098049069113e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 38
+          }
+        },
+        {
+          "id": "p9",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "p9",
+          "zoom": 64.60000000317999,
+          "viewFov": 44.00000000390526,
+          "gunCentreX": 2.7894686560614446e-11,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 38
+          }
+        },
+        {
+          "id": "p12",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "p12",
+          "zoom": 64.60000001378451,
+          "viewFov": 44.000000016928354,
+          "gunCentreX": 1.20916787693659e-10,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 44
+          }
+        },
+        {
+          "id": "shotgun",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "shotgun",
+          "zoom": 62.32001137531287,
+          "viewFov": 44.00001164140207,
+          "gunCentreX": 1.0809873348338606e-7,
+          "scope": false,
+          "hidden": false,
+          "shot": {
+            "spent": 1,
+            "damage": 100
+          }
+        },
+        {
+          "id": "sniper",
+          "target": "counterAnalysts-0",
+          "enemy": "counterAnalysts-0",
+          "shown": "sniper",
+          "zoom": 20.530678392624417,
+          "viewFov": 44.00269461962404,
+          "gunCentreX": 0.000026946196240413834,
+          "scope": true,
+          "hidden": true
+        }
+      ],
+      "errors": [],
+      "match": {
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "map": "Unit 05",
+        "encounter": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "dist": 8,
+          "enemy": "counterAnalysts-0"
+        },
+        "eye": {
+          "x": 20,
+          "y": 1.58,
+          "z": -5.4
+        },
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "buffer": [
+          658,
+          304
+        ]
+      },
+      "touch": {
+        "hit": "run",
+        "held": {
+          "steady": true,
+          "sprint": false,
+          "forward": 0,
+          "breath": 0.9375,
+          "caption": "Steady",
+          "aria": "true"
+        },
+        "released": {
+          "steady": false,
+          "sprint": false,
+          "forward": 0,
+          "breath": 0.9875,
+          "caption": "Hold STEADY to steady",
+          "aria": "false"
+        }
+      },
+      "scopedShot": {
+        "target": "counterAnalysts-0",
+        "enemy": "counterAnalysts-0",
+        "spent": 1,
+        "damage": 100
+      }
+    }
+  ]
+}

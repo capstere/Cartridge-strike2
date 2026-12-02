@@ -159,7 +159,7 @@ qualification:try{
     const enterExistingRoom=async()=>{await guest.locator('#network-room').fill(room.roomId);await press(guest,'[data-create=false]');};
     const active=async number=>guest.waitForFunction(n=>window.admissionLife?.entries.length===n&&admissionLife.active===n,number);
     await enterExistingRoom();await active(1);
-    await guest.locator('form button[type=button]:visible').filter({hasText:/cancel/i}).tap();
+    await guest.locator('#network-cancel').tap();
     await guest.waitForFunction(()=>admissionLife.entries[0].finished&&document.querySelector('#network-status').dataset.errorId==='joinCancelled');
     await enterExistingRoom();await advanced;
     await host.locator('#room-map').selectOption(targetMap);
@@ -173,7 +173,8 @@ qualification:try{
     await guest.evaluate(()=>{admissionLife.failNextFence=true;});
     await enterExistingRoom();await guest.locator('#room-ready').waitFor({timeout:75000});
     const lifecycle=await guest.evaluate(()=>JSON.parse(JSON.stringify(admissionLife)));
-    assert.equal(lifecycle.entries.length,3);assert(lifecycle.entries[0].aborted&&lifecycle.entries[0].closed);
+    assert.equal(lifecycle.entries.length,4);
+    assert(lifecycle.entries[2].prepared&&lifecycle.entries[3].prepared);assert(lifecycle.entries[0].aborted&&lifecycle.entries[0].closed);
     assert(lifecycle.entries[1].aborted&&!lifecycle.entries[1].closed);
     assert(lifecycle.failedFence);assert.equal(lifecycle.created,lifecycle.deleted);
     assert(lifecycle.entries.every(e=>e.finished&&e.remainingFences===0&&e.uncovered===0&&e.scissorLeaks===0));

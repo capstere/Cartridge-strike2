@@ -1,4 +1,4 @@
-import { WEAPONS } from './config.mjs';
+import { equippedDefinition } from './arsenal.mjs';
 
 const $ = id => document.getElementById(id);
 const SECONDARY = ['buy', 'grenade', 'sneak', 'drop'];
@@ -132,7 +132,7 @@ export class FocusHud {
     root.classList.toggle('hud-playing', !!live);
     root.classList.toggle('hud-freeplay', g.config.mode === 'endless' && $('control-card').hidden);
     root.classList.toggle('hud-low-health', p.alive && p.hp <= 30);
-    const w = WEAPONS[p.weapon], item = g.item(p);
+    const w = equippedDefinition(p), item = g.item(p);
     root.classList.toggle('hud-low-ammo', isLowAmmo(w,item));
     if (g !== this.game || p.weapon !== this.weapon) {
       this.game = g; this.weapon = p.weapon; this.inventoryUntil = g.state.time + 2;

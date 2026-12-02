@@ -45,16 +45,16 @@ export class CombatEffects{
   if(e.type==='shot' && !['knife','bomb','smoke','flash','he','bazooka'].includes(e.weapon)){
     const actor=game.actors.find(a=>a.id===e.actorId);
     if(!actor)continue;
-    // Riposte 06-weapons pump stroke and 06d-reload BOLT_CYCLE marker.
-    const delay=e.weapon==='shotgun'?.30:e.weapon==='sniper'?.44:0;
+    // The automatic families eject on the shot, L96 on its accepted bolt cycle.
+    const delay=e.weapon==='sniper'?.56:0;
     if(delay)this.pendingCasings.set(actor.id,{game,weapon:e.weapon,life:actor.lifeId,epoch:actor.controlEpoch,
-      round:game.state.round,at:time+delay,spin:e.serial||1});
+      round:game.state.round,shotTime:e.time??time,at:time+delay,spin:e.serial||1});
     else this.ejectCasing(actor,time,e.serial||1);
   }
  }}
  ejectCasing(actor,time,spin){
   const rightX=Math.cos(actor.yaw),rightZ=-Math.sin(actor.yaw);
-  const position={x:actor.x+rightX*.23,y:actor.y+actor.height-.34,z:actor.z+rightZ*.23};
+  const position=this.resolveEject?.(actor)||{x:actor.x+rightX*.23,y:actor.y+actor.height-.34,z:actor.z+rightZ*.23};
   const velocity=new T.Vector3(rightX*1.3,.8,rightZ*1.3);
   const item=this.add('casing',this.geometry.casing,this.materials.casing,position,time+24,{velocity,spin});
   item.mesh.rotation.z=Math.PI/2;this.stats.casings++;
@@ -64,7 +64,11 @@ export class CombatEffects{
     const actor=entry.game.actors.find(a=>a.id===id);
     if(!actor?.alive || actor.weapon!==entry.weapon || actor.lifeId!==entry.life ||
         actor.controlEpoch!==entry.epoch || entry.game.state.round!==entry.round || entry.game.phase!=='active')this.pendingCasings.delete(id);
-    else if(time+1e-8>=entry.at){this.pendingCasings.delete(id);this.ejectCasing(actor,time,entry.spin);}
+    else if(time+1e-8>=entry.at){
+      this.pendingCasings.delete(id);
+      // A predicted event can precede its authoritative actor snapshot.
+      if(!Number.isFinite(actor.boltUntil)||actor.boltUntil>entry.shotTime)this.ejectCasing(actor,time,entry.spin);
+    }
   }
  }
  update(time,dt,camera=null){if(this.pendingCasings.size)this.advanceCasings(time);if((this.settings.blood??'standard')==='off')for(const item of [...this.items])if(item.kind.startsWith('blood'))this.recycle(item);for(const it of [...this.items]){if(it.attachment){const a=it.attachment,b=a.box;this.attachmentRotation.set(0,Math.sin(b.angle/2),0,Math.cos(b.angle/2));it.mesh.position.copy(a.position).applyQuaternion(this.attachmentRotation);it.mesh.position.x+=b.x;it.mesh.position.y+=b.y;it.mesh.position.z+=b.z;it.mesh.quaternion.copy(this.attachmentRotation).multiply(a.quaternion);}

@@ -1,11 +1,11 @@
 // Adapted from Riposte 05-audio.js (GUN_CLS, GUN_NEAR, gunShot) and
 // 05a-sfx.js (sfxLead). Third-person range is measured in world metres.
 const banks = Object.freeze({
-  p9: 'glock', p12: 'pistol', cr4: 'rifle', ar47: 'ak',
+  p9: 'pistol', p12: 'pistol45', cr4: 'rifle', ar47: 'ak',
   smg: 'smg', shotgun: 'shotgun', sniper: 'sniper',
 });
 const families = Object.freeze({
-  glock: 'pistol', pistol: 'pistol', rifle: 'rifle', ak: 'rifle',
+  pistol45: 'pistol', pistol: 'pistol', rifle: 'rifle', ak: 'rifle',
   smg: 'smg', shotgun: 'shotgun', sniper: 'sniper',
 });
 const nearBanks = Object.values(banks).flatMap(name => [`g_${name}_pov`, `g_${name}_near`]);

@@ -44,9 +44,6 @@ html[data-hud=clean].hud-inventory-peek .inventory{display:block}
 html[data-hud=clean] #money{display:none}
 html[data-hud=clean] #weapon-slots span{font-size:11px;padding:5px 8px}
 html[data-hud=clean] #spawn-protection{top:auto!important;left:16px;bottom:90px;transform:none;padding:4px 7px;letter-spacing:.03em;font-size:11px;border-radius:4px}
-html[data-hud=clean] #combat-medal{top:148px;right:16px;left:auto;transform:none;min-width:0;max-width:230px;padding:6px 10px;text-align:right;background:#132a30db;border:0;border-radius:4px}
-html[data-hud=clean] #combat-medal small,html[data-hud=clean] #combat-medal span{display:none}
-html[data-hud=clean] #combat-medal strong{font-size:13px;margin:0;letter-spacing:.03em}
 html[data-hud=clean] #notification{top:auto;bottom:112px;max-width:min(480px,75vw);font-size:12px;padding:5px 9px}
 html[data-hud=clean] #radio-caption{bottom:153px;font-size:12px;max-width:75vw;padding:5px 9px}
 html[data-hud=clean] #prompt{top:auto;bottom:72px;max-width:70vw;padding:6px 10px;font-size:12px}
@@ -55,7 +52,6 @@ html[data-hud=clean] #grenade-preview-note strong{font-size:11px}
 html[data-hud=clean] #grenade-preview-note span{display:none}
 html[data-hud=clean] #combat-warning{top:calc(50% - 112px)!important;font-size:11px;padding:5px 8px}
 html[data-hud=clean] #spectate{top:auto!important;bottom:205px!important;max-width:90vw;font-size:14px}
-html[data-hud=clean] #combat-recap{top:auto!important;bottom:90px!important;max-width:90vw}
 html[data-hud=clean] #round-result{max-width:90vw}
 html[data-hud=clean].hud-low-health .vitals{border-color:#ff997f;color:#ffe4db}
 html[data-hud=clean].hud-low-ammo .ammo{border-color:#ffd58b;color:#ffe2ad}
@@ -75,7 +71,7 @@ html[data-hud=clean] #mobile-controls .mobile-crouch{top:auto;right:max(12px,env
 html[data-hud=clean] #mobile-controls .mobile-interact{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 136px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px)}
 html[data-hud=clean] #mobile-controls .mobile-weapon{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 72px);bottom:max(10px,env(safe-area-inset-bottom));height:48px;border-radius:8px}
 html[data-hud=clean] #mobile-controls .mobile-reload{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 136px);bottom:max(10px,env(safe-area-inset-bottom));height:48px;border-radius:8px}
-html[data-hud=clean] #mobile-controls .mobile-restart{left:50%;right:auto;top:auto;bottom:40%;transform:translateX(-50%);width:120px;height:48px;border-radius:8px}
+html[data-hud=clean] #mobile-controls .mobile-restart{left:50%;right:auto;top:auto;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:120px;height:48px;border-radius:8px}
 html[data-hud=clean] #mobile-controls .mobile-portrait-note{display:none}
 html[data-hud=clean] #mobile-controls .mobile-stick{box-shadow:none;opacity:.2}
 html[data-hud=clean] #mobile-controls .mobile-stick.active{opacity:.8}
@@ -124,22 +120,18 @@ html[data-hud=full] #mobile-controls #mobile-utilities .mobile-button{
  html[data-hud=clean] #hud #killfeed{top:66px;right:12px;max-width:148px;font-size:10px;opacity:1}
  html[data-hud=clean] #killfeed>div{padding:3px 6px}
  html[data-hud=clean] #killfeed>div:nth-last-child(n+3){display:none}
- html[data-hud=clean] #combat-medal{top:118px;right:12px;max-width:148px;padding:4px 6px}
- html[data-hud=clean] #combat-medal strong{font-size:11px}
  html[data-hud=clean] #hud #prompt{top:auto;bottom:80px;max-width:calc(100vw - 310px);font-size:11px;padding:5px 8px}
  html[data-hud=clean] #prompt kbd{display:none}
  html[data-hud=clean] #notification{bottom:118px;max-width:calc(100vw - 310px);font-size:11px}
  html[data-hud=clean] #radio-caption{bottom:156px;max-width:calc(100vw - 310px);font-size:11px}
  html[data-hud=clean] #grenade-preview-note{top:auto;bottom:14px;max-width:180px;padding:4px 6px}
  html[data-hud=clean] #grenade-preview-note strong{font-size:10px;letter-spacing:0}
- html[data-hud=clean] #combat-recap{bottom:80px!important;padding:8px 12px}
  html[data-hud=clean] #spectate{bottom:184px!important;padding:8px 12px}
 }
 @media(pointer:coarse) and (orientation:portrait){
  html[data-hud=clean] #control-card{top:70px}
  html[data-hud=clean] #hud #objectives{top:70px;max-width:calc(100vw - 24px)}
  html[data-hud=clean] #hud #killfeed{top:128px;max-width:180px}
- html[data-hud=clean] #combat-medal{top:188px}
  html[data-hud=clean] #hud #prompt{bottom:238px;max-width:calc(100vw - 32px)}
  html[data-hud=clean] #notification{bottom:280px;max-width:calc(100vw - 32px)}
  html[data-hud=clean] #radio-caption{bottom:322px;max-width:calc(100vw - 32px)}
@@ -161,7 +153,7 @@ html #mobile-controls .mobile-stick[data-mobile-stick].active.rushing::after{bor
    prompt above the interaction row, visible against either world or flash. */
 @media (orientation:landscape) and (max-height:520px){
   html.touch-fps[data-hud=clean] #hud #reload-text:not(:empty){
-    position:fixed;top:68%;left:50%;transform:translate(-50%,-50%);
+    position:fixed;top:73%;left:38%;transform:translate(-50%,-50%);
     width:max-content;max-width:38vw;padding:3px 8px;text-align:center;
     line-height:1.2;font-size:11px!important;font-weight:700;
     color:#ffd9b9!important;background:#080b0fe8;pointer-events:none;
@@ -176,8 +168,8 @@ html #mobile-controls .mobile-stick[data-mobile-stick].active.rushing::after{bor
 #bonus-controls:not([hidden]) { position:fixed; z-index:13; display:flex; gap:3px; bottom:max(8px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) }
 #bonus-controls button { min-width:50px; min-height:44px; padding:3px 7px; display:grid; align-content:center; color:#d9e0e5; background:#16212aed; border:1px solid #73838e; font:12px/1.1 system-ui; touch-action:manipulation }
 #bonus-controls button:disabled { opacity:1; color:#aebbc3 }
-#bonus-controls button[data-state=ready] { border:2px solid #efba58; color:#ffe5a3 }
-#bonus-controls button[data-state=active] { color:#b5f3e5; border-color:#89d8c4 }
+#bonus-controls button[data-state=ready] { border:2px solid #76b7ff; color:#e4f2ff }
+#bonus-controls button[data-state=active] { color:#d9ecff; border-color:#77adf2 }
 #bonus-controls button:focus-visible { outline:3px solid white }
 
 #zone-control{position:absolute;top:clamp(55px,10vh,95px);left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none}

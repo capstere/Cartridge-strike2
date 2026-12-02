@@ -1,0 +1,449 @@
+{
+  "browser": "156.0.8078.79",
+  "angle": "gl-egl",
+  "baseline": false,
+  "surfaces": [
+    {
+      "surface": "desktop",
+      "width": 1120,
+      "height": 630,
+      "touch": false,
+      "errors": [],
+      "frames": [
+        {
+          "action": "body",
+          "time": 10.08,
+          "hp": 100,
+          "armor": 45,
+          "points": 0,
+          "assists": 0,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "R · Reload",
+          "ready": [],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "head",
+          "time": 10.16,
+          "hp": 100,
+          "armor": 45,
+          "points": 0,
+          "assists": 0,
+          "marker": "head",
+          "markerColor": "rgb(135, 189, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HEADSHOT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "R · Reload",
+          "ready": [],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "combined",
+          "time": 10.24,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 300,
+          "assists": 0,
+          "marker": "kill",
+          "markerColor": "rgb(255, 121, 111)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(1.5708rad)",
+            "translate(-50%, -50%) rotate(3.14159rad)"
+          ],
+          "label": "ELIMINATED",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03"
+          ],
+          "rewards": [
+            "+100Session pointsFIRST ELIMINATION",
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW"
+          ],
+          "lowAmmo": "R · Reload",
+          "ready": [
+            "UAVReadyH"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "assist",
+          "time": 10.32,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(1.5708rad)",
+            "translate(-50%, -50%) rotate(3.14159rad)"
+          ],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW",
+            "+35Session pointsASSIST"
+          ],
+          "lowAmmo": "R · Reload",
+          "ready": [
+            "UAVReadyH"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "turn",
+          "time": 10.4,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(3.14159rad)",
+            "translate(-50%, -50%) rotate(4.71239rad)"
+          ],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW",
+            "+35Session pointsASSIST"
+          ],
+          "lowAmmo": "R · Reload",
+          "ready": [
+            "UAVReadyH"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "recover",
+          "time": 10.48,
+          "hp": 33.44,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [],
+          "lowAmmo": "R · Reload",
+          "ready": [
+            "UAVReadyH"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "death",
+          "time": 15.020000000000005,
+          "hp": 0,
+          "armor": 0,
+          "points": 335,
+          "assists": 1,
+          "marker": "",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "",
+          "ready": [
+            "UAVReadyH"
+          ],
+          "objective": true,
+          "recap": "C-05 · Pulse SMG",
+          "next": "RESPAWN IN 3.0 s"
+        }
+      ],
+      "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "canvas": [
+        952,
+        535
+      ],
+      "mode": "endless",
+      "weapon": "smg",
+      "spectating": {
+        "visible": true,
+        "killer": "C-05 · Pulse SMG",
+        "next": "RESPAWN IN 3.0 s",
+        "life": 1
+      },
+      "respawn": {
+        "alive": true,
+        "life": 2,
+        "hp": 100,
+        "spectatorHidden": true,
+        "markerHidden": true,
+        "rewards": 0
+      }
+    },
+    {
+      "surface": "landscape",
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "errors": [],
+      "frames": [
+        {
+          "action": "body",
+          "time": 10.08,
+          "hp": 100,
+          "armor": 45,
+          "points": 0,
+          "assists": 0,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "Tap Reload",
+          "ready": [],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "head",
+          "time": 10.16,
+          "hp": 100,
+          "armor": 45,
+          "points": 0,
+          "assists": 0,
+          "marker": "head",
+          "markerColor": "rgb(135, 189, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HEADSHOT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "Tap Reload",
+          "ready": [],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "combined",
+          "time": 10.24,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 300,
+          "assists": 0,
+          "marker": "kill",
+          "markerColor": "rgb(255, 121, 111)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(1.5708rad)",
+            "translate(-50%, -50%) rotate(3.14159rad)"
+          ],
+          "label": "ELIMINATED",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03"
+          ],
+          "rewards": [
+            "+100Session pointsFIRST ELIMINATION",
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW"
+          ],
+          "lowAmmo": "Tap Reload",
+          "ready": [
+            "UAVReady"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "assist",
+          "time": 10.32,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(1.5708rad)",
+            "translate(-50%, -50%) rotate(3.14159rad)"
+          ],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW",
+            "+35Session pointsASSIST"
+          ],
+          "lowAmmo": "Tap Reload",
+          "ready": [
+            "UAVReady"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "turn",
+          "time": 10.4,
+          "hp": 28.939999999999998,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [
+            "translate(-50%, -50%) rotate(3.14159rad)",
+            "translate(-50%, -50%) rotate(4.71239rad)"
+          ],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [
+            "+100Session pointsDOUBLE ELIMINATION",
+            "+100Session pointsON A ROLL · 3 IN A ROW",
+            "+35Session pointsASSIST"
+          ],
+          "lowAmmo": "Tap Reload",
+          "ready": [
+            "UAVReady"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "recover",
+          "time": 10.48,
+          "hp": 33.44,
+          "armor": 11.559999999999995,
+          "points": 335,
+          "assists": 1,
+          "marker": "body",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [
+            "YouPulse SMGHeadC-01",
+            "YouPulse SMGHeadC-02",
+            "YouPulse SMGHeadC-03",
+            "A-02Pulse SMGC-04"
+          ],
+          "rewards": [],
+          "lowAmmo": "Tap Reload",
+          "ready": [
+            "UAVReady"
+          ],
+          "objective": true,
+          "recap": "",
+          "next": "RESPAWN IN 0.0 s"
+        },
+        {
+          "action": "death",
+          "time": 15.020000000000005,
+          "hp": 0,
+          "armor": 0,
+          "points": 335,
+          "assists": 1,
+          "marker": "",
+          "markerColor": "rgb(255, 255, 255)",
+          "strokes": 4,
+          "visibleArcs": [],
+          "label": "HIT",
+          "feed": [],
+          "rewards": [],
+          "lowAmmo": "",
+          "ready": [
+            "UAVReady"
+          ],
+          "objective": true,
+          "recap": "C-05 · Pulse SMG",
+          "next": "RESPAWN IN 3.0 s"
+        }
+      ],
+      "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "canvas": [
+        658,
+        304
+      ],
+      "mode": "endless",
+      "weapon": "smg",
+      "spectating": {
+        "visible": true,
+        "killer": "C-05 · Pulse SMG",
+        "next": "RESPAWN IN 3.0 s",
+        "life": 1
+      },
+      "respawn": {
+        "alive": true,
+        "life": 2,
+        "hp": 100,
+        "spectatorHidden": true,
+        "markerHidden": true,
+        "rewards": 0
+      }
+    }
+  ]
+}

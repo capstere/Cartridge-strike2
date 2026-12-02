@@ -25,7 +25,7 @@ export class MobileControls {
     this.root = root;
     this.onLook = onLook;
     this.onAction = onAction;
-    this.state = { forward: 0, strafe: 0, fire: false, jump: false, crouch: false, interact: false, sneak: false, sprint:false };
+    this.state = { forward: 0, strafe: 0, fire: false, jump: false, crouch: false, interact: false, sneak: false, sprint:false, steady:false };
     this.stickId = null;
     this.lookId = null;
     this.buttonPointers = new Map();
@@ -74,7 +74,7 @@ export class MobileControls {
     };
     const endStick = e => {
       if (e.pointerId !== this.stickId) return;
-      this.runControl?.setAttribute('aria-pressed','false');
+      if(!this.scopeSteady)this.runControl?.setAttribute('aria-pressed','false');
       this.stickId = null;this.runButton=false;this.lastStick=null;
       this.state.strafe = this.state.forward = 0;
       this.state.sprint=false;
@@ -132,6 +132,9 @@ export class MobileControls {
         if (record !== button) return;
         this.buttonPointers.delete(e.pointerId);
         this.buttonDrags.delete(e.pointerId);
+        if(action==='run'&&this.steadyPointer===e.pointerId){
+          this.steadyPointer=null;this.state.steady=false;this.updateRun();
+        }
         if (action==='fire' && this.scopedFinger===e.pointerId) {
           this.scopedFinger=null;
           const shot=this.scopeTrigger?.(e.type==='pointerup'?'release':'cancel');
@@ -149,7 +152,12 @@ export class MobileControls {
         try {button.setPointerCapture(e.pointerId);} catch {}
         button.classList.add('pressed');
         if(action==='crouch' && !this.state.crouch)this.crouchEdge=true;
-        if (action==='run') {this.runButton=!this.runButton;this.updateRun();return;}
+        if (action==='run') {
+          if(this.scopeSteady){
+            if(this.steadyPointer==null){this.steadyPointer=e.pointerId;this.state.steady=true;}
+          }else this.runButton=!this.runButton;
+          this.updateRun();return;
+        }
         if (action==='fire') {
           this.buttonDrags.set(e.pointerId,[e.clientX,e.clientY]);
           if (this.scopeTrigger?.('press')) {
@@ -192,7 +200,7 @@ export class MobileControls {
 
   applyProfile() {
     this.applyMode();
-    if (this.runControl) this.runControl.hidden=this.settings.touchRun!=='button';
+    if (this.runControl) this.runControl.hidden=!this.scopeSteady&&this.settings.touchRun!=='button';
     if (this.stick) this.stick.classList.toggle('fixed',this.settings.touchStick==='fixed');
     this.positionFixedStick();
   }
@@ -216,12 +224,21 @@ export class MobileControls {
     }
   }
 
+  setScopeSteady(scoped) {
+    if(this.scopeSteady===scoped||!this.runControl)return;
+    this.scopeSteady=scoped;this.steadyPointer=null;this.state.steady=false;this.runButton=false;
+    this.runControl.hidden=!scoped&&this.settings.touchRun!=='button';
+    this.runControl.textContent=scoped?'STEADY':'RUN';
+    this.runControl.setAttribute('aria-label',scoped?'Hold to steady the scope':'Toggle running while moving forward');
+    this.updateRun();
+  }
+
   updateRun() {
     const {radius=0,forward=0}=this.lastStick||{};
     const buttonRun=this.runButton && radius>.4 && forward>.55;
-    this.state.sprint=!!buttonRun || (this.settings.touchRun==='stick' && stickRush(this.state.sprint,radius,forward));
+    this.state.sprint=!this.scopeSteady && (!!buttonRun || (this.settings.touchRun==='stick' && stickRush(this.state.sprint,radius,forward)));
     this.stick?.classList.toggle('rushing',this.state.sprint);
-    this.runControl?.setAttribute('aria-pressed',String(!!this.runButton));
+    this.runControl?.setAttribute('aria-pressed',String(this.scopeSteady?this.state.steady:!!this.runButton));
   }
 
   /** Riposte default: crosshair auto-trigger, no on-screen trigger button. */
@@ -240,7 +257,7 @@ export class MobileControls {
   clearActions() {
     this.crouchEdge=false;this.firePulse=false;
     if (this.scopedFinger!=null) this.scopeTrigger?.('cancel');
-    this.scopedFinger=null;
+    this.scopedFinger=this.steadyPointer=null;this.state.steady=false;
     this.buttonDrags?.clear();
     for (const action of HELD) this.state[action] = false;
     this.buttonPointers.clear();

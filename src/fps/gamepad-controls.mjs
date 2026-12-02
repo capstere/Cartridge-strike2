@@ -37,7 +37,7 @@ export class GamepadControls {
     const forward=y===0?0:-y,fire=down(7),aim=down(6);
     this.sprint=(this.sprint||edge(10)) && forward>.3 && !aim && !fire;
     return {pressedEdges:mask & ~old,forward,strafe,lookX,lookY,fire,firePress:edge(7),aim,
-      sprint:this.sprint,jump:down(0),crouch:down(1),crouchEdge:edge(1),reload:edge(2),swap:edge(3),
+      sprint:this.sprint,steady:down(10),jump:down(0),crouch:down(1),crouchEdge:edge(1),reload:edge(2),swap:edge(3),
       pause:edge(9),interact:down(4),cartridge:edge(5),inspect:edge(14)};
   }
 }

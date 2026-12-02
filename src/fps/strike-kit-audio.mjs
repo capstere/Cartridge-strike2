@@ -91,7 +91,7 @@ export class AudioSystem extends CombatAudio{
    const duration=reloadDuration(a,WEAPONS[a.weapon].reload),at=reloadStart(a,duration);
    let r=this.kitReloads.get(a.id);
    if(!r){
-    r={weapon:a.weapon,life:a.lifeId,epoch:a.controlEpoch,until:a.reloadUntil,empty:reloadIsEmpty(a,a.weapon),stage:0};
+    r={weapon:a.weapon,life:a.lifeId,epoch:a.controlEpoch,until:a.reloadUntil,empty:a.reloadEmpty??reloadIsEmpty(a,a.weapon),stage:0};
     this.kitReloads.set(a.id,r);
    }
    const f=(time-at)/duration;
@@ -99,7 +99,7 @@ export class AudioSystem extends CombatAudio{
     const cue=RELOAD_CUES[r.stage++];
     if(!audible || (cue.emptyOnly&&!r.empty) || (f-cue.at)*duration>.15)continue;
     if(Number.isFinite(previous)&&at+cue.at*duration<=previous)continue;
-    this.kitSample(cue.id,{type:'reload',actorId:a.id,weapon:a.weapon,x:a.x,y:a.y,z:a.z},cue.id==='in'?.38:.27,0,WEAPONS[a.weapon].reload/duration);
+    this.kitSample(cue.id,{type:'reload',actorId:a.id,weapon:a.weapon,x:a.x,y:a.y,z:a.z},cue.id==='in'?.38:.27,0,(r.empty?WEAPONS[a.weapon].reloadEmpty??WEAPONS[a.weapon].reload:WEAPONS[a.weapon].reload)/duration);
     this.kitStats.foley++;
    }
   }

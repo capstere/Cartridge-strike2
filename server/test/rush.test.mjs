@@ -246,6 +246,12 @@ test('each firearm spends one authoritative round and both SDK seats see cancell
    const item=game.item(actor),reserve=item.reserve;
    const reload=()=>send(host,{reloadId:++reloadId,fireId,fire:false,fireEdge:false,holdThrow:false});
    if(before>1){
+     if(weapon==='sniper'){
+       await until(()=>both(s=>s.handling.boltUntil>game.state.time),'both peers see the accepted bolt');
+       reload();await delay(80);
+       assert.equal(actor.reloadUntil,0,'reload stays blocked while cycling');
+       await until(()=>game.state.time>=actor.boltUntil,'bolt unlocked');
+     }
      reload();
      await until(()=>both(s=>s.weapon===weapon && s.reloadUntil>game.state.time && s.ammo===before-1),weapon+' tactical reload appears on both seats');
      select('knife');
@@ -257,8 +263,16 @@ test('each firearm spends one authoritative round and both SDK seats see cancell
    // the authority's ordinary deadline debits reserve and fills both views.
    item.ammo=0;
    await until(()=>both(s=>s.ammo===0 && s.reserve===reserve),weapon+' empty magazine fixture reached both seats');
+   await until(()=>game.state.time>=actor.equipUntil,weapon+' equip completed');
    reload();
-   await until(()=>both(s=>s.reloadUntil>game.state.time && s.ammo===0),weapon+' empty reload begins');
+   await until(()=>both(s=>s.reloadUntil>game.state.time && s.ammo===0 && s.handling.reloadEmpty),weapon+' empty reload begins');
+   if(weapon==='shotgun'){
+     await until(()=>both(s=>s.handling.reloadPhase==='shell' && s.ammo>0 && s.ammo<before && s.ammo+s.reserve===reserve),
+       'both SDK seats see individually conserved shell transfers');
+   }else if(weapon!=='bazooka'){
+     await until(()=>both(s=>s.handling.reloadPhase==='seated' && s.ammo===before && s.reserve===reserve-before),
+       weapon+' magazine inserted with trigger still locked');
+   }
    await until(()=>both(s=>!s.reloadUntil && s.ammo===before && s.reserve===reserve-before),weapon+' refills at the authority deadline');
    const completed=reloads[0].filter(e=>e.weapon===weapon);
    assert.equal(completed.length,before>1?2:1);
@@ -268,6 +282,40 @@ test('each firearm spends one authoritative round and both SDK seats see cancell
  }
  await delay(90);assert(received.every(events=>events.length===weapons.length));assert.equal(room.metrics.invalid,0);
  t.diagnostic(JSON.stringify(proof));
+});
+
+test('a late observer and a reconnecting seat recover the in-progress tube without a repeated transfer',{timeout:15000},async t=>{
+  const server=await createLocalServer({testMatch:{continuous:true},port:0});
+  const peers=[];
+  t.after(async()=>{await Promise.allSettled(peers.map(peer=>peer.leave()));await server.close();});
+  const sdk=new Client(server.url,{headers:{Origin:server.url}});
+  const host=await ready(await sdk.create('private-fps',options));peers.push(host);
+  const observer=await ready(await sdk.joinById(host.roomId,options));peers.push(observer);
+  const [room]=server.rooms,seat=room.seats.get(host.sessionId),actor=seat.actor,game=room.sim.game;
+  actor.inventory.primary=game.weaponItem('shotgun');actor.inventory.primary.ammo=0;
+  host.send('select',{slot:'primary',serial:1,lifeId:actor.lifeId,controlEpoch:seat.epoch});
+  await until(()=>own(host).weapon==='shotgun' && game.state.time>=actor.equipUntil,'equipped empty tube');
+  send(host,{reloadId:1});
+  await until(()=>own(host).ammo===1 && own(host).handling.reloadPhase==='shell','first shell accepted');
+  const end=actor.reloadUntil,epoch=own(observer).controlEpoch;
+  Object.assign(observer.reconnection,{enabled:true,minUptime:0,minDelay:60,maxDelay:120});
+  room.seats.get(observer.sessionId).client.ref.terminate();
+  const late=await ready(await sdk.joinById(host.roomId,options));peers.push(late);
+  await until(()=>own(observer)?.controlEpoch>epoch,'same observer seat reconnected');
+  await until(()=>peers.every(peer=>{
+    const snapshot=peer.state.actors.get(actor.id);
+    return snapshot?.handling?.reloadPhase==='shell' && snapshot.handling.reloadEmpty &&
+      snapshot.reloadUntil===end && snapshot.ammo>0 && snapshot.ammo+snapshot.reserve===32;
+  }),'both returning and arriving observers restored the ongoing action');
+  // A held fire level requests one last shell through the ordinary input.
+  send(host,{fire:true,fireId:1,reloadId:1});
+  await until(()=>actor.stopShells,'authority accepted tube interruption');
+  const before=actor.inventory.primary.ammo;
+  await until(()=>peers.every(peer=>{
+    const a=peer.state.actors.get(actor.id);return !a.reloadUntil && !a.handling.reloadPhase &&
+      a.ammo===before+1 && a.ammo+a.reserve===32;
+  }),'all three observers converge after exactly one more insertion');
+  assert.equal(room.metrics.invalid,0);
 });
 
 test('two seats receive one accepted buffered landing slide and cancel a second request on control loss',{timeout:12000},async t=>{

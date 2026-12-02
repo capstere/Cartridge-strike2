@@ -20,7 +20,7 @@ try {
     for(const [k,v] of a.kitBuffers)labels.set(v,k);
     for(const [k,v] of a.recordedFoley)labels.set(v,k);
     for(const [k,v] of a.reloadFoley.buffers)labels.set(v,k);
-    if(a.reloadFoley.buffers.size!==12)throw Error('Incomplete recordings');
+    if(a.reloadFoley.buffers.size!==14)throw Error('Incomplete recordings');
     const log=window.reloadLog=[];
     const channel=a.channel.bind(a),track=a.track.bind(a);
     a.channel=(event,...args)=>Object.assign(channel(event,...args),{event});
@@ -33,7 +33,7 @@ try {
   await page.exposeFunction('resumeReloadMatch',()=>page.locator('#resume').click());
   const cases={
     ar47:['magout_rifle-2','magin_rifle-2'],cr4:['magout_rifle-2','magin_rifle-1'],
-    smg:['magout_smg','magin_smg'],shotgun:['shell-1','shell-2','shell-1','shell-3'],
+    smg:['magout_smg','magin_smg'],shotgun:['shell-1'],
     sniper:['magout_rifle-1','magin_rifle-1'],bazooka:['pickup-2','stow-2'],
     p9:['p9:release:0','p9:out:0','p9:in:0'],p12:['p9:release:0','p9:out:0','p9:in:0']
   };
@@ -52,6 +52,7 @@ try {
         if(actor.weapon!==weapon && !g.select(weapon,actor)){
           if(!g.buy(weapon,actor).ok || !g.select(weapon,actor))throw Error('Equip '+weapon);
         }
+        while(actor.equipUntil>g.state.time)advance();
         const item=g.item(actor),full=item.ammo;
         item.ammo=role==='empty'||role==='repeat'||role==='bot'||weapon==='bazooka'?0:full-1;
         window.reloadLog.length=0;
@@ -99,6 +100,9 @@ try {
       let want=[...sequence];
       if(['empty','bot','repeat'].includes(role)){
         if(weapon==='cr4')want.push('charge_rifle-2');
+        if(['ar47','smg'].includes(weapon))want.push('charge_rifle-1');
+        if(weapon==='sniper')want.push('bolt-1');
+        if(weapon==='shotgun')want=[...Array.from({length:report.full},(_,i)=>'shell-'+(1+i%3)),'charge_rifle-1'];
         if(pistol)want.push('p9:action:0');
       }
       if(role==='repeat')want=want.concat(want);

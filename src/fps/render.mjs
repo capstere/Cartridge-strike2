@@ -1,3 +1,4 @@
+import {matchesPreparedSpawn,prepareMatchFrames} from './spawn-preparation.mjs';
 import {createReplayHitMarker,disposeReplayRender} from './replay-render.mjs';
 import {DominationFlags} from './domination-flags.mjs';
 import {combatOpponents} from './bonuses.mjs';
@@ -13,7 +14,6 @@ import {buildFacilityDetails} from './facility-details-view.mjs';
 import {GlassVisuals} from './glass-visuals.mjs';
 import {buildRiposteProps} from './riposte-props.mjs';
 import {makeWeapon} from './models.mjs?v=6.1.2';
-import {WEAPONS} from './config.mjs';
 import {buildProjectFurniture,buildProjectDecorations} from '../../furniture-editor/build/project-visuals.mjs?v=5.9.0';
 import {hasPattern} from '../../furniture-editor/build/pattern-presets.mjs?v=5.6.1';
 import {patternMaterial} from '../../furniture-editor/build/pattern-materials.mjs?v=5.6.1';
@@ -129,6 +129,9 @@ export class Renderer extends EngineRenderer {
     this.viewFill=new THREE.DirectionalLight(0xb5d8ee,.75);this.viewFill.position.set(2,.5,-1);this.viewScene.add(this.viewFill);
     this.scene.environmentIntensity=.72;
     this.combatVisuals=new CombatVisuals(this.scene,world,settings);
+    this.contextRevision=0;
+    this.contextLost=e=>{e.preventDefault();this.contextRevision++;this.preparedSpawnKey=null;this.spawnFramePrepared=false;};
+    canvas.addEventListener('webglcontextlost',this.contextLost);
     this.presentationDisposed=false;this.presentationRestores=[];this.presentationField=null;
     // Stage the field before the existing app declares its assets ready. Never bake in render().
     if(!world.networkSlice&&isZombieFloor(world))this.zombieVisuals=new ZombieVisuals(this.scene,settings.mobile);
@@ -197,7 +200,7 @@ export class Renderer extends EngineRenderer {
       }
       if(!world.networkSlice)for(let i=0;i<2;i++)startupActors.push(this.actorModel({id:`hostage-${i}`}));
       this.worldWeaponWarmup=new THREE.Group();this.worldWeaponWarmup.name='world-weapon-preload';
-      if(world.networkSlice||!this.settings.mobile)for(const w of Object.values(WEAPONS))if(!['armor'].includes(w.slot)&&(!world.networkSlice||w.id==='smg'))this.worldWeaponWarmup.add(makeWeapon(w.id,{viewmodel:false}));
+      if(world.networkSlice)this.worldWeaponWarmup.add(makeWeapon('smg',{viewmodel:false}));
       this.scene.add(this.worldWeaponWarmup);
       if(this.neutralLighting){
        const maps=new Set();
@@ -223,95 +226,12 @@ export class Renderer extends EngineRenderer {
       depth.quad.material=depth.material;
       }
       this.worldWeaponWarmup.visible=false;for(const actor of startupActors)actor.visible=false;
-      this.kitWarmup=[];this.weaponWarmup=[];
-      if(!this.settings.mobile)for(const id of Object.values(WEAPONS).filter(w=>w.slot!=='armor').map(w=>w.id)){
-        if(this.presentationDisposed)return;
-        const model=makeWeapon(id);this.weaponCache.set(id,model);this.viewScene.add(model);
-        try{await this.renderer.compileAsync(this.viewScene,this.viewCamera);this.weaponWarmup.push(id);if(['p9','p12','cr4'].includes(id))this.kitWarmup.push(id);}
-        finally{this.viewScene.remove(model);}
-      }
     });
   }
-  async prepareSpawnFrame(game,signal){
-    // Optional work must never hold a valid seat open on a hidden or stuck GPU.
-    const deadline=performance.now()+5000;
-    const gpu=this.renderer,gl=gpu.getContext();
-    const available=()=>performance.now()<deadline&&!globalThis.document?.hidden&&
-      !signal?.aborted&&!this.presentationDisposed&&!gl.isContextLost();
-    if(this.spawnFramePrepared||!game.player||this.settings.graphics!=='low'||!available()||
-       !gl.getExtension('KHR_parallel_shader_compile'))return;
-    // First-person lighting, camera culling, team sleeves and equipped fittings are
-    // only known once the local seat has arrived. Derive both actual display passes
-    // without presenting an unprepared image or advancing the game simulation.
-    const passes=[],draw=this.nativeRender;
-    const scissored=action=>{
-      const scissor=gpu.getScissor(new THREE.Vector4()),enabled=gpu.getScissorTest();
-      try{gpu.setScissor(0,0,1,1);gpu.setScissorTest(true);return action();}
-      finally{gpu.setScissor(scissor);gpu.setScissorTest(enabled);}
-    };
-    this.nativeRender=(scene,camera)=>{passes.push([scene,camera]);};
-    try{scissored(()=>this.render(game,game.player,0));}
-    finally{this.nativeRender=draw;}
-    if(this.replayHitMarker)passes.push([this.replayHitMarker.scene,this.replayHitMarker.camera]);
-    // Three.compile traverses invisible objects too. Link only the drawables
-    // visible to the spawn cameras; use their actual scene as the lighting target.
-    // The borrowed objects retain their parents, skeletons and instance attributes.
-    const programs=new Set(),visiblePasses=[];
-    for(const [scene,camera] of passes){
-      if(!available())return;
-      scene.updateMatrixWorld();
-      const frustum=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
-      const drawables=[];
-      scene.traverseVisible(node=>{
-        if(!node.isMesh&&!node.isLine&&!node.isPoints&&!node.isSprite)return;
-        if(!node.layers.test(camera.layers))return;
-        if(node.frustumCulled&&!(node.isSprite?frustum.intersectsSprite(node):frustum.intersectsObject(node)))return;
-        drawables.push(node);
-      });
-      visiblePasses.push({scene,camera,drawables});
-      const batch=new THREE.Group();
-      batch.traverse=visit=>{for(const node of drawables)visit(node);};
-      // Capture the handles while their material variant is current. Both cameras
-      // can share materials, and the stage may be cancelled between poll turns.
-      for(const material of gpu.compile(batch,camera,scene)){
-        const program=gpu.properties.get(material).currentProgram;
-        if(program)programs.add(program);
-      }
-    }
-    const yieldInput=()=>new Promise(resolve=>setTimeout(resolve,12));
-    for(const program of programs){
-      while(available()&&!program.isReady())await yieldInput();
-      if(!available())return;
-      // Three checks the link log on first uniform access. Do that before the
-      // new textures and buffers from both passes occupy the GPU command queue.
-      program.getUniforms();
-    }
-    // Keep first-use buffer and texture submissions bounded. Layer masks suppress
-    // individual draws without hiding nested lights. Their original values are
-    // restored synchronously, before resize, cancellation or a subsequent batch.
-    for(const {scene,camera,drawables} of visiblePasses){
-      for(let first=0;first<drawables.length;first+=16){
-        if(!available())return;
-        const masks=drawables.map(node=>node.layers.mask);
-        try{
-          for(let i=0;i<drawables.length;i++)if(i<first||i>=first+16)drawables[i].layers.mask=0;
-          scissored(()=>draw(scene,camera));
-        }finally{drawables.forEach((node,i)=>{node.layers.mask=masks[i];});}
-        const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
-        if(!fence)return;
-        try{
-          gl.flush();
-          await yieldInput();
-          while(available()){
-            const state=gl.clientWaitSync(fence,0,0);
-            if(state===gl.WAIT_FAILED)return;
-            if(state!==gl.TIMEOUT_EXPIRED)break;
-            await yieldInput();
-          }
-        }finally{gl.deleteSync(fence);}
-      }
-    }
-    if(available())this.spawnFramePrepared=true;
+  readyForSpawn(game){return matchesPreparedSpawn(this,game);}
+  async prepareSpawnFrame(game,signal,onStage){
+    this.spawnFramePrepared=false;
+    await prepareMatchFrames(this,game,signal,onStage);
   }
   async prepareOperatorPrograms(actors,signal){
     const gpu=this.renderer,gl=gpu.getContext();
@@ -524,6 +444,7 @@ export class Renderer extends EngineRenderer {
   }
   dispose({keepCharacterLibrary=false}={}){
     if(this.presentationDisposed)return;this.presentationDisposed=true;
+    this.renderer.domElement.removeEventListener('webglcontextlost',this.contextLost);
     disposeReplayRender(this);this.replayHitMarker.geometry.dispose();this.replayHitMarker.material.dispose();
     if(keepCharacterLibrary)releaseMapGpuResources([this.scene,this.viewScene,...this.weaponCache.values()]);
     this.dominationFlags?.dispose();

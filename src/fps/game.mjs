@@ -9,7 +9,8 @@ import {populateZombies,tickZombies,tickDance,reactZombie} from './zombies.mjs';
 import {zombieRay,zombiePosition} from './zombie-poses.mjs';
 import {missionRoomName} from './player-names.mjs';
 import { CARTRIDGE, grenadeLaunch, advanceGrenade } from './grenade-physics.mjs';
-import { advanceAim, canAim, shotSpread } from './tactical-rules.mjs';
+import { advanceAim, canAim, firearmDamage, shotSpread, spreadDirection } from './tactical-rules.mjs';
+import {advanceReload, beginReload, nextFireTime, resetWeaponHandling, stopShellReload} from './weapon-actions.mjs';
 import {initializeCombat,tickCombat,combatEvent} from './combat-flow.mjs';
 import { CONFIG, TEAMS, WEAPONS, PRIORITY, seededRandom, DIFFICULTIES, DEFAULT_DIFFICULTY, TEAMMATE_DIFFICULTY } from './config.mjs';
 import { BotController } from './bots.mjs';
@@ -141,7 +142,7 @@ export class Game {
         lastStep: s.time, fireHeld: false, interactHeld: false, jumpHeld: false, lastWeapon: 'knife', hurtTime: -Infinity, hurtDirection: null, deathAt: null, deathCause: null, deathVariant: '',
         weapon: actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',
       });
-      actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);clearFlash(actor);
+      actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);resetWeaponHandling(actor);clearFlash(actor);
       actor.bot = actor.controllerType === 'bot' ? new BotController(this, actor) : null;
     }
     s.hostages = (finiteActionMode(this.config.mode)||this.config.networkSlice && this.config.mode !== 'classic' ? [] : this.world.anchors.hostages).map((p, i) => ({ ...point(p), id: `hostage-${i}`, name: `Hostage ${i + 1}`, height: 1.6, radius: this.config.radius, vy: 0, onGround: true, rescued: false, escortId: null, path: [], pathAt: 0, distanceWalked: 0 }));
@@ -227,9 +228,12 @@ export class Game {
       if (!actor.alive) continue;
       if(inputsByActor?.get(actor.id)?.reload)this.reload(actor);
       actor.recoil *= Math.exp(-8 * dt);
+      actor.shotBloom = Math.max(0, (actor.shotBloom || 0) - dt * .05);
+      if (actor.boltUntil && s.time + EPS >= actor.boltUntil) actor.boltUntil=0;
       actor.flash = flashImpairment(actor, s.time);
       this.completeReloadIfDue(actor);
       const controls = actor.bot ? actor.bot.update(dt) : actor.controllerType === 'human' ? (inputsByActor?.get(actor.id) ?? (actor.isPlayer && !inputsByActor ? input : {})) : {};
+      if (controls.fire || controls.firePress) stopShellReload(actor, this.item(actor));
       const held=controls.holdThrow ?? (!!controls.fire && !controls.autoFire);
       if(!held || controls.firePress)actor.waitTriggerRelease=false;
       const press=controls.firePress || (controls.fire && !actor.fireHeld && !controls.autoFire);
@@ -237,10 +241,9 @@ export class Game {
         queueShot(actor,{yaw:press.yaw??controls.yaw??actor.yaw,pitch:press.pitch??controls.pitch??actor.pitch},s.time);
       }
       this.moveActor(actor, controls, dt);
-      if(this.config.networkSlice && !actor.bot){
-        actor.aiming=!!controls.aim && rushReady(actor) && canAim(actor.weapon) && !actor.reloadUntil && !actor.action;
-        actor.aimAmount=actor.aiming?advanceAim(actor.aimAmount||0,true,dt/(equippedDefinition(actor)?.adsTime||1)):0;
-      }
+      actor.aiming = !!controls.aim && canAim(actor.weapon) && rushReady(actor) &&
+        !(actor.equipUntil > s.time + EPS) && !actor.reloadUntil && !actor.action;
+      actor.aimAmount = advanceAim(actor.aimAmount || 0, actor.aiming, dt, equippedDefinition(actor));
       const shot=takeReadyShot(actor,s.time);
       if(!actor.bot && WEAPONS[actor.weapon]?.slot==='grenade'){
         const admitted=shot && (!this.authorizeShot || this.authorizeShot(actor,shot));
@@ -255,7 +258,7 @@ export class Game {
         if(shot) {
           if(!this.authorizeShot || this.authorizeShot(actor,shot)) this.fire(actor,true,shot);
         } else if(controls.fire && (!this.authorizeShot || actor.bot) && rushReady(actor)) {
-          this.fire(actor, this.config.networkSlice || !!controls.autoFire || !actor.fireHeld);
+          this.fire(actor, !!controls.autoFire || !actor.fireHeld);
         }
       }
       actor.fireHeld = !!controls.fire;
@@ -324,31 +327,24 @@ export class Game {
     const spent=WEAPONS[actor.weapon]?.slot==='grenade' && !inventory[actor.weapon];
     actor.pendingShot=null;
     actor.lastWeapon=spent ? [inventory.primary?.id,inventory.pistol?.id,'knife'].find(item=>item && item!==id) : actor.weapon;
-    actor.weapon = id; actor.slideBuffer=0; actor.reloadUntil=actor.reloadStartedAt=actor.reloadDuration=0; actor.nextShot = Math.max(actor.nextShot, this.state.time + .22);
+    const fireCooldown = actor.nextShot === actor.equipUntil ? 0 : actor.nextShot;
+    resetWeaponHandling(actor);
+    actor.weapon = id; actor.slideBuffer=0; actor.aiming=false; actor.aimAmount=0;
+    actor.equipUntil = this.state.time + (w.donorKey ? .44 : .22);
+    actor.nextShot = Math.max(fireCooldown, actor.equipUntil);
     this.emit('switch', actor, { weapon: id }); return true;
   }
   reload(actor = this.player) {
     if(this.warmupRemaining)return false;
     if (!actor?.alive || actor.reloadUntil || !['buy', 'active'].includes(this.phase)) return false;
     const item = this.item(actor), w = equippedDefinition(actor);
-    if (!item || !w.reload || item.ammo >= w.magazine || !item.reserve) return false;
-    actor.pendingShot=null;actor.slideBuffer=0;
-    const duration=w.reload*(activeBonus(actor,bonusTick(this.state.time))==='rage'?BONUSES[1].reloadScale:1);
-    actor.reloadStartedAt=this.state.time;
-    actor.reloadDuration=duration;
-    actor.reloadUntil = actor.reloadStartedAt + duration;
-    this.emit('reload', actor, { weapon: actor.weapon, duration });
+    const scale=activeBonus(actor,bonusTick(this.state.time))==='rage'?BONUSES[1].reloadScale:1;
+    if (!beginReload(actor,w,item,this.state.time,scale)) return false;
+    this.emit('reload', actor, { weapon: actor.weapon, duration: actor.reloadDuration, empty: actor.reloadEmpty });
     return true;
   }
   completeReloadIfDue(actor) {
-    if (!actor.reloadUntil || this.state.time + EPS < actor.reloadUntil) return;
-    const item = this.item(actor);
-    if (item && typeof item === 'object') {
-      const amount = Math.min(equippedDefinition(actor).magazine - item.ammo, item.reserve);
-      item.ammo += amount;
-      item.reserve -= amount;
-    }
-    actor.reloadUntil=actor.reloadStartedAt=actor.reloadDuration=0;
+    if (actor.reloadUntil) advanceReload(actor, equippedDefinition(actor), this.item(actor), this.state.time);
   }
   dropItem(actor, item) { this.state.drops.push({ ...point(actor), id: `drop-${++this.eventSerial}`, type: 'weapon', createdAt:this.state.time, item: { ...item } }); }
   drop(actor = this.player) {
@@ -403,29 +399,35 @@ export class Game {
   fire(actor = this.player, pressed = true, shot = actor) {
     if(this.warmupRemaining)return false;
     const w = equippedDefinition(actor);
-    if (this.phase !== 'active' || !actor.alive || !rushReady(actor) || actor.reloadUntil || this.state.time + EPS < actor.nextShot || actor.action) return false;
+    if (this.phase !== 'active' || !actor.alive || !rushReady(actor) || actor.reloadUntil ||
+        this.state.time + EPS < actor.nextShot || actor.boltUntil > this.state.time + EPS || actor.action) return false;
     if (!w || w.slot === 'bomb' || (!w.automatic && !pressed && !actor.bot)) return false;
-    actor.nextShot = this.state.time + w.interval;
+    actor.nextShot = nextFireTime(actor.nextShot, this.state.time, w.interval, this.config.fixedStep);
     if (w.slot === 'grenade') return this.throwGrenade(actor, actor.weapon);
     const item = this.item(actor);
     if (w.slot !== 'knife' && (!item || item.ammo <= 0)) { this.emit('empty', actor); return false; }
     if (w.slot !== 'knife') item.ammo--;
     const origin = eye(actor), spread = shotSpread(actor, w);
+    if (w.boltTime) actor.boltUntil = item.ammo > 0 ? this.state.time + w.boltTime : 0;
+    if (w.donorKey && w.automatic) actor.shotBloom = Math.min(.03, (actor.shotBloom || 0) + .003);
     actor.recoil += w.recoil*(w.bipod&&actor.crouching&&actor.moving<.1 ? .35 : 1);
     this.emit('shot', actor, { weapon: actor.weapon, ...(w.silent?{suppressed:true}:{}), yaw: shot.yaw, pitch: shot.pitch, targetId: actor.bot?.target?.entity?.id,
       detectedAt: actor.bot?.target?.detectedAt, reactionAt: actor.bot?.target?.reactionAt });
     actor.spawnProtectedUntil=0;
     if (actor.bot) actor.bot.onShot();
     if(w.projectile){launchRocket(this,actor,direction(shot.yaw,shot.pitch));return true;}
+    const forward = direction(shot.yaw, shot.pitch);
     for (let i = 0; i < w.pellets; i++) {
-      const dir = direction(shot.yaw + (this.random() - .5) * spread * (w.horizontalRecoil||1), shot.pitch + (this.random() - .5) * spread);
+      const dir = w.donorKey ? spreadDirection(forward, spread, this.random)
+        : direction(shot.yaw + (this.random() - .5) * spread, shot.pitch + (this.random() - .5) * spread);
       // The room may supply read-only historical hitboxes/collision context.
       // Weapon cadence, RNG, ammunition and deferred damage stay in this Game.
-      const {wall,point:hitPoint,victim,head} = this.hitscanQuery
+      const {wall,point:hitPoint,victim,head,zone,nearest} = this.hitscanQuery
         ? this.hitscanQuery(actor,origin,dir,w.range) : this.traceHitscan(actor,origin,dir,w.range);
       if (victim) {
         if (this.state.mode===FFA || victim.team !== actor.team || this.config.friendlyFire) {
-          this.pendingDamage.push({ target: victim, amount: w.damage, source: actor, kind: actor.weapon, head, point: hitPoint, direction: dir, sourcePosition: origin });
+          const amount = firearmDamage(w, nearest, zone ?? (head ? 'head' : 'body'));
+          this.pendingDamage.push({ target: victim, amount, source: actor, kind: actor.weapon, head, zone, point: hitPoint, direction: dir, sourcePosition: origin });
         }
       } else if (wall) {
         this.emit('impact', null, { ...hitPoint, sourceId: actor.id, surface: wall.material ?? 'wall', surfaceId: wall.id, normal: wall.normal, direction: dir });
@@ -446,7 +448,9 @@ export class Game {
     const point = { x: origin.x + dir.x * nearest, y: origin.y + dir.y * nearest, z: origin.z + dir.z * nearest };
     // A rewind body belongs to the collision instant. Its entity receives the
     // damage later and can already be standing, crouching or on another floor.
-    return {wall,nearest,point,victim:body?.entity??body,head:!!body&&inHeadRegion(body,point.y)};
+    const head = !!body && inHeadRegion(body, point.y);
+    const zone = head ? 'head' : body && point.y < body.y + body.height * .5 ? 'legs' : 'body';
+    return {wall, nearest, point, victim:body?.entity ?? body, head, zone};
   }
   damage(target, amount, source, kind = 'shot', context = {}) {
     if (this.phase !== 'active' || !target?.alive || !Number.isFinite(amount) || amount <= 0) return false;
@@ -485,7 +489,7 @@ export class Game {
     const incoming = context.direction ?? { x: (hitPoint.x - sourcePosition.x) / length, y: (hitPoint.y - sourcePosition.y) / length, z: (hitPoint.z - sourcePosition.z) / length };
     target.hurtTime = this.state.time; target.hurtDirection = { ...incoming };
     const head = context.head ?? inHeadRegion(target, hitPoint.y);
-    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: target.hp < hp ? dealt : 0, hp: target.hp, head,
+    const detail = { ...(context.rocketId?{rocketId:context.rocketId}:{}), sourceId, sourceName, sourceLifeId:source?.lifeId??0, sourceControlEpoch:source?.controlEpoch??0, targetName: target.name, weapon: kind, amount: target.hp < hp ? dealt : 0, hp: target.hp, head, zone:context.zone,
       point: { ...hitPoint }, direction: { ...incoming }, sourcePosition: { ...sourcePosition }, ...hitPoint };
     this.emit('damage', target, detail); this.emit('hit', target, detail);
     if(target.kind==='zombie')reactZombie(this,target,kind,detail,owner&&!currentSource?undefined:source);
@@ -494,7 +498,7 @@ export class Game {
       this.interruptCartridge(target);target.waitTriggerRelease=false;resetRush(target);
       clearActorBonus(target,true);
     }
-    target.alive = false; target.deaths++; target.action = null; target.reloadUntil=target.reloadStartedAt=target.reloadDuration=0; target.deathAt = this.state.time;
+    target.alive = false; target.deaths++; target.action = null; resetWeaponHandling(target); target.deathAt = this.state.time;
     clearFlash(target);
     target.deathVariant = context.head && canAim(kind) && Object.hasOwn(TEAMS,target.team) ? 'headshot' : '';
     target.deathCause = { sourceId, sourceName, weapon: kind, point: { ...hitPoint }, direction: { ...incoming } };
@@ -696,7 +700,7 @@ export class Game {
       else if (result.winner) { reward = Math.min(this.config.maxLossMoney, this.config.lossMoney + this.config.lossIncrement * s.lossStreak[team]); s.lossStreak[team]++; }
       for (const a of this.actors.filter(actor => actor.team === team)) a.money = Math.min(this.config.maxMoney, a.money + reward);
     }
-    for (const a of this.actors) { clearActorBonus(a);a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; a.reloadUntil=a.reloadStartedAt=a.reloadDuration=0; }
+    for (const a of this.actors) { clearActorBonus(a);a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; resetWeaponHandling(a); }
     s.grenades = []; s.smokes = []; this.soundEvents = [];
     if (this.config.networkSlice) s.projectiles = [];
     s.bomb.status = result.reason === 'detonation' ? 'detonated' : result.reason === 'defuse' ? 'defused' : 'inactive';

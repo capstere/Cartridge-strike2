@@ -36,16 +36,33 @@ export const CONFIG = Object.freeze({
   botMemory: 5, botFire: true,
 });
 
-const pistol = { slot: 'pistol', cost: 0, range: 65, pellets: 1, spread: .010, movingSpread: .047, recoil: .018, reload: 1.55, automatic: false };
-const primary = { slot: 'primary', range: 85, pellets: 1, spread: .006, movingSpread: .036, recoil: .020, automatic: true };
+// Game profiles adapted from Riposte 5.6.0 06i-armes.js. Copyright 2026 BenDBSS, MIT.
+// range limits CS3 collision. falloffStart/End bound the independent damage curve.
+const pistol = {slot:'pistol', cost:0, range:65, pellets:1, automatic:false};
+const primary = {slot:'primary', range:85, pellets:1, automatic:true};
 export const WEAPONS = Object.freeze({
-  p9: { ...pistol, id: 'p9', name: 'Sidearm A', team: 'analysts', magazine: 20, reserve: 80, damage: 23, interval: .23 },
-  p12: { ...pistol, id: 'p12', name: 'Sidearm B', team: 'counterAnalysts', magazine: 12, reserve: 72, damage: 29, interval: .29 },
-  ar47: { ...primary, id: 'ar47', name: 'Arc Rifle', team: 'analysts', cost: 2700, magazine: 30, reserve: 90, damage: 34, interval: .105, reload: 2.3 },
-  cr4: { ...primary, id: 'cr4', name: 'Pulse Carbine', team: 'counterAnalysts', cost: 3100, magazine: 30, reserve: 90, damage: 29, interval: .095, reload: 2.1 },
-  smg: { ...primary, id: 'smg', name: 'Pulse SMG', cost: 1250, magazine: 30, reserve: 120, damage: 18, interval: .075, reload: 1.8, movingSpread: .027 },
-  shotgun: { ...primary, id: 'shotgun', name: 'Breach Shotgun', cost: 1800, magazine: 8, reserve: 32, damage: 13, pellets: 8, interval: .85, reload: 2.6, range: 30, spread: .055, movingSpread: .075, automatic: false },
-  sniper: { ...primary, id: 'sniper', name: 'Scout Rifle', cost: 4750, magazine: 5, reserve: 25, damage: 105, interval: 1.25, reload: 2.9, range: 130, spread: .001, movingSpread: .095, automatic: false },
+  p9: { ...pistol, id:'p9', name:'Sidearm A', team:'analysts', donorKey:'m9', magazine:15, reserve:60, interval:60/480,
+    damage:38, farDamage:20, falloffStart:8, falloffEnd:26, headMultiplier:1.5, legMultiplier:.85,
+    spread:.026, adsSpread:.004, movingSpread:.010, recoil:.019, adsTime:.14, adsFov:.85, reload:1.45, reloadEmpty:1.75 },
+  p12: { ...pistol, id:'p12', name:'Sidearm B', team:'counterAnalysts', donorKey:'usp', magazine:12, reserve:60, interval:60/420,
+    damage:44, farDamage:24, falloffStart:8, falloffEnd:26, headMultiplier:1.5, legMultiplier:.85,
+    spread:.025, adsSpread:.0035, movingSpread:.010, recoil:.024, adsTime:.15, adsFov:.85, reload:1.50, reloadEmpty:1.80 },
+  ar47: { ...primary, id:'ar47', name:'Arc Rifle', team:'analysts', cost:2700, donorKey:'ak47', magazine:30, reserve:120, interval:60/600,
+    damage:38, farDamage:27, falloffStart:18, falloffEnd:48, headMultiplier:1.5, legMultiplier:.85,
+    spread:.036, adsSpread:.0016, movingSpread:.034, recoil:.0145, adsTime:.25, adsFov:.72, reload:2.5, reloadEmpty:3.0 },
+  cr4: { ...primary, id:'cr4', name:'Pulse Carbine', team:'counterAnalysts', cost:3100, donorKey:'m4', magazine:30, reserve:150, interval:60/780,
+    damage:32, farDamage:22, falloffStart:18, falloffEnd:50, headMultiplier:1.6, legMultiplier:.85,
+    spread:.032, adsSpread:.0012, movingSpread:.030, recoil:.0105, adsTime:.22, adsFov:.72, reload:2.1, reloadEmpty:2.6 },
+  smg: { ...primary, id:'smg', name:'Pulse SMG', cost:1250, donorKey:'mp5', magazine:30, reserve:180, interval:60/900,
+    damage:28, farDamage:15, falloffStart:10, falloffEnd:28, headMultiplier:1.5, legMultiplier:.85,
+    spread:.024, adsSpread:.0025, movingSpread:.012, recoil:.0078, adsTime:.17, adsFov:.8, reload:1.9, reloadEmpty:2.3 },
+  shotgun: { ...primary, id:'shotgun', name:'Breach Shotgun', cost:1800, donorKey:'m1014', magazine:8, reserve:32, interval:60/240,
+    automatic:false, pellets:8, range:30, damage:22, farDamage:6, falloffStart:6, falloffEnd:20, headMultiplier:1.2, legMultiplier:.9,
+    spread:.075, adsSpread:.058, movingSpread:.010, recoil:.046, adsTime:.22, adsFov:.82,
+    shellStart:.32, shellTime:.46, shellEnd:.30, reload:.32+.46+.30, reloadEmpty:.32+8*.46+.30 },
+  sniper: { ...primary, id:'sniper', name:'Scout Rifle', cost:4750, donorKey:'l96', magazine:5, reserve:25, interval:60/48,
+    automatic:false, boltTime:1.05, range:130, damage:110, farDamage:110, falloffStart:120, falloffEnd:220, headMultiplier:2.5, legMultiplier:.8,
+    spread:.09, adsSpread:0, movingSpread:.06, recoil:.045, adsTime:.36, adsFov:.27, reload:3.0, reloadEmpty:3.4 },
   bazooka: { ...primary, id: 'bazooka', name: 'Rocket Launcher', cost: 3600, magazine: 1, reserve: 5, damage: 150, interval: 1.1, reload: 2.8, range: 88, spread: 0, movingSpread: 0, automatic: false, recoil: .06, projectile: true },
   knife: { id: 'knife', name: 'Knife', slot: 'knife', cost: 0, damage: 45, range: 1.65, interval: .6, pellets: 1, spread: 0, movingSpread: 0, recoil: .035 },
   smoke: { id: 'smoke', name: 'Smoke Cartridge', slot: 'grenade', cost: 300, limit: 1, interval: .6 },

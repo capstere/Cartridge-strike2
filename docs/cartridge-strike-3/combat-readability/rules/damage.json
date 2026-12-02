@@ -1,0 +1,721 @@
+{
+  "before": "d161a12683beef50dd1e85b00eac786a95b000d9",
+  "after": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+  "health": 100,
+  "rows": [
+    {
+      "id": "smg",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 42,
+        "shots": 3,
+        "armoredHpLoss": 28.56,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "smg",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 28,
+        "shots": 4,
+        "armoredHpLoss": 19.04,
+        "armoredShots": 6
+      }
+    },
+    {
+      "id": "smg",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 23.8,
+        "shots": 5,
+        "armoredHpLoss": 16.184,
+        "armoredShots": 7
+      }
+    },
+    {
+      "id": "smg",
+      "distance": 35,
+      "zone": "head",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 22.5,
+        "shots": 5,
+        "armoredHpLoss": 15.3,
+        "armoredShots": 7
+      }
+    },
+    {
+      "id": "smg",
+      "distance": 35,
+      "zone": "body",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 15,
+        "shots": 7,
+        "armoredHpLoss": 10.2,
+        "armoredShots": 10
+      }
+    },
+    {
+      "id": "smg",
+      "distance": 35,
+      "zone": "legs",
+      "before": {
+        "perPellet": 18,
+        "shots": 6,
+        "armoredHpLoss": 12.24,
+        "armoredShots": 9
+      },
+      "after": {
+        "perPellet": 12.75,
+        "shots": 8,
+        "armoredHpLoss": 8.67,
+        "armoredShots": 12
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 57,
+        "shots": 2,
+        "armoredHpLoss": 38.76,
+        "armoredShots": 3
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 38,
+        "shots": 3,
+        "armoredHpLoss": 25.84,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 32.3,
+        "shots": 4,
+        "armoredHpLoss": 21.964,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 35,
+      "zone": "head",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 30,
+        "shots": 4,
+        "armoredHpLoss": 20.4,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 35,
+      "zone": "body",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 20,
+        "shots": 5,
+        "armoredHpLoss": 13.6,
+        "armoredShots": 8
+      }
+    },
+    {
+      "id": "p9",
+      "distance": 35,
+      "zone": "legs",
+      "before": {
+        "perPellet": 23,
+        "shots": 5,
+        "armoredHpLoss": 15.64,
+        "armoredShots": 7
+      },
+      "after": {
+        "perPellet": 17,
+        "shots": 6,
+        "armoredHpLoss": 11.56,
+        "armoredShots": 9
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 66,
+        "shots": 2,
+        "armoredHpLoss": 44.88,
+        "armoredShots": 3
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 44,
+        "shots": 3,
+        "armoredHpLoss": 29.92,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 37.4,
+        "shots": 3,
+        "armoredHpLoss": 25.432,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 35,
+      "zone": "head",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 36,
+        "shots": 3,
+        "armoredHpLoss": 24.48,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 35,
+      "zone": "body",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 24,
+        "shots": 5,
+        "armoredHpLoss": 16.32,
+        "armoredShots": 7
+      }
+    },
+    {
+      "id": "p12",
+      "distance": 35,
+      "zone": "legs",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 20.4,
+        "shots": 5,
+        "armoredHpLoss": 13.872,
+        "armoredShots": 8
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 57,
+        "shots": 2,
+        "armoredHpLoss": 38.76,
+        "armoredShots": 3
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 38,
+        "shots": 3,
+        "armoredHpLoss": 25.84,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 32.3,
+        "shots": 4,
+        "armoredHpLoss": 21.964,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 55,
+      "zone": "head",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 40.5,
+        "shots": 3,
+        "armoredHpLoss": 27.54,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 55,
+      "zone": "body",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 27,
+        "shots": 4,
+        "armoredHpLoss": 18.36,
+        "armoredShots": 6
+      }
+    },
+    {
+      "id": "ar47",
+      "distance": 55,
+      "zone": "legs",
+      "before": {
+        "perPellet": 34,
+        "shots": 3,
+        "armoredHpLoss": 23.12,
+        "armoredShots": 5
+      },
+      "after": {
+        "perPellet": 22.95,
+        "shots": 5,
+        "armoredHpLoss": 15.606,
+        "armoredShots": 7
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 51.2,
+        "shots": 2,
+        "armoredHpLoss": 34.816,
+        "armoredShots": 3
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 32,
+        "shots": 4,
+        "armoredHpLoss": 21.76,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 27.2,
+        "shots": 4,
+        "armoredHpLoss": 18.496,
+        "armoredShots": 6
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 55,
+      "zone": "head",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 35.2,
+        "shots": 3,
+        "armoredHpLoss": 23.936,
+        "armoredShots": 5
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 55,
+      "zone": "body",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 22,
+        "shots": 5,
+        "armoredHpLoss": 14.96,
+        "armoredShots": 7
+      }
+    },
+    {
+      "id": "cr4",
+      "distance": 55,
+      "zone": "legs",
+      "before": {
+        "perPellet": 29,
+        "shots": 4,
+        "armoredHpLoss": 19.72,
+        "armoredShots": 6
+      },
+      "after": {
+        "perPellet": 18.7,
+        "shots": 6,
+        "armoredHpLoss": 12.716,
+        "armoredShots": 8
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 26.4,
+        "shots": 1,
+        "armoredHpLoss": 100,
+        "armoredShots": 1
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 22,
+        "shots": 1,
+        "armoredHpLoss": 100,
+        "armoredShots": 1
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 19.8,
+        "shots": 1,
+        "armoredHpLoss": 100,
+        "armoredShots": 1
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 25,
+      "zone": "head",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 7.2,
+        "shots": 2,
+        "armoredHpLoss": 39.168,
+        "armoredShots": 3
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 25,
+      "zone": "body",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 6,
+        "shots": 3,
+        "armoredHpLoss": 32.64,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "shotgun",
+      "distance": 25,
+      "zone": "legs",
+      "before": {
+        "perPellet": 13,
+        "shots": 1,
+        "armoredHpLoss": 70.72,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 5.4,
+        "shots": 3,
+        "armoredHpLoss": 29.376,
+        "armoredShots": 4
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 4,
+      "zone": "head",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 275,
+        "shots": 1,
+        "armoredHpLoss": 100,
+        "armoredShots": 1
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 4,
+      "zone": "body",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 110,
+        "shots": 1,
+        "armoredHpLoss": 74.8,
+        "armoredShots": 2
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 4,
+      "zone": "legs",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 88,
+        "shots": 2,
+        "armoredHpLoss": 59.84,
+        "armoredShots": 2
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 125,
+      "zone": "head",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 275,
+        "shots": 1,
+        "armoredHpLoss": 100,
+        "armoredShots": 1
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 125,
+      "zone": "body",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 110,
+        "shots": 1,
+        "armoredHpLoss": 74.8,
+        "armoredShots": 2
+      }
+    },
+    {
+      "id": "sniper",
+      "distance": 125,
+      "zone": "legs",
+      "before": {
+        "perPellet": 105,
+        "shots": 1,
+        "armoredHpLoss": 71.4,
+        "armoredShots": 2
+      },
+      "after": {
+        "perPellet": 88,
+        "shots": 2,
+        "armoredHpLoss": 59.84,
+        "armoredShots": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "required": {
+    "inner": [
+      844,
+      390
+    ],
+    "visual": [
+      844,
+      390,
+      1
+    ],
+    "rect": [
+      844,
+      390
+    ],
+    "dpr": 2,
+    "lowCap": 0.78
+  },
+  "series": {
+    "before": {
+      "source": "d161a12683beef50dd1e85b00eac786a95b000d9",
+      "build": "0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6",
+      "includedLegs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "excludedLegs": [
+        {
+          "leg": 0,
+          "scale": 0.55,
+          "inner": [
+            844,
+            303
+          ],
+          "rect": [
+            844,
+            303
+          ],
+          "visual": [
+            844,
+            303,
+            1
+          ],
+          "dpr": 1,
+          "buffer": [
+            362,
+            129
+          ],
+          "cameras": [
+            2.7854785478547854,
+            2.7854785478547854
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "scale": 0.55,
+          "count": 41,
+          "fps": 39.68,
+          "p50Ms": 33.2,
+          "p95Ms": 33.4,
+          "maxMs": 33.5
+        },
+        {
+          "scale": 0.7,
+          "count": 82,
+          "fps": 38.44,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50
+        },
+        {
+          "scale": 1,
+          "count": 41,
+          "fps": 31.54,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 66.7
+        }
+      ]
+    },
+    "after": {
+      "source": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+      "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+      "includedLegs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "excludedLegs": [
+        {
+          "leg": 0,
+          "scale": 0.55,
+          "reason": "The baseline leg had a different surface. All candidate legs have the required dimensions."
+        }
+      ],
+      "profiles": [
+        {
+          "scale": 0.55,
+          "count": 41,
+          "fps": 41.0,
+          "p50Ms": 16.8,
+          "p95Ms": 33.4,
+          "maxMs": 33.4
+        },
+        {
+          "scale": 0.7,
+          "count": 82,
+          "fps": 36.72,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50.1
+        },
+        {
+          "scale": 1,
+          "count": 41,
+          "fps": 33.24,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 33.4
+        }
+      ]
+    }
+  }
+}

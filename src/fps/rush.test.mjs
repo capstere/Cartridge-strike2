@@ -284,7 +284,7 @@ test('fresh competing actions and lifecycle transitions clear the actual buffere
    assert.equal(a.slideBuffer,0);assert.equal(a.slideUntil,0);
  }
  a.slideBuffer=.3;assert(game.select('knife'));assert.equal(a.slideBuffer,0);
- game.select('pistol');game.item().ammo--;a.slideBuffer=.3;assert(game.reload());assert.equal(a.slideBuffer,0);
+ game.select('pistol');game.state.time=a.equipUntil;game.item().ammo--;a.slideBuffer=.3;assert(game.reload());assert.equal(a.slideBuffer,0);
  a.slideBuffer=.3;game.pause(true);assert.equal(a.slideBuffer,0);game.pause(false);
  a.slideBuffer=.3;game.beginRound();assert.equal(a.slideBuffer,0);
  game.state.phase='active';a.slideBuffer=.3;game.damage(a,200,null);assert(!a.alive);assert.equal(a.slideBuffer,0);
