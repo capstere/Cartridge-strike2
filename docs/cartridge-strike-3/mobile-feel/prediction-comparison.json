@@ -1,0 +1,18 @@
+{
+  "beforeRevision": "271397492636a3fe18677f1b6dc38b282a65b87c",
+  "beforeBuild": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "afterRevision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "afterBuild": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "projectFilesCompared": 862,
+  "changed": [
+    "build-info.json",
+    "fps/index.html",
+    "shared/multiplayer/build.mjs",
+    "shared/multiplayer/map-build.mjs",
+    "src/fps/game.mjs",
+    "src/fps/network/session.mjs",
+    "src/fps/rush.mjs"
+  ],
+  "matching": 855,
+  "installedDependencies": "pinned by the identical server package-lock.json; generated node_modules excluded from this file count"
+}

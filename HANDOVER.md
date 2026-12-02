@@ -1,6 +1,6 @@
 # Cartridge-Strike 3 — current handover
 
-Updated **2 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
+Updated **3 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
 ## Released game and production evidence
 
@@ -21,7 +21,7 @@ Two independent clients played over the public HTTPS/WSS endpoint. The signed-in
 
 1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#85 production receipt](docs/cartridge-strike-3/combat-readability/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. The [mobile feel candidate](docs/cartridge-strike-3/mobile-feel/STATUS.md) implements [issue #87](https://github.com/capstere/Cartridge-strike2/issues/87) on the published #85 release. Its isolated [playable preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) runs build `b352d7ca`, protocol 25. The candidate evidence includes before/after captures, recorded stereo movement and independent review. The production receipt above identifies the live game.
+3. The [mobile feel candidate](docs/cartridge-strike-3/mobile-feel/STATUS.md) implements [issue #87](https://github.com/capstere/Cartridge-strike2/issues/87) on the published #85 release. Its isolated [playable preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) runs build `5b4a5b97`, protocol 25. The candidate evidence includes before/after captures, recorded stereo movement and independent review. The production receipt above identifies the live game.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 

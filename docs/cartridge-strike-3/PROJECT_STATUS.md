@@ -10,7 +10,7 @@ The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/f
 
 ## Mobile feel implementation for issue #87
 
-The isolated Raspberry Pi candidate uses gameplay revision `6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f`, build `b352d7ca`, protocol 25. It adds direct touch throws, the compact map, Riposte movement sound and the final injury composite. The comparison starts at published #85. [Preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Before and after, device coverage and listening evidence](mobile-feel/STATUS.md)
+The isolated Raspberry Pi candidate uses gameplay revision `6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c`, build `5b4a5b97`, protocol 25. It adds direct touch throws, the compact map, Riposte movement sound and the final injury composite. The client and authority use the same Rush and slide rules while a grenade is prepared. The comparison starts at published #85. [Preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Before and after, device coverage and listening evidence](mobile-feel/STATUS.md)
 
 ## Published combat and loading changes
 

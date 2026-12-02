@@ -1,5 +1,5 @@
 {
-  "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
   "protocol": 25,
   "independentSDKClients": 2,
   "purchased": "he",
@@ -13,7 +13,7 @@
     1
   ],
   "stockSpent": 1,
-  "unchangedFuseDeadline": 2.62,
+  "unchangedFuseDeadline": 2.6533333333333333,
   "strayGunshots": 0,
   "consentedLeaves": 2
 }

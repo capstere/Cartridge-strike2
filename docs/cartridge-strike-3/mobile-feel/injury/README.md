@@ -2,7 +2,13 @@
 
 The comparison uses the published #85 revision `65596ae1` with build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84` and the five-view capture build `e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407` from `e591ac0ceafa96cff256f8fbfdbe6c8f462a545b`. The baseline checkout contains the [#85 release receipt](../../combat-readability/production.json) and uses the same runtime files as the published revision. Native Chromium 156.0.8078.79 rendered both builds on the Raspberry Pi with Broadcom V3D 7.1.10.2. The phone sizes use emulated touch. The five Solo views were captured at `e591ac0c`. The single-hit room and detailed GPU/readiness timings were measured on the preceding build `91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c` at `05d7faa526fabf8129a68091f60e7dda6dfdea03`. The GPU compositor, injury state, view renderer and spawn-preparation files are byte-identical across those two revisions. [Measurements and settings per frame](observations.json)
 
-## Final short-landscape frame
+## Short-landscape frame after the movement prediction update
+
+On 3 December 2026 (Stockholm), native Pi Chromium captured revision `6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, with emulated touch at 667 × 320. Compared with `b352d7ca`, the gameplay changes cover Rush and slide during direct grenade input and the replay of that input during network movement prediction. The same Floor 5 shot reduced the player from 100 to 66 HP. The full 1.3× arc cleared the objective card by 4.0 CSS pixels. TYPE cleared the card by 27.5 pixels and its score by 36.5 pixels. Those measurements match the previous build. Every decoded RGB pixel matched the earlier capture. [Measured frame and image comparison](final-prediction-short.json)
+
+![Confirmed hit with the zone, direction arc and grenade selector on the movement prediction build](final-prediction-short.jpg)
+
+## Short-landscape frame before the movement prediction update
 
 At `6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f` with build `b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664`, a fresh confirmed hit reduced the player from 100 to 66 HP in the same 667 × 320 Floor 5 sightline. The 1.3× arc cleared the visible objective card by 4.0 CSS pixels. The selectable TYPE button cleared the card by 27.5 pixels and its score text by 36.5 pixels. This frame used native Pi Chromium with emulated touch and full effects. [Frame and measured rectangles](final-short.json)
 
