@@ -82,8 +82,8 @@
       ]
     },
     "after": {
-      "source": "f771577533ea642ff85006a9820d7aa4a52e88ac",
-      "build": "06598eddeb5cc3d5a7f18a233b5305a0e0a154c52bcd49137ce50d2e17a9b2ba",
+      "source": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+      "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
       "includedLegs": [
         1,
         2,
@@ -101,23 +101,23 @@
         {
           "scale": 0.55,
           "count": 41,
-          "fps": 44.73,
-          "p50Ms": 16.7,
+          "fps": 41.0,
+          "p50Ms": 16.8,
           "p95Ms": 33.4,
           "maxMs": 33.4
         },
         {
           "scale": 0.7,
           "count": 82,
-          "fps": 39.68,
-          "p50Ms": 33.2,
+          "fps": 36.72,
+          "p50Ms": 33.3,
           "p95Ms": 33.4,
-          "maxMs": 33.5
+          "maxMs": 50.1
         },
         {
           "scale": 1,
           "count": 41,
-          "fps": 33.7,
+          "fps": 33.24,
           "p50Ms": 33.3,
           "p95Ms": 33.4,
           "maxMs": 33.4

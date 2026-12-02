@@ -32,7 +32,7 @@ ChatGPT normally helps Jesper review results and prepare concrete Codex assignme
 
 ## Combat readability and loading candidate
 
-The worktree for PR #85 starts at main `d161a126` (PR #84). The isolated preview uses separate accounts and room data. The branch includes the seven Riposte 5.6.0 firearm families, shared Solo/server actions, the confirmed combat HUD and preparation before control. The stable inventory, appearance and progression IDs continue to work. Review the candidate identity, measured trade-offs and recordings before a release decision. [Candidate status and evidence](docs/cartridge-strike-3/combat-readability/STATUS.md)
+PR #85 starts at main `d161a126` (PR #84). The final playable code is `eb3f1b23`, build `355e2320`, protocol 24. The isolated preview uses separate accounts and room data. The branch includes the seven Riposte 5.6.0 firearm families, shared Solo/server actions, the confirmed combat HUD and preparation before control. The stable inventory, appearance and progression IDs continue to work. Review the candidate identity, measured trade-offs and recordings before a release decision. [Candidate status and evidence](docs/cartridge-strike-3/combat-readability/STATUS.md)
 
 ## Owner decisions to preserve
 

@@ -1,0 +1,75 @@
+{
+  "testedRelease": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+  "observedAt": "2026-12-02T20:38:33.366Z",
+  "browser": "156.0.8078.79",
+  "platform": "Raspberry Pi, native Chromium desktop",
+  "entry": "https://temple-jewish-driver-blank.trycloudflare.com/play/fps/",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "mode": "Solo Endless",
+  "selection": "Assault",
+  "identity": {
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "protocol": 24,
+    "path": "/play/fps/",
+    "query": "?screen=solo"
+  },
+  "cancelWasVisible": true,
+  "beforeGesture": "game",
+  "actualMouseLock": true,
+  "inputs": [
+    "W held 330 ms",
+    "right mouse held for ADS",
+    "left mouse for 58 ms",
+    "R to reload",
+    "2 to select sidearm",
+    "Escape to pause",
+    "Resume button"
+  ],
+  "kit": {
+    "weapon": "ARC RIFLE",
+    "ammo": "30 / 120"
+  },
+  "firedAmmo": "29 / 120",
+  "reloadedAmmo": "30 / 119",
+  "sidearm": "SIDEARM A",
+  "pauseSeen": true,
+  "resumeRestoredMouse": true,
+  "renderer": {
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "buffer": [
+      768,
+      432
+    ]
+  },
+  "document": {
+    "same": true,
+    "stages": [
+      "Preparing characters",
+      "Preparing weapons",
+      "Preparing visuals",
+      "Ready to deploy"
+    ],
+    "fatalVisible": false,
+    "width": 960,
+    "height": 540
+  },
+  "tabs": 1,
+  "topPaths": [
+    "/play/fps/",
+    "/play/fps/",
+    "/play/fps/",
+    "/play/fps/",
+    "/play/fps/",
+    "/play/fps/"
+  ],
+  "errors": [],
+  "resourceErrors": [],
+  "result": "PASS",
+  "screenshot": {
+    "file": "play.jpg",
+    "sha256": "08d5ba6d0c926b77e74727a469605be8cf1add0192b6c5f82df0bb3f0229d421"
+  }
+}

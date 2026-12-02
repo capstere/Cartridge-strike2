@@ -1,0 +1,585 @@
+{
+  "investigation": "Normal Chromium desktop LAN launch on CPU rasterizers",
+  "revisions": {
+    "baseline": "45abef974df9153c2eb6f61fe822bf6ee69204f3",
+    "sourceCandidate": "7ed29aac50b39e0de4a2767b3a889374fa05e52f",
+    "worktreeContract": {
+      "protocolVersion": 24,
+      "protocolHash": "9fe2ebbb4b089be6f6e5c50f6290a4af9689c170363134b828039558c65f3ee1",
+      "configHash": "d4afebd24cbaa19fa8b46a955fd794eebce06309333ec5c0614404430ac64734",
+      "buildHash": "06598eddeb5cc3d5a7f18a233b5305a0e0a154c52bcd49137ce50d2e17a9b2ba",
+      "tickRate": 60,
+      "patchMs": 50,
+      "mapId": "floor5-prepared",
+      "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+      "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+    },
+    "contractNote": "The isolated A/B server served source modules with the pre-existing generated manifest. The integrated CI build regenerates it."
+  },
+  "hostedBaseline": {
+    "windowsJob": "https://github.com/capstere/Cartridge-strike2/actions/runs/46954424220/job/143724891013",
+    "windowsResult": "reservation expired before Resume",
+    "duringStage": "Preparing visuals",
+    "loadingSectionFocusToBlurMs": 120063,
+    "driver": "ANGLE Vulkan SwiftShader Device (Subzero), reported by the preceding Chromium mobile/SDK stage on this worker",
+    "vcpus": 4,
+    "memoryGiB": 16,
+    "sameRevisionPassed": [
+      "linux job 143724890698",
+      "macOS job 143724890720"
+    ],
+    "earlierWindowsControl": {
+      "job": 142911185442,
+      "revision": "62af83d3163675a41e0c72c30f2760b139cd44fc",
+      "normalLaunchReadyDesktopToRealMovementMs": 20300
+    }
+  },
+  "method": {
+    "hardware": "Raspberry Pi 5 Model B Rev 1.1, four CPU cores, 16 GiB",
+    "os": "Debian 12 arm64",
+    "browser": "Chromium 156.0.8078.79, headless",
+    "driver": "ANGLE SwiftShader, new browser process and browser profile per run. No screen or audio recording.",
+    "server": "independent local Colyseus server over the LAN interface; same machine, no other test/build in the Pi measurement slot",
+    "scenario": "normal desktop LAN launch, full Floor 5 Laboratory, no bots, one browser joins and subsequently one SDK human peer. Real mouse turns down before movement/fire as in the existing compatibility fixture.",
+    "quality": "Saved Low",
+    "viewportCssPx": [
+      1280,
+      720
+    ],
+    "devicePixelRatio": 0.25,
+    "actualGameBufferPx": [
+      320,
+      180
+    ],
+    "serverAdmissionDeadlineMs": 120000,
+    "visualPreparationDeadlineMs": 115000,
+    "browserResumeDeadlineMs": 135000,
+    "nodeVersions": {
+      "unmodifiedBaseline": "26.13.1",
+      "candidate": "26.13.0"
+    },
+    "driverFile": "tools/network-launch-browser.mjs",
+    "timingOrigin": "Loading map DOM mutation; hidden means leaving the overlay. On failure it closed after losing the seat. On PASS, the server had admitted the seat and real controls followed."
+  },
+  "baseline": {
+    "navigationToLoadingMs": 25500,
+    "stages": [
+      {
+        "name": "Loading map",
+        "fromLoadingMs": 0,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing characters",
+        "fromLoadingMs": 6516,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing weapons",
+        "fromLoadingMs": 28453,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing visuals",
+        "fromLoadingMs": 29665,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "hidden",
+        "fromLoadingMs": 123972,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      }
+    ],
+    "status": "FAIL",
+    "lastLoadingText": "Preparing visuals",
+    "roomStatus": "Could not join the room. Try again.",
+    "roomsLeft": 0,
+    "pageErrors": [],
+    "timeout": "Playwright Resume wait exhausted after 135 s"
+  },
+  "candidateProfiled": {
+    "navigationToLoadingMs": 16555,
+    "stages": [
+      {
+        "name": "Loading map",
+        "fromLoadingMs": 0,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing characters",
+        "fromLoadingMs": 7025,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing weapons",
+        "fromLoadingMs": 31110,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing visuals",
+        "fromLoadingMs": 32309,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "hidden",
+        "fromLoadingMs": 100069,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      }
+    ],
+    "status": "PASS",
+    "humans": 2,
+    "browserProcesses": 1,
+    "resumeAttempts": 1,
+    "desktopPointerLock": true,
+    "manualFullscreen": true,
+    "actualKeysAndMouse": true,
+    "mouseLook": true,
+    "movement": 0.14000000000000057,
+    "shots": 1,
+    "reloadHud": true,
+    "leaveKeepsOther": true,
+    "errors": [],
+    "stageProbe": {
+      "textures": 98,
+      "skinnedVariants": 10,
+      "paneObjects": 2,
+      "fullActualTransmissionSubmissionMs": 49067,
+      "regularSpawnSubmittedAtNavigationMs": 113218,
+      "GPUFenceCompleteAtNavigationMs": 116397
+    }
+  },
+  "candidateClean": {
+    "navigationToLoadingMs": 25889,
+    "stages": [
+      {
+        "name": "Loading map",
+        "fromLoadingMs": 0,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing characters",
+        "fromLoadingMs": 6463,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing weapons",
+        "fromLoadingMs": 30763,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "Preparing visuals",
+        "fromLoadingMs": 31736,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "name": "hidden",
+        "fromLoadingMs": 99853,
+        "cssPx": [
+          1280,
+          720
+        ],
+        "bufferPx": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      }
+    ],
+    "status": "PASS",
+    "humans": 2,
+    "browserProcesses": 1,
+    "resumeAttempts": 1,
+    "desktopPointerLock": true,
+    "manualFullscreen": true,
+    "actualKeysAndMouse": true,
+    "mouseLook": true,
+    "movement": 0.21000000000000085,
+    "shots": 1,
+    "reloadHud": true,
+    "leaveKeepsOther": true,
+    "errors": [],
+    "firstControl": {
+      "pointerLockFromLoadingMs": 111095,
+      "firstAnimationFrameAfterPointerLockMs": 1630.1,
+      "sampleElapsedMs": 4296.7,
+      "n": 7,
+      "p50Ms": 616.7,
+      "p95Ms": 1630.1,
+      "maxMs": 1630.1,
+      "above250Ms": 4,
+      "rawIntervalsMs": [
+        1630.1,
+        916.7,
+        33.3,
+        116.6,
+        83.4,
+        616.7,
+        899.9
+      ]
+    }
+  },
+  "diagnosticRuns": {
+    "originalInstrumented": {
+      "materialAndLayoutCombinations": 961,
+      "programs": 136,
+      "initialCompileBatchesMs": 11897,
+      "programWaitAndUniformsMs": 44951,
+      "representativeSubmissionWindowAtLeastMs": 33951,
+      "largestObservedBatchTriangles": 156316,
+      "outcome": "No control before the seat deadline."
+    },
+    "rejectedMapWidePrototype": {
+      "sameRenderArea": true,
+      "compiledPrograms": 89,
+      "screenVariants": 106,
+      "linearVariants": 85,
+      "textures": 98,
+      "fullSizeTransmissionOfAllVariantsMs": 62403,
+      "outcome": "Seat still expired. Selected the real spawn and issued operator layouts on identified software renderers."
+    }
+  },
+  "limits": [
+    "The Windows failure was observed on a hosted virtual machine. This Pi used the same software-renderer family on ARM, with a different browser and operating system.",
+    "The frame sample measures requestAnimationFrame opportunities during the existing real first inputs and downward-look fixture. It does not measure optical display latency or unrestricted camera play.",
+    "The before run never admitted a player. Server execution, inter-tick intervals and packet RTT were not independently measured in this desktop timing probe. Previous independent server load/family evidence remains separate.",
+    "Shader-driver work and asynchronous queue drains are combined in submission boundaries. Individual GPU kernel times, physical Windows GPUs and phones were not measured."
+  ],
+  "integratedHostedWindows": {
+    "source": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "job": "https://github.com/capstere/Cartridge-strike2/actions/runs/46963083990/job/143756310579",
+    "platform": "win32",
+    "driver": "swiftshader",
+    "status": "PASS",
+    "humans": 2,
+    "peer": "Colyseus SDK (no renderer)",
+    "desktopPointerLock": true,
+    "actualKeysAndMouse": true,
+    "shots": 2,
+    "reloadHud": true,
+    "leaveKeepsOther": true,
+    "stages": [
+      {
+        "stage": "hidden",
+        "atMs": 516,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Loading map",
+        "atMs": 6623,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing characters",
+        "atMs": 20993,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing weapons",
+        "atMs": 50398,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing visuals",
+        "atMs": 53353,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "hidden",
+        "atMs": 94909,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      }
+    ],
+    "firstControl": {
+      "lockAtMs": 99169,
+      "intervalsMs": [
+        1803.8,
+        15.6,
+        140.7,
+        109.4,
+        125,
+        218.7,
+        31.3,
+        93.7,
+        109.4,
+        125,
+        390.6,
+        15.7,
+        187.5,
+        125,
+        124.9,
+        125.1,
+        124.9,
+        125
+      ]
+    },
+    "loadingToReadyMs": 88286
+  },
+  "integratedPiSoftware": {
+    "source": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "platform": "Raspberry Pi OS, headless installed Chromium 156.0.8078.79, Node 26.13.0",
+    "driver": "swiftshader",
+    "status": "PASS",
+    "humans": 2,
+    "peer": "Colyseus SDK (no renderer)",
+    "desktopPointerLock": true,
+    "actualKeysAndMouse": true,
+    "shots": 1,
+    "reloadHud": true,
+    "leaveKeepsOther": true,
+    "stages": [
+      {
+        "stage": "hidden",
+        "atMs": 6568,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Loading map",
+        "atMs": 19456,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing characters",
+        "atMs": 25999,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          300,
+          150
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing weapons",
+        "atMs": 49893,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "Preparing visuals",
+        "atMs": 50935,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      },
+      {
+        "stage": "hidden",
+        "atMs": 115915,
+        "css": [
+          1280,
+          720
+        ],
+        "buffer": [
+          320,
+          180
+        ],
+        "dpr": 0.25
+      }
+    ],
+    "firstControl": {
+      "lockAtMs": 127968,
+      "intervalsMs": [
+        1521.5,
+        1250,
+        16.7,
+        216.6,
+        216.7,
+        1466.5,
+        50.1
+      ]
+    },
+    "loadingToReadyMs": 96459
+  }
+}

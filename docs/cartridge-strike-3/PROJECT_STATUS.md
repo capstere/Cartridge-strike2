@@ -12,7 +12,7 @@ The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/f
 
 [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85) carries the seven Riposte-derived weapons, shared ammunition and damage rules, confirmed combat feedback and visual preparation before admission. The isolated candidate and the production release have separate identities and account stores. Jesper has reserved the production release decision. [Build, preview and evidence](combat-readability/STATUS.md)
 
-A controlled resize reproduced the projection fault. The before/after evidence covers the actual canvas, both cameras, multiple resolutions and an emulated phone. The original physical device, mobile installation and physical controller feel remain unverified. Separate native Pi timings cover the cold Floor 5 pause. [Readiness measurements](combat-readability/readiness/README.md)
+A controlled resize reproduced the projection fault. The before/after evidence covers the actual canvas, both cameras, multiple resolutions and an emulated phone. The original physical device, mobile installation and physical controller feel remain unverified. On build `355e2320`, the native Pi cold Floor 5 run reached control in 20.23 s and its longest subsequent frame was 116.7 ms. The main comparison reached control in 11.73 s and then stalled for 4,883 ms. [Readiness measurements](combat-readability/readiness/README.md)
 
 Production backup and same-device restore were exercised for #82. Off-device recovery remains open. [Recovery guide](BACKUP_AND_ROLLBACK.md)
 

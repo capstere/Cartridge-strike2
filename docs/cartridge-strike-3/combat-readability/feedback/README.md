@@ -2,6 +2,8 @@
 
 The same seeded Floor 5 Solo game supplied the before and after frames. The fixture positions the players and asks the game's damage system to resolve each event. The normal event listener, HUD, audio selection and renderer then present the result. The desktop viewport is 1120 × 630. The reduced-effects touch viewport is 844 × 390. Both use native Pi Chromium and Low quality with dynamic resolution disabled.
 
+The comparison uses main `d161a12683beef50dd1e85b00eac786a95b000d9` and candidate `eb3f1b230395570920eb3c6ebb07ee180d5f9a6c`, public build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`.
+
 | Scene | Observed result |
 | --- | --- |
 | Body, head and elimination | The browser reported three different computed colors. The head marker has four arms and a label. Lethal hits add a ring. The game selects one confirmation from the accepted shot. |
