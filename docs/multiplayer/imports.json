@@ -77,6 +77,7 @@
     "src/fps/bots.mjs",
     "src/fps/combat-flow.mjs",
     "src/fps/config.mjs",
+    "src/fps/direct-grenade.mjs",
     "src/fps/game-english.mjs",
     "src/fps/grenade-physics.mjs",
     "src/fps/movement.mjs",
@@ -259,5 +260,6 @@
   ],
   "src/fps/game-english.mjs": [],
   "shared/sha256.mjs": [],
-  "src/fps/bonuses.mjs": []
+  "src/fps/bonuses.mjs": [],
+  "src/fps/direct-grenade.mjs": []
 }

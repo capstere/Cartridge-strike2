@@ -8,6 +8,7 @@ import {rejoinNavigation} from './body-recovery.mjs';
 import {populateZombies,tickZombies,tickDance,reactZombie} from './zombies.mjs';
 import {zombieRay,zombiePosition} from './zombie-poses.mjs';
 import {missionRoomName} from './player-names.mjs';
+import {GRENADE_TYPES} from './direct-grenade.mjs';
 import { CARTRIDGE, grenadeLaunch, advanceGrenade } from './grenade-physics.mjs';
 import { advanceAim, canAim, firearmDamage, shotSpread, spreadDirection } from './tactical-rules.mjs';
 import {advanceReload, beginReload, nextFireTime, resetWeaponHandling, stopShellReload} from './weapon-actions.mjs';
@@ -142,7 +143,7 @@ export class Game {
         lastStep: s.time, fireHeld: false, interactHeld: false, jumpHeld: false, lastWeapon: 'knife', hurtTime: -Infinity, hurtDirection: null, deathAt: null, deathCause: null, deathVariant: '',
         weapon: actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',
       });
-      actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);resetWeaponHandling(actor);clearFlash(actor);
+      actor.directGrenade=null;actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);resetWeaponHandling(actor);clearFlash(actor);
       actor.bot = actor.controllerType === 'bot' ? new BotController(this, actor) : null;
     }
     s.hostages = (finiteActionMode(this.config.mode)||this.config.networkSlice && this.config.mode !== 'classic' ? [] : this.world.anchors.hostages).map((p, i) => ({ ...point(p), id: `hostage-${i}`, name: `Hostage ${i + 1}`, height: 1.6, radius: this.config.radius, vy: 0, onGround: true, rescued: false, escortId: null, path: [], pathAt: 0, distanceWalked: 0 }));
@@ -234,23 +235,24 @@ export class Game {
       this.completeReloadIfDue(actor);
       const controls = actor.bot ? actor.bot.update(dt) : actor.controllerType === 'human' ? (inputsByActor?.get(actor.id) ?? (actor.isPlayer && !inputsByActor ? input : {})) : {};
       if (controls.fire || controls.firePress) stopShellReload(actor, this.item(actor));
-      const held=controls.holdThrow ?? (!!controls.fire && !controls.autoFire);
+      const direct=actor.directGrenade;
+      const held=direct ? !direct.released : (controls.holdThrow ?? (!!controls.fire && !controls.autoFire));
       if(!held || controls.firePress)actor.waitTriggerRelease=false;
-      const press=controls.firePress || (controls.fire && !actor.fireHeld && !controls.autoFire);
+      const press=!direct && (controls.firePress || (controls.fire && !actor.fireHeld && !controls.autoFire));
       if(!actor.waitTriggerRelease && !this.authorizeShot && press && !actor.reloadUntil && !actor.action && (controls.firePress || !rushReady(actor))) {
         queueShot(actor,{yaw:press.yaw??controls.yaw??actor.yaw,pitch:press.pitch??controls.pitch??actor.pitch},s.time);
       }
-      this.moveActor(actor, controls, dt);
+      this.moveActor(actor, direct ? {...controls,fire:true} : controls, dt);
       actor.aiming = !!controls.aim && canAim(actor.weapon) && rushReady(actor) &&
         !(actor.equipUntil > s.time + EPS) && !actor.reloadUntil && !actor.action;
       actor.aimAmount = advanceAim(actor.aimAmount || 0, actor.aiming, dt, equippedDefinition(actor));
       const shot=takeReadyShot(actor,s.time);
       if(!actor.bot && WEAPONS[actor.weapon]?.slot==='grenade'){
         const admitted=shot && (!this.authorizeShot || this.authorizeShot(actor,shot));
-        if(!actor.cartridge && !actor.waitTriggerRelease && !controls.autoFire &&
-           (admitted || (!this.authorizeShot && press)) && rushReady(actor) &&
+        if(!actor.cartridge && !actor.waitTriggerRelease && (direct || !controls.autoFire) &&
+           (direct || admitted || (!this.authorizeShot && press)) && rushReady(actor) &&
            !actor.action && !actor.reloadUntil && s.time+EPS>=actor.nextShot && actor.inventory[actor.weapon]){
-          const actionId=shot?.fireId ? [actor.id,actor.lifeId,actor.controlEpoch,shot.fireId].join(':') : '';
+          const actionId=direct ? direct.actionId : shot?.fireId ? [actor.id,actor.lifeId,actor.controlEpoch,shot.fireId].join(':') : '';
           actor.cartridge={type:actor.weapon,started:s.time,releaseAt:0,deadline:0,actionId};
         }
         this.updateCartridge(actor,held);
@@ -524,6 +526,30 @@ export class Game {
     }
     return false;
   }
+  directGrenadePending(serial) {
+    return this.player?.directGrenade?.serial === serial;
+  }
+  directGrenadeCommand(phase, type, serial, actor = this.player) {
+    if (!actor || !GRENADE_TYPES.includes(type) || !Number.isSafeInteger(serial) || serial < 1) return false;
+    const current = actor.directGrenade;
+    if (phase !== 'press') {
+      if (!current || current.serial !== serial || current.type !== type) return false;
+      if (phase === 'cancel') this.interruptCartridge(actor);
+      else if (phase === 'release') current.released = true;
+      else return false;
+      return true;
+    }
+    if (this.phase !== 'active' || this.state.paused || this.warmupRemaining || !actor.alive ||
+        current || actor.cartridge || actor.action || !actor.inventory[type]) return false;
+    const previous = GRENADE_TYPES.includes(actor.weapon) ? actor.lastWeapon : actor.weapon;
+    if (!this.select(type, actor)) return false;
+    actor.lastWeapon = previous;
+    actor.pendingShot = null;
+    actor.waitTriggerRelease = false;
+    actor.directGrenade = {serial, type, previous, released:false,
+      actionId:[actor.id, actor.lifeId ?? 0, actor.controlEpoch ?? 0, 'grenade-' + serial].join(':')};
+    return true;
+  }
   updateCartridge(actor,held) {
     const c=actor.cartridge;if(!c)return;
     const now=this.state.time,armed=c.started+CARTRIDGE.pull;
@@ -537,14 +563,20 @@ export class Game {
     }
   }
   interruptCartridge(actor,restore=true){
-    const c=actor.cartridge;if(!c)return;
-    actor.cartridge=null;
-    if(!c.releaseAt)actor.waitTriggerRelease=true;
-    if(c.deadline)this.throwGrenade(actor,c.type,{held:c,drop:true,restore});
+    const direct=actor.directGrenade, c=actor.cartridge;
+    actor.directGrenade=null;
+    if(c){
+      actor.cartridge=null;
+      if(!c.releaseAt)actor.waitTriggerRelease=true;
+      if(c.deadline){this.throwGrenade(actor,c.type,{held:c,drop:true,restore});return;}
+    }
+    if(direct && restore && actor.weapon===direct.type && !this.select(direct.previous,actor))
+      this.select(actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',actor);
   }
   throwGrenade(actor, type, {held=null,drop=false,restore=true,inHand=false}={}) {
     if (this.phase !== 'active' || !actor.alive || !actor.inventory[type]) return false;
-    actor.cartridge=null;actor.inventory[type]--;
+    const direct=actor.directGrenade;
+    actor.directGrenade=null;actor.cartridge=null;actor.inventory[type]--;
     if(this.config.networkSlice)actor.spawnProtectedUntil=0;
     const grenade={bonusOrigin:bonusOrigin(this,actor),...grenadeLaunch(actor,this.config,this.state.time,type),
       ...(this.config.networkSlice?{owner:actor,team:actor.team,ownerLifeId:actor.lifeId??0,ownerName:actor.name,ownerControlEpoch:actor.controlEpoch??0}:{}),id:`grenade-${++this.eventSerial}`};
@@ -555,7 +587,7 @@ export class Game {
     this.emit('throw',actor,{grenade:type,dropped:drop,lifeId:actor.lifeId,controlEpoch:actor.controlEpoch,actionId:held?.actionId||''});
     if(restore){
       const previous=actor.lastWeapon;
-      if(!['primary','pistol','knife'].includes(WEAPONS[previous]?.slot) || !this.select(previous,actor))
+      if((!direct && !['primary','pistol','knife'].includes(WEAPONS[previous]?.slot)) || !this.select(previous,actor))
         this.select(actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',actor);
     }
     actor.nextShot=Math.max(actor.nextShot,this.state.time+CARTRIDGE.return-CARTRIDGE.release);
@@ -700,7 +732,7 @@ export class Game {
       else if (result.winner) { reward = Math.min(this.config.maxLossMoney, this.config.lossMoney + this.config.lossIncrement * s.lossStreak[team]); s.lossStreak[team]++; }
       for (const a of this.actors.filter(actor => actor.team === team)) a.money = Math.min(this.config.maxMoney, a.money + reward);
     }
-    for (const a of this.actors) { clearActorBonus(a);a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; resetWeaponHandling(a); }
+    for (const a of this.actors) { clearActorBonus(a);a.directGrenade=null;a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; resetWeaponHandling(a); }
     s.grenades = []; s.smokes = []; this.soundEvents = [];
     if (this.config.networkSlice) s.projectiles = [];
     s.bomb.status = result.reason === 'detonation' ? 'detonated' : result.reason === 'defuse' ? 'defused' : 'inactive';
@@ -709,13 +741,15 @@ export class Game {
     if (result.winner && s.score[result.winner] >= this.config.matchWins) { s.phase = 'match'; this.emit('match', null, { winner: result.winner }); }
     return true;
   }
-  emit(type, actor, extra = {}) {
+  emit(type, actor, extra = {}, audience = 'both') {
     const event = { type, time: this.state.time, serial: ++this.eventSerial, ...(actor ? { ...point(actor), actorId: actor.id, team: actor.team, lifeId:actor.lifeId??0, controlEpoch:actor.controlEpoch??0 } : {}), ...extra };
-    this.events.push(event);
-    this.onProgressEvent?.(event,actor);
-    combatEvent(this,event);
-    if (['shot', 'step', 'jump', 'land', 'reload', 'throw', 'bounce', 'he', 'plant', 'defuse', 'rustle'].includes(type)) this.soundEvents.push(event);
-    if (this.events.length > 2500) this.events.splice(0, this.events.length - 2500);
+    if (audience !== 'hearing') {
+      this.events.push(event);
+      this.onProgressEvent?.(event,actor);
+      combatEvent(this,event);
+      if (this.events.length > 2500) this.events.splice(0, this.events.length - 2500);
+    }
+    if (audience !== 'presentation' && ['shot', 'step', 'jump', 'land', 'reload', 'throw', 'bounce', 'he', 'plant', 'defuse', 'rustle'].includes(type)) this.soundEvents.push(event);
     return event;
   }
   drainEvents() { const events = this.events; this.events = []; return events; }

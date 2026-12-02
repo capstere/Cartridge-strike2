@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {MobileControls} from '../src/fps/mobile-controls.mjs';
 function fixture({coarse=true,points=5,onModeChange,...overrides}={}){
  const saved=Object.fromEntries(['window','document','navigator'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
- class Element extends EventTarget{constructor(action){super();this.dataset={mobileAction:action};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:()=>{}};this.style={};this.clientHeight=200;}setPointerCapture(){}getBoundingClientRect(){return {left:0,right:250,top:0,bottom:200};}}
- const zone=new Element(),stick=new Element(),nub=new Element(),look=new Element(),fire=new Element('fire'),run=new Element('run'),root=new Element();
- const nodes={'[data-mobile-stick-zone]':zone,'[data-mobile-stick]':stick,'[data-mobile-nub]':nub,'[data-mobile-look]':look};root.querySelector=k=>nodes[k];root.querySelectorAll=()=>[fire,run];root.contains=node=>node===root||node===fire;
+ class Element extends EventTarget{constructor(action){super();this.dataset={mobileAction:action};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:()=>{}};this.style={};this.clientHeight=200;}setPointerCapture(){}getAttribute(name){return this[name]??null;}setAttribute(name,value){this[name]=value;}getBoundingClientRect(){return {left:0,right:250,top:0,bottom:200};}}
+ const zone=new Element(),stick=new Element(),nub=new Element(),look=new Element(),fire=new Element('fire'),run=new Element('run'),grenade=new Element('grenade'),selector=new Element('grenadeType'),root=new Element();
+ const nodes={'[data-mobile-stick-zone]':zone,'[data-mobile-stick]':stick,'[data-mobile-nub]':nub,'[data-mobile-look]':look};root.querySelector=k=>nodes[k];root.querySelectorAll=()=>[fire,run,grenade,selector];root.contains=node=>node===root||node===fire;
  Object.defineProperty(globalThis,'window',{configurable:true,value:Object.assign(new EventTarget(),{matchMedia:()=>({matches:coarse})})});
  Object.defineProperty(globalThis,'document',{configurable:true,value:Object.assign(new EventTarget(),{documentElement:new Element()})});
  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{maxTouchPoints:points}});
  const mobile=new MobileControls({root,onLook(){},onAction(){},onModeChange,...overrides});mobile.show(true);
  const send=(node,type,id,x=100,y=100)=>{const e=new Event(type,{cancelable:true});Object.assign(e,{pointerId:id,pointerType:'touch',clientX:x,clientY:y});node.dispatchEvent(e);};
- return {mobile,zone,fire,look,run,send,restore(){for(const [k,d]of Object.entries(saved)){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}}};
+ return {mobile,zone,fire,look,run,grenade,selector,send,restore(){for(const [k,d]of Object.entries(saved)){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}}};
 }
 test('one finger cancellation keeps another owner firing until its final release',()=>{
  const f=fixture();try{for(const type of ['pointerup','pointercancel','lostpointercapture']){
@@ -93,5 +93,35 @@ test('saved touch On and Off override automatic pointer detection on the same pa
   assert(f.mobile.enabled);f.send(f.fire,'pointerdown',1);f.mobile.settings.touchMode='off';f.mobile.applyProfile();
   assert(!f.mobile.enabled);assert(!f.mobile.input().fire);f.send(document,'pointerdown',3);assert(!f.mobile.enabled);
   f.mobile.settings.touchMode='on';f.mobile.applyProfile();assert(f.mobile.enabled);
+ }finally{f.restore();}
+});
+
+test('a direct throw keeps a single finger through equip while independent move and look persist',()=>{
+ const phases=[],looks=[];
+ const f=fixture({onGrenade:phase=>phases.push(phase),onLook:(dx,dy)=>looks.push([dx,dy])});
+ try{
+  f.send(f.zone,'pointerdown',1);f.send(f.zone,'pointermove',1,100,60);
+  f.send(f.look,'pointerdown',2);f.send(f.grenade,'pointerdown',3);f.send(f.grenade,'pointerdown',4);
+  f.mobile.clearActions({preserveGrenade:true});
+  f.send(f.grenade,'pointerup',4);f.send(f.look,'pointermove',2,104,101);f.send(f.grenade,'pointermove',3,103,106);
+  assert.deepEqual(phases,['press']);assert.deepEqual(looks,[[4,1],[3,6]]);
+  assert.equal(f.mobile.stickId,1);assert(f.mobile.state.forward>.2);assert.equal(f.mobile.state.fire,false);
+  f.send(f.grenade,'pointerup',3);f.send(f.grenade,'lostpointercapture',3);
+  assert.deepEqual(phases,['press','release']);assert.equal(f.mobile.lookId,2);
+  f.send(f.selector,'pointerdown',7);f.send(f.selector,'pointerup',7);
+  assert.deepEqual(phases,['press','release','cycle']);
+ }finally{f.restore();}
+});
+test('touch cancellation and lifecycle resets invalidate direct throws including released quick taps',()=>{
+ const phases=[],f=fixture({onGrenade:phase=>phases.push(phase)});
+ try{
+  for(const end of ['pointercancel','lostpointercapture']){
+   f.send(f.grenade,'pointerdown',1);f.send(f.grenade,end,1);f.send(f.grenade,'pointerup',1);
+  }
+  f.send(f.grenade,'pointerdown',2);f.send(f.grenade,'pointerup',2);window.dispatchEvent(new Event('blur'));
+  f.send(f.grenade,'pointerdown',3);window.dispatchEvent(new Event('orientationchange'));f.send(f.grenade,'pointerup',3);
+  assert.deepEqual(phases,['press','cancel','press','cancel','press','release','cancel','press','cancel']);
+  f.grenade.setAttribute('aria-disabled','true');f.send(f.grenade,'pointerdown',4);f.send(f.grenade,'pointerup',4);
+  assert.deepEqual(phases.slice(9),['press','release']);assert.equal(f.mobile.state.fire,false);assert.equal(f.mobile.buttonPointers.size,0);
  }finally{f.restore();}
 });

@@ -63,13 +63,24 @@ try{
   assert.equal(await mode.inputValue(),'endless');
   assert.equal(await page.evaluate(()=>document.activeElement.classList.contains('map-tile')),true);
   await page.locator('#solo-class').selectOption('scout');
+  // Observe the actual GPU step through ordinary menu deployment. A healthy
+  // spawn prepares the shader but never composites an injury over the image.
+  await page.evaluate(async () => {
+    const {InjuryComposite} = await import(new URL('../src/fps/injury-composite.mjs', location.href));
+    window.injuryDraws = {prepare: 0, render: 0};
+    for (const method of ['prepare', 'render']) {
+      const original = InjuryComposite.prototype[method];
+      InjuryComposite.prototype[method] = function (...args) {
+        window.injuryDraws[method]++;
+        return original.apply(this, args);
+      };
+    }
+  });
   await page.locator('#start').click();
   await page.locator('#cs-loading').waitFor({state:'hidden',timeout:120000});
-  assert.deepEqual(await page.locator('#damage-overlay').evaluate(effect=>[
-    getComputedStyle(effect).boxShadow,
-    Number(getComputedStyle(effect,'::before').opacity),
-    Number(getComputedStyle(effect,'::after').opacity)
-  ]),['none',0,0],'A full-health spawn cannot have a persistent red edge.');
+  const injury = await page.evaluate(() => window.injuryDraws);
+  assert(injury.prepare > 0, 'The deployment must prepare the injury shader.');
+  assert.equal(injury.render, 0, 'A full-health spawn must use direct color output.');
   await page.waitForFunction(()=>/scout rifle/i.test(document.querySelector('#weapon-name').textContent)&&
     document.pointerLockElement===document.querySelector('#game'),null,{timeout:60000});
   assert(await page.locator('#pause').isHidden());

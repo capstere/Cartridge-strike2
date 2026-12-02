@@ -2,12 +2,16 @@
  * owns combat timing. A late decode is available to subsequent events only. */
 import {AudioSystem as ExistingAudio} from './strike-kit-audio.mjs';
 import {firstShotTakes, shotSound, decoderLead} from './shot-audio.mjs';
+import {movementSoundRange} from './movement.mjs';
 import {shotTiming} from './shot-timing.mjs';
-import {experienceCueTiming,impactSurface,menuClickFile,riposteCueUrl,softSurface,stepSurface} from './riposte-cues.mjs';
+import {experienceCueTiming,impactSurface,menuClickFile,movementBanks,riposteCueUrl,softSurface,stepSurface} from './riposte-cues.mjs';
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const personal=event=>({...event,audioBus:'personal'});
 const announcement=event=>({...event,audioBus:'announcement'});
+
+const localStepGain=Object.freeze({run:.18,rush:.30,sneak:.075});
+const remoteStepGain=Object.freeze({run:.26,rush:.34,crouch:.12,sneak:.075});
 
 const deployClips={tick:'ui/ui_tick.mp3',beep:'series/r_beep-1.mp3',go:'series/st_start.mp3'};
 export const RIPOSTE_AUDIO_FILES = Object.freeze([
@@ -15,7 +19,7 @@ export const RIPOSTE_AUDIO_FILES = Object.freeze([
   ...firstShotTakes.map(take => 'armes/'+take+'.mp3'),
   ...Object.keys(experienceCueTiming).filter(name=>name.startsWith('armes/')&&name.endsWith('-1.mp3')),
   ...['flesh','metal','concrete','glass','wood'].map(s => `impacts/i_${s}-1.mp3`),
-  'foley/f_pin.mp3','foley/s_slide_soft.mp3',
+  'foley/f_pin.mp3',
   ...['dry','draw','knife','knife_hit','throw','pickup'].map(s => `foley/f_${s}-1.mp3`),
   ...Object.keys(experienceCueTiming).filter(name=>name!==menuClickFile&&!name.startsWith('armes/')),
 ]);
@@ -149,32 +153,46 @@ export class AudioSystem extends ExistingAudio {
     const position=event.position || event;
     return Math.hypot((position.x||0)-this.listener.x,(position.y||0)-this.listener.y,(position.z||0)-this.listener.z);
   }
-  step(event,surface,gain,rate) {
-    // Cartridge carpet has no donor equivalent and keeps its soft room cue.
-    if(surface==='carpet'){
-      this.sample('footstep_carpet_00'+(this.serial%3),event,gain,rate);
-      return;
-    }
-    const take=surface==='concrete'&&this.serial%2===0 ? 2 : 1;
-    if(!this.playTake(`foley/s_${surface}-${take}.mp3`,event,gain,0,rate)){
+  movementTake(bank,event,gain,delay=0,pitch=.06) {
+    const names=movementBanks[bank];
+    const available=names.filter(name=>this.reuseBuffers.has(name));
+    const previous=this.lastTake.get(bank);
+    const choices=available.length>1 ? available.filter(name=>name!==previous) : available;
+    const name=choices[Math.floor(Math.random()*choices.length)] ?? names[0];
+    const rate=1+(2*Math.random()-1)*pitch;
+    if(!this.playTake(name,event,gain,delay,rate))return false;
+    this.lastTake.set(bank,name);
+    return true;
+  }
+  step(event,surface,gain,gear) {
+    if(!this.movementTake(surface,event,gain)){
       this.noise(event,.09,.5*gain,surface==='metal'?1400:800);
     }
+    if(gear)this.movementTake('gear',event,gain*.55,.015);
   }
-  movement(event,rate) {
+  movement(event) {
     const own=event.actorId===this.listenerId;
-    if(!own&&this.distance(event)>28)return;
+    if(!own && this.distance(event)>movementSoundRange(event.type))return;
+    if(event.type==='slide'){
+      if(!this.movementTake('slide_soft',event,.5,0,.05))this.noise(event,.65,.22,1100);
+      return;
+    }
     const floor=event.surface || this.world?.materialAt?.(event.x,event.z,event.y);
-    const surface=floor==='carpet' ? floor : stepSurface(floor);
+    const surface=stepSurface(floor),rush=event.mode==='rush';
     if(event.type==='jump'){
-      this.playTake('foley/s_jump-1.mp3',event,.5,0,rate);
-      this.step(event,surface,.16,rate);
-    } else if(event.type==='land'){
-      this.playTake(softSurface(surface)?'foley/s_land_soft.mp3':'foley/s_land-1.mp3',event,.42,0,rate);
-      this.step(event,surface,.20,rate);
-    } else {
-      const gain=event.mode==='run' ? .40 : ['sneak','crouch'].includes(event.mode) ? .075 : .28;
-      this.step(event,surface,gain,rate);
-      if(own&&event.mode==='run')this.playTake('foley/s_gear-1.mp3',event,gain*.55,.015,rate);
+      this.movementTake('jump',event,.5,0,.05);
+      this.step(event,surface,.16,own && rush);
+    }else if(event.type==='land'){
+      // Riposte's landing strength is based on downward speed immediately before contact.
+      const k=clamp((event.impactSpeed??12.5)*.08,.3,1.3);
+      this.movementTake(softSurface(surface)?'land_soft':'land',event,.42*Math.max(.5,k),0,.05);
+      this.step(event,surface,.20,own && rush);
+    }else{
+      if(own && event.mode==='crouch')return;
+      // The viewpoint and a remote soldier have separate mix levels in Riposte.
+      // Keep Cartridge's independent Sneak action quiet on both paths.
+      const level=own?localStepGain:remoteStepGain;
+      this.step(event,surface,level[event.mode]??level.run,own && rush);
     }
   }
   damage(event,rate) {
@@ -283,8 +301,8 @@ export class AudioSystem extends ExistingAudio {
       this.serial++;
       const rate=1+((this.serial%7)-3)*.015;
       switch(e.type){
-        case 'step': case 'jump': case 'land':
-          this.movement(e,rate);return;
+        case 'step': case 'jump': case 'land': case 'slide':
+          this.movement(e);return;
         case 'damage':
           this.damage(e,rate);return;
         case 'kill':
@@ -307,11 +325,6 @@ export class AudioSystem extends ExistingAudio {
         case 'shot':
           if(e.weapon==='knife'){name='foley/f_knife-1.mp3';gain=.35;}
           break;
-        case 'slide':
-          if(e.actorId!==this.listenerId&&this.distance(e)>30)return;
-          const slideRate=.95+.01*((e.serial || e.eventId || 5)%11);
-          if(!this.playTake('foley/s_slide_soft.mp3',e,.5,0,slideRate))this.noise(e,.65,.22,1100);
-          return;
         case 'impact':
           if(this.distance(e)>60)return;
           name=`impacts/i_${impactSurface(e.surface)}-1.mp3`;gain=.28;

@@ -11,6 +11,13 @@ const point = a => ({ x: a.x, y: a.y ?? 0, z: a.z });
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 
+/** Audible radius around a confirmed movement event, measured from the listener's ear. */
+export function movementSoundRange(type){
+  if(type==='slide')return 30;
+  if(type==='step'||type==='jump'||type==='land')return 28;
+  return 0;
+}
+
 export function moveActor(game, actor, input, dt, effects = true) {
   if (Number.isFinite(input.yaw)) actor.yaw = input.yaw;
   if (Number.isFinite(input.pitch)) actor.pitch = clamp(input.pitch, -1.49, 1.49);
@@ -21,7 +28,7 @@ export function moveActor(game, actor, input, dt, effects = true) {
   // Store the base slide speed. Activation or expiry mid-slide must take
   // effect on exactly the same movement tick in prediction and authority.
   if(started)actor.slideSpeed/=speedScale;
-  if(started && effects)game.emit('slide',actor,{surface:game.world.materialAt(actor.x,actor.z)});
+  if(started && effects)game.emit('slide',actor,{surface:game.world.materialAt(actor.x,actor.z,actor.y)});
   const sliding=actor.slideUntil>time;
   const slideJump=sliding && input.jump && !actor.jumpHeld && actor.onGround &&
     (!game.world.canStand || game.world.canStand(actor,game.config.standingHeight));
@@ -57,16 +64,21 @@ export function moveActor(game, actor, input, dt, effects = true) {
     dx=distance*actor.travelDirX;dz=distance*actor.travelDirZ;
   }
   if (input.moveWorld) { dx = input.moveWorld.x; dz = input.moveWorld.z; }
-  if (input.jump && !actor.jumpHeld && actor.onGround && !actor.crouching) { actor.vy = game.config.jumpSpeed; actor.onGround = false; effects && game.emit('jump', actor); }
+  if (input.jump && !actor.jumpHeld && actor.onGround && !actor.crouching) {
+    actor.vy=game.config.jumpSpeed;
+    actor.onGround=false;
+    if(effects)game.emit('jump',actor,{surface:game.world.materialAt(actor.x,actor.z,actor.y),mode:actor.rushing?'rush':mode});
+  }
   actor.jumpHeld = !!input.jump;
   actor.vy -= game.config.gravity * dt;
   const before = point(actor), wasGrounded = actor.onGround;
+  const impactSpeed=Math.max(0,-actor.vy);
   const result = moveBody(game, actor, dx, actor.vy * dt, dz);
   if (result.onGround !== undefined) actor.onGround = result.onGround;
   if (!game.world.layeredTerrain && actor.y <= .001) { actor.y = Math.max(0, actor.y); actor.onGround = true; }
   if (actor.onGround && actor.vy < 0) actor.vy = 0;
   if (result.ceiling && actor.vy > 0) actor.vy = 0;
-  if (effects && !wasGrounded && actor.onGround) game.emit('land', actor, { surface: game.world.materialAt(actor.x, actor.z, actor.y) });
+  if (effects && !wasGrounded && actor.onGround) game.emit('land', actor, {surface:game.world.materialAt(actor.x,actor.z,actor.y), impactSpeed, mode});
   const moved = distance(actor, before); actor.moving = moved / dt; actor.distanceWalked += moved;
   advanceRush(actor,rush,dt,runSpeed);
   if((actor.rushing || (actor.slideBuffer>0 && !sliding)) && moved>.001){
@@ -76,10 +88,26 @@ export function moveActor(game, actor, input, dt, effects = true) {
     const blocked=moved<.35*Math.hypot(dx,dz);
     if(blocked || !actor.onGround || slideJump)endSlide(actor,time,blocked);
   }
+  // Keep the accepted walk distance (including partial stick travel) separate from
+  // the existing hearing clock. Prediction replays never enqueue audible strikes.
+  if(effects){
+    if(actor.strideLife!==actor.lifeId || actor.strideEpoch!==actor.controlEpoch || actor.stridePhase==null){
+      actor.strideLife=actor.lifeId;actor.strideEpoch=actor.controlEpoch;actor.stridePhase=.25;
+    }
+    const stride=actor.bot ? (actor.rushing?2.8:2.2) : (actor.rushing?2.7:2.1);
+    actor.stridePhase+=moved/stride;
+    if(actor.stridePhase>=1){
+      actor.stridePhase%=1;
+      if(actor.onGround && wasGrounded && !sliding && actor.moving>.8){
+        game.emit('step',actor,{mode:actor.rushing?'rush':mode==='rush'?'run':mode,
+          surface:game.world.materialAt(actor.x,actor.z,actor.y)},'presentation');
+      }
+    }
+  }
   if (!sliding && moved > .001 && actor.onGround && game.state.time - actor.lastStep > (mode === 'rush' ? .29 : mode === 'run' ? .36 : mode === 'sneak' ? .66 : .75)) {
     actor.lastStep = game.state.time;
-    if (effects) game.emit('step', actor, { mode, surface: game.world.materialAt(actor.x, actor.z, actor.y) });
-    if (effects && !actor.isPlayer && actor.controllerType !== 'human' && game.random() < .33) game.emit('rustle', actor, { mode });
+    if (effects) game.emit('step', actor, { mode, surface: game.world.materialAt(actor.x, actor.z, actor.y) }, 'hearing');
+    if (effects && !actor.isPlayer && actor.controllerType !== 'human' && game.random() < .33) game.emit('rustle', actor, { mode }, 'hearing');
   }
 }
 export function moveBody(game, actor, dx, dy, dz) {

@@ -51,3 +51,15 @@ test('controller navigation skips unsupported Solo modes and disabled option gro
  assert(!changePadOption(select,1,false));assert(changePadOption(select,1,true));assert.equal(select.selectedIndex,1);
  select.options[3].disabled=true;assert(!changePadOption(select,1,true));
 });
+
+test('legacy v1 anchors survive importing and editing the new optional controls',()=>{
+  const existing={fire:{x:.83,y:.52,size:62,opacity:.65},stick:{x:.23,y:.79,size:92,opacity:.9}};
+  const old=importTouchProfile(JSON.stringify({version:1,settings:{touchRun:'button',touchQuickShot:true},layout:existing}));
+  assert.deepEqual(old.layout,existing);
+  assert.deepEqual([old.settings.touchSneak,old.settings.touchDrop,old.settings.touchInspect],[false,false,false]);
+  const additions=Object.fromEntries(['grenade','grenadeType','sneak','drop','inspect'].map((key,i)=>
+    [key,{x:.38+i*.1,y:.3,size:48+i,opacity:.5}]));
+  const exported=exportTouchProfile({...old.settings,touchSneak:true,touchInspect:true},{...old.layout,...additions});
+  const result=importTouchProfile(exported);
+  assert.deepEqual(result.layout,{...existing,...additions});assert(result.settings.touchQuickShot&&result.settings.touchInspect&&result.settings.touchSneak);
+});

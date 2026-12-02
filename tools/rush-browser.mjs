@@ -232,12 +232,11 @@ async function play(touch) {
    if(touch)await touchEvent('touchEnd',[]);else{await page.keyboard.up('w');await page.keyboard.up('x');}
    await steps(45,60);
    if(touch){
-     await page.locator('#mobile-more').tap();
-     await page.locator('[data-mobile-action=grenade]').tap();
-   }else await page.keyboard.press('4');
-   await steps(19,60);
-   const trigger=touch?{...await center('[data-mobile-action=fire]'),id:3}:null;
-   if(touch)await touchEvent('touchStart',[trigger]);else await page.mouse.down();
+     await touchEvent('touchStart',[{...await center('[data-mobile-action=grenade]'),id:3}]);
+     await steps(19,60);
+   }else{
+     await page.keyboard.press('4');await steps(19,60);await page.mouse.down();
+   }
    const hold=await steps(32,60);
    assert(hold.at(-1).cartridge?.deadline>0 && hold.at(-1).stock===1 && hold.at(-1).grenades===0,profile+' actual manual hold');
    await capture(profile+'-hold',true);
@@ -251,20 +250,27 @@ async function play(touch) {
      const gameCategory=page.locator('#pause-settings [data-options-category=game]');
      if (await gameCategory.isVisible()) await gameCategory.tap();
      await page.locator('#pause [data-setting=hudMode]').selectOption('full');
+     const categories=page.locator('#pause-settings');
+     await categories.locator('[data-options-all]').click();
+     await categories.locator('[data-options-category=controls]').click();
+     await categories.locator('[data-setting=touchInspect]').check();
+     await categories.locator('[data-setting=touchRun]').selectOption('button');
      await page.locator('#pause-options-back').click();
      await page.locator('#resume').tap();await steps(3,60);
-     await page.locator('#mobile-more').tap();await page.locator('[data-utility=inspect]').tap();await steps(5,60);
-     assert(await page.evaluate(()=>__fps.renderer.inspectUntil>__fps.game.state.time),'Full Solo inspect via touch');
+     await page.locator('[data-mobile-action=inspect]').tap();await steps(5,60);
+     assert(await page.evaluate(()=>__fps.renderer.inspectUntil>__fps.game.state.time),'Optional Full Solo inspect via touch');
+     await page.locator('#mobile-more').tap();
      const neighbors=await page.evaluate(()=>['#mobile-more','[data-mobile-action=buy]','[data-mobile-action=pause]'].map(selector=>{
        const el=document.querySelector(selector),r=el.getBoundingClientRect();
        return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
      }));
      assert(neighbors.every(Boolean),'More, Buy and Pause each have an independent target in Full Solo');
-     await page.locator('#mobile-more').tap();await page.locator('[data-utility=rush]').tap();
+     await page.locator('#mobile-more').tap();
+     await page.locator('[data-mobile-action=run]').tap();
      const b=await page.locator('[data-mobile-stick-zone]').boundingBox();
      let pos={x:b.x+b.width*.43,y:b.y+b.height*.65,id:1};await touchEvent('touchStart',[pos]);
      pos={...pos,y:pos.y-38};await touchEvent('touchMove',[pos]);
-     const assisted=await steps(12,60);assert(assisted.at(-1).weight>.3,'Full Solo Rush via utility and inner stick');
+     const assisted=await steps(12,60);assert(assisted.at(-1).weight>.3,'Full Solo Rush via optional Run and inner stick');
      await touchEvent('touchEnd',[]);await capture('touch-full-solo',true);
    }
    handling.push({profile,slide,hold,cast});

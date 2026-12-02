@@ -13,13 +13,15 @@ const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const HELD = new Set(['fire', 'jump', 'crouch', 'interact', 'sneak']);
 
 export class MobileControls {
-  constructor({ root, onLook, onAction, onFirePress, onModeChange, settings={}, scopeTrigger, cancelThrow }) {
+  constructor({ root, onLook, onAction, onFirePress, onModeChange, settings={}, scopeTrigger, cancelThrow, onGrenade }) {
     this.settings=normalizeTouchProfile(settings);
     this.autoDetected=isTouchDevice();
     this.enabled=this.settings.touchMode==='on' || (this.settings.touchMode==='auto' && this.autoDetected);
     this.onModeChange=onModeChange;
     this.scopeTrigger=scopeTrigger;
     this.cancelThrow=cancelThrow;
+    this.onGrenade=onGrenade;
+    this.grenadePointer=null;
     this.onFirePress=onFirePress;
     this.touchCapable = this.autoDetected || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
     this.root = root;
@@ -132,6 +134,10 @@ export class MobileControls {
         if (record !== button) return;
         this.buttonPointers.delete(e.pointerId);
         this.buttonDrags.delete(e.pointerId);
+        if (action==='grenade' && this.grenadePointer===e.pointerId) {
+          this.grenadePointer=null;
+          this.onGrenade?.(e.type==='pointerup'?'release':'cancel');
+        }
         if(action==='run'&&this.steadyPointer===e.pointerId){
           this.steadyPointer=null;this.state.steady=false;this.updateRun();
         }
@@ -147,10 +153,21 @@ export class MobileControls {
         if (!this.visible || (e.pointerType === 'mouse' && e.button !== 0)) return;
         e.preventDefault();
         e.stopPropagation();
+        if (action==='grenade' && this.grenadePointer!==null) return;
         if (this.buttonPointers.has(e.pointerId) || (action==='fire' && this.scopedFinger!=null)) return;
         this.buttonPointers.set(e.pointerId, button);
         try {button.setPointerCapture(e.pointerId);} catch {}
         button.classList.add('pressed');
+        if (action==='grenade') {
+          this.grenadePointer=e.pointerId;
+          this.buttonDrags.set(e.pointerId,[e.clientX,e.clientY]);
+          this.onGrenade?.('press');
+          return;
+        }
+        if (action==='grenadeType') {
+          if (this.grenadePointer===null) this.onGrenade?.('cycle');
+          return;
+        }
         if(action==='crouch' && !this.state.crouch)this.crouchEdge=true;
         if (action==='run') {
           if(this.scopeSteady){
@@ -167,7 +184,7 @@ export class MobileControls {
           if (!this.state.fire) onFirePress?.();
         }
         if (HELD.has(action)) this.state[action] = true;
-        else this.onAction(action);
+        else this.onAction(action==='drop' && button.hasAttribute('data-bomb-drop')?'dropBomb':action);
       });
       button.addEventListener('pointermove',e=>{
         const previous=this.buttonDrags.get(e.pointerId);
@@ -177,6 +194,11 @@ export class MobileControls {
         this.buttonDrags.set(e.pointerId,[e.clientX,e.clientY]);
       });
       for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, release);
+      if (action==='grenade' || action==='grenadeType') button.addEventListener('click',e=>{
+        if(e.detail!==0 || !this.visible || this.grenadePointer!==null || button.getAttribute('aria-disabled')==='true')return;
+        if(action==='grenadeType')this.onGrenade?.('cycle');
+        else {this.onGrenade?.('press');this.onGrenade?.('release');}
+      });
       button.addEventListener('contextmenu', e => e.preventDefault());
     }
     this.applyProfile();
@@ -253,15 +275,28 @@ export class MobileControls {
 
   input() { const frame={...this.state,fire:this.state.fire||!!this.firePulse,crouchEdge:!!this.crouchEdge};this.crouchEdge=false;this.firePulse=false;return frame; }
 
+  cancelGrenade() {
+    // A quick tap may still await authority after the finger is up.
+    this.onGrenade?.('cancel');
+    if(this.grenadePointer===null)return;
+    const id=this.grenadePointer,button=this.buttonPointers.get(id);
+    this.grenadePointer=null;
+    this.buttonPointers.delete(id);this.buttonDrags?.delete(id);
+    button?.classList.remove('pressed');
+  }
+
   // Weapon changes release held actions without stealing the thumbs' drag ownership.
-  clearActions() {
+  clearActions({preserveGrenade=false}={}) {
+    if(!preserveGrenade)this.cancelGrenade();
     this.crouchEdge=false;this.firePulse=false;
     if (this.scopedFinger!=null) this.scopeTrigger?.('cancel');
     this.scopedFinger=this.steadyPointer=null;this.state.steady=false;
-    this.buttonDrags?.clear();
+    for(const id of this.buttonDrags?.keys()||[])if(id!==this.grenadePointer)this.buttonDrags.delete(id);
     for (const action of HELD) this.state[action] = false;
-    this.buttonPointers.clear();
-    if (this.root) for (const button of this.root.querySelectorAll('.mobile-button')) button.classList.remove('pressed');
+    for(const [id,button] of this.buttonPointers)if(id!==this.grenadePointer){
+      button.classList.remove('pressed');
+      this.buttonPointers.delete(id);
+    }
   }
 
   clear() {

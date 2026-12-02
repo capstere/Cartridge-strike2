@@ -1,3 +1,5 @@
+import {InjuryFeedback} from './damage-feedback.mjs';
+import {InjuryComposite} from './injury-composite.mjs';
 import {matchesPreparedSpawn,prepareMatchFrames} from './spawn-preparation.mjs';
 import {createReplayHitMarker,disposeReplayRender} from './replay-render.mjs';
 import {DominationFlags} from './domination-flags.mjs';
@@ -125,12 +127,14 @@ export class Renderer extends EngineRenderer {
       if(scene===this.viewScene)this.applyInspection();
       return this.nativeRender(scene,camera);
     };
+    this.injury=new InjuryFeedback();
+    this.injuryComposite=new InjuryComposite(this.renderer);
     this.replayHitMarker=createReplayHitMarker();
     this.viewFill=new THREE.DirectionalLight(0xb5d8ee,.75);this.viewFill.position.set(2,.5,-1);this.viewScene.add(this.viewFill);
     this.scene.environmentIntensity=.72;
     this.combatVisuals=new CombatVisuals(this.scene,world,settings);
     this.contextRevision=0;
-    this.contextLost=e=>{e.preventDefault();this.contextRevision++;this.preparedSpawnKey=null;this.spawnFramePrepared=false;};
+    this.contextLost=e=>{e.preventDefault();this.contextRevision++;this.preparedSpawnKey=null;this.spawnFramePrepared=false;this.injury.reset();this.injuryComposite.reset();};
     canvas.addEventListener('webglcontextlost',this.contextLost);
     this.presentationDisposed=false;this.presentationRestores=[];this.presentationField=null;
     // Stage the field before the existing app declares its assets ready. Never bake in render().
@@ -427,8 +431,14 @@ export class Renderer extends EngineRenderer {
       this.dominationFlags.update(game.state.zones,game.team,game.state.time);
     }else if(this.dominationFlags)this.dominationFlags.root.visible=false;
     this.presentationGame=game;this.glassVisuals?.update(game.state.time);this.combatVisuals?.update(game);this.livingScene?.update(game.state.time);this.actionVisuals?.update(game,this.camera);super.render(game,viewActor,dt);
+    if(this.injury.frame(game,viewActor??game.player)){
+      this.injuryComposite.render(this.injury,game.state.time,this.settings);
+      this.stats.drawCalls=this.renderer.info.render.calls;
+      this.stats.triangles=this.renderer.info.render.triangles;
+    }
   }
-  events(events,game){
+  events(events,game,{presentInjury=true}={}){
+    if(presentInjury)this.injury.events(events,game);
     this.glassVisuals?.events(events,game);this.combatVisuals?.events(events,game);
     const playerHit=e=>e.sourceId===game.player?.id && (
       game.actors.some(a=>a.id===e.actorId && combatOpponents(game.player,a,game.state.mode)) ||
@@ -437,6 +447,7 @@ export class Renderer extends EngineRenderer {
     this.actionVisuals?.events(events,game);
   }
   resetTransient(){
+    this.injury?.reset();
     super.resetTransient();this.zombieVisuals?.clear();this.inspectAt=-Infinity;this.combatVisuals?.clear();this.actionVisuals?.clear();
     // New rounds must not inherit recoil springs or footsteps from the previous life.
     for(const model of this.weaponCache?.values()||[])if(model.userData.presentationMotion)model.userData.presentationMotion.time=null;
@@ -445,6 +456,7 @@ export class Renderer extends EngineRenderer {
   dispose({keepCharacterLibrary=false}={}){
     if(this.presentationDisposed)return;this.presentationDisposed=true;
     this.renderer.domElement.removeEventListener('webglcontextlost',this.contextLost);
+    this.injuryComposite.dispose();
     disposeReplayRender(this);this.replayHitMarker.geometry.dispose();this.replayHitMarker.material.dispose();
     if(keepCharacterLibrary)releaseMapGpuResources([this.scene,this.viewScene,...this.weaponCache.values()]);
     this.dominationFlags?.dispose();

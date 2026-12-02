@@ -112,7 +112,7 @@ try {
     const {game:g,mobile:m,tactical:t}=__fps,a=g.player,r=__fps.renderer.renderer,gl=r.getContext();
     return {time:g.state.time,alive:a.alive,x:a.x,z:a.z,yaw:a.yaw,pitch:a.pitch,rush:a.rushWeight,slide:a.slideUntil-g.state.time,
       aim:a.aimAmount,ammo:g.item(a)?.ammo,weapon:a.weapon,cartridge:!!a.cartridge,grenades:g.state.grenades.length,
-      manualFire:m.state.fire,stick:m.stickId,look:m.lookId,buttons:m.buttonPointers.size,
+      manualFire:m.state.fire,grenadePointer:m.grenadePointer,stick:m.stickId,look:m.lookId,buttons:m.buttonPointers.size,
       scopeHeld:!!t.scopeHold,paused:g.state.paused,frame:r.info.render.frame,
       goldRing:m.stick.classList.contains('rushing'),reticleOpacity:Number(getComputedStyle(document.querySelector('#crosshair')).opacity),
       weaponY:__fps.renderer.weaponModel?.position.y,weaponRoll:__fps.renderer.weaponModel?.rotation.z,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight]};
@@ -153,24 +153,27 @@ try {
   await p.waitForFunction(()=>!__fps.modal&&__fps.game.player.alive);
   await phase('Checking grenade hold and release');
   result.grenadeSelection=[];
-  const equipHE=async()=>{for(const weapon of ['smoke','flash','he']){
-    await press(p.locator('#mobile-more'));await press(p.locator('[data-mobile-action=grenade]'));
-    await p.waitForFunction(id=>__fps.game.player.weapon===id,weapon,{timeout:5000});
-    result.grenadeSelection.push(weapon);await phase('Selected '+weapon);
-  }};
-  await equipHE();
-  const throwButton=p.getByRole('button',{name:'Throw selected grenade'});
-  await p.waitForFunction(()=>{
-    const f=__fps,a=f.game.player;return a.alive&&a.weapon==='he'&&f.tactical.weapon==='he'&&!a.action&&f.game.state.time>a.nextShot;
-  });
-  const throwAt=await center('[data-mobile-action=fire]');
+  const direct=p.locator('[data-mobile-action=grenade]');
+  const changeType=p.locator('[data-mobile-action=grenadeType]');
+  const chooseHE=async()=>{
+    // Cycling the utility must not equip it or consume a round.
+    const before=await observe();
+    for(const name of ['SMOKE','FLASH','HE']){
+      await press(changeType);
+      await p.waitForFunction(name=>document.querySelector('.grenade-stock')?.textContent.startsWith(name+' ×'),name);
+      assert.equal((await observe()).weapon,before.weapon);
+      result.grenadeSelection.push(name);
+    }
+  };
+  await chooseHE();
+  const throwAt=await center('[data-mobile-action=grenade]');
   const hit=await p.evaluate(({x,y})=>{const el=document.elementFromPoint(x,y);return {action:el?.closest('[data-mobile-action]')?.dataset.mobileAction,tag:el?.tagName,id:el?.id};},throwAt);
-  result.throwTarget={throwAt,hit};assert.equal(hit.action,'fire',JSON.stringify({throwAt,hit}));
+  result.throwTarget={throwAt,hit};assert.equal(hit.action,'grenade',JSON.stringify({throwAt,hit}));
   await down(4,throwAt);
-  result.grenadePress=await observe();await phase('HE trigger pressed');
-  assert(result.grenadePress.manualFire,'Physical pointer reaches the held Throw control');
+  result.grenadePress=await observe();await phase('HE control pressed');
+  assert(result.grenadePress.grenadePointer!==null&&!result.grenadePress.manualFire,'Direct throw owns the pointer independently of firearm input');
   await p.waitForFunction(()=>!!__fps.game.player.cartridge?.deadline,null,{timeout:5000});
-  result.grenadeHeld=await observe();assert(await throwButton.isVisible());await snap('grenade-held');
+  result.grenadeHeld=await observe();assert(await direct.isVisible());await snap('grenade-held');
   await up(4);await p.waitForFunction(()=>!__fps.game.player.cartridge);
   result.thrown=await p.evaluate(()=>{
     const g=__fps.game,projectile=g.state.grenades.find(v=>v.type==='he'&&v.ownerId===g.player.id);
@@ -221,9 +224,9 @@ try {
   await press(p.locator('#mobile-more'));await press(p.locator('[data-mobile-action=buy]'));
   await press(p.locator('#shop [data-item=he]'));
   await p.waitForFunction(()=>document.querySelector('#buy-message').dataset.outcome==='accepted');
-  await press(p.locator('#return-buy'));await equipHE();
-  await p.waitForFunction(()=>{const f=__fps,a=f.game.player;return a.alive&&f.tactical.weapon==='he'&&!a.action&&f.game.state.time>a.nextShot;});
-  await down(4,await center('[data-mobile-action=fire]'));
+  await press(p.locator('#return-buy'));
+  await p.waitForFunction(()=>document.querySelector('.grenade-stock').textContent.startsWith('HE ×'));
+  await down(4,await center('[data-mobile-action=grenade]'));
   await p.waitForFunction(()=>!!__fps.game.player.cartridge?.deadline,null,{timeout:5000});
   result.sameAspect=await p.evaluate(()=>{
     const g=__fps.game,deadline=g.player.cartridge.deadline,viewport=[innerWidth,innerHeight];
