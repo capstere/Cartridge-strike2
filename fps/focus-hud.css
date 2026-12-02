@@ -71,7 +71,7 @@ html[data-hud=clean] #mobile-controls .mobile-crouch{top:auto;right:max(12px,env
 html[data-hud=clean] #mobile-controls .mobile-interact{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 136px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px)}
 html[data-hud=clean] #mobile-controls .mobile-weapon{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 72px);bottom:max(10px,env(safe-area-inset-bottom));height:48px;border-radius:8px}
 html[data-hud=clean] #mobile-controls .mobile-reload{top:auto;right:calc(max(12px,env(safe-area-inset-right)) + 136px);bottom:max(10px,env(safe-area-inset-bottom));height:48px;border-radius:8px}
-html[data-hud=clean] #mobile-controls .mobile-restart{left:50%;right:auto;top:auto;bottom:40%;transform:translateX(-50%);width:120px;height:48px;border-radius:8px}
+html[data-hud=clean] #mobile-controls .mobile-restart{left:50%;right:auto;top:auto;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:120px;height:48px;border-radius:8px}
 html[data-hud=clean] #mobile-controls .mobile-portrait-note{display:none}
 html[data-hud=clean] #mobile-controls .mobile-stick{box-shadow:none;opacity:.2}
 html[data-hud=clean] #mobile-controls .mobile-stick.active{opacity:.8}
@@ -153,7 +153,7 @@ html #mobile-controls .mobile-stick[data-mobile-stick].active.rushing::after{bor
    prompt above the interaction row, visible against either world or flash. */
 @media (orientation:landscape) and (max-height:520px){
   html.touch-fps[data-hud=clean] #hud #reload-text:not(:empty){
-    position:fixed;top:68%;left:50%;transform:translate(-50%,-50%);
+    position:fixed;top:73%;left:38%;transform:translate(-50%,-50%);
     width:max-content;max-width:38vw;padding:3px 8px;text-align:center;
     line-height:1.2;font-size:11px!important;font-weight:700;
     color:#ffd9b9!important;background:#080b0fe8;pointer-events:none;

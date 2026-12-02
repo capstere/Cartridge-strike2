@@ -66,6 +66,16 @@ try {
           objective:!q('control-card').hidden,recap:q('death-cause').textContent,next:q('respawn-status').textContent};
       },action);
       result.frames.push(state);
+      if(!baseline && touch && action==='combined'){
+        const clear=await page.evaluate(()=>{
+          const prompt=document.querySelector('#reload-text').getBoundingClientRect();
+          return [...document.querySelector('#combat-rewards').children].every(row=>{
+            const reward=row.getBoundingClientRect();
+            return prompt.right<=reward.left || prompt.left>=reward.right || prompt.top>=reward.bottom || prompt.bottom<=reward.top;
+          });
+        });
+        assert(clear,'touch reload instruction stays clear of all three reward rows');
+      }
       if(['head','combined','death'].includes(action))await page.screenshot({path:join(output,`${surface}-${action}.jpg`),type:'jpeg',quality:86});
     }
     const replaySkip=page.locator('#replay-skip');
@@ -75,6 +85,12 @@ try {
       return {visible:!document.querySelector('#spectate').hidden,killer:document.querySelector('#death-cause').textContent,
         next:document.querySelector('#respawn-status').textContent,life:f.game.player.lifeId};
     });
+    if(!baseline && touch){
+      const restart=page.locator('[data-mobile-action=restart]');
+      assert(await restart.isHidden(),'automatic respawn leaves the countdown clear');
+      await restart.dispatchEvent('pointerdown',{pointerId:8,pointerType:'touch'});
+      assert(await page.evaluate(()=>!__fps.game.player.alive),'a stale touch cannot restart the current match');
+    }
     await page.screenshot({path:join(output,surface+'-spectate.jpg'),type:'jpeg',quality:86});
     result.respawn=await page.evaluate(()=>{
       const f=__fps,g=f.game,p=g.player;

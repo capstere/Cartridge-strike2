@@ -41,7 +41,7 @@ test('all magazine-fed families withdraw their old magazine and carry the replac
     pose(.61);assert(d.magazine.position.equals(d.magazineHome));assert.equal(item.ammo,w.magazine);
     pose(1);assert(d.leftHand.position.distanceTo(d.handPose.grips[1].position)<1e-8);
     assert.equal(d.leftHand.parent,d.arms);assert.equal(d.leftArm.parent,d.arms);
-    
+
   }
 });
 test('the launcher retains its own moving rocket attachment',()=>{
@@ -90,7 +90,7 @@ test('Scout bolt follows its replicated interval and stays locked after the fina
     if(age===.72)assert(previous-d.slide.position.z>.085);
   }
   actor.boltUntil=0;animateWeapon(model,actor,10.5,1/60,{shotAt:10});assert.equal(d.slide.rotation.z,0);
-  
+
 });
 test('running and turning during inspection keeps the end of the support arm below the screen', async () => {
   const {Game} = await import('./game.mjs');

@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -12,6 +13,13 @@ const page=await context.newPage();
 const report={revision:execFileSync('git',['-C',process.env.CS3_SOURCE_ROOT||'.','rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   date:new Date().toISOString(),browser:browser.version(),viewport:[],clarity:[],errors:[]};
 page.on('pageerror',e=>report.errors.push(e.message));
+function verifyQualitySurface(sample,scale){
+  assert.deepEqual(sample.inner,[844,390]);assert.deepEqual(sample.visual,[844,390,1]);
+  assert.deepEqual(sample.rect,[844,390]);assert.equal(sample.dpr,2);
+  assert.equal(sample.scale,scale);assert(Math.abs(sample.ratio-.78*scale)<1e-8);
+  assert.deepEqual(sample.buffer,[Math.floor(844*.78*scale),Math.floor(390*.78*scale)]);
+  assert(sample.cameras.every(aspect=>Math.abs(aspect-844/390)<1e-8));
+}
 try{
   await page.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',dynamicResolution:true,firefight:false,wanderers:false})));
   await page.goto(origin+(process.env.FPS_TEST_PATH||'/fps/')+'?test&screen=solo&level=floor5-prepared&seed=42');
@@ -73,6 +81,7 @@ mean=sum(observations)/len(observations)
 print(json.dumps({'disc':[right-left,bottom-top],
     'edgeRmsPx':round(sqrt(sum((v-mean)**2 for v in observations)/len(observations)),3)}))
 `,filename],{encoding:'utf8'})));
+    if(label.startsWith('density-')){const scale=Number(label.slice(8))/100;verifyQualitySurface(row,scale);verifyQualitySurface(await page.evaluate(()=>viewSample()),scale);}
     report.viewport.push(row);
   }
   const cdp=await page.context().newCDPSession(page);
@@ -94,7 +103,7 @@ print(json.dumps({'disc':[right-left,bottom-top],
   report.backgroundTabHidden=await page.evaluate(()=>document.hidden);
   await page.bringToFront();await other.close();
   await cdp.send('Page.setWebLifecycleState',{state:'frozen'});await cdp.send('Page.setWebLifecycleState',{state:'active'});
-  await capture('resume');await cdp.detach();
+  await capture('resume');
   report.events=await page.evaluate(()=>surfaceEvents);
   for(const scale of [.55,.7,1,.7,.55]){
     const sample=await page.evaluate(async scale=>{
@@ -103,13 +112,14 @@ print(json.dumps({'disc':[right-left,bottom-top],
         r.resScale=r.adaptiveResolution.scale=scale;r.adaptiveResolution.lastCheck=Infinity;
         r.renderer.setPixelRatio(.78*scale);r.resize();r.render(g,g.player,1/60);
       }
-      const frames=[];let previous=0;
+      const initialSurface=viewSample(),frames=[];let previous=0;
       for(let i=0;i<50;i++){
         const stamp=await new Promise(requestAnimationFrame);r.render(g,g.player,1/60);
         if(i>8)frames.push(stamp-previous);previous=stamp;
       }
-      return {...viewSample(),frames,drawCalls:r.stats.drawCalls,triangles:r.stats.triangles};
+      return {...viewSample(),initialSurface,frames,drawCalls:r.stats.drawCalls,triangles:r.stats.triangles};
     },scale);
+    verifyQualitySurface(sample.initialSurface,scale);verifyQualitySurface(sample,scale);
     report.clarity.push(sample);
     if(!report.clarity.slice(0,-1).some(previous=>previous.scale===scale)){
       const filename=join(out,'floor5-low-'+Math.round(scale*100)+'.jpg');
@@ -120,7 +130,9 @@ print(json.dumps({'disc':[right-left,bottom-top],
         draw();
       });
       try{
+        verifyQualitySurface(await page.evaluate(()=>viewSample()),scale);
         await page.screenshot({path:filename,type:'jpeg',quality:90,scale:'css'});
+        verifyQualitySurface(await page.evaluate(()=>viewSample()),scale);
         execFileSync('python3',['-c',
           'from PIL import Image,ImageStat; import sys; assert ImageStat.Stat(Image.open(sys.argv[1])).stddev[0]>12, "world image missing"',filename]);
       }finally{await page.evaluate(()=>cancelAnimationFrame(window.qualityCapture));}
@@ -144,6 +156,7 @@ print(json.dumps({'disc':[right-left,bottom-top],
     await page.waitForFunction(()=>__fps.renderer.spawnFramePrepared&&!__fps.renderer.renderer.getContext().isContextLost(),null,{timeout:115000});
     report.recovery={...context,...await page.evaluate(()=>({generation:__fps.renderer.contextRevision,prepared:!!__fps.renderer.preparedSpawnKey}))};
   }
+  await cdp.detach();
 }finally{
   await writeFile(join(out,'viewport.json'),JSON.stringify(report)+'\n');await browser.close();
 }

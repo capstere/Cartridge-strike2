@@ -10,7 +10,9 @@ const browser = await chromium.launch({
   headless: process.env.FPS_NETWORK_HEADED !== '1',
   args: process.env.FPS_NETWORK_HEADED === '1'
     ? ['--ozone-platform=wayland','--use-angle=gl-egl','--disable-dev-shm-usage']
-    : ['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'],
+    : process.env.FPS_NETWORK_ANGLE==='gl-egl'
+      ? ['--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl','--enable-gpu','--disable-software-rasterizer']
+      : ['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'],
 });
 let page;
 try {

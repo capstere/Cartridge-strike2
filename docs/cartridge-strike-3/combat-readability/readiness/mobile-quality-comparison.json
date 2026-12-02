@@ -1,0 +1,149 @@
+{
+  "required": {
+    "inner": [
+      844,
+      390
+    ],
+    "visual": [
+      844,
+      390,
+      1
+    ],
+    "rect": [
+      844,
+      390
+    ],
+    "dpr": 2,
+    "lowCap": 0.78
+  },
+  "series": {
+    "before": {
+      "source": "d161a12683beef50dd1e85b00eac786a95b000d9",
+      "build": "0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6",
+      "includedLegs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "excludedLegs": [
+        {
+          "leg": 0,
+          "scale": 0.55,
+          "inner": [
+            844,
+            303
+          ],
+          "rect": [
+            844,
+            303
+          ],
+          "visual": [
+            844,
+            303,
+            1
+          ],
+          "dpr": 1,
+          "buffer": [
+            362,
+            129
+          ],
+          "cameras": [
+            2.7854785478547854,
+            2.7854785478547854
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "scale": 0.55,
+          "count": 41,
+          "fps": 39.68,
+          "p50Ms": 33.2,
+          "p95Ms": 33.4,
+          "maxMs": 33.5
+        },
+        {
+          "scale": 0.7,
+          "count": 82,
+          "fps": 38.44,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50
+        },
+        {
+          "scale": 1,
+          "count": 41,
+          "fps": 31.54,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 66.7
+        }
+      ]
+    },
+    "after": {
+      "source": "2dbb3c6e739e7f3fd45262b9c4f3df2d5e22918d",
+      "build": "0b49fa150c0291d1e61c1646ed433bb08201fe51fafedcd8199970ca58f9054e",
+      "includedLegs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "excludedLegs": [
+        {
+          "leg": 0,
+          "scale": 0.55,
+          "inner": [
+            844,
+            303
+          ],
+          "rect": [
+            844,
+            303
+          ],
+          "visual": [
+            844,
+            303,
+            1
+          ],
+          "dpr": 1,
+          "buffer": [
+            362,
+            129
+          ],
+          "cameras": [
+            2.7854785478547854,
+            2.7854785478547854
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "scale": 0.55,
+          "count": 41,
+          "fps": 43.93,
+          "p50Ms": 16.7,
+          "p95Ms": 33.4,
+          "maxMs": 33.4
+        },
+        {
+          "scale": 0.7,
+          "count": 82,
+          "fps": 38.74,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50
+        },
+        {
+          "scale": 1,
+          "count": 41,
+          "fps": 33.24,
+          "p50Ms": 33.3,
+          "p95Ms": 33.4,
+          "maxMs": 50.1
+        }
+      ]
+    }
+  }
+}

@@ -63,8 +63,9 @@ select{font:inherit;background:#0d1920;color:var(--paper);border:1px solid #4b64
 #mobile-controls .mobile-buy{left:3%;top:max(10px,env(safe-area-inset-top));background:#244b40dc}
 #mobile-controls .mobile-pause{right:3%;top:max(10px,env(safe-area-inset-top));border-radius:10px;width:55px;height:42px;min-height:42px}
 #mobile-controls .mobile-drop{left:18%;top:26%;min-width:50px}
-#mobile-controls .mobile-restart{display:none;left:50%;bottom:38%;transform:translateX(-50%);width:112px;height:48px;border-radius:10px;background:#32635fe0}
-#mobile-controls.mobile-dead .mobile-restart{display:grid}
+#mobile-controls .mobile-restart{display:none;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:112px;height:48px;border-radius:10px;background:#32635fe0}
+#mobile-controls.mobile-dead .mobile-restart:not([hidden]){display:grid}
+.touch-fps #death-restart{display:none}
 #mobile-controls.mobile-dead .mobile-button:not(.mobile-pause):not(.mobile-restart){opacity:.3;pointer-events:none}
 #mobile-controls .mobile-portrait-note{display:none;position:absolute;top:19%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;padding:9px 12px;border-radius:8px;background:#07212dee;color:white;text-align:center;font-size:12px;z-index:4;pointer-events:none}
 html.touch-fps #game{touch-action:none}
