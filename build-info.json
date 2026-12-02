@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58226,
-      "sha256": "f754fafa618c81b85d297edc411747d93a6765a4b54efabbf28abb017d48c483"
+      "sha256": "8f3bfa16286e4392e61b8a884f368c3fabbd7c7ff02cd87d4360c531f61a25b4"
     },
     {
       "path": "fps/lobby.css",
@@ -2937,7 +2937,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "6a29caaf288169cca804cccd92579e415cf0bd263bf1985756c9a60a16233fff"
+      "sha256": "5dbeba576691a8579d0a89e2fb3adb28cb437e650afecfd76ecc7dcf9fee23c6"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2957,7 +2957,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "88927262be4e790785f83e7ea0187cb1acc7e55a5e1b2032c227fc6ace13930e"
+      "sha256": "dc29918133d27c386e754504afec8b210f0ed263857a81d3ff9d9f38222a2cd0"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3306,8 +3306,8 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 53969,
-      "sha256": "04f6135f7e55e8d775afd36deac5228645e8aadb395c4737997e12d00d0bbbfa"
+      "bytes": 53934,
+      "sha256": "1df166466de5dc859efe5e69c3c4c2fb92d891b0992a5e925395a545bf9803bb"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
@@ -3486,8 +3486,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 55296,
-      "sha256": "d5a4f588da14f0787a489d41b804e350325af109796ab4dac71e05211426c7d5"
+      "bytes": 55509,
+      "sha256": "405e84761b490ecf6b843f9745b64e331b1536fe54b7f481aa6915873b3dc5db"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3721,8 +3721,8 @@
     },
     {
       "path": "src/fps/rush.mjs",
-      "bytes": 4721,
-      "sha256": "0a471c414c3caf7370b392189673378a432de9f44cd34c4910fa391e39b71d41"
+      "bytes": 4767,
+      "sha256": "c84723d0bc9b6f76e8c628ec2e7b309b912cde56cd123c5edaf28ecddbea3d6d"
     },
     {
       "path": "src/fps/shot-audio.mjs",
@@ -4180,7 +4180,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82760427,
+  "bytes": 82760651,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

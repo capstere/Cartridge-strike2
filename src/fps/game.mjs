@@ -242,7 +242,7 @@ export class Game {
       if(!actor.waitTriggerRelease && !this.authorizeShot && press && !actor.reloadUntil && !actor.action && (controls.firePress || !rushReady(actor))) {
         queueShot(actor,{yaw:press.yaw??controls.yaw??actor.yaw,pitch:press.pitch??controls.pitch??actor.pitch},s.time);
       }
-      this.moveActor(actor, direct ? {...controls,fire:true} : controls, dt);
+      this.moveActor(actor, controls, dt);
       actor.aiming = !!controls.aim && canAim(actor.weapon) && rushReady(actor) &&
         !(actor.equipUntil > s.time + EPS) && !actor.reloadUntil && !actor.action;
       actor.aimAmount = advanceAim(actor.aimAmount || 0, actor.aiming, dt, equippedDefinition(actor));

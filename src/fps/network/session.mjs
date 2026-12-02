@@ -591,6 +591,8 @@ export class NetworkSession {
         step:(ctx,w,f)=>{
           if(ctx.isReplay)this.metrics.replays++;
           if(this.room.state.phase!=='active'||this.room.state.mode==='classic'&&this.room.state.roundPhase!=='active'||!w.actor.alive||f.lifeId!==w.actor.lifeId||f.controlEpoch!==this.controlEpoch)return;
+          // The gesture travels separately from firearm input. Reuse its original state on each replayed step.
+          w.actor.directGrenade=ctx.memo('directGrenade',()=>this.directGrenadeIntent || undefined);
           w.game.state.time+=ctx.dt;
           w.dynamics.step(w.game.state.time,ctx.dt,[...w.game.actors,...w.game.hostages,...w.game.state.zombies],()=>moveActor(w.game,w.actor,f,ctx.dt,false));
         },
