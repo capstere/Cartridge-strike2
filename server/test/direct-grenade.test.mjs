@@ -4,6 +4,7 @@ import {writeFile} from 'node:fs/promises';
 import {Client} from '@colyseus/sdk';
 import {DIRECT_GRENADE_TYPE,actorCommandScope} from '../../shared/multiplayer/protocol.mjs';
 import {createLocalServer} from '../local-server.mjs';
+import {NetworkRoom} from '../network-room.mjs';
 import {options,ready,own,until,delay} from './helpers.mjs';
 
 test('two peers see one scoped direct throw per gesture and only audible movement', {timeout:30000}, async t=>{
@@ -85,4 +86,75 @@ test('two peers see one scoped direct throw per gesture and only audible movemen
     emptyThrowCount:0,quickTapCancelledBeforeEquip:0,staleEpochOrRoundThrows:0,reconnectDuringEquipThrows:0,originalSeatReconnected:true,armedCancelDrops:1,
     preservedArmedExpiry:true,strayGunshots:0,stockAndAmmoVerified:true,
     wireMovement:{metres:[27.5,28.5],listenerReceived:[true,false],ownerReceivedBoth:true},consentedLeaves:2},null,2)+'\n');
+});
+
+
+test('only the current living teammate can supply the ears of a spectator', () => {
+  const state={phase:'active',mode:'tdm',worldRevision:1,matchId:2,round:3};
+  const viewer={id:'viewer',team:'analysts',lifeId:2,controlEpoch:3,alive:false,x:0,y:0,z:0,height:1.75};
+  const teammate={...viewer,id:'ally',alive:true,x:80};
+  const opponent={...teammate,id:'opponent',team:'counterAnalysts',x:84};
+  const packets=[];
+  const client={sessionId:'viewer-session',send:(_type,events)=>packets.push(...events)};
+  const seat={actor:viewer,ready:true,connected:true};
+  const room={state,sim:{game:{actors:[viewer,teammate,opponent]}},clients:[client],seats:new Map([[client.sessionId,seat]])};
+  const step={type:'step',actorId:opponent.id,x:opponent.x,y:1.63,z:0};
+  function hear(subject,scope=actorCommandScope(state,viewer)) {
+    seat.audioSubject={id:subject,scope};
+    packets.length=0;
+    NetworkRoom.prototype.sendGameEvents.call(room,[step]);
+    return packets.length;
+  }
+  assert.equal(hear(teammate.id),1);
+  assert.equal(hear(opponent.id),0);
+  assert.equal(hear(teammate.id,{...actorCommandScope(state,viewer),controlEpoch:2}),0);
+  teammate.alive=false;assert.equal(hear(teammate.id),0);
+  teammate.alive=true;state.mode='ffa';assert.equal(hear(teammate.id),0);
+  state.mode='tdm';viewer.alive=true;assert.equal(hear(teammate.id),0);
+});
+
+test('Classic carrier keeps the drawn bomb and original fuse after an interrupted direct HE', {timeout:30000}, async t=>{
+  const local=await createLocalServer({port:0,testMatch:{countdownSeconds:.04}});
+  t.after(()=>local.close());
+  const sdk=new Client(local.url,{headers:{Origin:local.url}}), setup={...options,mode:'classic'};
+  const carrier=await ready(await sdk.create('private-fps',{...setup,team:'counterAnalysts'}));
+  const defender=await ready(await sdk.joinById(carrier.roomId,{...setup,team:'analysts'}));
+  const peers=[carrier,defender],heard=[[],[]];
+  for(const [i,p] of peers.entries())p.onMessage('events',events=>heard[i].push(...events));
+  const purchases=[];carrier.onMessage('purchase',reply=>purchases.push(reply));
+  carrier.onMessage(DIRECT_GRENADE_TYPE,()=>{});
+  for(const p of peers)p.onMessage('bonusState',()=>{});
+  const room=[...local.rooms][0],g=room.sim.game,actor=room.seats.get(carrier.sessionId).actor;
+  const match=(p,kind,extra)=>p.send('match',{kind,matchId:p.state.matchId,controlEpoch:own(p).controlEpoch,...extra});
+  for(const p of peers)match(p,'ready',{ready:true});
+  await until(()=>peers.every(p=>own(p).playerReady),'ready for a Classic round');match(carrier,'start');
+  await until(()=>carrier.state.phase==='active' && carrier.state.roundPhase==='buy' && carrier.state.carrierId===actor.id,'authority assigned the mission bomb');
+  const spawn=g.world.anchors[actor.team][0];
+  Object.assign(actor,{x:spawn.x,y:0,z:spawn.z,onGround:true});
+  const scope=actorCommandScope(carrier.state,own(carrier));
+  carrier.send('classic',{...scope,kind:'buy',item:'he',serial:1});
+  await until(()=>purchases.length,'the purchase reached the buyer');
+  assert.equal(purchases[0].outcome,'accepted',purchases[0].reasonId);
+  await until(()=>own(carrier).he===1,'bought the live utility during the buy phase');
+  g.state.buyDeadline=g.state.time;
+  await until(()=>peers.every(p=>p.state.roundPhase==='active'),'both clients entered the round');
+  carrier.send('controls',{enabled:true,lifeId:scope.lifeId,controlEpoch:scope.controlEpoch});
+  carrier.send('select',{slot:'bomb',serial:1,lifeId:scope.lifeId,controlEpoch:scope.controlEpoch});
+  await until(()=>own(carrier).weapon==='bomb','carrier drew the mission bomb');
+  carrier.send(DIRECT_GRENADE_TYPE,{...scope,type:'he',serial:1,phase:'press'});
+  await until(()=>actor.cartridge?.deadline>0,'the shared rule started the live fuse');
+  const deadline=actor.cartridge.deadline;
+  carrier.send(DIRECT_GRENADE_TYPE,{...scope,type:'he',serial:1,phase:'cancel'});
+  const dropped=e=>e.type==='throw' && e.actorId===actor.id && e.dropped && e.actionId.endsWith('grenade-1');
+  await until(()=>heard.every(events=>events.some(dropped)),'both seats received the armed drop');
+  assert.deepEqual(heard.map(events=>events.filter(dropped).length),[1,1]);
+  assert(peers.every(p=>p.state.carrierId===actor.id && p.state.actors.get(actor.id).weapon==='bomb'));
+  assert.equal(own(carrier).he,0);
+  assert.equal(g.state.grenades.filter(b=>b.ownerId===actor.id && b.deadline===deadline).length,1);
+  assert(!heard[0].some(e=>e.type==='shot' && e.actorId===actor.id));
+  await Promise.all(peers.map(p=>p.leave()));
+  if(process.env.CS3_CLASSIC_GRENADE_EVIDENCE)await writeFile(process.env.CS3_CLASSIC_GRENADE_EVIDENCE,JSON.stringify({
+    build:options.contract.buildHash,protocol:options.contract.protocolVersion,independentSDKClients:2,
+    purchased:'he',carriedBefore:'bomb',equippedAfter:['bomb','bomb'],throwsPerObserver:[1,1],
+    stockSpent:1,unchangedFuseDeadline:deadline,strayGunshots:0,consentedLeaves:2},null,2)+'\n');
 });

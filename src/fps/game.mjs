@@ -564,12 +564,10 @@ export class Game {
   }
   interruptCartridge(actor,restore=true){
     const direct=actor.directGrenade, c=actor.cartridge;
-    actor.directGrenade=null;
-    if(c){
-      actor.cartridge=null;
-      if(!c.releaseAt)actor.waitTriggerRelease=true;
-      if(c.deadline){this.throwGrenade(actor,c.type,{held:c,drop:true,restore});return;}
-    }
+    if(c && !c.releaseAt)actor.waitTriggerRelease=true;
+    // The drop consumes the same gesture as a release, including its original equipment.
+    if(c?.deadline && this.throwGrenade(actor,c.type,{held:c,drop:true,restore}))return;
+    actor.directGrenade=null;actor.cartridge=null;
     if(direct && restore && actor.weapon===direct.type && !this.select(direct.previous,actor))
       this.select(actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',actor);
   }
@@ -586,7 +584,7 @@ export class Game {
     this.state.grenades.push(grenade);
     this.emit('throw',actor,{grenade:type,dropped:drop,lifeId:actor.lifeId,controlEpoch:actor.controlEpoch,actionId:held?.actionId||''});
     if(restore){
-      const previous=actor.lastWeapon;
+      const previous=direct?.previous ?? actor.lastWeapon;
       if((!direct && !['primary','pistol','knife'].includes(WEAPONS[previous]?.slot)) || !this.select(previous,actor))
         this.select(actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',actor);
     }

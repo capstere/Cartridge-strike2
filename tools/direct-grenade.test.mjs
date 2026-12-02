@@ -7,8 +7,8 @@ import {DirectGrenadeButton, GRENADE_TYPES} from '../src/fps/direct-grenade.mjs'
 import {CARTRIDGE} from '../src/fps/grenade-physics.mjs';
 
 const level=JSON.parse(readFileSync(new URL('../levels/synthetic-demo.json',import.meta.url)));
-function match(){
-  const game=new Game(createWorld({fresh:true,levelProject:level}),{seed:42,localPlayerId:'analysts-0',
+function match(localPlayerId='analysts-0'){
+  const game=new Game(createWorld({fresh:true,levelProject:level}),{seed:42,localPlayerId,
     controllers:{'analysts-0':'human','counterAnalysts-0':'human'},
     config:{mode:'classic',buyTime:0,deploymentSeconds:0,botFire:false,wanderers:false,zombies:false}}).start();
   game.state.phase='active';
@@ -66,4 +66,24 @@ test('empty holds suppress generic fire, and loss of life never resumes a queued
   player.inventory.he=1;button.handle('press');button.handle('release');player.lifeId=(player.lifeId||0)+1;
   assert(!button.blocksFire());step(1);assert.equal(player.inventory.he,1);
   assert.equal(game.state.grenades.length,0);
+});
+
+
+test('an armed direct throw restores the carried bomb or an available weapon if the bomb was lost',()=>{
+  for(const phase of ['release','cancel'])for(const stillCarrier of [true,false]){
+    const {game,player,step,button}=match('counterAnalysts-0');
+    game.bomb.carrierId=player.id;
+    assert(game.select('bomb',player));step(.5);
+    button.handle('press');step(.28+CARTRIDGE.pull);
+    const deadline=player.cartridge.deadline;
+    assert(deadline>game.state.time);
+    if(!stillCarrier)game.bomb.carrierId=null;
+    button.handle(phase);step(.4);
+    const grenades=game.state.grenades.filter(g=>g.ownerId===player.id);
+    assert.equal(grenades.length,1);assert.equal(grenades[0].deadline,deadline);
+    assert.equal(player.inventory.he,0);
+    const fallback=player.inventory.primary?.id ?? player.inventory.pistol?.id ?? 'knife';
+    assert.equal(player.weapon,stillCarrier?'bomb':fallback);
+    assert.equal(game.drainEvents().filter(e=>e.type==='throw' && !!e.dropped===(phase==='cancel')).length,1);
+  }
 });

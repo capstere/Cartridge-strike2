@@ -141,6 +141,7 @@ html.touch-fps:not(.hud-map-open) #hud .map-panel small{display:none}
   html.touch-fps #mobile-utilities{left:calc(var(--hud-left) + 56px);top:var(--more-top)}
   html.touch-fps[data-hud] #mobile-controls .mobile-grenade{right:var(--hud-right);bottom:calc(var(--hud-bottom) + 196px)}
   html.touch-fps[data-hud] #mobile-controls .mobile-grenade-type{right:calc(var(--hud-right) + 76px);bottom:calc(var(--hud-bottom) + 202px)}
+  html.touch-fps[data-hud=clean] #grenade-preview-note{bottom:calc(var(--hud-bottom) + 260px)}
   html.touch-fps #bonus-controls:not([hidden]):not(.touch-custom){
     left:var(--hud-left);bottom:calc(var(--hud-bottom) + 56px);transform:none
   }

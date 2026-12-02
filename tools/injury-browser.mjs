@@ -8,7 +8,8 @@ import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-co
 const origin=process.env.FPS_TEST_ORIGIN||'http://127.0.0.1:18871';
 const output=process.env.CS3_INJURY_OUTPUT||'test-results/injury';
 const baseline=process.env.CS3_INJURY_BASELINE==='1';
-const surfaces={desktop:[1120,630,'standard'], landscape:[844,390,'low'], portrait:[390,844,'low'], classic:[896,504,'standard']};
+const framesOnly=process.env.CS3_INJURY_FRAMES_ONLY==='1';
+const surfaces={desktop:[1120,630,'standard'], landscape:[844,390,'low'], short:[667,320,'low'], portrait:[390,844,'low'], classic:[896,504,'standard']};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',
   args:['--ozone-platform=headless','--use-gl=angle','--use-angle='+(process.env.FPS_NETWORK_ANGLE||'gl-egl'),
     '--enable-gpu','--disable-software-rasterizer','--disable-background-timer-throttling']});
@@ -16,7 +17,7 @@ await mkdir(output,{recursive:true});
 const report={browser:browser.version(),baseline,surfaces:[]};
 try{
   for(const name of (process.env.CS3_INJURY_SURFACES||(baseline?'desktop,landscape,portrait':'desktop,landscape,portrait,classic')).split(',')){
-    const [width,height,graphics]=surfaces[name],touch=name==='landscape'||name==='portrait',viewport={width,height};
+    const [width,height,graphics]=surfaces[name],touch=graphics==='low',viewport={width,height};
     const page=await browser.newPage({viewport,screen:viewport,deviceScaleFactor:1,isMobile:touch,hasTouch:touch});
     const result={name,viewport,graphics,touch,frames:[],errors:[]};report.surfaces.push(result);
     page.on('pageerror',err=>result.errors.push(err.message));
@@ -109,6 +110,34 @@ try{
         if(await rotate.isVisible()){await rotate.tap();result.continuedInPortrait=true;}
         await page.locator('.cs-rotate').waitFor({state:'hidden'});
       }
+      if(!baseline && (name==='landscape'||name==='short') && ['hit','reduced-motion','os-motion'].includes(action)){
+        frame.arcLayout=await page.evaluate(action=>{
+          const arc=document.querySelector('#damage-direction i:not([hidden])'),card=document.querySelector('#control-card');
+          if(!arc || card.hidden)throw Error('Expected the centered zone card and a front-facing arc');
+          const r=arc.getBoundingClientRect(),cardBottom=card.getBoundingClientRect().bottom;
+          const donorDiameter=Math.min(innerWidth*.8,Math.min(313.6,Math.max(184.8,Math.min(innerWidth,innerHeight)*.56)));
+          const transform=new DOMMatrix(getComputedStyle(arc).transform);
+          let withoutCard;
+          try{card.hidden=true;withoutCard=parseFloat(getComputedStyle(arc).width);}finally{card.hidden=false;}
+          let freshReduced;
+          if(action==='hit'){
+            const {f,sight}=injuryFixture;
+            try{
+              f.settings.reducedMotion=true;f.step(sight,0);
+              const reduced=new DOMMatrix(getComputedStyle(arc).transform);
+              freshReduced={scale:Math.hypot(reduced.a,reduced.b),clearance:arc.getBoundingClientRect().top-cardBottom};
+            }finally{f.settings.reducedMotion=false;f.step(sight,0);}
+          }
+          return {center:[r.x+r.width/2,r.y+r.height/2],clearance:r.top-cardBottom,cardBottom,
+            outerDiameter:r.width,scale:Math.hypot(transform.a,transform.b),withoutCard,donorDiameter,freshReduced};
+        },action);
+        const layout=frame.arcLayout;
+        assert(layout.clearance>=3.9,'The expanded front arc must clear the live objective card');
+        assert(Math.abs(layout.center[0]-width/2)<.1&&Math.abs(layout.center[1]-height/2)<.1,'Arc is centered at the reticle');
+        assert(Math.abs(layout.withoutCard-layout.donorDiameter)<.1,'Away from a zone the original donor diameter is restored');
+        assert(Math.abs(layout.scale-(action==='hit'?1.3:1))<.001,'Full and reduced motion use their intended initial arc scale');
+        if(action==='hit')assert(layout.freshReduced.scale===1&&layout.freshReduced.clearance>=3.9,'Reduced motion suppresses the initial expansion');
+      }
       result.frames.push(frame);
       await page.screenshot({path:join(output,name+'-'+action+'.jpg'),type:'jpeg',quality:90});
       if(!baseline && action==='dead'){
@@ -126,7 +155,7 @@ try{
         assert.equal(result.spectating.hurt,0);assert.equal(result.spectating.shock,0);
         await page.screenshot({path:join(output,name+'-spectating.jpg'),type:'jpeg',quality:90});
       }
-      if(!baseline && action==='settled'){
+      if(!baseline && !framesOnly && action==='settled'){
         result.pixels=await page.evaluate(()=>{
           const {f,g,p}=injuryFixture,r=f.renderer,pass=r.injuryComposite,gpu=r.renderer,gl=gpu.getContext();
           const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;

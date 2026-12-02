@@ -494,6 +494,20 @@ html:has(#pause:not([hidden])) #flash-overlay { display:none }
 @media (pointer:coarse){
   #damage-direction i{width:min(80vw,clamp(184.8px,56vmin,313.6px));border-width:clamp(5.28px,1.6vmin,8.96px)}
 }
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  #control-card{anchor-name:--damage-control-card}
+  html[data-hud=clean]{--damage-card-bottom:114px}
+  html:has(#control-card:not([hidden])) #damage-direction{
+    top:var(--damage-card-bottom,154px);
+    top:anchor(--damage-control-card bottom,var(--damage-card-bottom,154px));
+    bottom:50%;container-type:size;overflow:visible;
+  }
+  /* The container ends at the reticle. Even a fresh 1.3x arc keeps four
+     pixels between its outer edge and the rendered objective card. */
+  html:has(#control-card:not([hidden])) #damage-direction i{
+    top:100%;max-width:max(0px,calc((100cqh - 4px) / .65));
+  }
+}
 html:has(#hud[hidden]) #damage-direction{display:none}
 #health-meter,#armor-meter{display:block;width:100%;height:2px;margin-top:2px;appearance:none;border:0;
   --fill:#e2ebf5;background:#425160;color:var(--fill)}
