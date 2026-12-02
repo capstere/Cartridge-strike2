@@ -49,7 +49,7 @@ async function form(page,{id='',code='private-123'}={}){
  await page.locator(`[data-create="${!id}"]`).click();
 }
 async function joined(page){
-  await page.waitForFunction(()=>__fps.network?.view.player?.alive&&!document.querySelector('#hud').hidden);
+  await page.waitForFunction(()=>__fps.network?.view.player?.alive&&!document.querySelector('#hud').hidden,null,{timeout:135000});
   await page.waitForFunction(before=>__fps.renderer.stats.drawCalls>0&&__fps.renderBudget.stats.active>before,joinFrames.get(page));
   assert(await page.locator('#fatal').evaluate(e=>e.hidden),await page.locator('#fatal pre').textContent());
   const report=reports.get(page);
@@ -186,7 +186,7 @@ try{
   const probes=await Promise.all([...new Set([url+'/health',...pending.flat()])].slice(0,8).map(async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(3000)});return {url,status:r.status,bytes:(await r.arrayBuffer()).byteLength};}catch(e){return {url,error:String(e)};}}));
   const bounded=promise=>Promise.race([promise,new Promise(resolve=>setTimeout(()=>resolve({error:'Diagnostic timed out'}),5000))]);
   const {connections,trace:httpTrace=[]}=await bounded(local.diagnostics());
-  const clients=await Promise.all(pages.map(page=>bounded(page.evaluate(()=>{const gl=window.__fps?.renderer?.renderer.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');return {ready:document.readyState,loading:document.querySelector('#loading')?.textContent,connection:document.querySelector('#network-status')?.textContent,modal:window.__fps?.modal,renderer:gl?.getParameter(ext?.UNMASKED_RENDERER_WEBGL||gl.RENDERER),resources:performance.getEntriesByType('resource').slice(-8).map(r=>({name:r.name,duration:r.duration,bytes:r.transferSize}))};}).catch(e=>({error:String(e)})))));
+  const clients=await Promise.all(pages.map(page=>bounded(page.evaluate(()=>{const gl=window.__fps?.renderer?.renderer.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');return {ready:document.readyState,loading:document.querySelector('#csl-status')?.textContent,hidden:document.hidden,graphicsGeneration:window.__fps?.renderer?.contextRevision,preparation:window.__fps?.renderer?.spawnPreparation,connection:document.querySelector('#network-status')?.textContent,modal:window.__fps?.modal,renderer:gl?.getParameter(ext?.UNMASKED_RENDERER_WEBGL||gl.RENDERER),resources:performance.getEntriesByType('resource').slice(-8).map(r=>({name:r.name,duration:r.duration,bytes:r.transferSize}))};}).catch(e=>({error:String(e)})))));
   const pendingPaths=new Set(pending.flat().map(u=>new URL(u).pathname)),httpPending=httpTrace.filter(row=>!row.finishedMs||pendingPaths.has(new URL(row.path,url).pathname));
   for(const [i,page] of pages.entries())if(!page.isClosed())await page.screenshot({path:`test-results/lan/failure-${mobileEngine}-${i}.png`,timeout:5000}).catch(()=>{});
   fs.writeFileSync(`test-results/lan/failure-${mobileEngine}.json`,JSON.stringify({error:String(error),errors,browsers:rows,pending,probes,connections,clients,browserWarnings,httpPending},null,2));console.error('LAN pending requests',JSON.stringify({pending,probes,connections,clients,browserWarnings,httpPending}));throw error;

@@ -36,10 +36,10 @@ try{
  await setup.send('Page.setWebLifecycleState',{state:'frozen'});
  try{b=await open(true);}finally{await setup.send('Page.setWebLifecycleState',{state:'active'});await setup.detach();}
  }
- await form(a);await a.locator('#resume').waitFor({state:'visible'});
+ await form(a);await a.locator('#resume').waitFor({state:'visible',timeout:135000});
  const id=await a.locator('#network-room').inputValue();assert(id);
  if(protocolPeer)peer=await createTestPeer(local.url,id);
- else{await form(b,id);await b.locator('#resume').click();await b.locator('#hud').waitFor({state:'visible'});}
+ else{await form(b,id);await b.locator('#resume').click({timeout:135000});await b.locator('#hud').waitFor({state:'visible'});}
  await until(()=>[...local.rooms][0]?.sim.game.actors.length===2,'two humans on the independent authority');
  const authority=[...local.rooms][0];assert.equal(authority.sim.game.actors.length,2);
  if(b&&angle==='swiftshader'){
@@ -100,7 +100,7 @@ try{
 }catch(error){
  fs.mkdirSync('test-results/network',{recursive:true});
  const bounded=promise=>Promise.race([promise,new Promise(resolve=>setTimeout(()=>resolve('Diagnostic timed out'),5000))]);
- const clients=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>({events:__launchEvents,focused:document.hasFocus(),pointer:document.pointerLockElement?.id,fullscreen:!!document.fullscreenElement,paused:!document.querySelector('#pause').hidden,pause:document.querySelector('#pause').textContent,network:document.querySelector('#phase').textContent,fps:document.querySelector('#perf').textContent,fatal:document.querySelector('#fatal pre').textContent})).catch(e=>String(e)))));
- const rooms=[...local.rooms].map(r=>({tick:r.sim.tickNumber,metrics:r.metrics,lag:r.lag,seats:[...r.seats.values()].map(({actor,...s})=>({...s,x:actor?.x,z:actor?.z}))}));
+ const clients=await Promise.all(pages.map(p=>bounded(p.evaluate(()=>({events:__launchEvents,focused:document.hasFocus(),hidden:document.hidden,loading:document.querySelector('#csl-status')?.textContent,roomStatus:document.querySelector('#network-status')?.textContent,pointer:document.pointerLockElement?.id,fullscreen:!!document.fullscreenElement,paused:!document.querySelector('#pause').hidden,pause:document.querySelector('#pause').textContent,network:document.querySelector('#phase').textContent,fps:document.querySelector('#perf').textContent,fatal:document.querySelector('#fatal pre').textContent})).catch(e=>String(e)))));
+ const rooms=[...local.rooms].map(r=>({tick:r.sim.tickNumber,metrics:r.metrics,lag:r.lag,seats:[...r.seats.values()].map(s=>({ready:s.ready,admitted:s.admitted,connected:s.connected,offeredKit:!!s.offeredKit,x:s.actor?.x,z:s.actor?.z}))}));
  fs.writeFileSync('test-results/network/normal-launch-failure.json',JSON.stringify({error:String(error),errors,clients,rooms},null,2));console.error('Normal launch failure',JSON.stringify({error:String(error),errors,clients,rooms}));throw error;
 }finally{await Promise.all(browsers.map(b=>b.close()));await peer?.close();await local.close();}

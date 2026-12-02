@@ -43,8 +43,11 @@ async function openOriginal(browser, mobile, mode = 'classic') {
   await page.locator('#lb-mode-seg [data-value=' + mode + ']').click();
   await page.locator('#start').click({ timeout: 30000 });
   if(await page.locator('#csl-deploy').count()) await page.locator('#csl-deploy').click();
-  await page.waitForFunction(() => !!globalThis.__fps && globalThis.__fps.modal === null, null,
-    { timeout: 20000, polling: 100 });
+  // The production loading screen owns a bounded two-minute preparation. Surface
+  // a real loading failure immediately, including on hosted software renderers.
+  await page.waitForFunction(() => globalThis.__fps?.modal === null || !document.querySelector('#csl-error').hidden,
+    null, {timeout: 130000, polling: 100});
+  assert.equal(await page.locator('#csl-error').isVisible(), false, await page.locator('#csl-err-text').textContent());
   if (mobile) await page.waitForTimeout(900);
   else await page.evaluate(() => __fps.render());
   const state = await page.evaluate(() => ({

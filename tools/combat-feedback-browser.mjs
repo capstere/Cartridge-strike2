@@ -68,6 +68,22 @@ try {
       result.frames.push(state);
       if(['head','combined','death'].includes(action))await page.screenshot({path:join(output,`${surface}-${action}.jpg`),type:'jpeg',quality:86});
     }
+    const replaySkip=page.locator('#replay-skip');
+    if(await replaySkip.isVisible())await replaySkip.click();
+    result.spectating=await page.evaluate(()=>{
+      const f=__fps;f.step({},0);
+      return {visible:!document.querySelector('#spectate').hidden,killer:document.querySelector('#death-cause').textContent,
+        next:document.querySelector('#respawn-status').textContent,life:f.game.player.lifeId};
+    });
+    await page.screenshot({path:join(output,surface+'-spectate.jpg'),type:'jpeg',quality:86});
+    result.respawn=await page.evaluate(()=>{
+      const f=__fps,g=f.game,p=g.player;
+      g.state.time=p.respawnAt;
+      g.pause(false);
+      f.step({},1/60);
+      return {alive:p.alive,life:p.lifeId,hp:p.hp,spectatorHidden:document.querySelector('#spectate').hidden,
+        markerHidden:document.querySelector('#hitmarker').hidden,rewards:document.querySelector('#combat-rewards')?.childElementCount||0};
+    });
     assert.deepEqual(result.errors,[]);
     if(!baseline){
       const [body,head,combined,assist,turn,recover,death]=result.frames;
@@ -80,6 +96,9 @@ try {
       assert.equal(assist.assists,1);assert.equal(assist.points,335);assert(assist.rewards.at(-1).includes('35Session points'));
       assert.notDeepEqual(assist.visibleArcs,turn.visibleArcs);assert.equal(recover.visibleArcs.length,0);
       assert(recover.hp>turn.hp);assert.equal(death.hp,0);assert(death.recap && death.next);
+      assert(result.spectating.visible && result.spectating.killer && result.spectating.next.includes('RESPAWN'));
+      assert(result.respawn.alive && result.respawn.spectatorHidden && result.respawn.life>result.spectating.life);
+      assert.equal(result.respawn.hp,100);assert.equal(result.respawn.rewards,0);
       assert.equal(body.lowAmmo,touch?'Tap Reload':'R · Reload');
     }
     await page.close();
