@@ -2,6 +2,7 @@ import {compareFFA,rankFFA} from './match-modes.mjs';
 // English player-facing names are shared by the room, menu, scoreboard and results.
 export const MODE_NAMES=Object.freeze({tdm:'Team Deathmatch',classic:'Classic',endless:'Endless Action',ffa:'Free-for-All',dom:'Domination'});
 export const MODE_GUIDES=Object.freeze({
+  tdm:'Each elimination scores for your team. Reach the kill target or lead when time runs out.',
   classic:'Plant or defuse the bomb, rescue the hostages, or eliminate the opposing team. One life per round.',
   endless:'Respawn in three seconds. Press B for a free loadout. Optional control zones bring teams together. Play as long as you like.',
   ffa:'Every other operator is an opponent. Earn one point per elimination. The highest individual score wins.',

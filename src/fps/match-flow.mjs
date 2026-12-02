@@ -116,7 +116,7 @@ const flow = {
     ui.team.closest('.csl-team').hidden=modeId==='ffa';ui.team.textContent=team==='counterAnalysts'?'Counter Analysts':'Analysts';
     ui.shield.textContent=team==='counterAnalysts'?'CA':'A';html.dataset.csLoadTeam=team;
     ui.map.textContent=name;ui.mode.textContent=mode==='tdm'?'TEAM DEATHMATCH':(UI_EN.modes[modeId]?.name||modeId).toUpperCase();
-    ui.brief.textContent=MODE_GUIDES[modeId]||'';ui.tip.textContent=mapTip;ui.error.hidden=true;
+    ui.brief.textContent=MODE_GUIDES[mode]||'';ui.tip.textContent=mapTip;ui.error.hidden=true;
     const admissionCancel=$('network-cancel');
     const existing=admissionCancel&&!admissionCancel.hidden?admissionCancel:(!$('online-room')?.hidden?$('room-leave'):null);
     if(existing&&!existing.hidden){
