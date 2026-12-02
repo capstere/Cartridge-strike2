@@ -4,35 +4,32 @@ Updated **2 December 2026**. This is the starting point for a new ChatGPT or Cod
 
 ## Released game and production evidence
 
-[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy Pages save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [PR #82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446)
+[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [#85 production receipt](docs/cartridge-strike-3/combat-readability/production.json)
 
-PR #82 is merged and published. The production receipt is dated **1 December 2026, 20:05 UTC / 21:05 Sweden**. The initial handover check on 2 December found its merge at the head of `main`; the subsequent documentation-only PR #83 advanced `main` to `cdba2d6a421f211233776bdd4ce7589e6e3002fa` before preparation of the combat/loading assignment below.
+Jesper played and approved #85. The Raspberry Pi and the public Pages entry were verified on 2026-12-02 21:25 UTC. [Release approval](https://github.com/capstere/Cartridge-strike2/pull/85#issuecomment-7357710656)
 
-| Identity | Last verified release record |
+| Running release | Verified identity |
 | --- | --- |
-| Gameplay release / Pi revision | `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82) |
-| Game build | `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6` |
-| Network protocol | 23 |
-| Pi recovery revision | `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81) |
-| Pages and Pi at the release check | Both recorded at the #82 merge revision |
+| Pi and Pages revision | `65596ae1f38c38c414d46aae42d735334f8bdbbe` (#85) |
+| Game build | `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84` |
+| Network protocol | 24 |
+| Pi recovery revision | `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82), protocol 23 |
 
-**Repository and deployment revisions are separate.** Documentation commits advance `main` and may trigger Pages publication without activating a new Pi release. The table records the last verified gameplay deployment; it is not a claim that every later Git commit runs on the Pi. Recheck current refs and the actual running release before future implementation or activation. This documentation update does not constitute a fresh live-device test or a Pi deployment.
-
-The production receipt records a private backup and isolated restore; preservation of accounts, progression, loadouts, family settings and access configuration; registration, sign-out/sign-in and Solo; all three private-room routes with Options → Back → Leave; zero extra tabs and app-scope departures; and empty test rooms after cleanup. Keep private backup data, passwords and access codes outside Git and public evidence.
+Two independent clients played over the public HTTPS/WSS endpoint. The signed-in browser deployed in Solo and retained its room seat, class, host state and socket through Options → Back in Family, Create and Join. Leave returned to signed-in Main on all three routes. All three sockets closed, with zero extra tabs or app departures. The Pages entry offered old saves for export and returned to the signed-in game's import screen. Post-activation checks compared the original account, loadout and progression records, family settings and access configuration against the private backup. The final probe counted zero rooms and players. Recheck the running revision before a future deployment. [Production measurements](docs/cartridge-strike-3/combat-readability/production.json)
 
 ## What a new session should do
 
-1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
+1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#85 production receipt](docs/cartridge-strike-3/combat-readability/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. Review the isolated [combat and loading candidate](docs/cartridge-strike-3/combat-readability/STATUS.md) in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). Jesper makes the release decision after previewing this build. Menu and Options design feedback remains available for a later assignment.
+3. Follow the [mobile feel plan](docs/cartridge-strike-3/mobile-feel/README.md) for [issue #87](https://github.com/capstere/Cartridge-strike2/issues/87). It starts from the published #85 release.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
 ChatGPT normally helps Jesper review results and prepare concrete Codex assignments; Codex on the Pi normally implements and publishes within the user's authorized scope. Discuss the work with Jesper in Swedish. Keep player-facing UI and new technical project documentation in English. Follow the current user request and existing authorization; an archived launch prompt is historical context, not a new assignment.
 
-## Combat readability and loading candidate
+## Published combat and loading improvements
 
-PR #85 starts at main `d161a126` (PR #84). The final playable code is `eb3f1b23`, build `355e2320`, protocol 24. The isolated preview uses separate accounts and room data. The branch includes the seven Riposte 5.6.0 firearm families, shared Solo/server actions, the confirmed combat HUD and preparation before control. The stable inventory, appearance and progression IDs continue to work. Review the candidate identity, measured trade-offs and recordings before a release decision. [Candidate status and evidence](docs/cartridge-strike-3/combat-readability/STATUS.md)
+PR #85 starts at main `d161a126` (PR #84). The final playable code is `eb3f1b23`, build `355e2320`, protocol 24. The isolated preview uses separate accounts and room data. The branch includes the seven Riposte 5.6.0 firearm families, shared Solo/server actions, the confirmed combat HUD and preparation before control. The stable inventory, appearance and progression IDs continue to work. The measurements, recordings and release receipt are available below. [Candidate status and evidence](docs/cartridge-strike-3/combat-readability/STATUS.md)
 
 ## Owner decisions to preserve
 
@@ -51,9 +48,9 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 | Item | Current evidence and next step |
 | --- | --- |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
-| Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). Jesper can review the isolated HTTPS build before authorizing a release. |
+| Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). The [Pi and Pages receipt](docs/cartridge-strike-3/combat-readability/production.json) records the approved activation. |
 | Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
-| Floor 5 first-match rendering | A matched fresh native Pi trial measured a 4,883 ms pause on main. The candidate warms the required draws inside loading. [Raw timing, movies and trade-offs](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
+| Floor 5 first-match rendering | A matched fresh native Pi trial measured a 4,883 ms pause on main. The published release warms the required draws inside loading. [Raw timing, movies and trade-offs](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Physical mobile installation and feel | The #82 receipt leaves installation on physical iPhone/Android untested. Touch emulation, hosted WebKit/Windows and installed Linux Chromium do not establish physical-phone behavior or finger-to-photon/speaker latency. |
 | Disaster recovery | A private same-device backup/restore is documented. Off-device recovery remains unverified in the [recovery guide](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md). |
 

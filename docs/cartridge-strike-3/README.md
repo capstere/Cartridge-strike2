@@ -2,7 +2,7 @@
 
 **The original CS3 program and Experience follow-up are completed.** For new work, start with the [current handover](../../HANDOVER.md), [project status](PROJECT_STATUS.md) and [published #82 app guide](unified-app/README.md). The [original task DAG](tasks.json), specifications and lead execution procedure below document completed development; do not restart them.
 
-The latest gameplay release is recorded in the [#82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446). Repository documentation can be newer than the deployed Pi release.
+The latest gameplay release is recorded in the [#85 production receipt](combat-readability/production.json). Repository documentation can be newer than the deployed Pi release.
 
 The existing repository and https://cs2.capstere.com remain the release destination. English (en) is the mandatory default and complete player-facing language, including desktop/mobile, server notices and help. CS2 remains recoverable.
 

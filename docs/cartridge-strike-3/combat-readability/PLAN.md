@@ -1,6 +1,6 @@
 # CS3 combat readability and loading — next Codex assignment
 
-Prepared **2 December 2026** from Jesper's feedback and a source audit. **State: READY FOR IMPLEMENTATION; no gameplay fix or new Pi release is claimed by this document.**
+Prepared **2 December 2026** from Jesper's feedback and a source audit. The implementation and release were completed in #85. [Production receipt](production.json)
 
 [Execution prompt](CODEX_PROMPT.md) · [Current handover](../../../HANDOVER.md) · [Project status](../PROJECT_STATUS.md)
 
@@ -68,7 +68,7 @@ These are the three original images supplied for the 2 December report. They are
 - Preserve the economy, progression/reward accounting, armor, teams, modes/objectives, family access, custom characters and world collision. Any necessary weapon-rule change must have a recorded before/after mapping and matching prediction/server behavior.
 - Keep current keyboard/touch/controller bindings and input ownership, with input-aware prompts. Preserve Rush, crouch/slide, buffered fire, reconnect and cancel behavior.
 - Keep English UI, Cartridge-blue emphasis, existing team colors and red damage/warnings. Adapt donor headshot accent to Cartridge blue with shape/text distinctions; do not make general navigation amber.
-- This task ends with a reviewed PR, runnable preview and honest evidence. Production activation is a separate release action under Jesper's current release instruction; an old kickoff is not authorization to replace the live Pi game.
+- This task ends with a reviewed PR, runnable preview and honest evidence. The later owner approval and completed Pi activation are documented in the [production receipt](production.json).
 
 ## 4. Workstream A — actual readiness and stable mobile presentation
 

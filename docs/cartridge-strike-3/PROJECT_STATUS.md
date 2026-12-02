@@ -1,20 +1,20 @@
 # Persistent project status
 
-## Latest gameplay release — PR #82 published
+## Latest gameplay release — PR #85 published
 
-Updated 2 December 2026. [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) is merged and published. Its 1 December production receipt records Pi and Pages at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, build `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6`, with retained Pi recovery revision `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81).
+At 2026-12-02 21:25 UTC, the running Pi and public Pages entry were verified at `65596ae1f38c38c414d46aae42d735334f8bdbbe` (#85), build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Pi recovery points to `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82), protocol 23. The public browser exercised registration, sign-in, Solo, all three room routes and Pages save transfer. Two clients exercised the production authority. [Production receipt](combat-readability/production.json) · [Owner approval](https://github.com/capstere/Cartridge-strike2/pull/85#issuecomment-7357710656)
 
 **Start a new session with [HANDOVER.md](../../HANDOVER.md).** It contains the current player entry, owner decisions, next-work guidance and open verification limits. Later documentation commits may advance `main` and Pages without a new Pi activation; verify the actual running release separately.
 
 The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
 
-## Combat and loading candidate
+## Published combat and loading changes
 
-[PR #85](https://github.com/capstere/Cartridge-strike2/pull/85) carries the seven Riposte-derived weapons, shared ammunition and damage rules, confirmed combat feedback and visual preparation before admission. The isolated candidate and the production release have separate identities and account stores. Jesper has reserved the production release decision. [Build, preview and evidence](combat-readability/STATUS.md)
+[PR #85](https://github.com/capstere/Cartridge-strike2/pull/85) carries the seven Riposte-derived weapons, shared ammunition and damage rules, confirmed combat feedback and visual preparation before admission. The previously reviewed preview keeps separate accounts and room data. [Build, preview and evidence](combat-readability/STATUS.md)
 
 A controlled resize reproduced the projection fault. The before/after evidence covers the actual canvas, both cameras, multiple resolutions and an emulated phone. The original physical device, mobile installation and physical controller feel remain unverified. On build `355e2320`, the native Pi cold Floor 5 run reached control in 20.23 s and its longest subsequent frame was 116.7 ms. The main comparison reached control in 11.73 s and then stalled for 4,883 ms. [Readiness measurements](combat-readability/readiness/README.md)
 
-Production backup and same-device restore were exercised for #82. Off-device recovery remains open. [Recovery guide](BACKUP_AND_ROLLBACK.md)
+The #85 cutover checked a fresh private account and family backup, isolated restore and data preservation. Off-device recovery remains open. [Recovery guide](BACKUP_AND_ROLLBACK.md)
 
 The original CS3 and Experience programs are completed. Their task states and evidence remain below and in [Experience release history](experience-upgrade/STATUS.md). All old production identities, “next” steps and branch instructions in those archived sections apply only to their dated checkpoints.
 

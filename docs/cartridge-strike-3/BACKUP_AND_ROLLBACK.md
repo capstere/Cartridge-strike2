@@ -1,6 +1,10 @@
 # Backup and rollback
 
-## Latest verified recovery point — PR #82
+## Latest verified recovery point — PR #85
+
+The Pi is running `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. The retained recovery release is #82 at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, protocol 23, also compatible with account schema 5. The private backup, isolated recovery and public two-client results are in the [#85 production receipt](combat-readability/production.json). Off-device recovery remains unverified.
+
+## Previous verified recovery point — PR #82
 
 The [1 December 2026 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) records gameplay release/Pi revision `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, build `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6`, and retained Pi recovery revision `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81). A fresh private backup and isolated restore passed; existing account and family data were preserved.
 

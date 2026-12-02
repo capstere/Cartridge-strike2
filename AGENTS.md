@@ -2,7 +2,7 @@
 
 ## Start here — current CS3 follow-up
 
-Read [HANDOVER.md](HANDOVER.md) and [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md) before beginning work. They identify the last verified #82 production release, the canonical game at `https://cs2.capstere.com/play/fps/`, retained owner decisions and open limits. Recheck current remote refs and later release evidence; a documentation commit on main is not proof of a Pi deployment.
+Read [HANDOVER.md](HANDOVER.md) and [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md) before beginning work. They identify the last verified production release, the canonical game at `https://cs2.capstere.com/play/fps/`, retained owner decisions and open limits. Recheck current remote refs and later release evidence; a documentation commit on main is not proof of a Pi deployment.
 
 Use the current user request to define the assignment. For new implementation, branch from current `main` in an isolated worktree as appropriate. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed. Do not restart their task DAGs or use their old integration branches by default. Their plans, launch prompts and checkpoints are historical unless the current assignment explicitly uses them.
 

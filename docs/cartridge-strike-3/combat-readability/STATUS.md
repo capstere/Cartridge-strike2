@@ -1,6 +1,6 @@
-# Combat and loading candidate
+# Combat and loading release
 
-The independent playtest and native measurements used gameplay commit `eb3f1b230395570920eb3c6ebb07ee180d5f9a6c`. The isolated Raspberry Pi preview serves its build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. The branch starts at main `d161a12683beef50dd1e85b00eac786a95b000d9` (PR #84). The preview has its own authority, accounts, access codes and family room. Jesper retains the production release decision. [Play the preview](https://temple-jewish-driver-blank.trycloudflare.com/play/fps/) · [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85)
+The independent playtest and native measurements used gameplay commit `eb3f1b230395570920eb3c6ebb07ee180d5f9a6c`. The isolated Raspberry Pi preview serves its build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. The branch starts at main `d161a12683beef50dd1e85b00eac786a95b000d9` (PR #84). The preview has its own authority, accounts, access codes and family room. Jesper played and approved this release. [Production receipt](production.json) [Play the preview](https://temple-jewish-driver-blank.trycloudflare.com/play/fps/) · [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85)
 
 ## What changes in play
 
@@ -36,4 +36,4 @@ All 479 shared unit tests and 112 local server tests passed. Chromium on the Pi 
 
 Pi measurements use native V3D with Chromium 156.0.8078.79. Mobile projection and touch used emulation. The original owner phone, physical Android/iPhone installation, physical controller feel and the cause of the owner's particular screenshot remain unverified. A temporary Cloudflare tunnel exposes the isolated Pi service while its connector runs.
 
-The Pi continues to serve gameplay revision `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, build `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6`, protocol 23. Its previous release points to `3c5605142dc7e35987b7fd02ed10983521a1cba1`.
+The Pi now serves the reviewed build at merge `65596ae1f38c38c414d46aae42d735334f8bdbbe` with #82 retained at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`. [Production verification](production.json)

@@ -42,6 +42,6 @@ Do not promise exact latest-live-Riposte parity from its older public source. Do
 
 Maintain a concise STATUS.md and evidence in docs/cartridge-strike-3/combat-readability/. Update HANDOVER.md and PROJECT_STATUS.md with actual results.
 
-Deliver a reviewed PR, a playable isolated HTTPS preview, the exact tested commit/build, concise before/after evidence, executed checks and unresolved limitations. Keep production activation outside this assignment unless Jesper separately authorizes that release. Preserve the current live server and recovery state.
+Deliver a reviewed PR, a playable isolated HTTPS preview, the exact tested commit/build, concise before/after evidence, executed checks and unresolved limitations. Jesper later approved #85. The [production receipt](production.json) records the verified release and retained recovery revision.
 
 Do not finish with only an analysis, a proposed patch or a partial one-weapon demonstration. Complete the approved implementation and reviewable candidate, or identify the concrete blocker and completed scope truthfully.

@@ -1,0 +1,291 @@
+{
+  "verifiedUTC": "2026-12-02T21:25:21.815411+00:00",
+  "revision": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+  "testedPR": "017b5d9b01ff7a957d49a1864b2f151f522aa81d",
+  "gameplayRevision": "eb3f1b230395570920eb3c6ebb07ee180d5f9a6c",
+  "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+  "protocol": 24,
+  "recoveryRevision": "6d2684f8e735480fceb6a79d83aa74a121a09b2b",
+  "recoveryBuild": "0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6",
+  "recoveryProtocol": 23,
+  "accountSchema": 5,
+  "ownerApproval": "https://github.com/capstere/Cartridge-strike2/pull/85#issuecomment-7357710656",
+  "ci": {
+    "requiredJobsPassed": 17,
+    "conditionalSkipped": 3,
+    "checks": "https://github.com/capstere/Cartridge-strike2/pull/85/checks",
+    "pagesRun": "https://github.com/capstere/Cartridge-strike2/actions/runs/46972716327"
+  },
+  "production": {
+    "game": "https://cs2.capstere.com/play/fps/",
+    "family": "https://cs2.capstere.com/room/JESPERS-ROOM",
+    "pages": "https://capstere.github.io/Cartridge-strike2/fps/"
+  },
+  "distribution": {
+    "status": "PASS",
+    "surface": "pilot",
+    "publicFiles": 796,
+    "privateFiles": 27,
+    "publicManifest": "6f11472d997f9970e3dc519f50962a1d0a2580c773f558aa511a3b1f594d01a8",
+    "byteIdenticalToReviewedPRPilot": true
+  },
+  "pagesDeployment": {
+    "id": 8238638840,
+    "sha": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "state": "success",
+    "url": "https://capstere.github.io/Cartridge-strike2/",
+    "deployedAt": "2026-12-02T21:18:26Z",
+    "log": "https://github.com/capstere/Cartridge-strike2/actions/runs/46972716327/job/143791975768"
+  },
+  "pages": {
+    "utc": "2026-12-02T21:18:33.361547+00:00",
+    "revision": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "source": "https://capstere.github.io/Cartridge-strike2/",
+    "checks": [
+      {
+        "path": "fps/",
+        "fresh": false,
+        "status": 200,
+        "sha256": "30c7ec8c9f599afabd26b58a7be9eebfe9e3f30ac6a9175e9154d437624525c8",
+        "passed": true
+      },
+      {
+        "path": "fps/",
+        "fresh": true,
+        "status": 200,
+        "sha256": "30c7ec8c9f599afabd26b58a7be9eebfe9e3f30ac6a9175e9154d437624525c8",
+        "passed": true
+      },
+      {
+        "path": "fps/move.html",
+        "fresh": false,
+        "status": 200,
+        "sha256": "cb5b4fca6cab39982ca769f34d54438cd59c4a24e221b244bbe3b2e4acea3c18",
+        "passed": true
+      },
+      {
+        "path": "fps/move.html",
+        "fresh": true,
+        "status": 200,
+        "sha256": "cb5b4fca6cab39982ca769f34d54438cd59c4a24e221b244bbe3b2e4acea3c18",
+        "passed": true
+      },
+      {
+        "path": "ui/app-transfer.mjs",
+        "fresh": false,
+        "status": 200,
+        "sha256": "9b64c7e385cfa8e388c8c71d664c020d83f78d689575ab4523b74ccf9b3d4aa5",
+        "passed": true
+      },
+      {
+        "path": "ui/app-transfer.mjs",
+        "fresh": true,
+        "status": 200,
+        "sha256": "9b64c7e385cfa8e388c8c71d664c020d83f78d689575ab4523b74ccf9b3d4aa5",
+        "passed": true
+      },
+      {
+        "path": "shared/multiplayer/build.mjs",
+        "fresh": false,
+        "status": 200,
+        "sha256": "64fc5e433cf303a9524ecda5ac28679234d368c5e53b8228de91c2afab7b967e",
+        "passed": true
+      },
+      {
+        "path": "shared/multiplayer/build.mjs",
+        "fresh": true,
+        "status": 200,
+        "sha256": "64fc5e433cf303a9524ecda5ac28679234d368c5e53b8228de91c2afab7b967e",
+        "passed": true
+      },
+      {
+        "path": "build-info.json",
+        "fresh": false,
+        "status": 200,
+        "sha256": "6f11472d997f9970e3dc519f50962a1d0a2580c773f558aa511a3b1f594d01a8",
+        "passed": true
+      },
+      {
+        "path": "build-info.json",
+        "fresh": true,
+        "status": 200,
+        "sha256": "6f11472d997f9970e3dc519f50962a1d0a2580c773f558aa511a3b1f594d01a8",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "backupAndPreservation": {
+    "checkedAt": "2026-12-02T21:25:21.815411+00:00",
+    "live": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "recovery": "6d2684f8e735480fceb6a79d83aa74a121a09b2b",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "protocol": 24,
+    "rooms": 0,
+    "players": 0,
+    "originalFamilySettingsByteIdentical": true,
+    "configPreserved": true,
+    "privateBackup": "20261202T211318620673Z",
+    "activationBackup": "20261202T212215156255Z",
+    "schema": 5,
+    "accountsLoadoutsAndProgressPreserved": true,
+    "integrity": "ok"
+  },
+  "isolatedRecovery": {
+    "status": "PASS",
+    "startedAt": "2026-12-02T21:21:22.765307+00:00",
+    "completedAt": "2026-12-02T21:21:41.693833+00:00",
+    "retainedReleases": [
+      {
+        "revision": "6d2684f8e735480fceb6a79d83aa74a121a09b2b",
+        "tree": "c0c09bee6224425b91cf16c6463d02960936237b",
+        "build": "0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6",
+        "manifestFiles": 782,
+        "privateServerFiles": 26,
+        "pinnedManagementFiles": 4,
+        "rootOwnedAndProtected": true
+      },
+      {
+        "revision": "3c5605142dc7e35987b7fd02ed10983521a1cba1",
+        "tree": "07fc3bf6d56b2a5eb24184acdc02634686d81721",
+        "build": "863a7826d4b53fd2980a71deb060867c85c9e8f8ea73bdd9104b40d668085efa",
+        "manifestFiles": 777,
+        "privateServerFiles": 26,
+        "pinnedManagementFiles": 4,
+        "rootOwnedAndProtected": true
+      }
+    ],
+    "accountRestore": {
+      "source": "fresh private backup and independently restored SQLite copy",
+      "schema": 5,
+      "integrity": "ok",
+      "foreignKeys": "ok",
+      "bothPredecessorStartsServedAccountAPI": true,
+      "existingAccountLoadoutAndProgressRowsEqualAfterRehearsal": true
+    },
+    "privateGameplay": {
+      "distinctClients": 2,
+      "readyRosterReplicatedOnBoth": true,
+      "remoteMovementShootingAndReloadVerifiedBothWays": true,
+      "gracefulDepartures": 2
+    },
+    "privateFamily": {
+      "schema": 1,
+      "distinctClientsPerStart": 2,
+      "allSettingsReplicatedOnBoth": 12,
+      "oneSettingChangedOnlyOnDisposableClone": true,
+      "persistedAcrossProcessRestartAndVerifiedOnBoth": true
+    },
+    "isolation": {
+      "separateNetworkAndMountNamespaces": true,
+      "onlyInterface": "loopback",
+      "serverAndClientsUnprivilegedWithFreshSyntheticCredentials": true,
+      "sourceState": "byte-exact copies of private restored database and family file",
+      "privateTmpfsDestroyed": true,
+      "originalPrivateBackupContentsAndMetadataUnchanged": true,
+      "productionPointersServiceDatabaseFamilyAndConfigWitnessesUnchanged": true
+    },
+    "scope": "same-device restore; off-device disaster recovery untested",
+    "sourceRecovery": {
+      "status": "PASS",
+      "branches": {
+        "pr82": "6d2684f8e735480fceb6a79d83aa74a121a09b2b",
+        "pr81": "3c5605142dc7e35987b7fd02ed10983521a1cba1"
+      },
+      "sizeBytes": 281787925,
+      "sha256": "62b331affbdf1dd77e6fdc3abbda1997cf65cfd3dbfed5076c1ae6f5098ff2ae",
+      "selfContainedFreshBareFetch": true,
+      "bothTreesMatch": true,
+      "connectivityCheck": true,
+      "storage": "root-private same-device bundle"
+    },
+    "restoredPredecessor": "6d2684f8e735480fceb6a79d83aa74a121a09b2b",
+    "restoredPredecessorBuild": "0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6",
+    "verification": "Independent recovery rehearsal against retained predecessor #82 with the production adapter, matched SDK and management probe."
+  },
+  "publicAuthority": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 82,
+    "movementMetres": [
+      0.28,
+      0.28
+    ],
+    "ammoAfterFire": [
+      28,
+      28
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      2,
+      2
+    ],
+    "consentedLeaves": 2
+  },
+  "browser": {
+    "started": "2026-12-02T21:22:50.719Z",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "checks": [
+      "Canonical HTTPS game and build",
+      "Registration in the game",
+      "Fresh sign-in in the game",
+      "Family play → Options → Back → Leave → signed-in Main",
+      "Create → Options → Back → Leave → signed-in Main",
+      "Join via issued invitation → Options → Back → Leave → signed-in Main",
+      "Solo deployed and game clock advanced",
+      "Old Pages entry → export offered → same-tab production app → import available"
+    ],
+    "lobbies": [
+      {
+        "route": "Family",
+        "rosterAndClassPreserved": true,
+        "host": true,
+        "sameSocket": true
+      },
+      {
+        "route": "Create",
+        "rosterAndClassPreserved": true,
+        "host": true,
+        "sameSocket": true
+      },
+      {
+        "route": "Join",
+        "rosterAndClassPreserved": true,
+        "host": true,
+        "sameSocket": true
+      }
+    ],
+    "extraTabs": 0,
+    "departures": 0,
+    "errors": [],
+    "registrationStatus": 200,
+    "cleanlyClosedSockets": 3,
+    "soloClock": [
+      "0:15",
+      "0:14"
+    ],
+    "status": "PASS",
+    "finished": "2026-12-02T21:25:13.569Z"
+  },
+  "limits": [
+    "Native Raspberry Pi Chromium on the public production service. Mobile layout and touch were tested using emulation on the same gameplay build.",
+    "Physical phone installation, physical controller feel and off-device recovery were not verified."
+  ]
+}

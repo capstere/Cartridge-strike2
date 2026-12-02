@@ -1,8 +1,8 @@
 # Codex handover — start with the current release
 
-Updated 2 December 2026. Read the root [HANDOVER.md](../../HANDOVER.md), [project status](PROJECT_STATUS.md), [unified app guide](unified-app/README.md) and [PR #82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) for current work.
+Updated 2 December 2026. Read the root [HANDOVER.md](../../HANDOVER.md), [project status](PROJECT_STATUS.md), [unified app guide](unified-app/README.md) and [PR #85 production receipt](combat-readability/production.json) for current work.
 
-PR #82 is merged and published. The original thirteen CS3 packages and all seven Experience packages are completed. Start new implementation from current `main` and Jesper's current feedback; do not resume `develop/cartridge-strike-3` or `develop/cs3-experience-upgrade` merely because an old instruction below names it.
+PR #85 is merged and published. The original thirteen CS3 packages and all seven Experience packages are completed. Start new implementation from current `main` and Jesper's current feedback; do not resume `develop/cartridge-strike-3` or `develop/cs3-experience-upgrade` merely because an old instruction below names it.
 
 The retained [Experience plan](experience-upgrade/PLAN.md) explains earlier owner decisions. Its old separate-document/origin allowance is superseded by the full game's same-app navigation. Keep the coordination, saved-content and recovery requirements in [AGENTS.md](../../AGENTS.md).
 
