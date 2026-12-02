@@ -1,0 +1,19 @@
+{
+  "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "protocol": 25,
+  "independentSDKClients": 2,
+  "purchased": "he",
+  "carriedBefore": "bomb",
+  "equippedAfter": [
+    "bomb",
+    "bomb"
+  ],
+  "throwsPerObserver": [
+    1,
+    1
+  ],
+  "stockSpent": 1,
+  "unchangedFuseDeadline": 2.62,
+  "strayGunshots": 0,
+  "consentedLeaves": 2
+}

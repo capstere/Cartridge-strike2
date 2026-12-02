@@ -1,5 +1,7 @@
 # Mobile controls, movement audio and damage feedback
 
+[Playable implementation, review and recorded comparisons](STATUS.md)
+
 ## Assignment and release order
 
 Owner feedback and source review, **2 December 2026**. Jesper played the combat/loading preview in PR #85 and likes the improved feel. He authorizes that release to be published when its remaining gates pass. Complete #85 and its production receipt first; implement this follow-up on a focused branch from the resulting current `main`. Do not fold this unreviewed scope into the already previewed candidate.

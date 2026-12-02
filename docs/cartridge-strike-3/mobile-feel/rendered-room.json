@@ -1,0 +1,50 @@
+{
+  "gameplayRevision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+  "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+  "status": "PASS",
+  "runner": "Raspberry Pi 5, Chromium 156.0.8078.79, native Broadcom V3D",
+  "command": "CHROMIUM_PATH=/path/to/native-chromium FPS_NETWORK_ANGLE=gl-egl node tools/online-equipment-browser.mjs",
+  "actors": {
+    "renderedHumanSeats": 2,
+    "activeServerBots": 8
+  },
+  "covered": [
+    "Scout class and smoke stock admitted, alternate kit acknowledged",
+    "Desktop ADS, glass break visible on both seats, reload, switch and next-life equipment",
+    "Touch ADS, simultaneous movement and gunfire, direct HE while moving and looking",
+    "Stock unchanged and no live projectile while held, one stock spent and one projectile on release, visible to the other seat",
+    "Post-throw weapon restored, ammunition unchanged through the grenade gesture",
+    "First-person and spatial firearm voices, one per shot per listener"
+  ],
+  "simultaneousTouchAssertion": {
+    "requiredTravelMetres": 0.06,
+    "requiredHeadingChangeRadians": 0.005,
+    "heldFuse": true
+  },
+  "pistolAudio": [
+    {
+      "observer": "near",
+      "ammoSpent": 1,
+      "ownTake": "armes/g_pistol_pov-1.mp3",
+      "remoteTake": "armes/g_pistol_near-1.mp3",
+      "distanceMetres": 8.14868490252415,
+      "propagationSeconds": 0.02375709884118038
+    },
+    {
+      "observer": "far",
+      "ammoSpent": 1,
+      "ownTake": "armes/g_pistol_pov-2.mp3",
+      "remoteTake": "armes/g_far_pistol-1.mp3",
+      "distanceMetres": 48.04540069535755,
+      "propagationSeconds": 0.1400740545054191
+    }
+  ],
+  "firstSeatDiagnostics": {
+    "baselineBuild": "355e2320",
+    "baselineMillis": 32416,
+    "intermediateBuild": "da56bf2a",
+    "intermediateMillis": 33587,
+    "serverMapDeadlineMillis": 120000,
+    "measurement": "Separate cold Floor 5 runs with two Chromium processes. Both reached the original Scout kit and an admitted ready seat."
+  }
+}

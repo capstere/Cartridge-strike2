@@ -1,0 +1,29 @@
+{
+  "candidateRevision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+  "candidateBuild": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+  "targetLUFS": -28,
+  "passages": [
+    {
+      "label": "#85",
+      "startSeconds": 0.0,
+      "sourceLUFS": -29.7,
+      "gainDb": 1.7,
+      "sourceSHA256": "d7053cb327006bcfd4705f365d73020b56791efb44e04c26d9fd8a6e7e294fd6"
+    },
+    {
+      "label": "#87",
+      "startSeconds": 8.301,
+      "sourceLUFS": -29.7,
+      "gainDb": 1.7,
+      "sourceSHA256": "f59dcecaaa226379bf071d99909c40a6e2371b6a037aa3f711f23500df8ecc0c"
+    },
+    {
+      "label": "Riposte 5.6.0",
+      "startSeconds": 16.605,
+      "sourceLUFS": -28.1,
+      "gainDb": 0.1,
+      "sourceSHA256": "f15d8529e5687ae53738a1f44a3f6f4897efaaf05502a4ef427e492e8ebc24f4"
+    }
+  ],
+  "comparisonSHA256": "47c7a4cf29c0b449954559dfb3bb5855751627a3ab22afbc27a1479f3c879e64"
+}

@@ -1,0 +1,26 @@
+{
+  "verifiedUtc": "2026-12-02T22:41:55+00:00",
+  "gameplayRevision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+  "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "protocol": 25,
+  "entry": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/",
+  "familyEntryResolvesTo": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/?screen=family",
+  "publicFiles": 834,
+  "privateServerFiles": 27,
+  "publicManifestSha256": "6c14a0c433662fbaef9f2341f183868ba4819b4669996387ffb585f3cfbb628a",
+  "authorityHealth": "ok",
+  "testedBothNormalAndFreshRequests": true,
+  "publicContentSha256": {
+    "fps/index.html": "f754fafa618c81b85d297edc411747d93a6765a4b54efabbf28abb017d48c483",
+    "fps/focus-hud.css": "8b9d657c84655f3270dd9387ba1ae7ea4da7ad19f4bd19df12526271ab2fe51a",
+    "src/fps/direct-grenade.mjs": "3256027b81691cd0db37e2a3633d76bc65e662508373162e4027e71402c29c23",
+    "src/fps/damage-feedback.mjs": "d0b362514d7040633c4efcfd2cabbfcfc2eaaf85341de6c252b01c9bce217c5b",
+    "src/fps/injury-composite.mjs": "ccd38bf0df2544cfb39bb7c5cec77e6fad63154456fbad5c6b9843e0f0a9771f",
+    "src/fps/movement.mjs": "702fb9109e09b26b4bc25a0453a809584e4918f034d9954ac7458ce71884cd5b",
+    "src/fps/riposte-audio.mjs": "591d2e8599865846f95e79d53f48b8f55b4000507754a96778881effab504bc1",
+    "assets/fps/audio/riposte-s_dirt-5.mp3": "379c6fe22f4ac7967ef314d4d97c3ca54c945631da84dd0cbad96e7ceba5cc72",
+    "shared/multiplayer/build.mjs": "6a29caaf288169cca804cccd92579e415cf0bd263bf1985756c9a60a16233fff",
+    "fps/hud.css": "75455ce41af478a61b80ca6e76d38eb40991772b6ecbdb15baa5d00d4b815bfc",
+    "src/fps/game.mjs": "04f6135f7e55e8d775afd36deac5228645e8aadb395c4737997e12d00d0bbbfa"
+  }
+}

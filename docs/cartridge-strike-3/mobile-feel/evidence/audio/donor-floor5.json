@@ -1,0 +1,249 @@
+{
+  "revision": "31ca050d8ce59f4885c01a3237f68cdf186c9b60",
+  "source": {
+    "01-core.js": {
+      "declarations": [
+        "clamp",
+        "rand"
+      ],
+      "pinnedMatch": true,
+      "sha256": "04f3d395b9ac677557cfe73db2835dae68a9326782053b5aade621b5a5d72fa0"
+    },
+    "05-audio.js": {
+      "declarations": [
+        "AU",
+        "AU_CAP",
+        "auAfford",
+        "initAudio",
+        "auOut",
+        "STEP_SURF",
+        "STEP_K",
+        "softGround",
+        "sfxStep",
+        "sfxJump",
+        "sfxLand",
+        "sfxSlide"
+      ],
+      "pinnedMatch": true,
+      "sha256": "989435ea7bc6dfeae826acbd48d368105aff52213686f93109fb0781ad4aae35"
+    },
+    "05a-sfx.js": {
+      "declarations": [
+        "SFX",
+        "sfxReady",
+        "sfxLead",
+        "sfxHas",
+        "sfxPick",
+        "sfxPlay",
+        "sfxIR",
+        "sfxVerbSetup",
+        "sfxTick"
+      ],
+      "pinnedMatch": true,
+      "sha256": "9ea375cddee0a517839437a67fdc478f64c9b9def1f12a177bee2ef1f095594a"
+    }
+  },
+  "settings": {
+    "volume": 0.55,
+    "sky": 0,
+    "ambient": false,
+    "softSurface": "dirt",
+    "randomSeed": 184702,
+    "convolution": "ir_in + ir_out"
+  },
+  "events": [
+    {
+      "type": "step",
+      "mode": "run",
+      "surface": "dirt",
+      "time": 0.6400000000000006,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "run",
+      "surface": "dirt",
+      "time": 1.13066666666667,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "run",
+      "surface": "dirt",
+      "time": 1.717333333333336,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "rush",
+      "surface": "dirt",
+      "time": 2.144000000000002,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "rush",
+      "surface": "dirt",
+      "time": 2.5600000000000023,
+      "impact": null
+    },
+    {
+      "type": "jump",
+      "mode": "run",
+      "surface": "dirt",
+      "time": 3.4986666666666686,
+      "impact": null
+    },
+    {
+      "type": "land",
+      "mode": "run",
+      "surface": "dirt",
+      "time": 4.074666666666669,
+      "impact": 5.099999999999996
+    },
+    {
+      "type": "step",
+      "mode": "rush",
+      "surface": "dirt",
+      "time": 4.992000000000001,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "rush",
+      "surface": "dirt",
+      "time": 5.557333333333336,
+      "impact": null
+    },
+    {
+      "type": "step",
+      "mode": "rush",
+      "surface": "dirt",
+      "time": 6.026666666666667,
+      "impact": null
+    },
+    {
+      "type": "slide",
+      "mode": null,
+      "surface": "dirt",
+      "time": 6.090666666666667,
+      "impact": null
+    }
+  ],
+  "peak": 0.3713511824607849,
+  "rms": 0.021393668286942284,
+  "stereoDifference": 0.0009436534994547085,
+  "channels": 2,
+  "sampleRate": 48000,
+  "duration": 7.6826875,
+  "voices": [
+    {
+      "name": "s_dirt-2",
+      "seconds": 0.6900000000000006,
+      "gain": 0.18,
+      "rate": 0.95710283591412
+    },
+    {
+      "name": "s_dirt-5",
+      "seconds": 1.18066666666667,
+      "gain": 0.18,
+      "rate": 1.0351551931817085
+    },
+    {
+      "name": "s_dirt-1",
+      "seconds": 1.767333333333336,
+      "gain": 0.18,
+      "rate": 0.9904442032705992
+    },
+    {
+      "name": "s_dirt-2",
+      "seconds": 2.1940000000000017,
+      "gain": 0.3,
+      "rate": 1.0005154124740512
+    },
+    {
+      "name": "s_gear-2",
+      "seconds": 2.209000000000002,
+      "gain": 0.165,
+      "rate": 0.9588974431809038
+    },
+    {
+      "name": "s_dirt-3",
+      "seconds": 2.610000000000002,
+      "gain": 0.3,
+      "rate": 0.9786669810581952
+    },
+    {
+      "name": "s_gear-3",
+      "seconds": 2.625000000000002,
+      "gain": 0.165,
+      "rate": 1.0575097339134665
+    },
+    {
+      "name": "s_jump-1",
+      "seconds": 3.5486666666666684,
+      "gain": 0.5,
+      "rate": 0.9572713370202108
+    },
+    {
+      "name": "s_dirt-4",
+      "seconds": 3.5486666666666684,
+      "gain": 0.16,
+      "rate": 0.9949310064222664
+    },
+    {
+      "name": "s_land_soft",
+      "seconds": 4.124666666666669,
+      "gain": 0.21,
+      "rate": 0.950586201599799
+    },
+    {
+      "name": "s_dirt-1",
+      "seconds": 4.124666666666669,
+      "gain": 0.2,
+      "rate": 1.0249896434508263
+    },
+    {
+      "name": "s_dirt-5",
+      "seconds": 5.042000000000001,
+      "gain": 0.3,
+      "rate": 0.9806216542050242
+    },
+    {
+      "name": "s_gear-4",
+      "seconds": 5.057,
+      "gain": 0.165,
+      "rate": 1.0186913326568903
+    },
+    {
+      "name": "s_dirt-4",
+      "seconds": 5.607333333333336,
+      "gain": 0.3,
+      "rate": 1.0226295924931765
+    },
+    {
+      "name": "s_gear-1",
+      "seconds": 5.622333333333335,
+      "gain": 0.165,
+      "rate": 0.9852649971656501
+    },
+    {
+      "name": "s_dirt-1",
+      "seconds": 6.076666666666667,
+      "gain": 0.3,
+      "rate": 0.9660761860385537
+    },
+    {
+      "name": "s_gear-2",
+      "seconds": 6.091666666666667,
+      "gain": 0.165,
+      "rate": 0.9559925183095037
+    },
+    {
+      "name": "s_slide_soft",
+      "seconds": 6.140666666666667,
+      "gain": 0.5,
+      "rate": 1.0445571005344392
+    }
+  ]
+}

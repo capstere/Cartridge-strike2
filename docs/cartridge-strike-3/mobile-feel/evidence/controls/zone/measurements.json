@@ -1,0 +1,4428 @@
+{
+  "units": "CSS px. A positive signed clearance separates rectangles on at least one axis.",
+  "before": {
+    "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+    "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "browser": "156.0.8078.79",
+    "trustedTypeTaps": 57,
+    "errors": [],
+    "custom": {
+      "saved": {
+        "x": 0.81,
+        "y": 0.23,
+        "size": 50,
+        "opacity": 0.75
+      },
+      "center": [
+        540.265625,
+        73.59375
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "opacity": "0.75"
+    },
+    "neighborActions": {
+      "aimToggled": true,
+      "manualFire": {
+        "before": 30,
+        "after": 29
+      }
+    },
+    "summaries": [
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": -31,
+        "typeToSectorScore": -19,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.609375,
+        "moreToFirstDigit": -7.609375,
+        "mapToCard": 26.484375,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": -31,
+        "typeToSectorScore": -19,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.609375,
+        "moreToFirstDigit": -7.609375,
+        "mapToCard": 26.484375,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": -7,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -37.609375,
+        "moreToFirstDigit": -25.609375,
+        "mapToCard": 8.484375,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -37.609375
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": -7,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -37.609375,
+        "moreToFirstDigit": -25.609375,
+        "mapToCard": 8.484375,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -37.609375
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": 13,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -39.890625,
+        "moreToFirstDigit": -19.84375,
+        "mapToCard": -9.515625,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -39.890625
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": 13,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -39.890625,
+        "moreToFirstDigit": -19.84375,
+        "mapToCard": -9.515625,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -39.890625
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": -31,
+        "typeToSectorScore": -25,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 6.3125,
+        "moreToFirstDigit": 18.3125,
+        "mapToCard": 52.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": -31,
+        "typeToSectorScore": -25,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 6.3125,
+        "moreToFirstDigit": 18.3125,
+        "mapToCard": 52.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -11.6875,
+        "moreToFirstDigit": 0.3125,
+        "mapToCard": 34.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -11.6875,
+        "moreToFirstDigit": 0.3125,
+        "mapToCard": 34.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": -23,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -29.6875,
+        "moreToFirstDigit": -17.6875,
+        "mapToCard": 16.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": -23,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -29.6875,
+        "moreToFirstDigit": -17.6875,
+        "mapToCard": 16.40625,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": -31,
+        "typeToSectorScore": -25,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": -31,
+        "typeToSectorScore": -25,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": -36,
+        "typeToSectorScore": -28,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -36
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 37.5,
+        "typeToSectorScore": 46.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 79.40625,
+        "moreToFirstDigit": 91.40625,
+        "mapToCard": 125.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 37.5,
+        "typeToSectorScore": 46.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 79.40625,
+        "moreToFirstDigit": 91.40625,
+        "mapToCard": 125.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 25.5,
+        "typeToSectorScore": 34.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 61.40625,
+        "moreToFirstDigit": 73.40625,
+        "mapToCard": 107.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 25.5,
+        "typeToSectorScore": 34.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 61.40625,
+        "moreToFirstDigit": 73.40625,
+        "mapToCard": 107.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 5.5,
+        "typeToSectorScore": 14.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 43.40625,
+        "moreToFirstDigit": 55.40625,
+        "mapToCard": 89.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 5.5,
+        "typeToSectorScore": 14.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 43.40625,
+        "moreToFirstDigit": 55.40625,
+        "mapToCard": 89.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 38,
+        "typeToSectorScore": 47,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 79.90625,
+        "moreToFirstDigit": 91.90625,
+        "mapToCard": 126,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 38,
+        "typeToSectorScore": 47,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 79.90625,
+        "moreToFirstDigit": 91.90625,
+        "mapToCard": 126,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 26,
+        "typeToSectorScore": 35,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 61.90625,
+        "moreToFirstDigit": 73.90625,
+        "mapToCard": 108,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 26,
+        "typeToSectorScore": 35,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 61.90625,
+        "moreToFirstDigit": 73.90625,
+        "mapToCard": 108,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 6,
+        "typeToSectorScore": 15,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 43.90625,
+        "moreToFirstDigit": 55.90625,
+        "mapToCard": 90,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 6,
+        "typeToSectorScore": 15,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 43.90625,
+        "moreToFirstDigit": 55.90625,
+        "mapToCard": 90,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 38.5,
+        "typeToSectorScore": 47.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 80.40625,
+        "moreToFirstDigit": 92.40625,
+        "mapToCard": 126.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 38.5,
+        "typeToSectorScore": 47.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 80.40625,
+        "moreToFirstDigit": 92.40625,
+        "mapToCard": 126.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 26.5,
+        "typeToSectorScore": 35.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 62.40625,
+        "moreToFirstDigit": 74.40625,
+        "mapToCard": 108.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 26.5,
+        "typeToSectorScore": 35.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 62.40625,
+        "moreToFirstDigit": 74.40625,
+        "mapToCard": 108.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 6.5,
+        "typeToSectorScore": 15.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 44.40625,
+        "moreToFirstDigit": 56.40625,
+        "mapToCard": 90.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 6.5,
+        "typeToSectorScore": 15.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 44.40625,
+        "moreToFirstDigit": 56.40625,
+        "mapToCard": 90.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 40,
+        "typeToSectorScore": 49,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 81.90625,
+        "moreToFirstDigit": 93.90625,
+        "mapToCard": 128,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 40,
+        "typeToSectorScore": 49,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 81.90625,
+        "moreToFirstDigit": 93.90625,
+        "mapToCard": 128,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 28,
+        "typeToSectorScore": 37,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 63.90625,
+        "moreToFirstDigit": 75.90625,
+        "mapToCard": 110,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 28,
+        "typeToSectorScore": 37,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 63.90625,
+        "moreToFirstDigit": 75.90625,
+        "mapToCard": 110,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 8,
+        "typeToSectorScore": 17,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 45.90625,
+        "moreToFirstDigit": 57.90625,
+        "mapToCard": 92,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 8,
+        "typeToSectorScore": 17,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 45.90625,
+        "moreToFirstDigit": 57.90625,
+        "mapToCard": 92,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 9,
+        "typeToSectorScore": 15,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 9,
+        "typeToSectorScore": 15,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 4,
+        "typeToSectorScore": 10,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -1.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 4,
+        "typeToSectorScore": 10,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -1.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 4,
+        "typeToSectorScore": 10,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -19.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 4,
+        "typeToSectorScore": 10,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -19.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 16,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 16,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 16.03125,
+        "moreToFirstDigit": 28.03125,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -1.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -1.96875,
+        "moreToFirstDigit": 10.03125,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -1.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -19.96875
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": -19.96875,
+        "moreToFirstDigit": -7.96875,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -19.96875
+        }
+      },
+      {
+        "size": [
+          759,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -34.5,
+        "typeToSectorScore": -25.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 13.15625,
+        "moreToFirstDigit": 25.15625,
+        "mapToCard": 59.25,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -34.5
+        }
+      },
+      {
+        "size": [
+          760,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -34,
+        "typeToSectorScore": -25,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 13.515625,
+        "moreToFirstDigit": 25.515625,
+        "mapToCard": 59.609375,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -34
+        }
+      },
+      {
+        "size": [
+          761,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": -33.5,
+        "typeToSectorScore": -24.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 13.875,
+        "moreToFirstDigit": 25.875,
+        "mapToCard": 59.96875,
+        "nearestControlOrRegion": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -33.5
+        }
+      }
+    ],
+    "screenshotGeometry": [
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "card": {
+          "left": 114,
+          "top": 64,
+          "right": 454,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 124,
+              "top": 70,
+              "right": 224.359375,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 124,
+              "top": 89,
+              "right": 202,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 318.984375,
+              "top": 70,
+              "right": 445,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 385,
+              "top": 89,
+              "right": 445,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 385,
+          "top": 89,
+          "right": 445,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 127.90625,
+          "top": 14,
+          "right": 440.09375,
+          "bottom": 53.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 139.90625,
+              "top": 20.9375,
+              "right": 151.359375,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 139.90625,
+              "top": 22.9375,
+              "right": 151.359375,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 127.90625,
+              "top": 14,
+              "right": 214.59375,
+              "bottom": 53.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 157.359375,
+              "top": 35.484375,
+              "right": 202.59375,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 157.359375,
+              "top": 35.484375,
+              "right": 202.59375,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 127.90625,
+              "top": 14,
+              "right": 214.59375,
+              "bottom": 53.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 229.59375,
+              "top": 17,
+              "right": 338.40625,
+              "bottom": 29
+            },
+            "slot": {
+              "left": 229.59375,
+              "top": 18,
+              "right": 338.40625,
+              "bottom": 29.890625
+            },
+            "cell": {
+              "left": 214.59375,
+              "top": 14,
+              "right": 353.40625,
+              "bottom": 53.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 264.703125,
+              "top": 27.890625,
+              "right": 303.296875,
+              "bottom": 51.890625
+            },
+            "slot": {
+              "left": 229.59375,
+              "top": 29.890625,
+              "right": 338.40625,
+              "bottom": 49.890625
+            },
+            "cell": {
+              "left": 214.59375,
+              "top": 14,
+              "right": 353.40625,
+              "bottom": 53.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 416.640625,
+              "top": 20.9375,
+              "right": 428.09375,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 416.640625,
+              "top": 22.9375,
+              "right": 428.09375,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 353.40625,
+              "top": 14,
+              "right": 440.09375,
+              "bottom": 53.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 365.40625,
+              "top": 35.484375,
+              "right": 410.640625,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 365.40625,
+              "top": 35.484375,
+              "right": 410.640625,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 353.40625,
+              "top": 14,
+              "right": 440.09375,
+              "bottom": 53.890625
+            }
+          }
+        },
+        "map": {
+          "left": 26,
+          "top": 14,
+          "right": 105.515625,
+          "bottom": 87.53125
+        },
+        "reticle": {
+          "left": 284,
+          "top": 160,
+          "right": 284,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 492,
+            "top": 14,
+            "right": 544,
+            "bottom": 58,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 416,
+            "top": 257,
+            "right": 472,
+            "bottom": 305,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 334,
+            "top": 121,
+            "right": 402,
+            "bottom": 177,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 344,
+            "top": 73,
+            "right": 392,
+            "bottom": 117,
+            "hittable": true
+          },
+          "fire": {
+            "left": 480,
+            "top": 113,
+            "right": 544,
+            "bottom": 177,
+            "hittable": true
+          },
+          "jump": {
+            "left": 416,
+            "top": 185,
+            "right": 472,
+            "bottom": 241,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 488,
+            "top": 185,
+            "right": 544,
+            "bottom": 241,
+            "hittable": true
+          },
+          "aim": {
+            "left": 416,
+            "top": 121,
+            "right": 472,
+            "bottom": 177,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 113.515625,
+            "top": 14,
+            "right": 165.515625,
+            "bottom": 58,
+            "hittable": true
+          }
+        },
+        "stock": "FLASH ×1",
+        "weapon": "smg",
+        "width": 568,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "notch",
+        "insets": {
+          "top": 14,
+          "right": 24,
+          "bottom": 15,
+          "left": 26
+        },
+        "clearance": {
+          "card": -36,
+          "score": -7,
+          "pause": 100,
+          "weapon": 140,
+          "grenade": 4,
+          "fire": 88,
+          "jump": 68,
+          "crouch": 96,
+          "aim": 24,
+          "mobile-more": 178.484375
+        },
+        "headerClearance": {
+          "more": -37.609375,
+          "pause": 51.90625,
+          "firstScoreToMore": -25.609375
+        },
+        "regionClearance": {
+          "card/strip": 10.109375,
+          "card/map": 8.484375,
+          "card/reticle": 51,
+          "strip/map": 22.390625,
+          "strip/reticle": 106.109375,
+          "map/reticle": 178.484375
+        },
+        "closest": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -37.609375
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "HE ×1",
+          "weapon": "smg"
+        }
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "card": {
+          "left": 114,
+          "top": 64,
+          "right": 454,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 124,
+              "top": 70,
+              "right": 224.359375,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 124,
+              "top": 89,
+              "right": 202,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 318.984375,
+              "top": 70,
+              "right": 445,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 385,
+              "top": 89,
+              "right": 445,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 385,
+          "top": 89,
+          "right": 445,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 127.90625,
+          "top": 14,
+          "right": 440.09375,
+          "bottom": 53.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 139.90625,
+              "top": 20.9375,
+              "right": 151.359375,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 139.90625,
+              "top": 22.9375,
+              "right": 151.359375,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 127.90625,
+              "top": 14,
+              "right": 214.59375,
+              "bottom": 53.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 157.359375,
+              "top": 35.484375,
+              "right": 202.59375,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 157.359375,
+              "top": 35.484375,
+              "right": 202.59375,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 127.90625,
+              "top": 14,
+              "right": 214.59375,
+              "bottom": 53.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 229.59375,
+              "top": 17,
+              "right": 338.40625,
+              "bottom": 29
+            },
+            "slot": {
+              "left": 229.59375,
+              "top": 18,
+              "right": 338.40625,
+              "bottom": 29.890625
+            },
+            "cell": {
+              "left": 214.59375,
+              "top": 14,
+              "right": 353.40625,
+              "bottom": 53.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 264.703125,
+              "top": 27.890625,
+              "right": 303.296875,
+              "bottom": 51.890625
+            },
+            "slot": {
+              "left": 229.59375,
+              "top": 29.890625,
+              "right": 338.40625,
+              "bottom": 49.890625
+            },
+            "cell": {
+              "left": 214.59375,
+              "top": 14,
+              "right": 353.40625,
+              "bottom": 53.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 416.640625,
+              "top": 20.9375,
+              "right": 428.09375,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 416.640625,
+              "top": 22.9375,
+              "right": 428.09375,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 353.40625,
+              "top": 14,
+              "right": 440.09375,
+              "bottom": 53.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 365.40625,
+              "top": 35.484375,
+              "right": 410.640625,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 365.40625,
+              "top": 35.484375,
+              "right": 410.640625,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 353.40625,
+              "top": 14,
+              "right": 440.09375,
+              "bottom": 53.890625
+            }
+          }
+        },
+        "map": {
+          "left": 44,
+          "top": 14,
+          "right": 123.515625,
+          "bottom": 87.53125
+        },
+        "reticle": {
+          "left": 284,
+          "top": 160,
+          "right": 284,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 472,
+            "top": 14,
+            "right": 524,
+            "bottom": 58,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 396,
+            "top": 257,
+            "right": 452,
+            "bottom": 305,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 314,
+            "top": 121,
+            "right": 382,
+            "bottom": 177,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 324,
+            "top": 73,
+            "right": 372,
+            "bottom": 117,
+            "hittable": true
+          },
+          "fire": {
+            "left": 460,
+            "top": 113,
+            "right": 524,
+            "bottom": 177,
+            "hittable": true
+          },
+          "jump": {
+            "left": 396,
+            "top": 185,
+            "right": 452,
+            "bottom": 241,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 468,
+            "top": 185,
+            "right": 524,
+            "bottom": 241,
+            "hittable": true
+          },
+          "aim": {
+            "left": 396,
+            "top": 121,
+            "right": 452,
+            "bottom": 177,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 131.515625,
+            "top": 14,
+            "right": 183.515625,
+            "bottom": 58,
+            "hittable": true
+          }
+        },
+        "stock": "SMOKE ×1",
+        "weapon": "smg",
+        "width": 568,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "wide",
+        "insets": {
+          "top": 14,
+          "right": 44,
+          "bottom": 15,
+          "left": 44
+        },
+        "clearance": {
+          "card": -36,
+          "score": 13,
+          "pause": 100,
+          "weapon": 140,
+          "grenade": 4,
+          "fire": 88,
+          "jump": 68,
+          "crouch": 96,
+          "aim": 24,
+          "mobile-more": 140.484375
+        },
+        "headerClearance": {
+          "more": -39.890625,
+          "pause": 31.90625,
+          "firstScoreToMore": -19.84375
+        },
+        "regionClearance": {
+          "card/strip": 10.109375,
+          "card/map": -9.515625,
+          "card/reticle": 51,
+          "strip/map": 4.390625,
+          "strip/reticle": 106.109375,
+          "map/reticle": 160.484375
+        },
+        "closest": {
+          "id": "mobile-more",
+          "name": "score strip",
+          "gap": -39.890625
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "FLASH ×1",
+          "weapon": "smg"
+        }
+      },
+      {
+        "viewport": [
+          667,
+          320
+        ],
+        "card": {
+          "left": 163.5,
+          "top": 64,
+          "right": 503.5,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 173.5,
+              "top": 70,
+              "right": 273.859375,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 173.5,
+              "top": 89,
+              "right": 251.5,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 368.484375,
+              "top": 70,
+              "right": 494.5,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 434.5,
+              "top": 89,
+              "right": 494.5,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 434.5,
+          "top": 89,
+          "right": 494.5,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 177.40625,
+          "top": 12,
+          "right": 489.59375,
+          "bottom": 51.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 189.40625,
+              "top": 18.9375,
+              "right": 200.859375,
+              "bottom": 44.9375
+            },
+            "slot": {
+              "left": 189.40625,
+              "top": 20.9375,
+              "right": 200.859375,
+              "bottom": 42.9375
+            },
+            "cell": {
+              "left": 177.40625,
+              "top": 12,
+              "right": 264.09375,
+              "bottom": 51.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 206.859375,
+              "top": 33.484375,
+              "right": 252.09375,
+              "bottom": 46.484375
+            },
+            "slot": {
+              "left": 206.859375,
+              "top": 33.484375,
+              "right": 252.09375,
+              "bottom": 46.78125
+            },
+            "cell": {
+              "left": 177.40625,
+              "top": 12,
+              "right": 264.09375,
+              "bottom": 51.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 279.09375,
+              "top": 15,
+              "right": 387.90625,
+              "bottom": 27
+            },
+            "slot": {
+              "left": 279.09375,
+              "top": 16,
+              "right": 387.90625,
+              "bottom": 27.890625
+            },
+            "cell": {
+              "left": 264.09375,
+              "top": 12,
+              "right": 402.90625,
+              "bottom": 51.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 314.203125,
+              "top": 25.890625,
+              "right": 352.796875,
+              "bottom": 49.890625
+            },
+            "slot": {
+              "left": 279.09375,
+              "top": 27.890625,
+              "right": 387.90625,
+              "bottom": 47.890625
+            },
+            "cell": {
+              "left": 264.09375,
+              "top": 12,
+              "right": 402.90625,
+              "bottom": 51.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 466.140625,
+              "top": 18.9375,
+              "right": 477.59375,
+              "bottom": 44.9375
+            },
+            "slot": {
+              "left": 466.140625,
+              "top": 20.9375,
+              "right": 477.59375,
+              "bottom": 42.9375
+            },
+            "cell": {
+              "left": 402.90625,
+              "top": 12,
+              "right": 489.59375,
+              "bottom": 51.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 414.90625,
+              "top": 33.484375,
+              "right": 460.140625,
+              "bottom": 46.484375
+            },
+            "slot": {
+              "left": 414.90625,
+              "top": 33.484375,
+              "right": 460.140625,
+              "bottom": 46.78125
+            },
+            "cell": {
+              "left": 402.90625,
+              "top": 12,
+              "right": 489.59375,
+              "bottom": 51.890625
+            }
+          }
+        },
+        "map": {
+          "left": 8,
+          "top": 8,
+          "right": 101.375,
+          "bottom": 91.3125
+        },
+        "reticle": {
+          "left": 333.5,
+          "top": 160,
+          "right": 333.5,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 603,
+            "top": 8,
+            "right": 655,
+            "bottom": 52,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 527,
+            "top": 262,
+            "right": 583,
+            "bottom": 310,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 445,
+            "top": 126,
+            "right": 513,
+            "bottom": 182,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 455,
+            "top": 78,
+            "right": 503,
+            "bottom": 122,
+            "hittable": true
+          },
+          "fire": {
+            "left": 591,
+            "top": 118,
+            "right": 655,
+            "bottom": 182,
+            "hittable": true
+          },
+          "jump": {
+            "left": 527,
+            "top": 190,
+            "right": 583,
+            "bottom": 246,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 599,
+            "top": 190,
+            "right": 655,
+            "bottom": 246,
+            "hittable": true
+          },
+          "aim": {
+            "left": 527,
+            "top": 126,
+            "right": 583,
+            "bottom": 182,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 109.375,
+            "top": 8,
+            "right": 161.375,
+            "bottom": 52,
+            "hittable": true
+          }
+        },
+        "stock": "HE ×1",
+        "weapon": "smg",
+        "width": 667,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "flat",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "clearance": {
+          "card": -31,
+          "score": -25,
+          "pause": 100,
+          "weapon": 140,
+          "grenade": 4,
+          "fire": 88,
+          "jump": 68,
+          "crouch": 96,
+          "aim": 24,
+          "mobile-more": 293.625
+        },
+        "headerClearance": {
+          "more": 16.03125,
+          "pause": 113.40625,
+          "firstScoreToMore": 28.03125
+        },
+        "regionClearance": {
+          "card/strip": 12.109375,
+          "card/map": 62.125,
+          "card/reticle": 51,
+          "strip/map": 76.03125,
+          "strip/reticle": 108.109375,
+          "map/reticle": 232.125
+        },
+        "closest": {
+          "id": "grenadeType",
+          "name": "zone",
+          "gap": -31
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "SMOKE ×1",
+          "weapon": "smg"
+        }
+      }
+    ]
+  },
+  "after": {
+    "revision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+    "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "browser": "156.0.8078.79",
+    "trustedTypeTaps": 57,
+    "errors": [],
+    "custom": {
+      "saved": {
+        "x": 0.81,
+        "y": 0.23,
+        "size": 50,
+        "opacity": 0.75
+      },
+      "center": [
+        540.265625,
+        73.59375
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "opacity": "0.75"
+    },
+    "neighborActions": {
+      "aimToggled": true,
+      "manualFire": {
+        "before": 30,
+        "after": 29
+      }
+    },
+    "summaries": [
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 18,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.484375,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 18,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.484375,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 8.484375,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 8.484375,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 23.5234375,
+        "typeToSectorScore": 32.5234375,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 4.0078125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 23.5234375,
+        "typeToSectorScore": 32.5234375,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 4.0078125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 14,
+        "typeToSectorScore": 23,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 52.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 14,
+        "typeToSectorScore": 23,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 52.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 16,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 34.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 16,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 34.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 16.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          640,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 7,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 16.40625,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 27.5,
+        "typeToSectorScore": 36.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 27.5,
+        "typeToSectorScore": 36.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 15.5,
+        "typeToSectorScore": 24.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 15.5,
+        "typeToSectorScore": 24.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 9.5,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 9.5,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 113.5,
+        "typeToSectorScore": 122.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 79.40625,
+        "moreToFirstDigit": 91.40625,
+        "mapToCard": 125.5,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 113.5,
+        "typeToSectorScore": 122.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 79.40625,
+        "moreToFirstDigit": 91.40625,
+        "mapToCard": 125.5,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 101.5,
+        "typeToSectorScore": 110.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 61.40625,
+        "moreToFirstDigit": 73.40625,
+        "mapToCard": 107.5,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 101.5,
+        "typeToSectorScore": 110.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 61.40625,
+        "moreToFirstDigit": 73.40625,
+        "mapToCard": 107.5,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 81.5,
+        "typeToSectorScore": 90.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 43.40625,
+        "moreToFirstDigit": 55.40625,
+        "mapToCard": 89.5,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          839,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 81.5,
+        "typeToSectorScore": 90.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 43.40625,
+        "moreToFirstDigit": 55.40625,
+        "mapToCard": 89.5,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 114,
+        "typeToSectorScore": 123,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 79.90625,
+        "moreToFirstDigit": 91.90625,
+        "mapToCard": 126,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 114,
+        "typeToSectorScore": 123,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 79.90625,
+        "moreToFirstDigit": 91.90625,
+        "mapToCard": 126,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 102,
+        "typeToSectorScore": 111,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 61.90625,
+        "moreToFirstDigit": 73.90625,
+        "mapToCard": 108,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 102,
+        "typeToSectorScore": 111,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 61.90625,
+        "moreToFirstDigit": 73.90625,
+        "mapToCard": 108,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 82,
+        "typeToSectorScore": 91,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 43.90625,
+        "moreToFirstDigit": 55.90625,
+        "mapToCard": 90,
+        "nearestControlOrRegion": {
+          "id": "fire",
+          "name": "jump",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          840,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 82,
+        "typeToSectorScore": 91,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 24,
+        "moreToScoreStrip": 43.90625,
+        "moreToFirstDigit": 55.90625,
+        "mapToCard": 90,
+        "nearestControlOrRegion": {
+          "id": "crouch",
+          "name": "aim",
+          "gap": 8
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 38.5,
+        "typeToSectorScore": 47.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 80.40625,
+        "moreToFirstDigit": 92.40625,
+        "mapToCard": 126.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 38.5,
+        "typeToSectorScore": 47.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 80.40625,
+        "moreToFirstDigit": 92.40625,
+        "mapToCard": 126.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 26.5,
+        "typeToSectorScore": 35.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 62.40625,
+        "moreToFirstDigit": 74.40625,
+        "mapToCard": 108.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 26.5,
+        "typeToSectorScore": 35.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 62.40625,
+        "moreToFirstDigit": 74.40625,
+        "mapToCard": 108.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 6.5,
+        "typeToSectorScore": 15.5,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 44.40625,
+        "moreToFirstDigit": 56.40625,
+        "mapToCard": 90.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          841,
+          320
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 6.5,
+        "typeToSectorScore": 15.5,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 44.40625,
+        "moreToFirstDigit": 56.40625,
+        "mapToCard": 90.5,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 40,
+        "typeToSectorScore": 49,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 81.90625,
+        "moreToFirstDigit": 93.90625,
+        "mapToCard": 128,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 40,
+        "typeToSectorScore": 49,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 81.90625,
+        "moreToFirstDigit": 93.90625,
+        "mapToCard": 128,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 28,
+        "typeToSectorScore": 37,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 63.90625,
+        "moreToFirstDigit": 75.90625,
+        "mapToCard": 110,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 28,
+        "typeToSectorScore": 37,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 63.90625,
+        "moreToFirstDigit": 75.90625,
+        "mapToCard": 110,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 8,
+        "typeToSectorScore": 17,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 45.90625,
+        "moreToFirstDigit": 57.90625,
+        "mapToCard": 92,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          844,
+          328
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 8,
+        "typeToSectorScore": 17,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 45.90625,
+        "moreToFirstDigit": 57.90625,
+        "mapToCard": 92,
+        "nearestControlOrRegion": {
+          "id": "grenade",
+          "name": "grenadeType",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 27.5,
+        "typeToSectorScore": 36.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 58,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 27.5,
+        "typeToSectorScore": 36.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 58,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 15.5,
+        "typeToSectorScore": 24.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 47,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 15.5,
+        "typeToSectorScore": 24.5,
+        "typeToFire": null,
+        "typeToAim": 20,
+        "typeToPause": 47,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": 4,
+        "typeToAim": 12,
+        "typeToPause": 47,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          360
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 19,
+        "typeToFire": null,
+        "typeToAim": 12,
+        "typeToPause": 47,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "flat",
+        "fire": "manual",
+        "typeToCard": 10,
+        "typeToSectorScore": 16,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "flat",
+        "fire": "auto",
+        "typeToCard": 10,
+        "typeToSectorScore": 16,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 62.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "notch",
+        "fire": "manual",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "notch",
+        "fire": "auto",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 44.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": 88,
+        "typeToAim": 24,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          667,
+          361
+        ],
+        "insets": "wide",
+        "fire": "auto",
+        "typeToCard": 5,
+        "typeToSectorScore": 11,
+        "typeToFire": null,
+        "typeToAim": 96,
+        "typeToPause": 100,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 26.125,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          759,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 41.5,
+        "typeToSectorScore": 50.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 59.25,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          760,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 42,
+        "typeToSectorScore": 51,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 4,
+        "moreToFirstDigit": 9,
+        "mapToCard": 59.609375,
+        "nearestControlOrRegion": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        }
+      },
+      {
+        "size": [
+          761,
+          320
+        ],
+        "insets": "wide",
+        "fire": "manual",
+        "typeToCard": 42.5,
+        "typeToSectorScore": 51.5,
+        "typeToFire": 12,
+        "typeToAim": 12,
+        "typeToPause": 24,
+        "moreToScoreStrip": 13.875,
+        "moreToFirstDigit": 25.875,
+        "mapToCard": 59.96875,
+        "nearestControlOrRegion": {
+          "id": "mobile-more",
+          "name": "zone",
+          "gap": 6
+        }
+      }
+    ],
+    "screenshotGeometry": [
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "card": {
+          "left": 114,
+          "top": 64,
+          "right": 454,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 124,
+              "top": 70,
+              "right": 224.359375,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 124,
+              "top": 89,
+              "right": 202,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 318.984375,
+              "top": 70,
+              "right": 445,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 385,
+              "top": 89,
+              "right": 445,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 385,
+          "top": 89,
+          "right": 445,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 169.515625,
+          "top": 14,
+          "right": 488,
+          "bottom": 53.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 174.515625,
+              "top": 20.9375,
+              "right": 185.96875,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 174.515625,
+              "top": 22.9375,
+              "right": 185.96875,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 169.515625,
+              "top": 14,
+              "right": 277.875,
+              "bottom": 53.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 189.96875,
+              "top": 35.484375,
+              "right": 235.203125,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 189.96875,
+              "top": 35.484375,
+              "right": 235.203125,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 169.515625,
+              "top": 14,
+              "right": 277.875,
+              "bottom": 53.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 283.875,
+              "top": 17,
+              "right": 373.640625,
+              "bottom": 29
+            },
+            "slot": {
+              "left": 283.875,
+              "top": 18,
+              "right": 373.640625,
+              "bottom": 29.890625
+            },
+            "cell": {
+              "left": 277.875,
+              "top": 14,
+              "right": 379.640625,
+              "bottom": 53.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 309.453125,
+              "top": 27.890625,
+              "right": 348.046875,
+              "bottom": 51.890625
+            },
+            "slot": {
+              "left": 283.875,
+              "top": 29.890625,
+              "right": 373.640625,
+              "bottom": 49.890625
+            },
+            "cell": {
+              "left": 277.875,
+              "top": 14,
+              "right": 379.640625,
+              "bottom": 53.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 471.546875,
+              "top": 20.9375,
+              "right": 483,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 471.546875,
+              "top": 22.9375,
+              "right": 483,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 379.640625,
+              "top": 14,
+              "right": 488,
+              "bottom": 53.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 422.3125,
+              "top": 35.484375,
+              "right": 467.546875,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 422.3125,
+              "top": 35.484375,
+              "right": 467.546875,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 379.640625,
+              "top": 14,
+              "right": 488,
+              "bottom": 53.890625
+            }
+          }
+        },
+        "map": {
+          "left": 26,
+          "top": 14,
+          "right": 105.515625,
+          "bottom": 87.53125
+        },
+        "reticle": {
+          "left": 284,
+          "top": 160,
+          "right": 284,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 492,
+            "top": 14,
+            "right": 544,
+            "bottom": 58,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 416,
+            "top": 257,
+            "right": 472,
+            "bottom": 305,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 334,
+            "top": 121,
+            "right": 402,
+            "bottom": 177,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 464,
+            "top": 65,
+            "right": 512,
+            "bottom": 109,
+            "hittable": true
+          },
+          "fire": {
+            "left": 480,
+            "top": 113,
+            "right": 544,
+            "bottom": 177,
+            "hittable": true
+          },
+          "jump": {
+            "left": 416,
+            "top": 185,
+            "right": 472,
+            "bottom": 241,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 488,
+            "top": 185,
+            "right": 544,
+            "bottom": 241,
+            "hittable": true
+          },
+          "aim": {
+            "left": 416,
+            "top": 121,
+            "right": 472,
+            "bottom": 177,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 113.515625,
+            "top": 14,
+            "right": 165.515625,
+            "bottom": 58,
+            "hittable": true
+          }
+        },
+        "stock": "FLASH ×1",
+        "weapon": "smg",
+        "width": 568,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "notch",
+        "insets": {
+          "top": 14,
+          "right": 24,
+          "bottom": 15,
+          "left": 26
+        },
+        "clearance": {
+          "card": 10,
+          "score": 19,
+          "pause": 7,
+          "weapon": 148,
+          "grenade": 62,
+          "fire": 4,
+          "jump": 76,
+          "crouch": 76,
+          "aim": 12,
+          "mobile-more": 298.484375
+        },
+        "headerClearance": {
+          "more": 4,
+          "pause": 4,
+          "firstScoreToMore": 9
+        },
+        "regionClearance": {
+          "card/strip": 10.109375,
+          "card/map": 8.484375,
+          "card/reticle": 51,
+          "strip/map": 64,
+          "strip/reticle": 106.109375,
+          "map/reticle": 178.484375
+        },
+        "closest": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "HE ×1",
+          "weapon": "smg"
+        }
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "card": {
+          "left": 127.5234375,
+          "top": 64,
+          "right": 440.4765625,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 137.5234375,
+              "top": 70,
+              "right": 237.8828125,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 137.5234375,
+              "top": 89,
+              "right": 215.5234375,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 305.4609375,
+              "top": 70,
+              "right": 431.4765625,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 371.4765625,
+              "top": 89,
+              "right": 431.4765625,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 371.4765625,
+          "top": 89,
+          "right": 431.4765625,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 187.515625,
+          "top": 14,
+          "right": 468,
+          "bottom": 53.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 192.515625,
+              "top": 20.9375,
+              "right": 203.96875,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 192.515625,
+              "top": 22.9375,
+              "right": 203.96875,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 187.515625,
+              "top": 14,
+              "right": 276.875,
+              "bottom": 53.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 207.96875,
+              "top": 35.484375,
+              "right": 253.203125,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 207.96875,
+              "top": 35.484375,
+              "right": 253.203125,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 187.515625,
+              "top": 14,
+              "right": 276.875,
+              "bottom": 53.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 282.875,
+              "top": 17,
+              "right": 372.640625,
+              "bottom": 29
+            },
+            "slot": {
+              "left": 282.875,
+              "top": 18,
+              "right": 372.640625,
+              "bottom": 29.890625
+            },
+            "cell": {
+              "left": 276.875,
+              "top": 14,
+              "right": 378.640625,
+              "bottom": 53.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 308.453125,
+              "top": 27.890625,
+              "right": 347.046875,
+              "bottom": 51.890625
+            },
+            "slot": {
+              "left": 282.875,
+              "top": 29.890625,
+              "right": 372.640625,
+              "bottom": 49.890625
+            },
+            "cell": {
+              "left": 276.875,
+              "top": 14,
+              "right": 378.640625,
+              "bottom": 53.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 451.546875,
+              "top": 20.9375,
+              "right": 463,
+              "bottom": 46.9375
+            },
+            "slot": {
+              "left": 451.546875,
+              "top": 22.9375,
+              "right": 463,
+              "bottom": 44.9375
+            },
+            "cell": {
+              "left": 378.640625,
+              "top": 14,
+              "right": 468,
+              "bottom": 53.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 402.3125,
+              "top": 35.484375,
+              "right": 447.546875,
+              "bottom": 48.484375
+            },
+            "slot": {
+              "left": 402.3125,
+              "top": 35.484375,
+              "right": 447.546875,
+              "bottom": 48.78125
+            },
+            "cell": {
+              "left": 378.640625,
+              "top": 14,
+              "right": 468,
+              "bottom": 53.890625
+            }
+          }
+        },
+        "map": {
+          "left": 44,
+          "top": 14,
+          "right": 123.515625,
+          "bottom": 87.53125
+        },
+        "reticle": {
+          "left": 284,
+          "top": 160,
+          "right": 284,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 472,
+            "top": 14,
+            "right": 524,
+            "bottom": 58,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 396,
+            "top": 257,
+            "right": 452,
+            "bottom": 305,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 314,
+            "top": 121,
+            "right": 382,
+            "bottom": 177,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 464,
+            "top": 65,
+            "right": 512,
+            "bottom": 109,
+            "hittable": true
+          },
+          "fire": {
+            "left": 460,
+            "top": 113,
+            "right": 524,
+            "bottom": 177,
+            "hittable": true
+          },
+          "jump": {
+            "left": 396,
+            "top": 185,
+            "right": 452,
+            "bottom": 241,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 468,
+            "top": 185,
+            "right": 524,
+            "bottom": 241,
+            "hittable": true
+          },
+          "aim": {
+            "left": 396,
+            "top": 121,
+            "right": 452,
+            "bottom": 177,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 131.515625,
+            "top": 14,
+            "right": 183.515625,
+            "bottom": 58,
+            "hittable": true
+          }
+        },
+        "stock": "SMOKE ×1",
+        "weapon": "smg",
+        "width": 568,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "wide",
+        "insets": {
+          "top": 14,
+          "right": 44,
+          "bottom": 15,
+          "left": 44
+        },
+        "clearance": {
+          "card": 23.5234375,
+          "score": 32.5234375,
+          "pause": 7,
+          "weapon": 148,
+          "grenade": 82,
+          "fire": 4,
+          "jump": 76,
+          "crouch": 76,
+          "aim": 12,
+          "mobile-more": 280.484375
+        },
+        "headerClearance": {
+          "more": 4,
+          "pause": 4,
+          "firstScoreToMore": 9
+        },
+        "regionClearance": {
+          "card/strip": 10.109375,
+          "card/map": 4.0078125,
+          "card/reticle": 51,
+          "strip/map": 64,
+          "strip/reticle": 106.109375,
+          "map/reticle": 160.484375
+        },
+        "closest": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "FLASH ×1",
+          "weapon": "smg"
+        }
+      },
+      {
+        "viewport": [
+          667,
+          320
+        ],
+        "card": {
+          "left": 163.5,
+          "top": 64,
+          "right": 503.5,
+          "bottom": 109
+        },
+        "zoneText": {
+          "control-name": {
+            "text": "Sector H · RENDEZVOUS",
+            "glyphs": {
+              "left": 173.5,
+              "top": 70,
+              "right": 273.859375,
+              "bottom": 83
+            }
+          },
+          "control-state": {
+            "text": "CAPTURE · 4 m",
+            "glyphs": {
+              "left": 173.5,
+              "top": 89,
+              "right": 251.5,
+              "bottom": 102
+            }
+          },
+          "control-clock": {
+            "text": "→ 4 m · moves in 50 s",
+            "glyphs": {
+              "left": 368.484375,
+              "top": 70,
+              "right": 494.5,
+              "bottom": 83
+            }
+          },
+          "control-score": {
+            "text": "A 0 · CA 0",
+            "glyphs": {
+              "left": 434.5,
+              "top": 89,
+              "right": 494.5,
+              "bottom": 102
+            }
+          }
+        },
+        "score": {
+          "left": 434.5,
+          "top": 89,
+          "right": 494.5,
+          "bottom": 103
+        },
+        "scoreText": "A 0 · CA 0",
+        "strip": {
+          "left": 165.375,
+          "top": 12,
+          "right": 599,
+          "bottom": 51.890625
+        },
+        "titles": {
+          "score-a": {
+            "text": "0",
+            "glyphs": {
+              "left": 170.375,
+              "top": 18.9375,
+              "right": 181.828125,
+              "bottom": 44.9375
+            },
+            "slot": {
+              "left": 170.375,
+              "top": 20.9375,
+              "right": 181.828125,
+              "bottom": 42.9375
+            },
+            "cell": {
+              "left": 165.375,
+              "top": 12,
+              "right": 331.296875,
+              "bottom": 51.890625
+            }
+          },
+          "alive-a": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 185.828125,
+              "top": 33.484375,
+              "right": 231.0625,
+              "bottom": 46.484375
+            },
+            "slot": {
+              "left": 185.828125,
+              "top": 33.484375,
+              "right": 231.0625,
+              "bottom": 46.78125
+            },
+            "cell": {
+              "left": 165.375,
+              "top": 12,
+              "right": 331.296875,
+              "bottom": 51.890625
+            }
+          },
+          "round-label": {
+            "text": "ENDLESS ACTION ∞",
+            "glyphs": {
+              "left": 337.296875,
+              "top": 15,
+              "right": 427.0625,
+              "bottom": 27
+            },
+            "slot": {
+              "left": 337.296875,
+              "top": 16,
+              "right": 427.0625,
+              "bottom": 27.890625
+            },
+            "cell": {
+              "left": 331.296875,
+              "top": 12,
+              "right": 433.0625,
+              "bottom": 51.890625
+            }
+          },
+          "timer": {
+            "text": "0:11",
+            "glyphs": {
+              "left": 362.875,
+              "top": 25.890625,
+              "right": 401.46875,
+              "bottom": 49.890625
+            },
+            "slot": {
+              "left": 337.296875,
+              "top": 27.890625,
+              "right": 427.0625,
+              "bottom": 47.890625
+            },
+            "cell": {
+              "left": 331.296875,
+              "top": 12,
+              "right": 433.0625,
+              "bottom": 51.890625
+            }
+          },
+          "score-ca": {
+            "text": "0",
+            "glyphs": {
+              "left": 582.546875,
+              "top": 18.9375,
+              "right": 594,
+              "bottom": 44.9375
+            },
+            "slot": {
+              "left": 582.546875,
+              "top": 20.9375,
+              "right": 594,
+              "bottom": 42.9375
+            },
+            "cell": {
+              "left": 433.0625,
+              "top": 12,
+              "right": 599,
+              "bottom": 51.890625
+            }
+          },
+          "alive-ca": {
+            "text": "5 alive",
+            "glyphs": {
+              "left": 533.3125,
+              "top": 33.484375,
+              "right": 578.546875,
+              "bottom": 46.484375
+            },
+            "slot": {
+              "left": 533.3125,
+              "top": 33.484375,
+              "right": 578.546875,
+              "bottom": 46.78125
+            },
+            "cell": {
+              "left": 433.0625,
+              "top": 12,
+              "right": 599,
+              "bottom": 51.890625
+            }
+          }
+        },
+        "map": {
+          "left": 8,
+          "top": 8,
+          "right": 101.375,
+          "bottom": 91.3125
+        },
+        "reticle": {
+          "left": 333.5,
+          "top": 160,
+          "right": 333.5,
+          "bottom": 160
+        },
+        "controls": {
+          "pause": {
+            "left": 603,
+            "top": 8,
+            "right": 655,
+            "bottom": 52,
+            "hittable": true
+          },
+          "weapon": {
+            "left": 527,
+            "top": 262,
+            "right": 583,
+            "bottom": 310,
+            "hittable": true
+          },
+          "grenade": {
+            "left": 445,
+            "top": 126,
+            "right": 513,
+            "bottom": 182,
+            "hittable": true
+          },
+          "grenadeType": {
+            "left": 531,
+            "top": 70,
+            "right": 579,
+            "bottom": 114,
+            "hittable": true
+          },
+          "fire": {
+            "left": 591,
+            "top": 118,
+            "right": 655,
+            "bottom": 182,
+            "hittable": true
+          },
+          "jump": {
+            "left": 527,
+            "top": 190,
+            "right": 583,
+            "bottom": 246,
+            "hittable": true
+          },
+          "crouch": {
+            "left": 599,
+            "top": 190,
+            "right": 655,
+            "bottom": 246,
+            "hittable": true
+          },
+          "aim": {
+            "left": 527,
+            "top": 126,
+            "right": 583,
+            "bottom": 182,
+            "hittable": true
+          },
+          "mobile-more": {
+            "left": 109.375,
+            "top": 8,
+            "right": 161.375,
+            "bottom": 52,
+            "hittable": true
+          }
+        },
+        "stock": "HE ×1",
+        "weapon": "smg",
+        "width": 667,
+        "height": 320,
+        "autoFire": false,
+        "insetName": "flat",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "clearance": {
+          "card": 27.5,
+          "score": 36.5,
+          "pause": 24,
+          "weapon": 148,
+          "grenade": 18,
+          "fire": 12,
+          "jump": 76,
+          "crouch": 76,
+          "aim": 12,
+          "mobile-more": 369.625
+        },
+        "headerClearance": {
+          "more": 4,
+          "pause": 4,
+          "firstScoreToMore": 9
+        },
+        "regionClearance": {
+          "card/strip": 12.109375,
+          "card/map": 62.125,
+          "card/reticle": 51,
+          "strip/map": 64,
+          "strip/reticle": 108.109375,
+          "map/reticle": 232.125
+        },
+        "closest": {
+          "id": "pause",
+          "name": "score strip",
+          "gap": 4
+        },
+        "tap": {
+          "contact": {
+            "trusted": true,
+            "device": "touch",
+            "action": "grenadeType"
+          },
+          "stock": "SMOKE ×1",
+          "weapon": "smg"
+        }
+      }
+    ],
+    "importedProfile": {
+      "surface": "short-landscape",
+      "viewport": [
+        844,
+        328
+      ],
+      "importedVersion": 1,
+      "layout": {
+        "run": {
+          "x": 0.27,
+          "y": 0.62,
+          "size": 49,
+          "opacity": 0.7
+        },
+        "reload": {
+          "x": 0.71,
+          "y": 0.9,
+          "size": 46,
+          "opacity": 0.8
+        }
+      },
+      "observedRun": {
+        "width": 49,
+        "opacity": "0.7",
+        "position": "27%"
+      },
+      "run": {
+        "sprint": true,
+        "rushWeight": 0.7994801716439837,
+        "forward": 0.8659796960575065
+      },
+      "optional": [
+        "sneak",
+        "drop",
+        "inspect"
+      ],
+      "scopedHold": {
+        "steady": true,
+        "breath": 0.9500000000000002
+      },
+      "bombDrop": {
+        "status": "dropped",
+        "preservedFirearm": "p12"
+      }
+    }
+  }
+}

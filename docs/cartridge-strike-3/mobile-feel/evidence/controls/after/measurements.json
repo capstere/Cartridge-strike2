@@ -1,0 +1,1681 @@
+{
+  "browser": "156.0.8078.79",
+  "baseline": false,
+  "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+  "method": "Real Solo renderer, emulated touch and controlled Floor 5 inventory.",
+  "surfaces": [
+    {
+      "surface": "portrait",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "views": {
+        "hud": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                310,
+                582,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                254,
+                588,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                8,
+                81.8,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              8,
+              8,
+              70.2,
+              67
+            ],
+            "canvas": [
+              12,
+              12,
+              62.2,
+              43.9
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 85,
+            "content": 85
+          },
+          "expanded": false
+        },
+        "more": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                310,
+                582,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                254,
+                588,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "CLOSE",
+              "box": [
+                8,
+                81.8,
+                52,
+                44
+              ]
+            },
+            "buy": {
+              "text": "BUY",
+              "box": [
+                69,
+                86.8,
+                64,
+                44
+              ]
+            },
+            "karta": {
+              "text": "MAP",
+              "box": [
+                69,
+                134.8,
+                64,
+                44
+              ]
+            },
+            "resultat": {
+              "text": "STATS",
+              "box": [
+                69,
+                182.8,
+                64,
+                44
+              ]
+            }
+          },
+          "drawer": [
+            "BUY",
+            "MAP",
+            "STATS"
+          ],
+          "map": {
+            "visible": true,
+            "panel": [
+              8,
+              8,
+              70.2,
+              67
+            ],
+            "canvas": [
+              12,
+              12,
+              62.2,
+              43.9
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 85,
+            "content": 85
+          },
+          "expanded": false
+        },
+        "map": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                310,
+                582,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                254,
+                588,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                8,
+                8,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              12,
+              68,
+              366,
+              284.2
+            ],
+            "canvas": [
+              23,
+              98.6,
+              344,
+              242.6
+            ],
+            "size": [
+              448,
+              316
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 85,
+            "content": 85
+          },
+          "expanded": true
+        }
+      },
+      "game": {
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "weapon": "smg",
+        "inventory": [
+          [
+            "he",
+            1
+          ],
+          [
+            "flash",
+            1
+          ],
+          [
+            "smoke",
+            1
+          ]
+        ],
+        "hud": "clean"
+      },
+      "throws": [
+        {
+          "type": "smoke",
+          "gesture": "hold",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 10.050000000000002,
+            "x": 36.9236,
+            "z": 14.27635,
+            "yaw": 3.141592653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 1,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": []
+          },
+          "label": {
+            "text": "SMOKE ×1",
+            "width": 68,
+            "leftSpace": 7.59375,
+            "rightSpace": 7.59375
+          },
+          "held": {
+            "weapon": "smoke",
+            "ammo": 30,
+            "time": 10.46666666666669,
+            "x": 36.83877095528284,
+            "z": 15.08859902438648,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0.4666666666666667,
+              "strafe": 0,
+              "moving": 1.959999999999956,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 1,
+              "flash": 1
+            },
+            "armed": "smoke",
+            "deadline": 0,
+            "directPointer": 10,
+            "fire": false,
+            "stick": 8,
+            "look": 9,
+            "projectiles": []
+          },
+          "trajectory": {
+            "text": "TRAJECTORY · SMOKE · 6.0 m",
+            "note": {
+              "left": 115.4609375,
+              "right": 274.5390625,
+              "top": 552,
+              "bottom": 574
+            },
+            "textBox": {
+              "left": 121.4609375,
+              "right": 268.5390625,
+              "top": 557,
+              "bottom": 568
+            },
+            "controls": {
+              "grenade": {
+                "box": {
+                  "left": 310,
+                  "right": 378,
+                  "top": 582,
+                  "bottom": 638
+                },
+                "gap": 35.4609375
+              },
+              "grenadeType": {
+                "box": {
+                  "left": 254,
+                  "right": 302,
+                  "top": 588,
+                  "bottom": 632
+                },
+                "gap": 14
+              }
+            }
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 11.13333333333339,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0.4666666666666667,
+              "strafe": 0,
+              "moving": 1.9600000000000624,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": 8,
+            "look": 9,
+            "projectiles": [
+              {
+                "id": "grenade-51",
+                "type": "smoke",
+                "vx": -0.918217487370879,
+                "vy": -2.2098160158037428,
+                "vz": 8.792050656442601,
+                "deadline": 12.633333333333375
+              }
+            ]
+          }
+        },
+        {
+          "type": "flash",
+          "gesture": "tap before any simulation tick",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 11.150000000000057,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-51",
+                "type": "smoke",
+                "vx": -0.918217487370879,
+                "vy": -2.5098160158037426,
+                "vz": 8.792050656442601,
+                "deadline": 12.633333333333375
+              }
+            ]
+          },
+          "label": {
+            "text": "FLASH ×1",
+            "width": 68,
+            "leftSpace": 7.59375,
+            "rightSpace": 7.59375
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 12.116666666666772,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-51",
+                "type": "smoke",
+                "vx": 0.0000012591724796839386,
+                "vy": 0.03940236275191391,
+                "vz": -0.000012056738603702933,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": -0.918217487370879,
+                "vy": -0.1098160158037425,
+                "vz": 8.792050656442601,
+                "deadline": 13.73333333333343
+              }
+            ]
+          }
+        },
+        {
+          "type": "he",
+          "gesture": "hold",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 12.116666666666772,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-51",
+                "type": "smoke",
+                "vx": 0.0000012591724796839386,
+                "vy": 0.03940236275191391,
+                "vz": -0.000012056738603702933,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": -0.918217487370879,
+                "vy": -0.1098160158037425,
+                "vz": 8.792050656442601,
+                "deadline": 13.73333333333343
+              }
+            ]
+          },
+          "label": {
+            "text": "HE ×1",
+            "width": 68,
+            "leftSpace": 17.5,
+            "rightSpace": 17.5
+          },
+          "held": {
+            "weapon": "he",
+            "ammo": 30,
+            "time": 12.53333333333346,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": "he",
+            "deadline": 0,
+            "directPointer": 13,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-51",
+                "type": "smoke",
+                "vx": 1.7402250655114514e-11,
+                "vy": 0.09049122519627002,
+                "vz": -1.6662879045569577e-10,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": 0.2856023672718392,
+                "vy": -4.899168622592658,
+                "vz": -2.7346794361799067,
+                "deadline": 13.73333333333343
+              }
+            ]
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 13.20000000000016,
+            "x": 36.70304448373538,
+            "z": 16.388197463404868,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 248.1999969482422,
+              "lookY": 350.4800109863281
+            },
+            "stock": {
+              "he": 0,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": 0.00000611851708097348,
+                "vy": 0.03940236275108267,
+                "vz": -0.00005858558877184592,
+                "deadline": 13.73333333333343
+              },
+              {
+                "id": "grenade-147",
+                "type": "he",
+                "vx": -0.918217487370879,
+                "vy": -2.2098160158037428,
+                "vz": 8.792050656442601,
+                "deadline": 14.700000000000145
+              }
+            ]
+          }
+        }
+      ],
+      "empty": {
+        "stock": {
+          "he": 0,
+          "smoke": 0,
+          "flash": 0
+        },
+        "weapon": "smg",
+        "ammo": 30
+      },
+      "cancel": {
+        "unarmedStock": 1,
+        "unarmedProjectilesAdded": 0,
+        "armedDeadline": 16.153333333333528,
+        "dropped": {
+          "id": "grenade-223",
+          "type": "he",
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "deadline": 16.153333333333528
+        }
+      },
+      "safeArea": {
+        "map": {
+          "left": 26,
+          "right": 96.1875,
+          "top": 14,
+          "bottom": 80.953125
+        },
+        "pause": {
+          "left": 314,
+          "right": 366,
+          "top": 14,
+          "bottom": 58
+        },
+        "grenade": {
+          "left": 298,
+          "right": 366,
+          "top": 577,
+          "bottom": 633
+        },
+        "emulatedInsets": {
+          "top": 14,
+          "left": 26,
+          "bottom": 15,
+          "right": 24
+        }
+      }
+    },
+    {
+      "surface": "short-landscape",
+      "width": 844,
+      "height": 328,
+      "errors": [],
+      "views": {
+        "hud": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                622,
+                134,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                632,
+                86,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                132,
+                8,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              8,
+              8,
+              116,
+              99.3
+            ],
+            "canvas": [
+              12,
+              12,
+              108,
+              76.2
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 109,
+            "content": 109
+          },
+          "expanded": false
+        },
+        "more": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                622,
+                134,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                632,
+                86,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "CLOSE",
+              "box": [
+                132,
+                8,
+                52,
+                44
+              ]
+            },
+            "buy": {
+              "text": "BUY",
+              "box": [
+                137,
+                61,
+                64,
+                44
+              ]
+            },
+            "karta": {
+              "text": "MAP",
+              "box": [
+                137,
+                109,
+                64,
+                44
+              ]
+            },
+            "resultat": {
+              "text": "STATS",
+              "box": [
+                137,
+                157,
+                64,
+                44
+              ]
+            }
+          },
+          "drawer": [
+            "BUY",
+            "MAP",
+            "STATS"
+          ],
+          "map": {
+            "visible": true,
+            "panel": [
+              8,
+              8,
+              116,
+              99.3
+            ],
+            "canvas": [
+              12,
+              12,
+              108,
+              76.2
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 109,
+            "content": 109
+          },
+          "expanded": false
+        },
+        "map": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                8,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.\nHE ×1",
+              "box": [
+                622,
+                134,
+                68,
+                56
+              ]
+            },
+            "grenadeType": {
+              "text": "TYPE",
+              "box": [
+                632,
+                86,
+                48,
+                44
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                132,
+                8,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              12,
+              64,
+              260.2,
+              208
+            ],
+            "canvas": [
+              23,
+              94.6,
+              238.2,
+              168
+            ],
+            "size": [
+              448,
+              316
+            ],
+            "location": "Sector K"
+          },
+          "roundLabel": {
+            "text": "ENDLESS ACTION ∞",
+            "client": 109,
+            "content": 109
+          },
+          "expanded": true
+        }
+      },
+      "game": {
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "weapon": "smg",
+        "inventory": [
+          [
+            "he",
+            1
+          ],
+          [
+            "flash",
+            1
+          ],
+          [
+            "smoke",
+            1
+          ]
+        ],
+        "hud": "clean"
+      },
+      "throws": [
+        {
+          "type": "smoke",
+          "gesture": "hold",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 10.050000000000002,
+            "x": 36.9236,
+            "z": 14.27635,
+            "yaw": 3.141592653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 1,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": []
+          },
+          "label": {
+            "text": "SMOKE ×1",
+            "width": 68,
+            "leftSpace": 7.59375,
+            "rightSpace": 7.59375
+          },
+          "held": {
+            "weapon": "smoke",
+            "ammo": 30,
+            "time": 10.46666666666669,
+            "x": 36.818656851896236,
+            "z": 15.28119415388018,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0.5773195876288659,
+              "strafe": 0,
+              "moving": 2.4247422680411947,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 1,
+              "flash": 1
+            },
+            "armed": "smoke",
+            "deadline": 0,
+            "directPointer": 9,
+            "fire": false,
+            "stick": 7,
+            "look": 8,
+            "projectiles": []
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 11.13333333333339,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0.5773195876288659,
+              "strafe": 0,
+              "moving": 2.4247422680413004,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": 7,
+            "look": 8,
+            "projectiles": [
+              {
+                "id": "grenade-52",
+                "type": "smoke",
+                "vx": -0.918217487370879,
+                "vy": -2.2098160158037428,
+                "vz": 8.792050656442601,
+                "deadline": 12.633333333333375
+              }
+            ]
+          }
+        },
+        {
+          "type": "flash",
+          "gesture": "tap before any simulation tick",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 11.150000000000057,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 1
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-52",
+                "type": "smoke",
+                "vx": -0.918217487370879,
+                "vy": -2.5098160158037426,
+                "vz": 8.792050656442601,
+                "deadline": 12.633333333333375
+              }
+            ]
+          },
+          "label": {
+            "text": "FLASH ×1",
+            "width": 68,
+            "leftSpace": 7.59375,
+            "rightSpace": 7.59375
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 12.116666666666772,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-52",
+                "type": "smoke",
+                "vx": 0.00000611851708097348,
+                "vy": 0.03940236275108267,
+                "vz": -0.00005858558877184592,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": -0.918217487370879,
+                "vy": -0.1098160158037425,
+                "vz": 8.792050656442601,
+                "deadline": 13.73333333333343
+              }
+            ]
+          }
+        },
+        {
+          "type": "he",
+          "gesture": "hold",
+          "before": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 12.116666666666772,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-52",
+                "type": "smoke",
+                "vx": 0.00000611851708097348,
+                "vy": 0.03940236275108267,
+                "vz": -0.00005858558877184592,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": -0.918217487370879,
+                "vy": -0.1098160158037425,
+                "vz": 8.792050656442601,
+                "deadline": 13.73333333333343
+              }
+            ]
+          },
+          "label": {
+            "text": "HE ×1",
+            "width": 68,
+            "leftSpace": 17.5,
+            "rightSpace": 17.5
+          },
+          "held": {
+            "weapon": "he",
+            "ammo": 30,
+            "time": 12.53333333333346,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 1,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": "he",
+            "deadline": 0,
+            "directPointer": 12,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-52",
+                "type": "smoke",
+                "vx": 4.662382827266191e-11,
+                "vy": 0.09064627971177573,
+                "vz": -4.4642915824249774e-10,
+                "deadline": 12.633333333333375
+              },
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": 0.2856023672718392,
+                "vy": -5.332608622592658,
+                "vz": -2.7346794361799067,
+                "deadline": 13.73333333333343
+              }
+            ]
+          },
+          "after": {
+            "weapon": "smg",
+            "ammo": 30,
+            "time": 13.20000000000016,
+            "x": 36.65074781493021,
+            "z": 16.88894480008851,
+            "yaw": 3.037532653589793,
+            "paused": false,
+            "phase": "active",
+            "alive": true,
+            "movement": {
+              "forward": 0,
+              "strafe": 0,
+              "moving": 0,
+              "lookX": 511.5199890136719,
+              "lookY": 133.75999450683594
+            },
+            "stock": {
+              "he": 0,
+              "smoke": 0,
+              "flash": 0
+            },
+            "armed": null,
+            "deadline": null,
+            "directPointer": null,
+            "fire": false,
+            "stick": null,
+            "look": null,
+            "projectiles": [
+              {
+                "id": "grenade-101",
+                "type": "flash",
+                "vx": 0.00000611851708097348,
+                "vy": 0.03940236275108267,
+                "vz": -0.00005858558877184592,
+                "deadline": 13.73333333333343
+              },
+              {
+                "id": "grenade-148",
+                "type": "he",
+                "vx": -0.918217487370879,
+                "vy": -2.2098160158037428,
+                "vz": 8.792050656442601,
+                "deadline": 14.700000000000145
+              }
+            ]
+          }
+        }
+      ],
+      "empty": {
+        "stock": {
+          "he": 0,
+          "smoke": 0,
+          "flash": 0
+        },
+        "weapon": "smg",
+        "ammo": 30
+      },
+      "cancel": {
+        "unarmedStock": 1,
+        "unarmedProjectilesAdded": 0,
+        "armedDeadline": 16.153333333333528,
+        "dropped": {
+          "id": "grenade-225",
+          "type": "he",
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "deadline": 16.153333333333528
+        }
+      },
+      "profile": {
+        "importedVersion": 1,
+        "layout": {
+          "run": {
+            "x": 0.27,
+            "y": 0.62,
+            "size": 49,
+            "opacity": 0.7
+          },
+          "reload": {
+            "x": 0.71,
+            "y": 0.9,
+            "size": 46,
+            "opacity": 0.8
+          }
+        },
+        "observedRun": {
+          "width": 49,
+          "opacity": "0.7",
+          "position": "27%"
+        },
+        "run": {
+          "sprint": true,
+          "rushWeight": 0.7994801716439868,
+          "forward": 0.8659796960575065
+        },
+        "optional": [
+          "sneak",
+          "drop",
+          "inspect"
+        ],
+        "scopedHold": {
+          "steady": true,
+          "breath": 0.9500000000000002
+        }
+      },
+      "bombDrop": {
+        "status": "dropped",
+        "preservedFirearm": "p12"
+      },
+      "safeArea": {
+        "map": {
+          "left": 26,
+          "right": 142,
+          "top": 14,
+          "bottom": 113.265625
+        },
+        "pause": {
+          "left": 768,
+          "right": 820,
+          "top": 14,
+          "bottom": 58
+        },
+        "grenade": {
+          "left": 610,
+          "right": 678,
+          "top": 129,
+          "bottom": 185
+        },
+        "emulatedInsets": {
+          "top": 14,
+          "left": 26,
+          "bottom": 15,
+          "right": 24
+        }
+      }
+    }
+  ]
+}

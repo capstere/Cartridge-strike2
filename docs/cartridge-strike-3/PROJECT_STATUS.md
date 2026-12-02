@@ -8,6 +8,10 @@ At 2026-12-02 21:25 UTC, the running Pi and public Pages entry were verified at 
 
 The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
 
+## Mobile feel implementation for issue #87
+
+The isolated Raspberry Pi candidate uses gameplay revision `6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f`, build `b352d7ca`, protocol 25. It adds direct touch throws, the compact map, Riposte movement sound and the final injury composite. The comparison starts at published #85. [Preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Before and after, device coverage and listening evidence](mobile-feel/STATUS.md)
+
 ## Published combat and loading changes
 
 [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85) carries the seven Riposte-derived weapons, shared ammunition and damage rules, confirmed combat feedback and visual preparation before admission. The previously reviewed preview keeps separate accounts and room data. [Build, preview and evidence](combat-readability/STATUS.md)

@@ -1,0 +1,555 @@
+{
+  "verdict": "Ready for the implementation PR and isolated preview",
+  "reviewedAtUtc": "2026-12-02T22:45:59+00:00",
+  "publicPlay": {
+    "source": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+    "entry": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "browser": "156.0.8078.79",
+    "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+    "protocol": 25,
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "steps": [
+      "Main \u2192 Play \u2192 Solo in the public app",
+      "Deploy on Floor 5; native GPU and active touch HUD",
+      "Read compact map and open and close expanded MAP via MORE",
+      "Three real touch contacts moved, looked and held a grenade; release spent one and restored the starting firearm"
+    ],
+    "drawer": [
+      "BUY",
+      "MAP",
+      "STATS"
+    ],
+    "small": {
+      "x": 12,
+      "y": 12,
+      "width": 108,
+      "height": 76.171875
+    },
+    "large": {
+      "x": 23,
+      "y": 94.59375,
+      "width": 281.828125,
+      "height": 198.78125
+    },
+    "samePage": true,
+    "errors": [],
+    "status": "PASS",
+    "directGrenade": {
+      "type": "he",
+      "holdingStock": 1,
+      "releasedStock": 0,
+      "startingAndRestoredWeapon": "smg",
+      "startingAndEndingMagazine": 30,
+      "movementMetres": 1.044,
+      "viewHeadingChangeRad": -0.1041,
+      "lifeStayedTheSame": true
+    }
+  },
+  "codeReviewed": [
+    "Shared direct gesture ownership, pin, release, interruption and legal equipment return (src/fps/game.mjs, server/network-room.mjs and src/fps/network/session.mjs)",
+    "Separate touch pointers and type selection; old control layout validation and independent optional actions (src/fps/mobile-controls.mjs, mobile-layout.mjs and focus-hud.mjs)",
+    "Existing two-layer minimap cache, team/objective markers and conditional UAV/ping rules (src/fps/minimap-cache.mjs)",
+    "Cosmetic stride phase and shared hearing emission; local and spatial playback freshness, source life and delivery radius (src/fps/movement.mjs, riposte-audio.mjs and server/network-room.mjs)",
+    "Confirmed local shock, life/replay fences, healthy bypass and scene/weapon composition order (src/fps/damage-feedback.mjs, combat-hud.mjs, render.mjs and injury-composite.mjs)"
+  ],
+  "foundAndClosed": [
+    {
+      "scenario": "Classic bomb carrier cooks HE, then pointer cancellation or rotation interrupts it",
+      "firstRevision": "05d7faa526fabf8129a68091f60e7dda6dfdea03",
+      "firstResult": "HE dropped once with its original fuse, but the game equipped P12 although the player still carried the mission bomb. Ordinary release restored the bomb.",
+      "fix": "The shared interrupt path preserves the active gesture across an armed drop. Independent replay of both release paths now selects the bomb, and the four-case regression covers a carrier who lost ownership too.",
+      "reproductionAfter": [
+        {
+          "action": "release",
+          "legal": true,
+          "accepted": true,
+          "phase": "active",
+          "armed": 2.953333333333334,
+          "canStillSelectBomb": true,
+          "restored": "bomb",
+          "thrown": 1
+        },
+        {
+          "action": "cancel",
+          "legal": true,
+          "accepted": true,
+          "phase": "active",
+          "armed": 2.953333333333334,
+          "canStillSelectBomb": true,
+          "restored": "bomb",
+          "thrown": 1
+        }
+      ]
+    },
+    {
+      "scenario": "Portrait, 390 by 844, smoke selected and held",
+      "firstResult": "TYPE covered the end of the trajectory distance.",
+      "fix": "The complete 6.0 m caption is now visible above TYPE. The matched screenshot and DOM box leave 14 CSS pixels between them."
+    },
+    {
+      "scenario": "Active sector card and frontal damage in touch landscape",
+      "firstResult": "An incoming front arc briefly crossed objective text on 844 by 390. A second overlap placed TYPE over the right end of the objective score at 667 by 320.",
+      "fix": "The arc fits below the card in both tested layouts. TYPE clears the narrow scorecard and still selects the next cartridge. See finalVisual."
+    },
+    {
+      "scenario": "568 by 320 landscape, notched safe area, MORE next to the Analysts score",
+      "firstResult": "In the original notched capture MORE occluded the Analysts team total.",
+      "fix": "The screenshot shows A and CA. The measured blue score and living-player count are both clear of MORE. A real emulated tap opened the drawer."
+    }
+  ],
+  "decodedAudio": {
+    "after-online-desktop-carpet-observer.ogg": {
+      "sha256": "0d0a0a8e649dc68ae7b0dc802d1f1ab4b477dd11b5e9532324d1d5f9bb767a3a",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 10.02,
+      "rms": 0.0026029,
+      "channelDifferenceRms": 0.0021618,
+      "peak": 0.0691619
+    },
+    "after-online-desktop-carpet.ogg": {
+      "sha256": "4c8d46d45e9cef2875390c6b559a592819f7051ca918b308e993fa3a717c7f4f",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 9.18,
+      "rms": 0.0170618,
+      "channelDifferenceRms": 5.67e-05,
+      "peak": 0.3176344
+    },
+    "after-solo-desktop-carpet.ogg": {
+      "sha256": "f59dcecaaa226379bf071d99909c40a6e2371b6a037aa3f711f23500df8ecc0c",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 7.558,
+      "rms": 0.0180179,
+      "channelDifferenceRms": 4.21e-05,
+      "peak": 0.316413
+    },
+    "after-solo-touch-concrete.ogg": {
+      "sha256": "d257d2002ed3212906f626e36d47c9ddcaf1223a2484b495677577c035aa7aaf",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 9.54,
+      "rms": 0.0153156,
+      "channelDifferenceRms": 9.2e-05,
+      "peak": 0.3593958
+    },
+    "after-solo-touch-metal.ogg": {
+      "sha256": "23a70e20a8da8bb0e937cfe4b84aca7779278458d68567cb5ef0906f06630cae",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 10.915,
+      "rms": 0.0145668,
+      "channelDifferenceRms": 4.91e-05,
+      "peak": 0.3225174
+    },
+    "before-online-desktop-carpet-observer.ogg": {
+      "sha256": "b7925f5940eed85693919c652e4ba044d62acecd784722b8ea705d8658067a2c",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 9.66,
+      "rms": 0.0026294,
+      "channelDifferenceRms": 0.0025881,
+      "peak": 0.0526152
+    },
+    "before-online-desktop-carpet.ogg": {
+      "sha256": "6e7c9e64d40bf09a4ae4d3657b417caf798cfe124f5d5541fb4da0aa49b63a71",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 8.816,
+      "rms": 0.0185139,
+      "channelDifferenceRms": 7.18e-05,
+      "peak": 0.3150789
+    },
+    "before-solo-desktop-carpet.ogg": {
+      "sha256": "d7053cb327006bcfd4705f365d73020b56791efb44e04c26d9fd8a6e7e294fd6",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 7.557,
+      "rms": 0.0193474,
+      "channelDifferenceRms": 0.0001364,
+      "peak": 0.3187368
+    },
+    "before-solo-touch-concrete.ogg": {
+      "sha256": "a574463396502a1808a907a150831a82cf4018be183fd2a4367a614fec83ecdd",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 10.68,
+      "rms": 0.0193021,
+      "channelDifferenceRms": 8.5e-05,
+      "peak": 0.3113813
+    },
+    "before-solo-touch-metal.ogg": {
+      "sha256": "d9cf2cf66f79b1c21486474643504bd45bc55f327999225378f937ecbc352283",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 11.7,
+      "rms": 0.0196865,
+      "channelDifferenceRms": 8.22e-05,
+      "peak": 0.4094448
+    },
+    "donor-floor5.ogg": {
+      "sha256": "f15d8529e5687ae53738a1f44a3f6f4897efaaf05502a4ef427e492e8ebc24f4",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 7.683,
+      "rms": 0.0215674,
+      "channelDifferenceRms": 0.0010021,
+      "peak": 0.3721888
+    },
+    "level-matched-desktop.ogg": {
+      "sha256": "47c7a4cf29c0b449954559dfb3bb5855751627a3ab22afbc27a1479f3c879e64",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 25.048,
+      "rms": 0.0214964,
+      "channelDifferenceRms": 0.0005877,
+      "peak": 0.3956607
+    },
+    "review/final-floor5.ogg": {
+      "sha256": "3cd24b38836d68958d26285177fc9a35c92d0e547586d144557f6583838b4315",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 7.56,
+      "rms": 0.0178227,
+      "channelDifferenceRms": 9.28e-05,
+      "peak": 0.3253944
+    },
+    "review/floor5-comparison.mp3": {
+      "sha256": "44e12c972e509bf58d190a73fb5ef85db97d1c3cb26fca62afc8b2c79dd14036",
+      "format": {
+        "codec_name": "mp3",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 25.092,
+      "rms": 0.0211574,
+      "channelDifferenceRms": 0.0008356,
+      "peak": 0.3869521
+    }
+  },
+  "audioRecordedOn": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b / e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407 for the five candidate gameplay streams. The five before files come from #85. The level-matched three-way file also includes the separately rendered Riposte reference. The two files under review/ are a fresh final-build Solo take and the final level-matched MP3 comparison.",
+  "limitations": [
+    "Chromium used native V3D on a Raspberry Pi with emulated finger input. No physical iPhone, Android phone, controller, audio output or subjective listening was tested.",
+    "Independent audio evidence comes from decoding and comparing the published stereo files.",
+    "Hosted checks are tracked separately on the PR."
+  ],
+  "reviewedRevision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+  "reviewedBuild": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "reviewedProtocol": 25,
+  "finalVisual": {
+    "verifiedInPublicDocument": {
+      "revision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+      "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+      "entry": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/",
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "browser": "156.0.8078.79",
+      "viewport": [
+        667,
+        320
+      ],
+      "rects": {
+        "card": {
+          "left": 163.5,
+          "top": 64,
+          "right": 503.5,
+          "bottom": 109,
+          "visible": true,
+          "text": "Sector H \u00b7 RENDEZVOUS CAPTURE \u00b7 51 m \u2190 51 m \u00b7 moves in 59 s A 0 \u00b7 CA 0"
+        },
+        "selector": {
+          "left": 531,
+          "top": 70,
+          "right": 579,
+          "bottom": 114,
+          "visible": true,
+          "text": "TYPE"
+        },
+        "grenade": {
+          "left": 445,
+          "top": 126,
+          "right": 513,
+          "bottom": 182,
+          "visible": true,
+          "text": "GREN. HE \u00d71"
+        },
+        "pause": {
+          "left": 603,
+          "top": 8,
+          "right": 655,
+          "bottom": 52,
+          "visible": true,
+          "text": "PAUSE"
+        },
+        "aim": {
+          "left": 599,
+          "top": 126,
+          "right": 655,
+          "bottom": 182,
+          "visible": true,
+          "text": "AIM"
+        }
+      },
+      "clearanceCssPx": {
+        "card": 27.5,
+        "grenade": 18,
+        "pause": 24,
+        "aim": 20
+      },
+      "selectorBefore": "GREN.\nHE \u00d71",
+      "selectorAfter": "GREN.\nSMOKE \u00d71",
+      "notched568x320": {
+        "insets": {
+          "top": 14,
+          "right": 24,
+          "bottom": 15,
+          "left": 26
+        },
+        "rects": {
+          "mobile-more": {
+            "left": 113.515625,
+            "top": 14,
+            "right": 165.515625,
+            "bottom": 58,
+            "visible": true,
+            "text": "MORE"
+          },
+          "score-a": {
+            "left": 174.515625,
+            "top": 22.9375,
+            "right": 185.96875,
+            "bottom": 44.9375,
+            "visible": true,
+            "text": "0"
+          },
+          "alive-a": {
+            "left": 189.96875,
+            "top": 35.484375,
+            "right": 235.203125,
+            "bottom": 48.78125,
+            "visible": true,
+            "text": "5 ALIVE"
+          },
+          "control-score": {
+            "left": 385,
+            "top": 89,
+            "right": 445,
+            "bottom": 103,
+            "visible": true,
+            "text": "A 0 \u00b7 CA 0"
+          },
+          "control-card": {
+            "left": 114,
+            "top": 64,
+            "right": 454,
+            "bottom": 109,
+            "visible": true,
+            "text": "Sector H \u00b7 RENDEZVOUS CAPTURE \u00b7 51 m \u2190 51 m \u00b7 moves in 57 s A 0 \u00b7 CA 0"
+          },
+          "minimap": {
+            "left": 30,
+            "top": 18,
+            "right": 101.515625,
+            "bottom": 68.4375,
+            "visible": true,
+            "text": ""
+          }
+        },
+        "clearanceCssPx": {
+          "score-a": 9,
+          "alive-a": 24.453125
+        },
+        "mapClearanceCssPx": {
+          "toMore": 12,
+          "toZone": 12.484375
+        },
+        "moreOpened": true,
+        "visibleTeamLabel": "A and CA (from the screenshot and the two touch HUD CSS pseudo-elements)."
+      },
+      "samePage": true,
+      "errors": [],
+      "status": "PASS"
+    },
+    "scopedRuntimeChangeFromE591": {
+      "from": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+      "to": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+      "paths": [
+        "index.html",
+        "fps",
+        "src",
+        "server",
+        "shared",
+        "audio",
+        "assets",
+        "levels",
+        "furniture-editor",
+        "ui",
+        "vendor"
+      ],
+      "trackedFiles": 975,
+      "byteIdenticalFileCount": 971,
+      "differentFiles": [
+        "fps/focus-hud.css",
+        "fps/index.html",
+        "shared/multiplayer/build.mjs",
+        "shared/multiplayer/map-build.mjs"
+      ],
+      "note": "Two landscape media rules in the touch HUD position the default TYPE control and fit the score strip between MORE and PAUSE, and cap the zone card width around the compact minimap. Existing custom TYPE positions are preserved. The HTML asset URL and two generated shared contracts update their cache/build identifiers."
+    },
+    "damageCard": {
+      "sourceBefore": "05d7faa5 / 91b89061",
+      "sourceAfter": "e591ac0c / e1909f60",
+      "matchedFrame": "landscape-critical.jpg, critical health, front damage, 844 by 390, Low",
+      "cropLTRB": [
+        259,
+        66,
+        585,
+        106
+      ],
+      "brightRedPixelsBefore": 835,
+      "brightRedPixelsAfter": 0,
+      "rgbCriterion": "R > 155, R > 1.9G, R > 1.9B and R - G > 85",
+      "arcClearancesInMatchedEvidence": {
+        "landscape": {
+          "arcToCardClearanceCssPx": 4.0086,
+          "reducedClearanceCssPx": 22.9297
+        },
+        "short": {
+          "arcToCardClearanceCssPx": 4.007,
+          "reducedClearanceCssPx": 14.8516
+        }
+      }
+    },
+    "portraitTrajectory": "The full SMOKE trajectory distance is visible above TYPE at 390 by 844 on e591ac0c. The latest styles are scoped to short landscape.",
+    "publicScreenshotSHA256": {
+      "public-play.jpg": "c220d6f7243a5068cb03a6831845f47379804f1e3795c500e2b491af87187926",
+      "public-narrow.jpg": "ed0db6ea4e560c64fe5fed69cae7f466503e7cdc8d15cee0eab1b56d871f0c65",
+      "public-notch.jpg": "af61efab189d9b550c7b502ddd3d934b743a5f0116df248147567f7195d3a92f"
+    }
+  },
+  "finalPublicAssetSHA256": {
+    "fps/focus-hud.css": "8b9d657c84655f3270dd9387ba1ae7ea4da7ad19f4bd19df12526271ab2fe51a",
+    "src/fps/game.mjs": "04f6135f7e55e8d775afd36deac5228645e8aadb395c4737997e12d00d0bbbfa",
+    "src/fps/damage-feedback.mjs": "d0b362514d7040633c4efcfd2cabbfcfc2eaaf85341de6c252b01c9bce217c5b",
+    "src/fps/riposte-audio.mjs": "591d2e8599865846f95e79d53f48b8f55b4000507754a96778881effab504bc1",
+    "shared/multiplayer/build.mjs": "6a29caaf288169cca804cccd92579e415cf0bd263bf1985756c9a60a16233fff"
+  },
+  "finalAudioComparison": {
+    "revision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+    "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+    "targetLUFS": -28,
+    "segments": [
+      {
+        "name": "#85",
+        "startSeconds": 0.0
+      },
+      {
+        "name": "#87",
+        "startSeconds": 8.301
+      },
+      {
+        "name": "Riposte 5.6.0",
+        "startSeconds": 16.602
+      }
+    ],
+    "mediaFiles": [
+      "review/final-floor5.ogg",
+      "review/floor5-comparison.mp3"
+    ]
+  },
+  "otherEvidenceReviewed": {
+    "e591AuthoritativeWire": {
+      "clients": 2,
+      "stockAndAmmoVerified": true,
+      "emptyThrows": 0,
+      "prematureCancelledThrows": 0,
+      "staleRoundOrEpochThrows": 0,
+      "reconnectDuringEquipThrows": 0,
+      "armedInterruptionDrops": 1,
+      "originalExpiryPreserved": true,
+      "earshotMetres": [
+        27.5,
+        28.5
+      ],
+      "listenerReceived": [
+        true,
+        false
+      ]
+    },
+    "e591TwoRenderedClients": {
+      "serverBots": 8,
+      "sources": "Native Chromium on Pi with emulated touch and a separate two-client SDK report"
+    },
+    "matchedGameplayAudio": {
+      "uniqueInRangeObserverEvents": 10,
+      "eventsAt51.09m": 0,
+      "totalLoggedVoicesAcrossFiveBeforeAndFiveAfterCaptures": 226,
+      "tests": "The published event ledger and independent PCM decode confirm delivery, channel differences and levels."
+    },
+    "savedDataAndNavigation": "Read the 05d7faa5 two-origin saved-character compatibility report and the e591ac0c public account and Family room journey. The final change is confined to the narrow touch HUD.",
+    "referenceScreens": "Compared the three supplied originals with actual Chromium renders for portrait, landscape, Low/critical, HUD-only and healthy recovery."
+  },
+  "repeatableTargetedTests": {
+    "file": "tools/direct-grenade.test.mjs",
+    "matchingTestsPassed": 3,
+    "fourCaseCarrierMatrix": true,
+    "independentSharedRuleReproduction": "Ordinary release and armed interruption both kept the original fuse at 2.9533333333 simulation seconds and spent one cartridge."
+  }
+}
