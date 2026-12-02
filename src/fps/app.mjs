@@ -681,7 +681,7 @@ async function joinNetwork(options){
  const session=new NetworkSession(null,{outfitId:currentOutfit().id,loadWorld:loadRoomWorld,
   prepareSeat:(view,signal,lobby)=>{
    if(renderer.readyForSpawn(view))return;
-   if(lobby)session.onLoading(session.room.state.mapId);
+   if(lobby)session.onLoading(session.room.state.mapId,signal);
    return renderer.prepareSpawnFrame(view,signal,stage=>window.__csFlow?.flow.roomStage(stage));
   },onCombatAudio(event,serverTime){
   if(networkSession!==session || game!==session.view)return false;
@@ -693,14 +693,14 @@ async function joinNetwork(options){
    audio.handleEvent(event,serverTime);
   }
   return true;
- },onLoading:id=>{
+ },onLoading:(id,owner)=>{
   if(networkSession!==session)return;
   const name=networkMap(id).name;
   networkUi?.status(accessEnglish.loadingMap(name));
-  window.__csFlow?.flow.showRoom({id,name,mode:session.room.state.mode,team:session.view.team,
+  window.__csFlow?.flow.showRoom({id,name,owner,mode:session.room.state.mode,team:session.view.team,
    cancel:()=>{const button=$('network-cancel');if(button&&!button.hidden)button.click();else if(internetMode)void leaveInternetRoom();else newMatch();}});
   if(game===session.view)onlineRoomUi?.update(session);
- },onPrepared:()=>{if(networkSession===session&&game===session.view)window.__csFlow?.flow.roomDone();},onMatch:()=>{if(networkSession===session&&game===session.view)networkPhase();},onConnection:status=>{if(networkSession!==session)return;combatHud.reset();countdownSession=null;deployment.suspend();clearInput();audio.reset();renderer?.resetTransient();recoil.reset();if(status==='reconnecting')showPause();$('pause-note').textContent=status==='reconnecting'?accessEnglish.reconnectingHelp:accessEnglish.reconnected;},onDisconnect:message=>{if(networkSession!==session)return;const ui=networkUi;if(unifiedApp)cancelInternalRoom();else newMatch();ui?.status(connectionMessage(message),connectionFailure(message));}});
+ },onPrepared:owner=>{if(networkSession===session&&game===session.view)window.__csFlow?.flow.roomDone(owner);},onMatch:()=>{if(networkSession===session&&game===session.view)networkPhase();},onConnection:status=>{if(networkSession!==session)return;combatHud.reset();countdownSession=null;deployment.suspend();clearInput();audio.reset();renderer?.resetTransient();recoil.reset();if(status==='reconnecting')showPause();$('pause-note').textContent=status==='reconnecting'?accessEnglish.reconnectingHelp:accessEnglish.reconnected;},onDisconnect:message=>{if(networkSession!==session)return;const ui=networkUi;if(unifiedApp)cancelInternalRoom();else newMatch();ui?.status(connectionMessage(message),connectionFailure(message));}});
  networkSession=session;
  try{
   await session.connect({...options,arsenalProfile:localArsenalProfile()});

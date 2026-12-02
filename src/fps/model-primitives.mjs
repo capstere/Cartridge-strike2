@@ -646,6 +646,19 @@ function mechanisms(model, actor, time, shotAt) {
   return {progress,reloading,reach,shot,handAction,empty};
 }
 
+// Adapt the three presentation beats of Riposte 06c-models, KNIFE_STAB,
+// to the retained Cartridge blade and its existing first-person hand socket.
+function knifeSwing(model,phase,reducedMotion){
+  const start=.14,end=.46;
+  const wound=phase<start?smooth(phase/start):1-smooth((phase-start)/(end-start));
+  const sweep=phase<start?0:phase<end?smooth((phase-start)/(end-start)):1-smooth((phase-end)/(1-end));
+  const arc=Math.sin(Math.PI*clamp((phase-start)/(end-start),0,1));
+  const gain=reducedMotion?.6:1;
+  model.position.x+=(-.22*wound+.19*sweep)*gain;
+  model.position.y+=(.07*wound-.055*sweep)*gain;
+  model.position.z-=arc*.08*gain;
+  model.rotation.z+=(-.56*wound+.34*sweep)*gain;
+}
 export function animateWeapon(model, actor, time, dt, { reducedMotion = false, shotAt = -Infinity, switchAt = -Infinity, throwAt = -Infinity, swingAt = -Infinity, recoil = 0 } = {}) {
   const d = model.userData, { progress, reloading, reach, shot, handAction, empty } = mechanisms(model, actor, time, shotAt);
   const speed = clamp((actor.moving || 0) / 4.2), stride = (actor.distanceWalked || time * speed * 3) * 8;
@@ -653,14 +666,14 @@ export function animateWeapon(model, actor, time, dt, { reducedMotion = false, s
   const idle = reducedMotion ? 0 : Math.sin(time * 1.7) * .0013;
   const swap = 1 - smooth((time - switchAt) / .26);
   const throwAge = time - throwAt, throwing = throwAge >= 0 && throwAge < .48 ? Math.sin(throwAge / .48 * Math.PI) : 0;
-  const swingAge = time - swingAt, swing = swingAge >= 0 && swingAge < .36 ? Math.sin(swingAge / .36 * Math.PI) : 0;
+  const swingAge=time-swingAt;
   const cartridge=actor.cartridge?.type===d.id?actor.cartridge:null;
   const pull=cartridge?smooth((time-cartridge.started)/CARTRIDGE.pull):0;
   const cast=cartridge?.releaseAt?smooth(1-(cartridge.releaseAt-time)/CARTRIDGE.release):0;
   const primary = WEAPONS[d.id]?.slot === 'primary';
   model.position.set((primary ? .24 : .17) + (primary ? reach * .015 : 0), (primary ? -.15 : -.11) + bob + idle - swap * .23 - throwing * .26, (primary ? -.53 - reach * .10 : -.47) + shot * .027 + recoil * .35);
   if(d.visualVariant==='p9-firstperson-refined'){model.position.y-=.012;model.position.z-=.035;}
-  model.rotation.set(-shot * .065 + reach * (primary ? .12 : -.18) + swap * .48, .14 + reach * (primary ? .23 : -.08), -reach * .33 - swing * .9);
+  model.rotation.set(-shot * .065 + reach * (primary ? .12 : -.18) + swap * .48, .14 + reach * (primary ? .23 : -.08), -reach * .33);
   if (!reducedMotion) { model.position.x += Math.cos(stride * .5) * .004 * speed; model.rotation.z += Math.sin(stride * .5) * .009 * speed; }
   if (reloading) model.position.y += reach * .055;
   if(cartridge){
@@ -668,7 +681,7 @@ export function animateWeapon(model, actor, time, dt, { reducedMotion = false, s
     model.position.z+=.09*pull-.16*cast;
     model.rotation.x+=.40*pull-.64*cast;model.rotation.z-=.19*pull;
   }
-  if (swing) { model.position.x -= swing * .15; model.position.z -= swing * .15; }
+  if (d.id==='knife'&&swingAge>=0&&swingAge<.42)knifeSwing(model,swingAge/.42,reducedMotion);
   if (actor.action) { model.position.y -= .12; model.rotation.x -= .25; }
   if (d.viewmodel) {
     const shell = d.id === 'shotgun';

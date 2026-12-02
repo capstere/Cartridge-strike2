@@ -277,7 +277,7 @@ export class NetworkSession {
     this.unsub.push(room.onMessage('match-progression',m=>this.receiveProgression(m)));
     this.unsub.push(room.onMessage('bonusState',message=>this.applyPrivateBonus(message)));
     this.unsub.push(room.onMessage('seat-kit',message=>{
-      if(this.pendingKit?.serial===message.serial)this.pendingKit.resolve(message.kit);
+      if(this.pendingKit?.serial===message.serial)this.pendingKit.resolve(message);
     }));
     this.unsub.push(room.onMessage('prepare-again',message=>{
       if(this.closed||room.state.worldRevision!==message.worldRevision)return;
@@ -343,9 +343,9 @@ export class NetworkSession {
     this.view.state.actors=[];
   }
   async requestKit(signal){
+    signal.throwIfAborted();
     const serial=++this.preparationSerial,state=this.room.state;
     const waitForReply=new Promise((resolve,reject)=>{
-      signal.throwIfAborted();
       const finish=(callback,value)=>{clearTimeout(timer);signal.removeEventListener('abort',cancel);callback(value);};
       const cancel=()=>finish(reject,signal.reason);
       const timer=setTimeout(()=>finish(reject,Error('The room did not confirm the loadout in time. Try again.')),10000);
@@ -355,26 +355,27 @@ export class NetworkSession {
     try{
       this.room.send('prepare-seat',{serial,worldRevision:state.worldRevision,outfitId:this.outfitId,
         ...(this.arsenalProfile?{arsenalProfile:this.arsenalProfile}:{})});
-      const kit=await waitForReply;signal.throwIfAborted();
-      return {serial,kit};
+      const offer=await waitForReply;signal.throwIfAborted();
+      return offer;
     }finally{if(this.pendingKit?.serial===serial)this.pendingKit=null;}
   }
   async prepareConfirmedKit(world,signal,lobby){
     const offer=await this.requestKit(signal),{kit}=offer,state=this.room.state;
     signal.throwIfAborted();
     if(kit.worldRevision!==state.worldRevision)throw Error('The room map changed.');
+    if(!['x','y','z','yaw'].every(key=>Number.isFinite(offer.spawn?.[key])))throw Error('The deployment position is unavailable.');
     const mine=[...state.actors.values()].find(a=>a.sessionId===this.room.sessionId);
     if(!mine)throw Error('The deployment seat is unavailable.');
     const display=new Game(world,{team:kit.team,config:this.view.config});
     display.network=true;display.worldRevision=kit.worldRevision;
     const actor=actorView(mine,mine.id,state.time);
     const item=spec=>spec?{id:spec.id,...decodeEquipment(spec.fittings)}:null;
-    Object.assign(actor,world.anchors[kit.team]?.[0],{team:kit.team,alive:true,pending:false,height:1.72,outfitId:kit.outfitId,weapon:kit.weapon});
+    Object.assign(actor,offer.spawn,{team:kit.team,alive:true,pending:false,height:1.72,outfitId:kit.outfitId,weapon:kit.weapon});
     actor.inventory.primary=item(kit.primary);actor.inventory.pistol=item(kit.pistol);
     display.state.actors=[actor,...[...state.actors.values()].filter(a=>a.ready&&!a.pending&&a.id!==mine.id).map(a=>actorView(a,mine.id,state.time))];
     Object.assign(display.state,{mode:kit.mode==='tdm'?'endless':kit.mode,phase:'active',time:state.time});
     await this.prepareSeat(display,signal,lobby);
-    signal.throwIfAborted();this.lastPreparedKit=kit;
+    signal.throwIfAborted();this.lastPreparedKit=kit;this.lastPreparedSpawn=offer.spawn;
     return offer;
   }
   prepareRoomWorld(state){
@@ -388,7 +389,7 @@ export class NetworkSession {
     this.loadingRevision=worldRevision;
     this.mapAbort?.abort();this.mapAbort=new AbortController();
     const signal=this.mapAbort.signal;
-    this.resetWorldBindings();this.onLoading(mapId);
+    this.resetWorldBindings();this.onLoading(mapId,signal);
     this.loadWorld(contract,state.mode,signal).then(async world=>{
       if(signal.aborted||this.closed||worldRevision!==this.room.state.worldRevision)return;
       if(this.prepareSeat)this.admissionKit=await this.prepareConfirmedKit(world,signal,false);
@@ -422,7 +423,7 @@ export class NetworkSession {
       return;
     }
     if(this.presentedRevision!==state.worldRevision){
-      this.presentedRevision=state.worldRevision;this.onPrepared();
+      this.presentedRevision=state.worldRevision;this.onPrepared(this.mapAbort?.signal);
     }
     const classic=state.mode==='classic',newRound=classic&&this.view.state.round!==state.round;
     const modeChanged=this.matchMode!==state.mode;
@@ -601,7 +602,8 @@ export class NetworkSession {
       this.notice='';this.room.send('match',{kind,...extra,matchId:kit.matchId,controlEpoch:kit.epoch,preparedSerial:serial});
     }catch(error){if(!control.signal.aborted)this.notice=error.message;}
     finally{
-      if(this.lobbyPreparation===control){this.lobbyPreparation=null;if(!control.signal.aborted)this.onPrepared();}
+      if(this.lobbyPreparation===control)this.lobbyPreparation=null;
+      this.onPrepared(control.signal);
     }
   }
   setBotDifficulty(botDifficulty){

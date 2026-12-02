@@ -94,7 +94,7 @@ test('Classic purchase feedback belongs to the latest command and current server
 test('mobile automatic fire repeats semiautomatic weapons with ordinary release packets',()=>{
  for(const weapon of ['p9','p12','shotgun','sniper','knife']){
   const f=triggerSession(weapon),interval=WEAPONS[weapon].interval;
-  for(let tick=0;tick<Math.ceil(interval*60*3)+2;tick++)f.frame({fire:true,autoFire:true});
+  for(let tick=0;tick<Math.ceil(interval*60*7)+2;tick++)f.frame({fire:true,autoFire:true});
   const fired=shots(f.wire);
   assert(fired.length>=3,weapon+' should keep firing while an eligible target stays under the reticle');
   assert.deepEqual(fired.map(x=>x.data.fireId),fired.map((_,i)=>i+1));
@@ -104,8 +104,9 @@ test('mobile automatic fire repeats semiautomatic weapons with ordinary release 
    const from=f.wire.indexOf(fired[i-1]),to=f.wire.indexOf(fired[i]);
    assert(f.wire.slice(from+1,to).some(x=>!x.data.fire),weapon+' must release before its next semiautomatic shot');
    const gap=fired[i].time-fired[i-1].time;
-   assert(gap>=interval-1e-8,weapon+' must keep its normal cadence');
-   assert(gap<=interval+2/60,weapon+' should resume within two input ticks of readiness');
+   assert(Math.abs(gap-interval)<=1/60+1e-8,weapon+' must fire on an adjacent fixed simulation tick');
+   const elapsed=fired[i].time-fired[0].time;
+   assert(Math.abs(elapsed-i*interval)<=1/60+1e-8,weapon+' must sustain its configured RPM without drift');
   }
   const before=f.session.fireId;
   for(let tick=0;tick<90;tick++)f.frame({fire:false,autoFire:false});

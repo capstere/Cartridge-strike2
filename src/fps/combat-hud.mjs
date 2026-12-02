@@ -150,7 +150,7 @@ export class CombatHUD {
       const serial=e.eventId??e.serial, channel=e.type==='reward'?'lastReward':'lastSerial';
       if(!Number.isSafeInteger(serial)||serial<=this[channel]) continue;
       this[channel]=serial;
-      if(document.hidden||!Number.isFinite(e.time)||now-e.time>.7)continue;
+      if(this.root.ownerDocument.hidden||!Number.isFinite(e.time)||now-e.time>.7)continue;
       if(e.type==='kill'){
         if(e.actorId!==local.id || belongsTo(e,local))this.kill(e,g);
         continue;

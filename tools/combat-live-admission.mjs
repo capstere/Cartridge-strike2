@@ -38,6 +38,25 @@ try{
   const host=await family('Host');await submit(host);await host.locator('#room-ready').waitFor();
   await host.locator('#room-class').selectOption('scout');
   await host.waitForFunction(()=>__fps.network.classChoice?.kit?.id==='scout');
+  const room=[...fixture.authority.rooms][0],hostSeat=[...room.seats.values()].find(s=>s.name==='Host');
+  const originalHostId=hostSeat.id;
+  await host.evaluate(()=>{
+    const renderer=__fps.renderer,prepare=renderer.prepareSpawnFrame;
+    renderer.prepareSpawnFrame=async function(game,signal,...args){
+      if(__fps.network?.lobbyPreparation&&!window.lobbyGateEntered){
+        window.lobbyGateEntered=true;
+        await new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
+      }
+      return prepare.call(this,game,signal,...args);
+    };
+  });
+  await host.locator('#room-ready').tap();
+  await host.waitForFunction(()=>window.lobbyGateEntered&&!document.getElementById('cs-loading').hidden);
+  assert(!hostSeat.playerReady);
+  hostSeat.client.ref.terminate();
+  await host.waitForFunction(()=>__fps.network?.metrics.reconnects>0&&__fps.network?.connectionState==='connected'&&
+    !__fps.network.lobbyPreparation&&document.getElementById('cs-loading').hidden);
+  assert.equal(hostSeat.id,originalHostId);assert(hostSeat.connected&&!hostSeat.playerReady);
   await host.locator('#room-ready').tap();await host.getByRole('button',{name:'Unready',exact:true}).waitFor();
   const classOffer=await host.evaluate(()=>__fps.network.lastPreparedKit);
   assert.equal(classOffer.primary.id,'sniper');
@@ -48,14 +67,17 @@ try{
   await host.locator('#room-ready').tap();await host.getByRole('button',{name:'Unready',exact:true}).waitFor();
   const classicOffer=await host.evaluate(()=>__fps.network.lastPreparedKit);
   assert.equal(classicOffer.mode,'classic');assert.equal(classicOffer.primary,null);
-  evidence.lobby={classOffer,classicOffer};
+  const preparedClassicSpawn=await host.evaluate(()=>__fps.network.lastPreparedSpawn);
+  const classicAnchor=room.sim.game.world.anchors[hostSeat.actor.team][hostSeat.actor.index];
+  assert.equal(preparedClassicSpawn.x,classicAnchor.x);assert.equal(preparedClassicSpawn.z,classicAnchor.z);
+  evidence.lobby={classOffer,classicOffer,preparedClassicSpawn,reconnectedBeforeReady:true,sameSeat:hostSeat.id===originalHostId};
   await host.locator('#room-map').selectOption('compact-arena');
   await host.waitForFunction(()=>__fps.network?.worldRevision===__fps.network?.room.state.worldRevision&&__fps.network?.room.state.mapId==='compact-arena'&&document.getElementById('cs-loading').hidden);
   await host.locator('#room-mode').selectOption('tdm');
   await host.waitForFunction(()=>__fps.network.room.state.mode==='tdm');await host.locator('#room-ready').tap();
   await host.getByRole('button',{name:'Unready',exact:true}).waitFor();await host.locator('#room-start').tap();
   await host.locator('#hud[data-match-phase=active]').waitFor();
-  const room=[...fixture.authority.rooms][0],matchId=room.state.matchId;
+  const matchId=room.state.matchId;
   const guest=await family('Joiner');
   await guest.evaluate(()=>{
     const p=__fps.renderer.constructor.prototype,original=p.prepareSpawnFrame;
@@ -89,7 +111,10 @@ try{
   const offered=await guest.evaluate(()=>__fps.network.lastPreparedKit);
   assert.equal(offered.weapon,'sniper');assert.equal(seat.actor.weapon,offered.weapon);
   assert.equal(seat.actor.inventory.pistol.id,offered.pistol.id);
-  evidence.actualKit={offered,issuedWeapon:seat.actor.weapon,issuedPistol:seat.actor.inventory.pistol.id};
+  const renderPreparation=await guest.evaluate(()=>({spawn:__fps.network.lastPreparedSpawn,draw:__fps.renderer.spawnPreparation}));
+  assert.deepEqual(renderPreparation.spawn,renderPreparation.draw.spawn);assert(renderPreparation.draw.stagedMaterials>0);
+  evidence.actualKit={offered,issuedWeapon:seat.actor.weapon,issuedPistol:seat.actor.inventory.pistol.id,renderPreparation,
+    issuedSpawn:{x:seat.actor.x,y:seat.actor.y,z:seat.actor.z,yaw:seat.actor.yaw}};
   await guest.screenshot({path:join(out,'guest-playing.jpg'),type:'jpeg',quality:81});
   evidence.preparing={first,last,hostRenderedFrames:after-before};evidence.admitted=accepted;
   evidence.build=await guest.evaluate(async()=>(await import(new URL('../shared/multiplayer/build.mjs',location.href))).CONTRACT.buildHash);

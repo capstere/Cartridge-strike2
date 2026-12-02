@@ -17,13 +17,23 @@ test('FFA ties use authoritative points in both play and the results table',()=>
 });
 
 test('a private reward or predicted shot cannot suppress a confirmed local hit',()=>{
-  const hud=Object.assign(Object.create(CombatHUD.prototype),{lastSerial:0,nodes:{'combat-hit-label':{}}});
-  const player={id:'local',team:'analysts',controllerType:'human'};
-  const game={player,state:{mode:'ffa'},team:player.team,actors:[player,{...player,id:'other'}],hostages:[]};
-  const hit={type:'combat-hit',actorId:'local',serial:29,time:10,lethal:true};
-  hud.events([{type:'reward',actorId:'local',serial:31},{type:'shot',actorId:'local'},
+  const player={id:'local',team:'analysts',controllerType:'human',alive:true,lifeId:2,controlEpoch:1};
+  const game={player,state:{mode:'ffa',round:1,time:10},team:player.team,actors:[player,{...player,id:'other'}],hostages:[]};
+  const hits=[],rewards=[];
+  const hud=Object.assign(Object.create(CombatHUD.prototype),{
+    game,scope:'1/local/2/1',lastSerial:0,lastReward:0,root:{ownerDocument:{hidden:false}},
+    hit:e=>hits.push(e),reward:e=>rewards.push(e)
+  });
+  const hit={type:'combat-hit',actorId:'local',serial:29,time:10,lifeId:2,controlEpoch:1,lethal:true};
+  const reward={...hit,type:'reward',serial:31,kind:'kill',xp:10};
+  hud.events([reward,{type:'shot',actorId:'local'},
     {type:'damage',sourceId:'local',actorId:'other',team:'analysts',serial:27,time:10},hit],game);
-  assert.equal(hud.nodes['combat-hit-label'].textContent,'ELIMINATED');
-  assert.equal(hud.hitKind,'kill');assert.equal(hud.lastSerial,29);assert.equal(hud.warnUntil,undefined);
-  hud.events([{...hit,time:12}],game);assert.equal(hud.hitUntil,10.38);
+  assert.deepEqual(hits,[hit]);assert.deepEqual(rewards,[reward]);assert.equal(hud.warnUntil,undefined);
+  hud.events([reward,hit,{...hit,serial:32,lifeId:1},{...reward,serial:33,time:8}],game);
+  assert.equal(hits.length,1);assert.equal(rewards.length,1);
+  hud.root.ownerDocument.hidden=true;
+  hud.events([{...hit,serial:34}],game);
+  hud.root.ownerDocument.hidden=false;
+  hud.events([{...hit,serial:34}],game);
+  assert.equal(hits.length,1,'background confirmations are consumed quietly');
 });

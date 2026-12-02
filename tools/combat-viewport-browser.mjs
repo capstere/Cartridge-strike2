@@ -24,7 +24,7 @@ try{
     const disc=new T.Mesh(new T.CircleGeometry(.65,128),new T.MeshBasicMaterial({color:0xff00ff,toneMapped:false}));
     s.add(disc);disc.position.set(0,0,-1.7);
     const projection=r.camera.clone();projection.position.set(0,0,0);projection.rotation.set(0,0,0);
-    window.calibrate=()=>{projection.projectionMatrix.copy(r.camera.projectionMatrix);r.nativeRender(s,projection);};
+    window.calibrate=()=>{disc.scale.setScalar(r.camera.aspect<1?.65:1);projection.projectionMatrix.copy(r.camera.projectionMatrix);r.nativeRender(s,projection);};
     window.viewSample=()=>{
       const rect=c.getBoundingClientRect();
       return {inner:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height,visualViewport.scale],

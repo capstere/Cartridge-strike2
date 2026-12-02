@@ -116,7 +116,7 @@ html.touch-fps #crosshair.auto-target::after{content:'AUTO';position:absolute;to
 .precision-lens i{left:0;top:calc(50% - .5px);width:100%;height:1px}
 .precision-lens b{top:0;left:calc(50% - .5px);height:100%;width:1px}
 .precision-lens:after{content:'';position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);height:4px;width:4px;background:#df3c25;border-radius:50%}
-.precision-lens span{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);font:9px monospace;color:#a1b5b1;letter-spacing:.2em}
+.precision-lens span{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:3px;background:rgba(9,17,20,.84);font:600 10px/1.2 monospace;color:#e3efed;letter-spacing:.12em;white-space:nowrap}
 #hud{z-index:3}
 body.fps-scoped #crosshair,body.fps-scoped #prompt{visibility:hidden}
 

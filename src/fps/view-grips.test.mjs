@@ -25,7 +25,7 @@ function assertContact(d,point,label){
   assert.ok(grip.distanceTo(hand)<1e-6,label+' hand misses the moving socket');
 }
 function actorFixture(id,empty=false){
-  const w=WEAPONS[id],item={id,ammo:empty?0:w.magazine-1,reserve:20};
+  const w=WEAPONS[id],item={id,ammo:empty?0:w.magazine-1,reserve:100};
   const actor={id:'local',weapon:id,alive:true,onGround:true,inventory:{[w.slot]:item}};
   assert.ok(beginReload(actor,w,item,10,1));
   return {actor,w,item};
@@ -41,14 +41,14 @@ test('all magazine-fed families withdraw their old magazine and carry the replac
     pose(.61);assert(d.magazine.position.equals(d.magazineHome));assert.equal(item.ammo,w.magazine);
     pose(1);assert(d.leftHand.position.distanceTo(d.handPose.grips[1].position)<1e-8);
     assert.equal(d.leftHand.parent,d.arms);assert.equal(d.leftArm.parent,d.arms);
-    disposeWeaponResources(model);
+    
   }
 });
 test('the launcher retains its own moving rocket attachment',()=>{
   const model=makeWeapon('bazooka'),d=model.userData;sample(model,.28);
   const held=relativeTo(d.magazine,d.leftHand),first=d.magazine.position.clone();
   for(const phase of [.34,.40,.48,.53,.59,.63,.68]){sample(model,phase);assertMatrix(relativeTo(d.magazine,d.leftHand),held,'launcher');}
-  assert(d.magazine.position.distanceTo(first)>.03);disposeWeaponResources(model);
+  assert(d.magazine.position.distanceTo(first)>.03);
 });
 test('the shotgun carries one visible shell per accepted insertion and cycles automatically when fired',()=>{
   const model=makeWeapon('shotgun'),d=model.userData,{actor,w,item}=actorFixture('shotgun',true);
@@ -63,7 +63,7 @@ test('the shotgun carries one visible shell per accepted insertion and cycles au
   cancelReload(actor);const shotAt=12;
   frame(shotAt,{shotAt});assert(d.slide.position.distanceTo(d.slideHome)>.02);
   frame(shotAt+.42,{shotAt});assert(d.slide.position.equals(d.slideHome));assert.equal(d.pump,undefined);
-  assert(d.leftHand.position.equals(d.handPose.grips[1].position));disposeWeaponResources(model);
+  assert(d.leftHand.position.equals(d.handPose.grips[1].position));
 });
 test('empty and tactical variants sample different moving mechanisms, then release on interruption',()=>{
   for(const id of ['p9','p12','cr4','ar47','smg','sniper']){
@@ -76,7 +76,7 @@ test('empty and tactical variants sample different moving mechanisms, then relea
       assert(d.slide.position.equals(d.slideHome));assert.equal(d.slide.rotation.z,0);
       assert(d.rightHand.position.equals(d.handPose.grips[0].position));
     }
-    assert(peak[0]<1e-6&&peak[1]>.02,id+' loaded/empty travel '+peak);disposeWeaponResources(model);
+    assert(peak[0]<1e-6&&peak[1]>.02,id+' loaded/empty travel '+peak);
   }
 });
 test('Scout bolt follows its replicated interval and stays locked after the final round',()=>{
@@ -90,7 +90,7 @@ test('Scout bolt follows its replicated interval and stays locked after the fina
     if(age===.72)assert(previous-d.slide.position.z>.085);
   }
   actor.boltUntil=0;animateWeapon(model,actor,10.5,1/60,{shotAt:10});assert.equal(d.slide.rotation.z,0);
-  disposeWeaponResources(model);
+  
 });
 test('running and turning during inspection keeps the end of the support arm below the screen', async () => {
   const {Game} = await import('./game.mjs');

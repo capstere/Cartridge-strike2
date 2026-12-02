@@ -1407,7 +1407,7 @@
     {
       "path": "fps/index.html",
       "bytes": 57735,
-      "sha256": "5fc805e42a0fdbfe04eaed3827efa59e85dd8aa6dab4685a460a586c2cc7c74e"
+      "sha256": "6cbbcc349d38b3eb1f15f448791c9b59ca58b71239e4adc325addd8460cd8ec1"
     },
     {
       "path": "fps/lobby.css",
@@ -1456,8 +1456,8 @@
     },
     {
       "path": "fps/style.css",
-      "bytes": 28528,
-      "sha256": "8d00af1b1badca6f7e1f4cf4a474e06f1dd7bc44061fbb05b43938f451cd6239"
+      "bytes": 28620,
+      "sha256": "88d95b81916e0a2dd795217d7cd67bafd37220f26488c44b26b535e6926311cb"
     },
     {
       "path": "fps/sw.js",
@@ -2757,7 +2757,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "7e69bb81836c13b022da717c2bae003072fbf4cfee9e2d3e80b4c7ee521a72d6"
+      "sha256": "842b90ad003f7dab8486aa3f4231c4cd02e39ada2e8666e3f109c45f70134b96"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2777,7 +2777,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "c43485ae43d538153e323081c514e18e052b8b04391e092f787cbd92680ef284"
+      "sha256": "0dcd9b001a3d41bbfc50fe564929e342e00856c8d015c04dce44de40af81c73e"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2851,8 +2851,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 91415,
-      "sha256": "6e43da15fc3638fa6b5907afe6bb9ecfa545976d976814eb442b1da677aa5357"
+      "bytes": 91444,
+      "sha256": "c0872ff5f2457e5601bc698128d02ff61c2b504f6d600750c088415e7699f550"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -2986,8 +2986,8 @@
     },
     {
       "path": "src/fps/combat-hud.mjs",
-      "bytes": 11826,
-      "sha256": "d937168b23fd36f3909f8822ecfe67f01b93ca4733ae1a996bb0273d9be3532e"
+      "bytes": 11841,
+      "sha256": "151519c1f773393a3b85533dc2ff36b8aa40e0ea06346747803aa92e8b387072"
     },
     {
       "path": "src/fps/combat-visuals.mjs",
@@ -3046,8 +3046,8 @@
     },
     {
       "path": "src/fps/effects.mjs",
-      "bytes": 10371,
-      "sha256": "984a5ef40c7ab1cc0f713ac19a311ed7f0770f1bd3f9e60c622fc0bb752005e8"
+      "bytes": 10496,
+      "sha256": "61bc84a149e641b121cd9b6f4c534e7a6694f4f9c46a79cf2fd78a40e1ac9d4f"
     },
     {
       "path": "src/fps/english-ui.mjs",
@@ -3196,8 +3196,8 @@
     },
     {
       "path": "src/fps/match-flow.mjs",
-      "bytes": 16980,
-      "sha256": "fede36109a7ca47588f2fdab757385654b66fb72e559f01f76e6cd99c75d1bff"
+      "bytes": 17035,
+      "sha256": "427bd286bc47e64aea035c2fd6be22d1af7187b830679006dd6f6103641f3a2f"
     },
     {
       "path": "src/fps/match-modes.mjs",
@@ -3251,8 +3251,8 @@
     },
     {
       "path": "src/fps/model-primitives.mjs",
-      "bytes": 51487,
-      "sha256": "bd65a5f3339463c7f320b6d101f808169dcc4e92f98f4293443680ebc7472590"
+      "bytes": 52095,
+      "sha256": "66689b6cb3a0247440859fb2e063df89f2ffe3db98507d55842f469216492ed7"
     },
     {
       "path": "src/fps/models.mjs",
@@ -3296,8 +3296,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 52774,
-      "sha256": "bbf597bc97d521ed18d2da39cc79ba87b97bc799c8fa18efd8a02863ccd9eebb"
+      "bytes": 52933,
+      "sha256": "8bc608cdbce8d5bde0ca1e287f4f58a0e74e69e3388ca9617e5e5e490d831b8f"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3421,8 +3421,8 @@
     },
     {
       "path": "src/fps/reload-foley.mjs",
-      "bytes": 8129,
-      "sha256": "e7a063ce6b39af2c8cca7024fedecfd1e399d6703ad2af4d27da5a38ac50e3ee"
+      "bytes": 8203,
+      "sha256": "852e4c8e698539c2a3d450cb48d936ac1787ee1aafa99b0ca0fb42d32133bef0"
     },
     {
       "path": "src/fps/render-budget.mjs",
@@ -3456,8 +3456,8 @@
     },
     {
       "path": "src/fps/riposte-action-pose.mjs",
-      "bytes": 6800,
-      "sha256": "49a5eddfdde892424ca56421ee1bc906d57d5399dd853fa2c8bdaa17c7085a41"
+      "bytes": 6884,
+      "sha256": "a9f7cee088a7dcebd41f0f22f26bbd7a0bae9c426bfd5a96efb3304260093bc5"
     },
     {
       "path": "src/fps/riposte-action-tracks.mjs",
@@ -3571,8 +3571,8 @@
     },
     {
       "path": "src/fps/spawn-preparation.mjs",
-      "bytes": 7455,
-      "sha256": "dc207f58d1121bf0ccce46e542bb24fb8a2940c3346e281f77ae1888ba233760"
+      "bytes": 9701,
+      "sha256": "fe0276e35e8e4d21f8337de252d416418686da496b574fbdc7d519c1fd8e21db"
     },
     {
       "path": "src/fps/start-elevators.mjs",
@@ -3990,7 +3990,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82593648,
+  "bytes": 82597135,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

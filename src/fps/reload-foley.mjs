@@ -84,8 +84,8 @@ export class ReloadFoley {
         this.seen.add(key);if(this.seen.size>256)this.seen.delete(this.seen.values().next().value);
       }
       const actor=game?.actors.find(a=>a.id===actorId);
-      if(actor?.alive && actor.weapon===weapon && actor.boltUntil!==0 && !actor.reloadUntil)this.pending.set(actorId,{
-        weapon,marker,life:actor.lifeId,epoch:actor.controlEpoch,round:game.state.round,at:(event.time??time)+marker.at
+      if(actor?.alive && actor.weapon===weapon && !actor.reloadUntil)this.pending.set(actorId,{
+        weapon,marker,life:actor.lifeId,epoch:actor.controlEpoch,round:game.state.round,shotTime:event.time??time,at:(event.time??time)+marker.at
       });
     }
     for(const [id,pending] of this.pending){
@@ -95,7 +95,7 @@ export class ReloadFoley {
         this.pending.delete(id);
       }else if(time+1e-8>=pending.at){
         this.pending.delete(id);
-        if(time-pending.at<=.12)this.play(audio,actor,pending.marker,.95);
+        if(time-pending.at<=.12&&(!Number.isFinite(actor.boltUntil)||actor.boltUntil>pending.shotTime))this.play(audio,actor,pending.marker,.95);
       }
     }
     if(time===previous)return;

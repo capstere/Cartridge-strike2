@@ -108,10 +108,10 @@ function stageLabel(stage) {
 }
 
 const flow = {
-  showRoom({id,name,mode,team,cancel}) {
+  showRoom({id,name,mode,team,cancel,owner}) {
     if(this.room)this.roomDone();
     const modeId=mode==='tdm'?'endless':mode;
-    this.room={cancel};clearTimeout(this.exitTimer);
+    this.room={cancel,owner};clearTimeout(this.exitTimer);
     ui.root.classList.toggle('csl-floor5',id==='floor5-prepared');ui.root.classList.remove('is-error','is-out');
     ui.team.closest('.csl-team').hidden=modeId==='ffa';ui.team.textContent=team==='counterAnalysts'?'Counter Analysts':'Analysts';
     ui.shield.textContent=team==='counterAnalysts'?'CA':'A';html.dataset.csLoadTeam=team;
@@ -127,8 +127,8 @@ const flow = {
     stageLabel('level');
   },
   roomStage(stage){if(this.room)stageLabel(stage);},
-  roomDone(){
-    if(!this.room)return;
+  roomDone(owner){
+    if(!this.room || (owner && this.room.owner!==owner))return;
     const {button,marker}=this.room;
     if(button){button.classList.remove('csl-cancel');marker.replaceWith(button);}
     this.room=null;ui.root.hidden=true;menu.inert=false;html.classList.remove('cs-loading-open');

@@ -84,7 +84,8 @@ export function animateDonorWeapon(model,actor,t,options={},world=false){
     model.rotation.set(p[3]-shot*.045+swap*.44,p[4],p[5]-swap*.23);
     if(sample?.reload&&actionHip[d.kind]){
       const far=actionHip[d.kind],start=actor.reloadStartedAt??t;
-      const weight=T.MathUtils.smoothstep(t-start,0,.18)*T.MathUtils.smoothstep(actor.reloadUntil-t,0,.5);
+      const lowering=d.kind==='shotgun'&&actor.reloadPhase!=='shellEnd'?1:T.MathUtils.smoothstep(actor.reloadUntil-t,0,.5);
+      const weight=T.MathUtils.smoothstep(t-start,0,.18)*lowering;
       model.position.x+=(far[0]-p[0])*weight;model.position.y+=(far[1]-p[1])*weight;model.position.z+=(far[2]-p[2])*weight;
     }
     if(actor.action){model.position.y-=.12;model.rotation.x-=.25;}

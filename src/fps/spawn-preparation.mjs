@@ -12,12 +12,43 @@ function withDrawState(gpu,submit){
   }
 }
 
+// A TDM safe spawn can move while this client prepares. Submit each distinct
+// world material and geometry variant once even outside the proposed frustum.
+function drawRepresentatives(owner,nodes,lights){
+  if(!nodes.length)return;
+  const {scene,camera,renderer:gpu}=owner,stage=new T.Scene();
+  stage.matrixWorldAutoUpdate=false;stage.fog=scene.fog;
+  stage.environment=scene.environment;stage.environmentIntensity=scene.environmentIntensity;
+  stage.environmentRotation.copy(scene.environmentRotation);
+  const sources=[...lights,...nodes],saved=[],shadow=gpu.shadowMap;
+  const autoShadow=shadow?.autoUpdate,pendingShadow=shadow?.needsUpdate;
+  try{
+    if(shadow){shadow.autoUpdate=false;shadow.needsUpdate=false;}
+    // Borrow live buffers, skeletons and instance attributes synchronously.
+    // No original parent or ownership changes. Each representative draws once.
+    for(const node of sources){
+      saved.push([node,node.children,node.visible,node.frustumCulled,node.layers.mask]);
+      node.children=[];node.visible=true;node.frustumCulled=false;node.layers.mask=camera.layers.mask;
+    }
+    stage.children=sources;
+    withDrawState(gpu,()=>{
+      gpu.setViewport(0,0,8,8);gpu.setScissor(0,0,8,8);gpu.setScissorTest(true);
+      owner.nativeRender(stage,camera);
+    });
+  }finally{
+    for(const [node,children,visible,culled,mask] of saved){
+      node.children=children;node.visible=visible;node.frustumCulled=culled;node.layers.mask=mask;
+    }
+    if(shadow){shadow.autoUpdate=autoShadow;shadow.needsUpdate=pendingShadow;}
+  }
+}
+
 // Three r180 draws opaque and skinned geometry again into a linear, multisample
-// target when a pane first enters the frustum. The back of a thick pane also has
-// its own program. Borrow the real geometry and materials, including live rigs.
-async function prepareGlass(owner,check,yieldBatch){
+// target when a pane first enters the frustum. Thick panes also have a back pass.
+async function prepareWorldMaterials(owner,check,yieldBatch){
   const {scene,camera,renderer:gpu}=owner;
-  const nodes=[],panes=[],seen=new Set();
+  const nodes=[],panes=[],lights=[],seen=new Set();
+  scene.traverseVisible(node=>{if(node.isLight&&node.layers.test(camera.layers))lights.push(node);});
   function visit(node){
     if(node===owner.worldWeaponWarmup)return;
     const mats=[].concat(node.material||[]);
@@ -29,8 +60,7 @@ async function prepareGlass(owner,check,yieldBatch){
     for(const child of node.children)visit(child);
   }
   visit(scene);
-  if(!panes.length)return false;
-  const target=new T.WebGLRenderTarget(1,1,{colorSpace:T.LinearSRGBColorSpace});
+  const target=panes.length?new T.WebGLRenderTarget(1,1,{colorSpace:T.LinearSRGBColorSpace}):null;
   const group=new T.Group();
   function compile(batch,linear,side){
     const materials=new Map();
@@ -48,31 +78,36 @@ async function prepareGlass(owner,check,yieldBatch){
   try{
     for(let i=0;i<nodes.length;i+=48){
       check();const batch=nodes.slice(i,i+48);
-      compile(batch,false);compile(batch,true);
+      compile(batch,false);if(target)compile(batch,true);
       if(i+48<nodes.length)await yieldBatch();
     }
-    for(const side of [T.BackSide,T.FrontSide]){compile(panes,true,side);compile(panes,false,side);}
-    // The extension only changes how we wait. A real WebGL2 draw below is
-    // required on both kinds of driver. Never wait while holding render state.
+    if(target)for(const side of [T.BackSide,T.FrontSide]){compile(panes,true,side);compile(panes,false,side);}
     let count=0;
     for(const program of gpu.info.programs){
       check();while(!program.isReady()){await yieldBatch();check();}
       program.getUniforms();
       if(++count%12===0)await yieldBatch();
     }
-    const source=panes[0],pane=new T.Mesh(source.geometry,source.material);
-    pane.frustumCulled=false;pane.scale.setScalar(.03);
-    pane.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),.3);
-    const sides=new Map(),cameraViewport=camera.viewport;
-    for(const node of panes)for(const m of [].concat(node.material))sides.set(m,m.side);
-    scene.add(pane);
-    try{withDrawState(gpu,()=>owner.nativeRender(scene,camera));}
-    finally{
-      pane.removeFromParent();camera.viewport=cameraViewport;
-      for(const [material,side] of sides)if(material.side!==side){material.side=side;material.needsUpdate=true;}
+    const opaque=nodes.filter(node=>!panes.includes(node));
+    // Include all actual material textures; a shader link alone skips uploads.
+    for(let i=0;i<opaque.length;i+=48){
+      check();drawRepresentatives(owner,opaque.slice(i,i+48),lights);await yieldBatch();
     }
-    return true;
-  }finally{target.dispose();}
+    if(panes.length){
+      const source=panes[0],pane=new T.Mesh(source.geometry,source.material);
+      pane.frustumCulled=false;pane.scale.setScalar(.03);
+      pane.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),.3);
+      const sides=new Map(),cameraViewport=camera.viewport;
+      for(const node of panes)for(const m of [].concat(node.material))sides.set(m,m.side);
+      scene.add(pane);
+      try{withDrawState(gpu,()=>owner.nativeRender(scene,camera));}
+      finally{
+        pane.removeFromParent();camera.viewport=cameraViewport;
+        for(const [material,side] of sides)if(material.side!==side){material.side=side;material.needsUpdate=true;}
+      }
+    }
+    return {glass:!!target,stagedMaterials:nodes.length};
+  }finally{target?.dispose();}
 }
 
 function equipmentKey(actor){
@@ -80,11 +115,16 @@ function equipmentKey(actor){
     typeof item==='object'&&item?[item.id,item.camo,...(item.attachments||[])]:item);
 }
 
-function spawnProfile(owner,game){
+function materialProfile(owner,game){
   const player=game.player;
   return JSON.stringify([owner.contextRevision,game.worldRevision,owner.settings.graphics,owner.settings.mobile,
     owner.settings.ambientOcclusion,owner.viewport?.buffer,player.team,game.state.mode,equipmentKey(player),
     game.actors.map(actor=>[actor.id,actor.outfitId]),owner.privateAppearanceKey]);
+}
+
+function spawnProfile(owner,game){
+  const {x,y,z,yaw}=game.player;
+  return JSON.stringify([materialProfile(owner,game),x,y,z,yaw]);
 }
 
 export function matchesPreparedSpawn(owner,game){
@@ -121,7 +161,8 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
   await yieldBatch();
   if(owner.preparedSpawnKey!==key){
     const started=performance.now();
-    const glass=await prepareGlass(owner,check,yieldBatch);
+    const variants=materialProfile(owner,game);
+    const materials=variants===owner.preparedMaterialProfile?owner.spawnPreparation:await prepareWorldMaterials(owner,check,yieldBatch);
     check();
     // The view scene, equipped attachments and sidearm use the actual texture
     // upload and draw paths. Keep the flash program ready without firing a shot.
@@ -153,7 +194,9 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
       check();
     }while(drawnProfile!==spawnProfile(owner,game));
     owner.preparedSpawnKey=drawnProfile;
-    owner.spawnPreparation={milliseconds:performance.now()-started,glass,programs:gpu.info.programs.length};
+    owner.preparedMaterialProfile=variants;
+    owner.spawnPreparation={milliseconds:performance.now()-started,glass:materials.glass,stagedMaterials:materials.stagedMaterials,
+      programs:gpu.info.programs.length,spawn:{x:player.x,y:player.y,z:player.z,yaw:player.yaw}};
   }
   check();owner.spawnFramePrepared=true;
 }

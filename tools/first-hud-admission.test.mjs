@@ -39,6 +39,36 @@ test('selected kit, sidearm and world are drawn before readiness, then the match
   f.owner.contextRevision++;await f.prepare();assert.equal(f.visible.length,8);
 });
 
+test('a material outside the proposed spawn frustum is submitted and restored on a map without glass',async t=>{
+  const f=fixture(t),scene=f.owner.scene;
+  const mesh=new Mesh(new BoxGeometry(),new MeshBasicMaterial());
+  mesh.visible=false;mesh.position.set(200,2,200);mesh.layers.set(4);scene.add(mesh);
+  const children=mesh.children,mask=mesh.layers.mask;let staged=0;
+  f.owner.renderer.compile=()=>{};
+  const draw=f.owner.nativeRender;
+  f.owner.nativeRender=function(view,camera){
+    if(view!==this.scene&&view.children.includes(mesh)){
+      assert(mesh.visible&&!mesh.frustumCulled&&mesh.layers.test(camera.layers));staged++;
+    }
+    return draw.call(this,view,camera);
+  };
+  await f.prepare();
+  assert.equal(staged,1);assert.equal(mesh.visible,false);assert.equal(mesh.frustumCulled,true);
+  assert.equal(mesh.parent,scene);assert.equal(mesh.layers.mask,mask);assert.equal(mesh.children,children);
+  assert.equal(f.owner.spawnPreparation.stagedMaterials,1);assert.equal(f.owner.spawnPreparation.glass,false);
+  mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('finishing an aborted lobby preparation reports its own loading generation and suppresses Ready',async()=>{
+  const {NetworkSession}=await import('../src/fps/network/session.mjs');
+  const sent=[],completed=[];
+  const owner={world:{},room:{send:(...m)=>sent.push(m)},onPrepared:signal=>completed.push(signal),
+    prepareConfirmedKit:async(world,signal)=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason)))};
+  const pending=NetworkSession.prototype.prepareLobbyCommand.call(owner,'ready',{ready:true});
+  const old=owner.lobbyPreparation;old.abort();const next=new AbortController();owner.lobbyPreparation=next;
+  await pending;assert.deepEqual(sent,[]);assert.deepEqual(completed,[old.signal]);assert.equal(owner.lobbyPreparation,next);
+});
+
 test('abort during a yielded stage leaves no published readiness or late draw',async t=>{
   const f=fixture(t),abort=new AbortController();
   await assert.rejects(f.prepare(abort.signal,stage=>{if(stage==='weapons')abort.abort();}),{name:'AbortError'});
@@ -59,7 +89,7 @@ test('a cancelled reservation cannot publish its prepared world or enable admiss
   const rendezvous=new Promise(resolve=>started=resolve);
   const owner={worldRevision:0,room:{state,sessionId:actor.sessionId},view:{config:{}},
     resetWorldBindings(){},onLoading(){},loadWorld:async()=>({anchors:{analysts:[{x:2,y:0,z:1}]}}),
-    requestKit:async()=>({serial:1,kit:{worldRevision:1,epoch:0,team:'analysts',mode:'tdm',outfitId:'issued',weapon:'smg',primary:{id:'smg',fittings:''},pistol:{id:'p9',fittings:''}}}),
+    requestKit:async()=>({serial:1,spawn:{x:2,y:0,z:1,yaw:0},kit:{worldRevision:1,epoch:0,team:'analysts',mode:'tdm',outfitId:'issued',weapon:'smg',primary:{id:'smg',fittings:''},pistol:{id:'p9',fittings:''}}}),
     prepareConfirmedKit:NetworkSession.prototype.prepareConfirmedKit,snapshot(){publish++;},
     async prepareSeat(display,signal){
       assert.equal(display.worldRevision,1);assert.equal(display.player.weapon,'smg');assert.equal(display.player.x,2);

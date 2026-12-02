@@ -9,7 +9,7 @@ import {BASE_ENTITLEMENTS,equipmentKey,resolveClass} from '../src/fps/arsenal.mj
 import {copyWeaponHandling} from '../src/fps/weapon-actions.mjs';
 import {WEAPONS} from '../src/fps/config.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
-import {equipEndless,onlinePrimaries,respawnActor} from '../src/fps/action-rules.mjs';
+import {equipEndless,onlinePrimaries,respawnActor,respawnPoint} from '../src/fps/action-rules.mjs';
 import {zombiePosition} from '../src/fps/zombie-poses.mjs';
 import {projectClassic} from './classic-round.mjs';
 import {DEFAULT_NETWORK_BOT_DIFFICULTY,ROOM_CAPACITY,RECONNECT_SECONDS,copyPose,safeName} from '../shared/multiplayer/rules.mjs';
@@ -82,7 +82,12 @@ export class NetworkRoom extends Room {
       seat.preparationSerial=message.serial;
       const kit=this.spawnKit(seat,message);
       seat.offeredKit={serial:message.serial,key:JSON.stringify(kit)};
-      client.send('seat-kit',{serial:message.serial,kit});
+      // The client alone receives its provisional camera. The authoritative spawn
+      // still rechecks occupancy after asynchronous presentation work.
+      const actor=seat.actor||this.templates.get(seat.id),home=this.sim.game.world.anchors[actor.team][actor.index];
+      const preview=this.classic?home:(respawnPoint(this.sim.game,actor)||home);
+      const spawn={x:preview.x,y:preview.y??0,z:preview.z,yaw:preview.yaw??home.yaw??0};
+      client.send('seat-kit',{serial:message.serial,kit,spawn});
     });
     this.onMessage('ready',(client,message)=>{
       const seat=this.seats.get(client.sessionId);if(!seat||seat.ready||!seat.connected||seat.client!==client)return;
@@ -251,7 +256,7 @@ export class NetworkRoom extends Room {
       primary:item(actor.inventory.primary),pistol:item(actor.inventory.pistol)};
   }
   validPreparedKit(seat,message){
-    return seat.offeredKit?.serial===message.preparedSerial&&seat.offeredKit.key===JSON.stringify(this.spawnKit(seat,message));
+    return !!seat.offeredKit&&seat.offeredKit.serial===message.preparedSerial&&seat.offeredKit.key===JSON.stringify(this.spawnKit(seat,message));
   }
   applySeatClass(seat,actor,profile){
     const rights=this.arsenalRights?.(seat)??BASE_ENTITLEMENTS;
