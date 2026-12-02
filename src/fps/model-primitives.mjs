@@ -1,3 +1,5 @@
+import {animateDonorWeapon} from './riposte-action-pose.mjs';
+import {donorWeapons,buildDonorParts,disposeDonorPalette} from './riposte-models.mjs';
 import {CARTRIDGE} from './grenade-physics.mjs';
 import { createThrowableCartridge, disposeThrowableCartridges } from './throwable-cartridge.mjs';
 import {buildBazookaParts} from './action-models.mjs';
@@ -366,10 +368,11 @@ function bomb(root, p) {
 }
 
 function buildWeapon(id = 'p9', { viewmodel = true } = {}) {
-  const root = group(null, `weapon-${id}`), weapon = group(root, 'weapon'), p = weaponPalette();
-  const refinedP9=id==='p9'&&viewmodel;
+  const root = group(null, `weapon-${id}`), weapon = group(root, 'weapon'), p = donorWeapons[id]?null:weaponPalette();
+  const refinedP9=!donorWeapons[id]&&id==='p9'&&viewmodel;
   let parts;
-  if (['smoke', 'flash', 'he'].includes(id)) {
+  if(donorWeapons[id])parts=buildDonorParts(weapon,id,viewmodel);
+  else if (['smoke', 'flash', 'he'].includes(id)) {
     const c = cartridge(id, .95); c.rotation.x = -.18; weapon.add(c);
     parts = { grip: new THREE.Vector3(.034, .059, .014), support: new THREE.Vector3(-.17, -.015, -.02), muzzle: new THREE.Vector3(0, .2, 0) };
   } else if (id === 'bomb') parts = bomb(weapon, p);
@@ -379,14 +382,14 @@ function buildWeapon(id = 'p9', { viewmodel = true } = {}) {
   else parts = rifle(weapon, id, p);
   const arms = group(root, 'viewmodel-arms'); arms.visible = viewmodel;
   let magazineGrip;
-  if (parts.magazine) {
+  if (parts.magazine && !parts.magazineGrip) {
     // Store the actual magazine/shell centre in its own coordinates. Reload
     // fingers follow this moving part instead of a hand-authored downward sway.
     root.updateMatrixWorld(true);
     magazineGrip = parts.magazine.worldToLocal(new THREE.Box3().setFromObject(parts.magazine).getCenter(new THREE.Vector3()));
   }
   root.userData = { ...root.userData, ...parts, id, weapon, arms, viewmodel, ...(refinedP9?{visualVariant:'p9-firstperson-refined'}:{}), pump: weapon.userData.pump,
-    magazineHome: parts.magazine?.position.clone(), magazineGrip, slideHome: parts.slide?.position.clone(), authored: 'Cartridge Strike original geometry' };
+    magazineHome: parts.magazine?.position.clone(), magazineGrip:parts.magazineGrip||magazineGrip, slideHome: parts.slide?.position.clone(), authored: parts.donorKey?'Adapted from Riposte, BenDBSS (MIT)':'Cartridge Strike original geometry' };
   if (viewmodel) fitPresentationHands(root);
   return root;
 }
@@ -463,6 +466,7 @@ export function disposeWeaponResources() {
   for (const texture of textures) texture.dispose();
   if (textures.has(sharedMachiningTexture)) sharedMachiningTexture = null;
   worldWeaponTemplates.clear();
+  disposeDonorPalette();
   disposePresentationHands();
   disposeThrowableCartridges();
 }
@@ -710,7 +714,7 @@ export function animateActor(model, actor, time, dt, { cameraYaw = 0, shotAt = -
       if (!d.weaponModel) { d.weaponModel = makeWeapon(id, { viewmodel: false }); d.weaponCache.set(id, d.weaponModel); }
       d.weaponModel.scale.setScalar(.85); d.weaponSocket.add(d.weaponModel); d.weaponId = id;
     }
-    const state = mechanisms(d.weaponModel, actor, time, shotAt);
+    const state = d.weaponModel.userData.donorKey ? animateDonorWeapon(d.weaponModel,actor,time,{shotAt},true) : mechanisms(d.weaponModel, actor, time, shotAt);
     d.weaponSocket.rotation.x = clamp(actor.pitch || 0, -.7, .7) * .75 - state.shot * .06;
     d.weaponSocket.rotation.z = state.reloading ? -state.reach * .25 : 0;
     arms[0].rotation.x -= state.reach * .22;

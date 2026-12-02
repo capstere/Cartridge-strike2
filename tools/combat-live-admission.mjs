@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import {setTimeout as delay} from 'node:timers/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
+import {startPilotFixture} from './network-pilot-fixture.mjs';
+
+const out=process.env.CS3_LATE_EVIDENCE||'/tmp/cs3-combat-family';
+await mkdir(out,{recursive:true});
+const fixture=await startPilotFixture({familyRoom:true,host:'127.0.0.1',testMatch:{countdownSeconds:1}});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',
+  args:['--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl','--enable-gpu','--disable-software-rasterizer',
+    '--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-background-timer-throttling',...fixture.args]});
+const evidence={browser:browser.version(),clients:[],errors:[]};
+async function family(name){
+  const ctx=await browser.newContext({viewport:{width:720,height:405},isMobile:true,hasTouch:true,deviceScaleFactor:1,ignoreHTTPSErrors:true});
+  await ctx.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',volume:0})));
+  const page=await ctx.newPage();page.setDefaultTimeout(125000);
+  page.on('pageerror',err=>evidence.errors.push(err.name));
+  await page.goto(fixture.origin+'/play/fps/?screen=family&test&realtime');
+  const field=page.getByLabel('Server invite code',{exact:true});
+  await field.fill(fixture.invite);await page.locator('[data-pilot-form] button[type=submit]').tap();
+  await page.locator('#network-name').fill(name);await page.locator('#network-code').fill(fixture.familyPassword);
+  await page.waitForFunction(()=>window.__fps?.renderer);
+  await page.evaluate(()=>window.initialDoc=document);
+  return page;
+}
+const submit=page=>page.locator('#network-name').locator('xpath=ancestor::form').locator('button[type=submit]:visible').tap();
+async function until(test,message){
+  const end=Date.now()+15000;
+  while(Date.now()<end){if(test())return;await delay(60);}
+  throw Error(message);
+}
+try{
+  const host=await family('Host');await submit(host);await host.locator('#room-ready').waitFor();
+  await host.locator('#room-map').selectOption('compact-arena');
+  await host.waitForFunction(()=>__fps.network?.worldRevision===__fps.network?.room.state.worldRevision&&__fps.network?.room.state.mapId==='compact-arena'&&document.getElementById('cs-loading').hidden);
+  await host.locator('#room-mode').selectOption('tdm');
+  await host.waitForFunction(()=>__fps.network.room.state.mode==='tdm');await host.locator('#room-ready').tap();
+  await host.getByRole('button',{name:'Unready',exact:true}).waitFor();await host.locator('#room-start').tap();
+  await host.locator('#hud[data-match-phase=active]').waitFor();
+  const room=[...fixture.authority.rooms][0],matchId=room.state.matchId;
+  const guest=await family('Joiner');
+  await guest.evaluate(()=>{
+    const p=__fps.renderer.constructor.prototype,original=p.prepareSpawnFrame;
+    p.prepareSpawnFrame=async function(game,signal,...rest){
+      if(game.network&&!window.guestGate){
+        window.guestGate=true;
+        await new Promise((resolve,reject)=>{
+          const abort=()=>reject(signal.reason);
+          signal.addEventListener('abort',abort,{once:true});
+          window.releaseGuest=()=>{signal.removeEventListener('abort',abort);resolve();};
+        });
+      }
+      return original.call(this,game,signal,...rest);
+    };
+  });
+  const pending=submit(guest);await guest.waitForFunction(()=>window.guestGate);
+  const seat=[...room.seats.values()].find(s=>s.name==='Joiner');
+  const inspect=()=>({tick:room.sim.tickNumber,phase:room.state.phase,matchId:room.state.matchId,
+    ready:seat.ready,enabled:seat.enabled,ownsActiveActor:room.sim.game.actors.some(a=>a.id===seat.id&&!a.bot?.controlled&&a===seat.actor)});
+  const first=inspect();
+  assert(first.phase==='active'&&!first.ready&&!first.enabled&&!first.ownsActiveActor);
+  const frames=()=>host.evaluate(()=>__fps.renderer.renderer.info.render.frame);
+  const before=await frames();await delay(1200);const after=await frames(),last=inspect();
+  assert(after>before&&last.tick-first.tick>=20&&last.matchId===matchId&&!last.ready&&!last.enabled&&!last.ownsActiveActor);
+  await guest.screenshot({path:join(out,'guest-preparing.jpg'),type:'jpeg',quality:81});
+  await host.screenshot({path:join(out,'host-playing.jpg'),type:'jpeg',quality:81});
+  await guest.evaluate(()=>releaseGuest());await pending;
+  await guest.locator('#hud[data-match-phase=active]').waitFor();
+  await until(()=>seat.ready&&seat.enabled,'Authority did not admit the prepared seat');
+  const accepted=inspect();assert.equal(accepted.matchId,matchId);assert(accepted.ownsActiveActor);
+  await guest.screenshot({path:join(out,'guest-playing.jpg'),type:'jpeg',quality:81});
+  evidence.preparing={first,last,hostRenderedFrames:after-before};evidence.admitted=accepted;
+  evidence.build=await guest.evaluate(async()=>(await import(new URL('../shared/multiplayer/build.mjs',location.href))).CONTRACT.buildHash);
+  const oldSeat=seat.id,oldWorld=room.state.worldRevision;
+  seat.client.ref.terminate();
+  await guest.waitForFunction(()=>__fps.network?.metrics.reconnects>0&&__fps.network?.connectionState==='connected');
+  assert.equal(guest.context().pages().length,1);assert.equal(host.context().pages().length,1);
+  const resumed=[...room.seats.values()].find(s=>s.name==='Joiner');
+  assert.equal(resumed.id,oldSeat);assert(resumed.connected&&resumed.enabled&&resumed.ready);
+  assert.equal(room.state.matchId,matchId);assert.equal(room.state.worldRevision,oldWorld);
+  evidence.reconnect={sameSeat:resumed.id===oldSeat,ready:resumed.ready,sameMatch:room.state.matchId===matchId,
+    ticksSinceAdmission:room.sim.tickNumber-accepted.tick};
+  for(const p of [host,guest])evidence.clients.push(await p.evaluate(()=>({sameDocument:document===initialDoc,
+    worldRevision:__fps.network.worldRevision,active:__fps.network.room.state.phase,viewport:__fps.renderer.viewport})));
+  for(const p of [guest,host])await p.evaluate(()=>__fps.network.dispose());
+  await until(()=>fixture.authority.rooms.size===0,'Family room did not close after both clients left');
+  evidence.roomsAfter=fixture.authority.rooms.size;assert.deepEqual(evidence.errors,[]);
+  console.log(JSON.stringify({preparing:evidence.preparing,admitted:accepted,roomsAfter:evidence.roomsAfter}));
+}finally{await writeFile(join(out,'late-admission.json'),JSON.stringify(evidence,null,2)+'\n');await browser.close();await fixture.close();}

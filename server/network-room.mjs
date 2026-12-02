@@ -6,6 +6,7 @@ import {createHash,timingSafeEqual,randomBytes} from 'node:crypto';
 import {MAP_LOAD_MS,ROOM_SEATS as seats,installRoomSimulation,prepareRoomSimulation} from './room-world.mjs';
 import {DEFAULT_MAP_ID,networkMap} from '../shared/multiplayer/maps.mjs';
 import {BASE_ENTITLEMENTS,equipmentKey,resolveClass} from '../src/fps/arsenal.mjs';
+import {copyWeaponHandling} from '../src/fps/weapon-actions.mjs';
 import {WEAPONS} from '../src/fps/config.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
 import {onlinePrimaries,respawnActor} from '../src/fps/action-rules.mjs';
@@ -306,7 +307,7 @@ export class NetworkRoom extends Room {
       // renderer sent catch-up frames faster than the server timer could drain.
       // Coalesce controls, never simulation time. Preserve a short fire press
       // with ITS orientation/tick/stamp even if a release follows in this batch.
-      let latest,shot,crouchEdge=false,reload=false,consumed=0;
+      let latest,shot,crouchEdge=false,shellStop=false,reload=false,consumed=0;
       for(let f;(f=buffer.next());){
         consumed++;
         try{
@@ -315,6 +316,7 @@ export class NetworkRoom extends Room {
           seat.lastSampleTick=f.sampleTick;
           latest={input,frame:f,stamp:buffer.renderTime};
           crouchEdge ||= !!input.crouchEdge;
+          shellStop ||= seat.actor.reloadPhase === 'shell' && input.fire;
           const freshPress=f.fireEdge && f.fireId>seat.lastFire;
           // On a restored firearm, its ordinary fire level still represents
           // the same finger. Only a release or a new physical edge clears the
@@ -344,6 +346,7 @@ export class NetworkRoom extends Room {
         const rewindStamp=(WEAPONS[seat.actor.weapon].projectile || WEAPONS[seat.actor.weapon].slot==='grenade') ? 0 : this.lag.admit(seat,shot,shot.stamp);
         if(rewindStamp!==null)queueShot(seat.actor,{...shot,rewindStamp},this.sim.game.state.time);
       }
+      if (shellStop) input.fire=true;
       input.crouchEdge=crouchEdge;input.reload=reload;
       frames.set(client.sessionId,input);
     }
@@ -363,7 +366,7 @@ export class NetworkRoom extends Room {
       const wire=eventsForPatch(events).map(e=>{
         const actor=this.state.actors.get(e.actorId)||this.state.residents.get(e.actorId);
         const source=this.state.actors.get(e.sourceId)||this.state.residents.get(e.sourceId);
-        return {...e,round:this.state.round,matchId:this.state.matchId,eventId:e.serial,tick:this.sim.tickNumber,lifeId:e.lifeId??actor?.lifeId??0,sourceLifeId:e.sourceLifeId??source?.lifeId??0,controlEpoch:e.controlEpoch??actor?.controlEpoch??0,sourceControlEpoch:e.sourceControlEpoch??source?.controlEpoch??0,
+        return {...e,round:this.state.round,matchId:this.state.matchId,worldRevision:this.state.worldRevision,eventId:e.serial,tick:this.sim.tickNumber,lifeId:e.lifeId??actor?.lifeId??0,sourceLifeId:e.sourceLifeId??source?.lifeId??0,controlEpoch:e.controlEpoch??actor?.controlEpoch??0,sourceControlEpoch:e.sourceControlEpoch??source?.controlEpoch??0,
           actionId:e.actionId||this.tickActions.get(e.sourceId||e.actorId)||''};
       });
       this.metrics.events+=wire.length;this.broadcast('events',wire,{afterNextPatch:true});
@@ -406,7 +409,7 @@ export class NetworkRoom extends Room {
     this.state.elevatorOpenAt=g.world.networkDynamics.elevatorOpenAt;
     for(const seat of this.participants())if(seat.ready){
       const a=seat.actor,s=this.state.actors.get(a.id);
-      s.handling??=new HandlingState();copyPose(s,a);
+      s.handling??=new HandlingState();copyPose(s,a);copyWeaponHandling(s.handling,a);
       const effect=a.bonus?.active;
       const visible=effect?.id==='rage' || effect?.id==='immortal';
       Object.assign(s.handling,{primaryKit:equipmentKey(a.inventory.primary),pistolKit:equipmentKey(a.inventory.pistol),

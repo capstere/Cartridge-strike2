@@ -1,3 +1,5 @@
+import {buildDonorParts,disposeFittedParts} from './riposte-models.mjs';
+import {refreshDonorGrips} from './presentation-hands.mjs';
 // Adapted from Riposte's 06p-accessoires attachAll/ATT_BUILD.
 // Copyright (c) 2026 BenDBSS. See licenses/riposte-MIT.txt.
 // Mounts are in the authored Cartridge Strike model frame. They never affect hitboxes.
@@ -180,6 +182,18 @@ export function releaseWeaponFittings(model){
   const state=installed.get(model);
   if(!state)return;
   const d=model.userData;
+  if(state.donorBase){
+    if(state.fitted){
+      model.remove(d.weapon);disposeFittedParts(d.weapon);
+      model.add(state.donorBase.weapon);
+    }
+    for(const [mesh,material] of state.paint)mesh.material=material;
+    if(state.camo)releaseFinish(state.camo);
+    Object.assign(d,state.donorBase);
+    delete d.arsenalEquipment;
+    refreshDonorGrips(model);installed.delete(model);
+    return;
+  }
   for(const node of state.groups)node.removeFromParent();
   for(const [node,material] of state.paint)node.material=material;
   // Both length changes can affect the same receiver leaf. Unwind in reverse.
@@ -203,6 +217,26 @@ export function syncWeaponFittings(model,item) {
   if(!d.muzzle||!d.support)return;
   const attachments=ids.filter(id=>weaponFits(d.id,id)).slice(0,4);
   if(!attachments.length&&!camo)return;
+  if(d.donorKey){
+    let fitted,donorBase={weapon:d.weapon};
+    const external=attachments.filter(key=>key!=='hp'&&key!=='slug');
+    if(external.length){
+      const weapon=new T.Group();weapon.name='weapon';
+      fitted=buildDonorParts(weapon,d.id,d.viewmodel,external);
+      for(const key of Object.keys(fitted))donorBase[key]=d[key];
+      model.remove(d.weapon);model.add(weapon);Object.assign(d,fitted);
+      refreshDonorGrips(model);
+    }
+    const paint=[];
+    if(camo){
+      const finish=acquireFinish(camo);
+      d.weapon.traverse(mesh=>{
+        if(mesh.material?.userData.camoPaint){paint.push([mesh,mesh.material]);mesh.material=finish;}
+      });
+    }
+    d.arsenalEquipment={attachments:[...attachments],camo};
+    installed.set(model,{donorBase,fitted,attachments,camo,paint});return;
+  }
   const state={id:d.id,model,pistol:d.id==='p9'||d.id==='p12',attachments,camo,geometry:[],originalGeometry:[],groups:[],paint:[],
     muzzle:d.muzzle.clone(),support:d.support.clone()};
   installed.set(model,state);

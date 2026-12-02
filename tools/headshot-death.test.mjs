@@ -41,12 +41,12 @@ test('only the fatal firearm hit selects the headshot pose on standing and crouc
     assert.equal(first.lethal,false);
     assert.equal(target.deathAt,null);
     assert.equal(target.deathVariant,'');
-    const dealt=WEAPONS.p9.damage*(1-.32);
-    assert(Math.abs(target.hp-(100-dealt))<1e-9);
-    assert.equal(target.armor,100-WEAPONS.p9.damage*.32);
+    const dealt=WEAPONS.p9.damage*(1-.32),head=dealt*1.5;
+    assert(Math.abs(target.hp-(100-head))<1e-9);
+    assert.equal(target.armor,100-WEAPONS.p9.damage*1.5*.32);
     const middle=shoot(.6);
     assert.equal(middle.head,false);
-    assert(Math.abs(target.hp-(100-2*dealt))<1e-9);
+    assert(Math.abs(target.hp-(100-head-dealt))<1e-9);
     target.hp=5;
     const final=shoot(fatalHead?.93:.6);
     assert.equal(final.head,fatalHead);

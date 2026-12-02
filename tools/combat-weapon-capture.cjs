@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// A matched visibility target is rendered twice, with and without the real
+// viewmodel. Geometry, optics, arms, projection and action poses run in WebGL.
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_CORE || '../frontline/source/tools/dev/node_modules/playwright-core');
+const root=path.resolve(process.env.WEAPON_ROOT||'.');
+const out=path.resolve(process.env.WEAPON_OUT||'test-results/combat-models');
+const mode=process.env.WEAPON_SOURCE||'candidate';
+const families={smg:'mp5',cr4:'m4',ar47:'ak47',p9:'m9',p12:'usp',shotgun:'m1014',sniper:'l96'};
+const ids=(process.env.WEAPON_IDS||Object.keys(families).join(',')).split(',');
+const size=(process.env.WEAPON_SIZE||'768x432').split('x').map(Number);
+const scale=Number(process.env.WEAPON_SCALE||1);
+const states=(process.env.WEAPON_STATES||'hip,transition,ads,reload').split(',');
+const fixture='<!doctype html><meta charset=utf-8><script type=importmap>{"imports":{"three":"/vendor/three/three.module.js"}}</script>';
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css'};
+async function main(){
+ const server=http.createServer(async(req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+   if(file===root+'/fixture'){res.writeHead(200,{'Content-Type':'text/html'}).end(fixture);return;}
+   if(!file.startsWith(root+'/')){res.writeHead(404).end();return;}
+   const b=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(b);
+  }catch{res.writeHead(404).end();}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:process.env.WEAPON_SOFTWARE==='1',
+  args:['--use-angle=gl-egl','--ozone-platform=wayland','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+ try{
+  await fs.mkdir(out,{recursive:true});
+  const page=await browser.newPage({viewport:{width:size[0],height:size[1]},bypassCSP:true});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  await page.addInitScript(()=>{localStorage.setItem('dc_settings',JSON.stringify({quality:'medium',sv:7,dynres:false,eco:false}));});
+  await page.goto(origin+(mode==='donor'?'/frontline/index.html':'/fixture'));
+  if(mode==='donor')await page.waitForFunction(()=>typeof MATCH!=='undefined'&&MATCH.state==='menu',null,{timeout:100000});
+  const metadata=await page.evaluate(async({mode,size,scale})=>{
+   const T=mode==='donor'?THREE:await import('/vendor/three/three.module.js');
+   const modelApi=mode==='donor'?null:await import('/src/fps/models.mjs');
+   const specs=mode==='donor'?{}:(await import('/src/fps/config.mjs')).WEAPONS;
+   const gpu=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
+   gpu.setPixelRatio(scale);gpu.setSize(...size);gpu.autoClear=false;
+   gpu.domElement.style.cssText='position:fixed;inset:0;z-index:2147483647;width:100%;height:100%';
+   document.body.append(gpu.domElement);
+   const env=new T.Scene(),cameraWorld=new T.PerspectiveCamera(54,size[0]/size[1],.01,70);
+   env.background=new T.Color(0x84939e);
+   function box(w,h,d,x,y,z,color){
+    const object=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color}));
+    object.position.set(x,y,z);env.add(object);return object;
+   }
+   box(25,1,25,0,-1.55,-6,0x59666e);
+   for(let i=-5;i<=5;i++)box(.012,6,.01,i,1,-8.1,0x627783);
+   for(let i=-2;i<=4;i++)box(15,.012,.01,0,i,-8.1,0x627783);
+   box(.22,.25,.19,0,.03,-8,0xf4c757);box(.45,.55,.18,0,-.38,-8,0xf4c757);
+   for(const side of [-1,1]){box(.12,.48,.16,side*.28,-.38,-8,0xf4c757);box(.15,.55,.17,side*.13,-.90,-8,0xf4c757);}
+   const vm=mode==='donor'?vmScene:new T.Scene();
+   const cam=mode==='donor'?vmCamera:new T.PerspectiveCamera(60,size[0]/size[1],.01,6);
+   // Replicate the shipped CS3 view pass's lighting on the inspection bench.
+   if(mode!=='donor'){vm.add(new T.HemisphereLight(0xe2eff7,0x6c665b,1.45));const l=new T.DirectionalLight(0xffe7c8,2.1);l.position.set(-1,2,1);vm.add(l);}
+   const gl=gpu.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+   const rgba=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+   function targetPixels(){gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,rgba);let count=0;for(let i=0;i<rgba.length;i+=4)if(rgba[i]>200&&rgba[i+1]>145&&rgba[i+2]<135)count++;return count;}
+   let model=null,previous=null;
+   window.capture=({id,donor,state})=>{
+    const amount=state==='ads'||['red','holo','acog'].includes(state)?1:state==='transition'?.55:0;
+    const attachments=['red','holo','acog'].includes(state)?[state]:[];
+    const reloading=['reload','empty','shell'].includes(state), shot=state==='shot'||state==='bolt', key=id+attachments;
+    let buildMs=0,newModel=false;
+    const duration=mode==='donor'?0:(specs[id].reload||2),start=4,at=start+(reloading?.36*duration:1);
+    cameraWorld.fov=74+(54-74)*amount;cameraWorld.updateProjectionMatrix();cam.aspect=size[0]/size[1];
+    if(mode==='donor'){
+      MATCH.state="capture";VM.root.visible=true;VM.knifeRig.visible=false;VM.nadeRig.visible=false;
+      const d=weaponDef(donor,attachments,null);vmEquip(d);VM.holder.visible=true;VM.lower=VM.lowerTarget=0;VM.action=null;
+      cam.position.set(0,0,0);cam.rotation.set(0,0,0);
+      const s={ads:amount===1,sprint:false,speed:0,grounded:true,crouch:false,empty:state==='empty',lat:0,fwd:0,fire:false,wall:0,slide:0};
+      for(let i=0;i<55;i++)updateViewmodel(1/30,s);
+      if(reloading){const name=id==='shotgun'?'shell':'reload';vmStartAction(name,id==='shotgun'?.46:d.reload,{empty:state==='empty'});VM.actionT=VM.actionDur*.36;}
+      s.ads=amount>.5;VM.ads=amount;updateViewmodel(.0001,s);
+      cam.fov=vmFovAt(VM.fovHip,amount);
+    }else{
+      if(previous!==key){if(model){modelApi.releaseWeaponFittings(model);vm.remove(model);}const t=performance.now();model=modelApi.makeWeapon(id,{attachments});buildMs=performance.now()-t;newModel=true;vm.add(model);previous=key;}
+      const item={id,ammo:state==='empty'?0:4,reserve:20,attachments};
+      const phase=reloading?(state==='shell'?'shell':'magazine'):'';
+      const a={id:'probe',weapon:id,isPlayer:true,alive:true,onGround:true,aimAmount:amount,moving:0,distanceWalked:0,inventory:{[specs[id].slot]:item},
+       reloadUntil:reloading?start+duration:0,reloadStartedAt:start,reloadDuration:duration,reloadEmpty:state==='empty',
+       reloadPhase:phase,reloadPhaseAt:start,reloadPhaseDuration:state==='shell'?.46:duration*.6};
+      const age=state==='bolt'?.44:.04;
+      for(let i=0;i<2;i++)modelApi.animateWeapon(model,a,at+i*.00001,.016,{shotAt:shot?at-age:-Infinity});
+      cam.fov=model.userData.donorKey?58+((model.userData.aimViewFov||44)-58)*amount:60;
+      model.visible=!(id==='sniper'&&amount>.92);
+    }
+    cam.updateProjectionMatrix();
+    gpu.info.autoReset=false;gpu.info.reset();gpu.clear();gpu.render(env,cameraWorld);const before=targetPixels();
+    const calls=gpu.info.render.calls,tris=gpu.info.render.triangles;
+    gpu.clearDepth();gpu.render(vm,cam);const visible=targetPixels();
+    return {state,visible,target:before,fraction:visible/before,draws:gpu.info.render.calls-calls,triangles:gpu.info.render.triangles-tris,
+      buildMs:newModel?buildMs:null,depth:model?.userData.adsDepth,viewFov:cam.fov,jpeg:gpu.domElement.toDataURL('image/jpeg',.91).split(',')[1]};
+   };
+   return {engine:T.REVISION,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight]};
+  },{mode,size,scale});
+  const report={source:mode,size,scale,metadata,browser:browser.version(),poses:[]};
+  for(const id of ids)for(const state of states){
+   const {jpeg,...result}=await page.evaluate(args=>window.capture(args),{id,donor:families[id],state});
+   assert(result.target>0);if(state!=="ads"||id!=="sniper")assert(result.draws>0,id+" missing "+state+" geometry");await fs.writeFile(path.join(out,id+'-'+state+'.jpg'),Buffer.from(jpeg,'base64'));
+   report.poses.push({id,...result});
+  }
+  report.errors=errors;await fs.writeFile(path.join(out,'observations.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(mode,metadata,report.poses.length,errors);
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

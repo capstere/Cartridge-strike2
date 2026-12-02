@@ -90,7 +90,7 @@ export function drawReplay(renderer,frame){
   const dt=Math.min(.1,Math.max(0,time-s.time));s.time=time;
   camera.aspect=viewCamera.aspect=renderer.camera.aspect;
   const base=renderer.settings.fieldOfView??76;
-  camera.fov=base+(p.opticalFov-base)*p.aim;
+  camera.fov=base+(base*p.opticalFov/76-base)*p.aim;
   camera.rotation.set(p.pitch,p.yaw,0,'YXZ');camera.position.set(p.x,p.y+p.height-.12,p.z);
   camera.updateProjectionMatrix();camera.updateMatrixWorld();viewCamera.updateProjectionMatrix();
   renderer.referenceScene?.update(camera);renderer.projectBatches?.update(camera);

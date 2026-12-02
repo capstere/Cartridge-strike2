@@ -1,0 +1,196 @@
+{
+  "revision": "e3e86643973e7f2de9c666d3595726f584f6a3f8",
+  "build": "3ebc06aac70de6d6da18a1c4392279ed298856c17da42c9a6bee22a4a721cb38",
+  "protocol": 24,
+  "source": "server/test/rush.test.mjs — each firearm spends one authoritative round and both SDK seats see cancellation and empty reloads",
+  "durationMs": 36727.132779,
+  "weapons": [
+    {
+      "weapon": "p9",
+      "actionId": "analysts-0:1:0:1",
+      "eventId": 6,
+      "tick": 88,
+      "ammoBefore": 15,
+      "ammoAfter": 14,
+      "tacticalInterrupted": true,
+      "emptyRefill": 15,
+      "reserveBefore": 60,
+      "reserveAfter": 45,
+      "reloadEvents": [
+        {
+          "weapon": "p9",
+          "eventId": 9,
+          "time": 1.483333333333333
+        },
+        {
+          "weapon": "p9",
+          "eventId": 12,
+          "time": 2.0499999999999976
+        }
+      ]
+    },
+    {
+      "weapon": "p12",
+      "actionId": "analysts-0:1:0:2",
+      "eventId": 14,
+      "tick": 257,
+      "ammoBefore": 12,
+      "ammoAfter": 11,
+      "tacticalInterrupted": true,
+      "emptyRefill": 12,
+      "reserveBefore": 60,
+      "reserveAfter": 48,
+      "reloadEvents": [
+        {
+          "weapon": "p12",
+          "eventId": 17,
+          "time": 4.333333333333323
+        },
+        {
+          "weapon": "p12",
+          "eventId": 20,
+          "time": 4.883333333333321
+        }
+      ]
+    },
+    {
+      "weapon": "cr4",
+      "actionId": "analysts-0:1:0:3",
+      "eventId": 22,
+      "tick": 432,
+      "ammoBefore": 30,
+      "ammoAfter": 29,
+      "tacticalInterrupted": true,
+      "emptyRefill": 30,
+      "reserveBefore": 150,
+      "reserveAfter": 120,
+      "reloadEvents": [
+        {
+          "weapon": "cr4",
+          "eventId": 25,
+          "time": 7.24999999999998
+        },
+        {
+          "weapon": "cr4",
+          "eventId": 28,
+          "time": 7.799999999999978
+        }
+      ]
+    },
+    {
+      "weapon": "ar47",
+      "actionId": "analysts-0:1:0:4",
+      "eventId": 30,
+      "tick": 654,
+      "ammoBefore": 30,
+      "ammoAfter": 29,
+      "tacticalInterrupted": true,
+      "emptyRefill": 30,
+      "reserveBefore": 120,
+      "reserveAfter": 90,
+      "reloadEvents": [
+        {
+          "weapon": "ar47",
+          "eventId": 33,
+          "time": 10.950000000000124
+        },
+        {
+          "weapon": "ar47",
+          "eventId": 36,
+          "time": 11.500000000000151
+        }
+      ]
+    },
+    {
+      "weapon": "smg",
+      "actionId": "analysts-0:1:0:5",
+      "eventId": 38,
+      "tick": 901,
+      "ammoBefore": 30,
+      "ammoAfter": 29,
+      "tacticalInterrupted": true,
+      "emptyRefill": 30,
+      "reserveBefore": 180,
+      "reserveAfter": 150,
+      "reloadEvents": [
+        {
+          "weapon": "smg",
+          "eventId": 41,
+          "time": 15.050000000000328
+        },
+        {
+          "weapon": "smg",
+          "eventId": 44,
+          "time": 15.600000000000355
+        }
+      ]
+    },
+    {
+      "weapon": "shotgun",
+      "actionId": "analysts-0:1:0:6",
+      "eventId": 46,
+      "tick": 1105,
+      "ammoBefore": 8,
+      "ammoAfter": 7,
+      "tacticalInterrupted": true,
+      "emptyRefill": 8,
+      "reserveBefore": 32,
+      "reserveAfter": 24,
+      "reloadEvents": [
+        {
+          "weapon": "shotgun",
+          "eventId": 63,
+          "time": 18.4666666666669
+        },
+        {
+          "weapon": "shotgun",
+          "eventId": 66,
+          "time": 19.01666666666687
+        }
+      ]
+    },
+    {
+      "weapon": "sniper",
+      "actionId": "analysts-0:1:0:7",
+      "eventId": 68,
+      "tick": 1429,
+      "ammoBefore": 5,
+      "ammoAfter": 4,
+      "tacticalInterrupted": true,
+      "emptyRefill": 5,
+      "reserveBefore": 25,
+      "reserveAfter": 20,
+      "reloadEvents": [
+        {
+          "weapon": "sniper",
+          "eventId": 71,
+          "time": 24.899999999999867
+        },
+        {
+          "weapon": "sniper",
+          "eventId": 74,
+          "time": 25.43333333333317
+        }
+      ]
+    },
+    {
+      "weapon": "bazooka",
+      "actionId": "analysts-0:1:0:8",
+      "eventId": 76,
+      "tick": 1746,
+      "ammoBefore": 1,
+      "ammoAfter": 0,
+      "tacticalInterrupted": false,
+      "emptyRefill": 1,
+      "reserveBefore": 5,
+      "reserveAfter": 4,
+      "reloadEvents": [
+        {
+          "weapon": "bazooka",
+          "eventId": 79,
+          "time": 29.116666666666294
+        }
+      ]
+    }
+  ]
+}

@@ -164,6 +164,16 @@ export function refitViewArms(model) {
   fitKitSleeve(d.rightArm, d.rightHand, state.anchor.copy(rightShoulder).applyMatrix4(state.inverse));
   fitKitSleeve(d.leftArm, d.leftHand, state.anchor.copy(leftShoulder).applyMatrix4(state.inverse));
 }
+// Both the fitted local gun and a later attachment swap share these sockets.
+export function refreshDonorGrips(model){
+  const d=model.userData;
+  if(!d.donorKey||!d.handPose)return;
+  const [right,left]=grips[d.id];
+  const r={...right,...contact(d.grip,right.rotation)};
+  const l={...left,...contact(d.support,left.rotation)};
+  d.handPose.grips=[r,l];
+  d.handPose.magazine=magazineContact(d);
+}
 export function fitPresentationHands(model) {
   const d = model.userData;
   if (!d.viewmodel) return;
@@ -180,6 +190,7 @@ export function fitPresentationHands(model) {
     grips: grips[d.id] || grips.ar47, magazine: magazineContact(d), hasTrigger: !!d.magazine,
     position: new T.Vector3(), rotation: new T.Quaternion(), inverse: new T.Matrix4(), anchor: new T.Vector3()
   };
+  refreshDonorGrips(model);
   poseViewHands(model);
   refitViewArms(model);
 }

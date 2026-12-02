@@ -86,7 +86,7 @@ export async function captureReloads({desktop,touch,game,owner,observer,output,w
       rows.slice(1).every((r,i)=>r.t-rows[i].t<.11);
   },{x:owner.x,z:owner.z},{timeout:22000})));
   const report={};
-  for(const [name,expected] of [['ordinary',1.8],['rage',1.35]]){
+  for(const [name,expected] of [['ordinary',1.9],['rage',1.9*.75]]){
     await Promise.all(pages.map(p=>p.evaluate(name=>{
       reloadCapture.trial=name;reloadCapture.trials[name]={frames:[],cues:[],audioFrames:[]};
     },name)));
@@ -112,7 +112,7 @@ export async function captureReloads({desktop,touch,game,owner,observer,output,w
       assert(trace.frames.length>=3);assert(trace.frames.every(f=>f.fraction>=-1e-7 && f.fraction<=1.000001));
       if(i)assert(trace.frames.some(f=>f.visible&&Math.abs(f.thirdPersonFraction-f.fraction)<.025));
       else assert(trace.frames.some(f=>f.magazineMeters>.025));
-      assert(trace.cues.some(c=>c.take==='magout_smg'&&Math.abs(c.rate-1.8/expected)<1e-7),'actual magazine voice at accepted rate: '+name+' '+(i?'observer':'owner')+' '+JSON.stringify(trace.cues));
+      assert(trace.cues.some(c=>c.take==='magout_smg'&&Math.abs(c.rate-1.9/expected)<1e-7),'actual magazine voice at accepted rate: '+name+' '+(i?'observer':'owner')+' '+JSON.stringify(trace.cues));
       views.push({contactFrame,frames:trace.frames,cues:trace.cues,completion:trace.done});
     }
     report[name]={accepted,owner:views[0],observer:views[1]};

@@ -91,7 +91,7 @@ export class AudioSystem extends CombatAudio{
    const duration=reloadDuration(a,WEAPONS[a.weapon].reload),at=reloadStart(a,duration);
    let r=this.kitReloads.get(a.id);
    if(!r){
-    r={weapon:a.weapon,life:a.lifeId,epoch:a.controlEpoch,until:a.reloadUntil,empty:reloadIsEmpty(a,a.weapon),stage:0};
+    r={weapon:a.weapon,life:a.lifeId,epoch:a.controlEpoch,until:a.reloadUntil,empty:a.reloadEmpty??reloadIsEmpty(a,a.weapon),stage:0};
     this.kitReloads.set(a.id,r);
    }
    const f=(time-at)/duration;

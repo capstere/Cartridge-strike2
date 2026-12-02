@@ -29,20 +29,21 @@ export class BonusHud {
       const button = document.createElement('button');
       const title = document.createElement('strong');
       const state = document.createElement('span');
+      const key = document.createElement('kbd'); key.hidden=true;
       button.type = 'button';
       title.textContent = item.name;
-      button.append(title,state);
+      button.append(title,state,key);
       button.addEventListener('click', () => activate(item.slot));
       root.append(button);
-      return {button,state};
+      return {button,state,key};
     });
   }
-  update(game, blocked) {
+  update(game, blocked, mode='keyboard') {
     this.root.hidden = blocked || game.phase !== 'active' || !game.player?.alive;
     if (this.root.hidden) return;
     const bonus = game.player.bonus;
     for (const [i,item] of BONUSES.entries()) {
-      const {button,state} = this.buttons[i];
+      const {button,state,key} = this.buttons[i];
       const [kind,text] = bonusPresentation(bonus,item,bonusTick(game.state.time));
       const label = item.name + ', ' + text + ', ' + this.keys[i].slice(3) + ' or ' + padNames[this.pad[i]];
       if (button.getAttribute('aria-label') !== label) {
@@ -50,6 +51,11 @@ export class BonusHud {
         button.setAttribute('aria-label', label);
         button.title = label;
         state.textContent = kind === 'active' ? 'Active · ' + text : text;
+      }
+      if(key){
+        key.hidden=kind!=='ready' || mode==='touch';
+        const binding=mode==='pad'?padNames[this.pad[i]]:this.keys[i].slice(3);
+        if(!key.hidden && key.textContent!==binding)key.textContent=binding;
       }
       button.disabled = kind !== 'ready' || Boolean(bonus?.active);
     }

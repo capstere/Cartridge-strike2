@@ -46,7 +46,7 @@ export class CombatEffects{
     const actor=game.actors.find(a=>a.id===e.actorId);
     if(!actor)continue;
     // Riposte 06-weapons pump stroke and 06d-reload BOLT_CYCLE marker.
-    const delay=e.weapon==='shotgun'?.30:e.weapon==='sniper'?.44:0;
+    const delay=e.weapon==='sniper'?.56:0;
     if(delay)this.pendingCasings.set(actor.id,{game,weapon:e.weapon,life:actor.lifeId,epoch:actor.controlEpoch,
       round:game.state.round,at:time+delay,spin:e.serial||1});
     else this.ejectCasing(actor,time,e.serial||1);
@@ -54,7 +54,7 @@ export class CombatEffects{
  }}
  ejectCasing(actor,time,spin){
   const rightX=Math.cos(actor.yaw),rightZ=-Math.sin(actor.yaw);
-  const position={x:actor.x+rightX*.23,y:actor.y+actor.height-.34,z:actor.z+rightZ*.23};
+  const position=this.resolveEject?.(actor)||{x:actor.x+rightX*.23,y:actor.y+actor.height-.34,z:actor.z+rightZ*.23};
   const velocity=new T.Vector3(rightX*1.3,.8,rightZ*1.3);
   const item=this.add('casing',this.geometry.casing,this.materials.casing,position,time+24,{velocity,spin});
   item.mesh.rotation.z=Math.PI/2;this.stats.casings++;

@@ -21,12 +21,13 @@ test('only firearms can aim; sniper zoom is stronger and explosives remain manua
   for (const w of ['bazooka','he','smoke','flash']) assert.equal(isManualOnly(w), true);
   assert.equal(isManualOnly('smg'), false);
 });
-test('precision narrows human spread without changing bot or hip-fire behavior', () => {
+test('precision uses the same moving or stationary cone for human and bot control', () => {
   const p = player(), hip = shotSpread(p, 'smg');
   assert.ok(hip > 0);
   assert.ok(shotSpread({ ...p, aimAmount: 1 }, 'smg') < hip * .4);
-  assert.equal(shotSpread({ ...p, isPlayer: false, aimAmount: 1 }, 'smg'), hip);
-  assert.equal(shotSpread({ ...p, bot: {}, aimAmount: 1 }, 'smg'), hip);
+  const aimed = shotSpread({ ...p, aimAmount: 1 }, 'smg');
+  assert.equal(shotSpread({ ...p, isPlayer: false, aimAmount: 1 }, 'smg'), aimed);
+  assert.equal(shotSpread({ ...p, bot: {}, aimAmount: 1 }, 'smg'), aimed);
   assert.ok(shotSpread({ ...p, moving: 4, aimAmount: 1 }, 'smg') > shotSpread({ ...p, aimAmount: 1 }, 'smg'));
 });
 test('ADS reduces camera recoil by Riposte factor without changing hip recoil', () => {
@@ -53,10 +54,10 @@ test('walls, smoke, pause, flash and distant enemies disable touch friction', ()
   g.state.paused=false;p.flash=.5;assert.equal(aimFriction(g,0,0),1);
   p.flash=0;e.z=-80;assert.equal(aimFriction(g,0,0),1);
 });
-test('auto-reload waits 280ms and requests the normal reload exactly once', () => {
+test('auto-reload waits 300ms and requests the normal reload exactly once', () => {
   const {g,p}=setup();const r=new EmptyMagazineReload();
-  assert.equal(r.tick(g),false);g.state.time=.27;assert.equal(r.tick(g),false);
-  g.state.time=.29;assert.equal(r.tick(g),true);assert.ok(p.reloadUntil>g.state.time);
+  assert.equal(r.tick(g),false);g.state.time=.299;assert.equal(r.tick(g),false);
+  g.state.time=.30;assert.equal(r.tick(g),true);assert.ok(p.reloadUntil>g.state.time);
   g.state.time=.35;assert.equal(r.tick(g),false);
 });
 test('no auto-reload without reserves, with ammo, on death, while interacting or when disabled', () => {

@@ -1,3 +1,5 @@
+import {animateDonorWeapon} from './riposte-action-pose.mjs';
+import {donorWeapons} from './riposte-models.mjs';
 import {WEAPONS} from './config.mjs';
 import {syncWeaponFittings,releaseWeaponFittings} from './weapon-fittings.mjs';
 export {syncWeaponFittings,releaseWeaponFittings};
@@ -32,6 +34,17 @@ const sightLines = {
   sniper: [.165,-.425,.165,-.055]
 };
 function alignSights(model,amount,pitchKick) {
+  const d=model.userData;
+  if(d.donorKey){
+    // Phase out cosmetic kick/sway as the optical axis takes ownership. The
+    // authoritative eye quaternion already includes accepted player recoil.
+    model.position.x*=1-amount;
+    model.position.y+=(-d.sightY-model.position.y)*amount;
+    model.position.z+=(-d.adsDepth-model.position.z)*amount;
+    model.rotation.x*=1-amount;model.rotation.y*=1-amount;model.rotation.z*=1-amount;
+    if(d.ocular)d.ocular.visible=amount>.97;
+    return;
+  }
   const line=model.userData.opticSight || sightLines[model.userData.id];
   if(!line || amount<=0)return;
   const [frontY,frontZ,rearY,rearZ]=line;
@@ -43,15 +56,15 @@ function alignSights(model,amount,pitchKick) {
 }
 
 export function makeWeapon(id='p9',options={}) {
-  const hero=options.viewmodel!==false&&kitWeapon(id);
+  const hero=options.viewmodel!==false&&!donorWeapons[id]&&kitWeapon(id);
   const model=hero?makeKitWeapon(id):primitiveWeapon(id,options);
-  if(options.viewmodel!==false){if(!hero)upgradeViewSurfaces(model);model.userData.presentationMotion=createViewMotion();}
+  if(options.viewmodel!==false){if(!hero&&!model.userData.donorKey)upgradeViewSurfaces(model);model.userData.presentationMotion=createViewMotion();}
   syncWeaponFittings(model,{...options,id});
   return model;
 }
 export function animateWeapon(model,actor,time,dt,options={}) {
   // Preserve exact magazine/slide timing, hand-to-magazine attachment and action pose.
-  const pose=model.userData.heroKit?animateKitWeapon(model,actor,time,dt,options):primitiveWeaponAnimation(model,actor,time,dt,options);
+  const pose=model.userData.donorKey?animateDonorWeapon(model,actor,time,options):model.userData.heroKit?animateKitWeapon(model,actor,time,dt,options):primitiveWeaponAnimation(model,actor,time,dt,options);
   const state=model.userData.presentationMotion;
   if(state){
     const offset=viewMotion(state,actor,time,{weapon:model.userData.id,shotAt:options.shotAt,reducedMotion:options.reducedMotion});

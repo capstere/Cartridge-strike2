@@ -3,7 +3,7 @@
  * src/07ca-recul.js + per-weapon recoil profiles in src/06i-armes.js.
  * Copyright (c) 2026 BenDBSS. See licenses/riposte-MIT.txt and NOTICE.md.
  *
- * The original actor.recoil bloom and the bot AI are left unchanged.
+ * The authority samples shot spread separately from this local look response.
  * This system affects the human player's sightline, so uncontrolled bursts
  * climb off the target; short bursts partly return toward the start point.
  */
@@ -29,7 +29,7 @@ export const RECOIL_WEAPONS = Object.freeze({
   cr4: { cat: 'ar', pattern: 'climb', v: .0105, h: .0045 },
   smg: { cat: 'smg', pattern: 'smg', v: .0078, h: .0062 },
   p9: { cat: 'pistol', pattern: 'rand', v: .019, h: .008 },
-  p12: { cat: 'pistol', pattern: 'rand', v: .023, h: .009 },
+  p12: { cat: 'pistol', pattern: 'rand', v: .024, h: .009 },
   shotgun: { cat: 'shotgun', pattern: 'rand', v: .046, h: .016 },
   sniper: { cat: 'sniper', pattern: 'rand', v: .045, h: .010 },
   // Special weapons were not in Riposte: heavier kick, same recovery model.

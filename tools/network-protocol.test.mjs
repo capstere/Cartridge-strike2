@@ -34,7 +34,7 @@ test('online bullets use the existing body hitbox and solid walls; a bullet brea
  const shoot=()=>{a.nextShot=0;a.recoil=0;g.stepActors(new Map([[a.id,{yaw:a.yaw,fire:true}]]));};
  shoot();assert.equal(b.hp,100,'wall outside doorway blocks hit');
  a.z=3;b.z=3.5;b.x=4;shoot();assert.equal(b.hp,100,'half-meter miss cannot hit a prototype sphere');
- b.z=3;shoot();assert.equal(b.hp,82,'shared radius .20 / height 1.70 hitbox');
+ b.z=3;shoot();assert.equal(b.hp,58,'the shared eye-height ray intersects the 28 × 1.5 point MP5 head zone');
  a.yaw=Math.PI;shoot();assert.equal(g.world.glass.brokenCount,1,'one pane breaks');
  for(const box of g.world.staticBoxes.filter(b=>b.glassId))assert.equal(box.disabled,g.world.glass.panes.get(box.glassId).broken);
  for(let i=0;i<120;i++)g.stepActors(new Map([[a.id,{interact:true}]]));

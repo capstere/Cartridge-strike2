@@ -91,7 +91,7 @@ export class MatchCredits {
   reward(room,seat,event,reward){
     seat.client.send('reward',{actorId:seat.actor.id,matchId:room.state.matchId,
       round:room.classic?room.sim.game.state.round:room.state.round,worldRevision:room.state.worldRevision,
-      lifeId:seat.actor.lifeId,controlEpoch:seat.epoch,serial:event.serial,...reward});
+      lifeId:seat.actor.lifeId,controlEpoch:seat.epoch,time:event.time,serial:event.serial,...reward});
   }
   observe(room,events){
     for(const event of events)this.event(room,event);

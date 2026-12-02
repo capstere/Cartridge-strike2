@@ -9,11 +9,13 @@ export const NetworkInput=schema({
 export const HandlingState=schema({
   ...Object.fromEntries(SLIDE_NUMBERS.map(k=>[k,t.float64()])),crouchHeld:t.boolean(),
   reloadStartedAt:t.float64(),reloadDuration:t.float64(),
+  reloadPhase:t.string(),reloadPhaseAt:t.float64(),reloadPhaseDuration:t.float64(),reloadEmpty:t.boolean(),
+  boltUntil:t.float64(),equipUntil:t.float64(),shotBloom:t.float64(),
   points:t.uint32(),bonusId:t.string(),bonusStart:t.uint32(),bonusEnd:t.uint32(),
   primaryKit:t.string(),pistolKit:t.string(),smoke:t.uint8(),flashCount:t.uint8(),
   flashStart:t.float64(),flashUntil:t.float64(),flashStrength:t.float64(),
   outfitId:t.string(),cartridgeStart:t.float64(),cartridgeRelease:t.float64(),cartridgeFuse:t.float64(),waitTriggerRelease:t.boolean()
-},'FPSHandlingV23');
+},'FPSHandlingV24');
 export const ActorState=schema({
   handling:HandlingState,
   ...Object.fromEntries(MOVEMENT_NUMBERS.map(k=>[k,t.float64()])),

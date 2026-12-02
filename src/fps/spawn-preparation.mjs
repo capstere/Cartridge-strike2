@@ -1,0 +1,159 @@
+import * as T from '../../vendor/three/three.module.js';
+import {preparationFrame} from './match-readiness.mjs';
+
+function withDrawState(gpu,submit){
+  const target=gpu.getRenderTarget(),face=gpu.getActiveCubeFace(),mip=gpu.getActiveMipmapLevel();
+  const viewport=gpu.getViewport(new T.Vector4()),scissor=gpu.getScissor(new T.Vector4());
+  const enabled=gpu.getScissorTest(),autoClear=gpu.autoClear,tone=gpu.toneMapping;
+  try{return submit();}
+  finally{
+    gpu.setRenderTarget(target,face,mip);gpu.setViewport(viewport);gpu.setScissor(scissor);
+    gpu.setScissorTest(enabled);gpu.autoClear=autoClear;gpu.toneMapping=tone;
+  }
+}
+
+// Three r180 draws opaque and skinned geometry again into a linear, multisample
+// target when a pane first enters the frustum. The back of a thick pane also has
+// its own program. Borrow the real geometry and materials, including live rigs.
+async function prepareGlass(owner,check,yieldBatch){
+  const {scene,camera,renderer:gpu}=owner;
+  const nodes=[],panes=[],seen=new Set();
+  function visit(node){
+    if(node===owner.worldWeaponWarmup)return;
+    const mats=[].concat(node.material||[]);
+    if(mats.length){
+      const shape=[node.type,!!node.isSkinnedMesh,!!node.isInstancedMesh,!!node.instanceColor,
+        Object.keys(node.geometry?.attributes||{}).join(','),...mats.map(m=>m.id)].join('/');
+      if(!seen.has(shape)){seen.add(shape);nodes.push(node);if(mats.some(m=>m.transmission>0))panes.push(node);}
+    }
+    for(const child of node.children)visit(child);
+  }
+  visit(scene);
+  if(!panes.length)return false;
+  const target=new T.WebGLRenderTarget(1,1,{colorSpace:T.LinearSRGBColorSpace});
+  const group=new T.Group();
+  function compile(batch,linear,side){
+    const materials=new Map();
+    group.traverse=visitor=>batch.forEach(visitor);
+    withDrawState(gpu,()=>{
+      if(linear){gpu.setRenderTarget(target);gpu.toneMapping=T.NoToneMapping;}
+      try{
+        if(side!==undefined)for(const mesh of batch)for(const material of [].concat(mesh.material)){
+          if(material.transmission>0 && material.side===T.DoubleSide){materials.set(material,material.side);material.side=side;}
+        }
+        gpu.compile(group,camera,scene);
+      }finally{for(const [material,original] of materials)material.side=original;}
+    });
+  }
+  try{
+    for(let i=0;i<nodes.length;i+=48){
+      check();const batch=nodes.slice(i,i+48);
+      compile(batch,false);compile(batch,true);
+      if(i+48<nodes.length)await yieldBatch();
+    }
+    for(const side of [T.BackSide,T.FrontSide]){compile(panes,true,side);compile(panes,false,side);}
+    // The extension only changes how we wait. A real WebGL2 draw below is
+    // required on both kinds of driver. Never wait while holding render state.
+    let count=0;
+    for(const program of gpu.info.programs){
+      check();while(!program.isReady()){await yieldBatch();check();}
+      program.getUniforms();
+      if(++count%12===0)await yieldBatch();
+    }
+    const source=panes[0],pane=new T.Mesh(source.geometry,source.material);
+    pane.frustumCulled=false;pane.scale.setScalar(.03);
+    pane.position.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),.3);
+    const sides=new Map(),cameraViewport=camera.viewport;
+    for(const node of panes)for(const m of [].concat(node.material))sides.set(m,m.side);
+    scene.add(pane);
+    try{withDrawState(gpu,()=>owner.nativeRender(scene,camera));}
+    finally{
+      pane.removeFromParent();camera.viewport=cameraViewport;
+      for(const [material,side] of sides)if(material.side!==side){material.side=side;material.needsUpdate=true;}
+    }
+    return true;
+  }finally{target.dispose();}
+}
+
+function equipmentKey(actor){
+  return [actor.weapon,actor.inventory?.primary,actor.inventory?.pistol].map(item=>
+    typeof item==='object'&&item?[item.id,item.camo,...(item.attachments||[])]:item);
+}
+
+function spawnProfile(owner,game){
+  const player=game.player;
+  return JSON.stringify([owner.contextRevision,game.worldRevision,owner.settings.graphics,owner.settings.mobile,
+    owner.settings.ambientOcclusion,owner.viewport?.buffer,player.team,game.state.mode,equipmentKey(player),
+    game.actors.map(actor=>[actor.id,actor.outfitId]),owner.privateAppearanceKey]);
+}
+
+export function matchesPreparedSpawn(owner,game){
+  return !!game.player && !owner.presentationDisposed && !owner.renderer.getContext().isContextLost() &&
+    owner.spawnFramePrepared && owner.preparedSpawnKey===spawnProfile(owner,game);
+}
+
+export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
+  const {renderer:gpu}=owner,gl=gpu.getContext(),player=game.player;
+  if(!player)throw Error('The deployment seat is unavailable.');
+  const context=owner.contextRevision,deadline=performance.now()+115000;
+  function check(){
+    signal?.throwIfAborted();
+    if(owner.presentationDisposed || owner.contextRevision!==context || gl.isContextLost())throw Error('The graphics context changed. Return to the game and retry.');
+    if(performance.now()>deadline)throw Error('Preparing visuals took too long. Return to the game and retry.');
+  }
+  const yieldBatch=async()=>{await preparationFrame(signal);check();};
+  const key=spawnProfile(owner,game);
+  check();
+  onStage('characters');
+  await yieldBatch();
+  for(const actor of game.actors)owner.actorModel(actor);
+  onStage('weapons');
+  await yieldBatch();
+  // Pose the selected kit and fittings with the same camera and actor as play.
+  const pose=actor=>{
+    const draw=owner.nativeRender;
+    owner.nativeRender=()=>{};
+    try{withDrawState(gpu,()=>owner.render(game,actor,0));}
+    finally{owner.nativeRender=draw;}
+  };
+  pose(player);
+  onStage('visuals');
+  await yieldBatch();
+  if(owner.preparedSpawnKey!==key){
+    const started=performance.now();
+    const glass=await prepareGlass(owner,check,yieldBatch);
+    check();
+    // The view scene, equipped attachments and sidearm use the actual texture
+    // upload and draw paths. Keep the flash program ready without firing a shot.
+    const muzzle=owner.muzzle;
+    for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.weapon].filter(Boolean))){
+      pose({...player,weapon});
+      const old=muzzle.visible;
+      try{muzzle.visible=true;withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));}
+      finally{muzzle.visible=old;}
+      await yieldBatch();
+    }
+    if(owner.replayHitMarker)withDrawState(gpu,()=>owner.nativeRender(owner.replayHitMarker.scene,owner.replayHitMarker.camera));
+    let drawnProfile;
+    do{
+      owner.surface?.measure('deployment');
+      drawnProfile=spawnProfile(owner,game);
+      withDrawState(gpu,()=>owner.render(game,player,0));
+      // Complete actual uploads/targets before the readiness acknowledgement.
+      let fence;
+      try{fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);}catch{check();}
+      if(fence){
+        try{
+          gl.flush();
+          let state;
+          do{await yieldBatch();state=gl.clientWaitSync(fence,0,0);}while(state===gl.TIMEOUT_EXPIRED);
+          if(state===gl.WAIT_FAILED){check();gl.finish();}
+        }finally{gl.deleteSync(fence);}
+      }else{check();gl.finish();}
+      check();
+    }while(drawnProfile!==spawnProfile(owner,game));
+    owner.preparedSpawnKey=drawnProfile;
+    owner.spawnPreparation={milliseconds:performance.now()-started,glass,programs:gpu.info.programs.length};
+  }
+  check();owner.spawnFramePrepared=true;
+}

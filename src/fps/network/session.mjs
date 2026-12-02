@@ -1,4 +1,5 @@
 import {decodeEquipment,equippedDefinition} from '../arsenal.mjs';
+import {copyWeaponHandling,nextFireTime} from '../weapon-actions.mjs';
 import {ReplayPlayback} from '../replay-playback.mjs';
 import {bonusSlot} from '../bonuses.mjs';
 import {purchaseReasons} from '../game-english.mjs';
@@ -58,6 +59,7 @@ function actorView(s,localId,time){
     flashStart:s.handling?.flashStart||0,flashUntil:s.handling?.flashUntil||0,flashStrength:s.handling?.flashStrength||0,
     inventory:{primary:s.primary?{...decodeEquipment(s.handling?.primaryKit),id:s.primary,ammo:s.primaryAmmo,reserve:s.primaryReserve}:null,pistol:{...decodeEquipment(s.handling?.pistolKit),id:s.pistol,ammo:s.pistolAmmo,reserve:s.pistolReserve},knife:{id:'knife',ammo:Infinity,reserve:0},smoke:cartridgeCount(s,'smoke'),flash:cartridgeCount(s,'flash'),he:cartridgeCount(s,'he')}};
   copyPose(a,s);
+  copyWeaponHandling(a,s.handling);
   for(const k of ['lifeId','controlEpoch','connected','alive','hp','armor','kills','deaths','reloadUntil','nextShot','respawnAt','spawnProtectedUntil','deathVariant','hurtTime','recoil'])a[k]=s[k];
   a.flash=flashImpairment(a,time);
   a.points=s.handling?.points??0;
@@ -69,9 +71,9 @@ function actorView(s,localId,time){
 
 /** A Game-shaped presentation only. Never advances Game combat/rules locally. */
 export class NetworkSession {
-  constructor(world,{outfitId='issued',arsenalProfile=null,loadWorld,onLoading=()=>{},onCombatAudio,onRocketAudio,onDisconnect=()=>{},onConnection=()=>{},onMatch=()=>{}}={}){
+  constructor(world,{outfitId='issued',arsenalProfile=null,loadWorld,prepareSeat,selectedClass,onLoading=()=>{},onPrepared=()=>{},onCombatAudio,onRocketAudio,onDisconnect=()=>{},onConnection=()=>{},onMatch=()=>{}}={}){
     this.replay=new ReplayPlayback();this.progression=null;this.rewardSerial=0;
-    this.loadWorld=loadWorld;this.onLoading=onLoading;this.worldRevision=0;
+    this.loadWorld=loadWorld;this.prepareSeat=prepareSeat;this.selectedClass=selectedClass;this.onPrepared=onPrepared;this.onLoading=onLoading;this.worldRevision=0;
     this.onCombatAudio=onCombatAudio;this.onRocketAudio=onRocketAudio;this.onMatch=onMatch;this.matchId=0;this.matchPhase='';this.world=world;this.onDisconnect=onDisconnect;this.onConnection=onConnection;this.connectionState='connecting';this.controlEpoch=0;this.closed=false;this.enabled=true;
     this.events=[];this.seenEvent=0;this.predictedShots=new Map();this.actionTimes=new Map();this.remote=new Map();this.residents=new Map();this.projectiles=new Map();this.unsub=[];
     this.fireId=0;this.reloadId=0;this.trigger=false;this.nextCosmetic=0;this.lifeId=0;this.lastPatch=0;
@@ -82,7 +84,11 @@ export class NetworkSession {
     // Presentation recoil gets its own RNG, never the authority's stream.
     this.view.random=seededRandom(81);this.view.network=true;
     this.view.pause=value=>this.setInputEnabled(!value);
-    this.view.reload=()=>{if(!this.closed&&this.enabled&&this.view.player?.alive){this.reloadId++;return true;}return false;};
+    this.view.reload=()=>{
+      const a=this.view.player,now=this.view.state.time;
+      if(this.closed || !this.enabled || !a?.alive || a.action || a.reloadUntil || a.boltUntil>now || a.equipUntil>now)return false;
+      this.reloadId++;return true;
+    };
     this.bonusSerial=0;this.privateBonus=null;
     this.view.requestBonus=slot=>{
       const self=this.teamCommsActor(),item=bonusSlot(slot),state=this.room?.state;
@@ -129,7 +135,8 @@ export class NetworkSession {
     if(!s?.connected||!m||!['matchId','round','worldRevision','actorId','lifeId','controlEpoch'].every(k=>m[k]===s[k])||
       !Number.isSafeInteger(m.serial)||m.serial<=this.rewardSerial||!['kill','headshot','assist'].includes(m.kind)||
       !Number.isSafeInteger(m.xp)||m.xp<0||!Number.isSafeInteger(m.weaponXp)||m.weaponXp<0)return;
-    this.rewardSerial=m.serial;this.events.push({...m,type:'reward'});
+    this.rewardSerial=m.serial;
+    if(this.enabled && Number.isFinite(m.time) && this.room.state.time-m.time<=.7)this.events.push({...m,type:'reward'});
   }
   receiveProgression(m){
     const s=this.replayScope();
@@ -339,7 +346,25 @@ export class NetworkSession {
     this.mapAbort?.abort();this.mapAbort=new AbortController();
     const signal=this.mapAbort.signal;
     this.resetWorldBindings();this.onLoading(mapId);
-    this.loadWorld(contract,state.mode,signal).then(world=>{
+    this.loadWorld(contract,state.mode,signal).then(async world=>{
+      if(signal.aborted||this.closed||worldRevision!==this.room.state.worldRevision)return;
+      if(this.prepareSeat){
+        // The reservation is still unspawned. Stage the reserved team's issued or
+        // locally selected kit at its map anchor. Only the server chooses the
+        // actual spawn and equipment on admission.
+        const mine=[...state.actors.values()].find(a=>a.sessionId===this.room.sessionId);
+        if(!mine)throw Error('The deployment seat is unavailable.');
+        const display=new Game(world,{team:mine.team,config:this.view.config});
+        display.network=true;display.worldRevision=worldRevision;
+        const actor=actorView(mine,mine.id,state.time);
+        Object.assign(actor,world.anchors[mine.team]?.[0],{alive:true,pending:false,height:1.72,outfitId:this.outfitId});
+        const kit=this.selectedClass?.(mine.team);
+        if(kit){actor.inventory.primary=kit.primary;actor.inventory.pistol=kit.secondary;}
+        actor.weapon=(state.mode==='classic'?actor.inventory.pistol?.id:actor.inventory.primary?.id)||actor.weapon||'smg';
+        display.state.actors=[actor,...[...state.actors.values()].filter(a=>a.ready&&!a.pending&&a.id!==mine.id).map(a=>actorView(a,mine.id,state.time))];
+        Object.assign(display.state,{mode:state.mode==='tdm'?'endless':state.mode,phase:'active',time:state.time});
+        await this.prepareSeat(display,signal);
+      }
       if(signal.aborted||this.closed||worldRevision!==this.room.state.worldRevision)return;
       this.world=this.view.world=world;
       this.worldRevision=worldRevision;this.loadingRevision=null;
@@ -368,6 +393,9 @@ export class NetworkSession {
         this.room.send('ready',{...MAP_CONTRACTS[state.mapId],outfitId:this.outfitId,...(this.arsenalProfile?{arsenalProfile:this.arsenalProfile}:{}),worldRevision:state.worldRevision});
       }
       return;
+    }
+    if(this.presentedRevision!==state.worldRevision){
+      this.presentedRevision=state.worldRevision;this.onPrepared();
     }
     const classic=state.mode==='classic',newRound=classic&&this.view.state.round!==state.round;
     const modeChanged=this.matchMode!==state.mode;
@@ -494,7 +522,7 @@ export class NetworkSession {
           this.metrics.adopts++;const d=Math.hypot(w.actor.x-s.x,w.actor.y-s.y,w.actor.z-s.z);
           this.metrics.adoptionDistance.push(d);if(this.metrics.adoptionDistance.length>512)this.metrics.adoptionDistance.shift();
           w.dynamics.adopt(this.room.state);
-          copyPose(w.actor,s);w.actor.weapon=s.weapon;w.actor.inventory=this.view.player?.inventory;
+          copyPose(w.actor,s);copyWeaponHandling(w.actor,s.handling);w.actor.weapon=s.weapon;w.actor.inventory=this.view.player?.inventory;
           if(!this.enabled)w.actor.slideBuffer=0;
           w.actor.reloadStartedAt=s.handling?.reloadStartedAt||0;w.actor.reloadDuration=s.handling?.reloadDuration||0;
           w.actor.bonusEffect=publicBonus(s);w.actor.reloadUntil=s.reloadUntil;w.actor.cartridge=s.handling?.cartridgeStart || null;w.actor.action=s.actionType?{type:s.actionType}:null;w.actor.alive=s.alive;w.actor.lifeId=s.lifeId;w.game.state.time=this.room.state.time;
@@ -542,6 +570,7 @@ export class NetworkSession {
     if(this.closed||this.connectionState==='reconnecting'||!Array.isArray(events))return;
     for(let event of events.slice(-64)){
       const rocketEffect=!!event.rocketId;
+      if(!Number.isSafeInteger(event?.eventId) || (event.worldRevision!==undefined&&event.worldRevision!==this.worldRevision))continue;
       if(event.matchId!==undefined&&event.matchId!==this.room.state.matchId)continue;
       if(event.eventId<=this.seenEvent)continue;this.seenEvent=event.eventId;
       const actor=this.room.state.actors.get(event.actorId)||this.room.state.residents.get(event.actorId);
@@ -597,7 +626,7 @@ export class NetworkSession {
         fireEdge:!!weapon && !!this.firePress,shotYaw:wrapYaw(this.firePress?.yaw??0),shotPitch:this.firePress?.pitch??0,interact:!!controls.interact,aim:!!controls.aim,fire:!!weapon && !!controls.fire});
       const time=this.prediction.world.game.state.time;
       const shotReady=!!weapon && (!self.handling?.waitTriggerRelease || data.fireEdge) && !self.handling?.cartridgeStart && (state.mode!=='classic'||state.roundPhase==='active')&&time+1e-8>=Math.max(this.nextCosmetic,self.nextShot)&&
-        stocked && !self.reloadUntil;
+        stocked && !self.reloadUntil && !(self.handling?.boltUntil>time) && !(self.handling?.equipUntil>time);
       const actor=this.prediction.world.actor,shouldered=rushReady(actor);
       if(data.fireEdge)data.fire=true;
       if(controls.autoFire && !data.fireEdge){
@@ -618,7 +647,7 @@ export class NetworkSession {
       const pending=this.pendingCosmetic;
       if(pending && (pending.weapon!==self.weapon || self.reloadUntil || time>pending.until))this.pendingCosmetic=null;
       else if(pending && shouldered){
-        this.pendingCosmetic=null;this.nextCosmetic=time+weapon.interval;
+        this.pendingCosmetic=null;this.nextCosmetic=nextFireTime(this.nextCosmetic,time,weapon.interval,NETWORK_CONFIG.fixedStep);
         if(!throwing&&!weapon.projectile){
           const actionId=`${self.id}:${self.lifeId}:${self.controlEpoch}:${pending.id}`;
           // A late prediction must not replay a shot already seen from the authority.

@@ -9,18 +9,14 @@ const cue = (at,take,gain,variant='',mechanism=false) => ({
 // Riposte 06-weapons. Shot cycle markers are in seconds from the visible shot.
 // Reload marker fractions preserve the shared authoritative time to refill.
 export const SHOT_CYCLES = {
-  sniper:cue(.15,'bolt-1',.42,'',true),
-  shotgun:cue(.30,'pump-1',.43,'',true)
+  sniper:cue(.27,'bolt-1',.42,'',true)
 };
 export const PRIMARY_RELOADS = {
-  ar47: [cue(.23,'magout_rifle-2',.55), cue(.77,'magin_rifle-2',.36),cue(.78,'charge_rifle-1',.44,'empty',true)],
-  cr4: [cue(.25,'magout_rifle-2',.52), cue(.63,'magin_rifle-1',.51), cue(.71,'charge_rifle-2',.48,'empty',true)],
-  smg: [cue(.22,'magout_smg',.52), cue(.77,'magin_smg',.31),cue(.77,'charge_rifle-1',.40,'empty',true)],
-  shotgun: [cue(.246,'shell-1',.43), cue(.497,'shell-2',.51),
-    cue(.747,'shell-1',.43),cue(.893,'shell-3',.51,'loaded'),cue(.82,'shell-3',.51,'empty'),
-    cue(.905,'pump-1',.43,'empty',true)],
-  sniper: [cue(.25,'magout_rifle-1',.56), cue(.77,'magin_rifle-1',.47,'loaded'),cue(.625,'magin_rifle-1',.47,'empty'),
-    cue(.663,'bolt-1',.42,'empty',true)],
+  ar47: [cue(.15,'magout_rifle-2',.55), cue(.60,'magin_rifle-2',.36),cue(.72,'charge_rifle-1',.44,'empty',true)],
+  cr4: [cue(.15,'magout_rifle-2',.52), cue(.60,'magin_rifle-1',.51), cue(.72,'charge_rifle-2',.48,'empty',true)],
+  smg: [cue(.15,'magout_smg',.52), cue(.60,'magin_smg',.31),cue(.72,'charge_rifle-1',.40,'empty',true)],
+  shotgun: [cue(.84,'shell-1',.47),cue(.84,'shell-2',.47),cue(.84,'shell-3',.47),cue(.45,'charge_rifle-1',.38,'empty',true)],
+  sniper: [cue(.15,'magout_rifle-1',.56), cue(.60,'magin_rifle-1',.47),cue(.72,'bolt-1',.42,'empty',true)],
   bazooka: [cue(.30,'pickup-2',.44), cue(.756,'stow-2',.50)],
 };
 
@@ -109,12 +105,23 @@ export class ReloadFoley {
       if (!cues) continue;
       const duration = reloadDuration(actor,WEAPONS[actor.weapon].reload);
       const start = reloadStart(actor,duration);
+      if(actor.weapon==='shotgun'){
+        // Each shell is an independently accepted interval. Moving between two
+        // samples never replays every insert the client missed in the meantime.
+        const shell=actor.reloadPhase==='shell',end=actor.reloadPhase==='shellEnd'&&actor.reloadEmpty;
+        if(!shell&&!end)continue;
+        const phaseDuration=actor.reloadPhaseDuration;
+        const index=Math.max(0,Math.round((actor.reloadPhaseAt-start)/phaseDuration))%3;
+        const marker=shell?cues[index]:cues[3], at=actor.reloadPhaseAt+phaseDuration*marker.at;
+        if(previous<at&&time>=at&&time-at<=.12)this.play(audio,actor,marker,actor.reloadUntil-time);
+        continue;
+      }
       for (const cue of cues) {
         const at = start+cue.at*duration;
         // Crossing an animation marker owns one sound. Discard missed markers
         // after a stall, mute, tab switch or suspended context.
         if (at<=previous || at>time || time-at>.12) continue;
-        const empty=actor.inventory?.primary?.ammo===0;
+        const empty=actor.reloadEmpty??(actor.inventory?.primary?.ammo===0);
         if ((cue.emptyOnly && !empty) || (cue.loadedOnly && empty)) continue;
         this.play(audio,actor,cue,actor.reloadUntil-time,WEAPONS[actor.weapon].reload/duration);
       }

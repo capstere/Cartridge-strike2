@@ -4,75 +4,70 @@ import {Renderer} from '../src/fps/render.mjs';
 import {createReplayHitMarker,replayLighting} from '../src/fps/replay-render.mjs';
 import {Group, PointLight, SpotLight, HemisphereLight, DirectionalLight, Scene, PerspectiveCamera, Mesh, BoxGeometry, MeshBasicMaterial, Vector4} from '../vendor/three/three.module.js';
 
-function fixture({compile,extension=true,program,wait,fence,draw,count=1}={}){
-  const draws=[],compiles=[],rect=new Vector4(4,8,620,310);let scissorTest=false,deleted=0;const meshes=[];
-  const gpu={
-    getContext:()=>({getExtension:()=>extension,isContextLost:()=>false,fenceSync:fence??(()=>({})),flush(){},clientWaitSync:wait??(()=>1),WAIT_FAILED:2,TIMEOUT_EXPIRED:3,deleteSync(){deleted++;}}),
-    getScissor:out=>out.copy(rect),
-    setScissor:(...args)=>args.length===1?rect.copy(args[0]):rect.set(...args),
-    getScissorTest:()=>scissorTest,setScissorTest:enabled=>{scissorTest=enabled;},
-    compile(batch,camera,target){compiles.push(target.name);compile?.(target.name);return new Set(program?[{}]:[]);},
-    properties:{get(){return {currentProgram:program};}}
-  };
-  const original=(scene,camera)=>{draws.push({scene:scene.name,camera,scope:rect.toArray(),scissorTest,masked:scene.children.filter(m=>m.layers.mask===0).length});draw?.();};
-  const owner={renderer:gpu,settings:{graphics:'low'},nativeRender:original,render(){
-    for(const name of ['world','weapon']){const scene=new Scene();scene.name=name;for(let i=0;i<count;i++){const mesh=new Mesh(new BoxGeometry(),new MeshBasicMaterial());mesh.frustumCulled=false;mesh.layers.enable(2);meshes.push(mesh);scene.add(mesh);}this.nativeRender(scene,new PerspectiveCamera());}
-  }};
-  const prepare=signal=>Renderer.prototype.prepareSpawnFrame.call(owner,{player:{}},signal);
-  return {gpu,draws,compiles,owner,original,rect,prepare,meshes,get deleted(){return deleted;}};
+function fixture(t,{fail=false}={}){
+  const events=new EventTarget();
+  const oldRaf=globalThis.requestAnimationFrame,oldCancel=globalThis.cancelAnimationFrame,oldDocument=globalThis.document;
+  globalThis.requestAnimationFrame=callback=>setTimeout(callback,1);
+  globalThis.cancelAnimationFrame=clearTimeout;globalThis.document=events;
+  t.after(()=>{globalThis.requestAnimationFrame=oldRaf;globalThis.cancelAnimationFrame=oldCancel;globalThis.document=oldDocument;});
+  let target=null,enabled=false,deleted=0,probes=0;
+  const vp=new Vector4(0,0,800,400),scope=new Vector4(4,8,620,310),visible=[],actors=[];
+  const gl={isContextLost:()=>false,fenceSync:()=>({}),flush(){},clientWaitSync:()=>++probes<2?3:1,
+    WAIT_FAILED:2,TIMEOUT_EXPIRED:3,deleteSync(){deleted++;}};
+  const gpu={getContext:()=>gl,info:{programs:[]},getRenderTarget:()=>target,
+    getActiveCubeFace:()=>0,getActiveMipmapLevel:()=>0,setRenderTarget:value=>target=value,
+    getViewport:out=>out.copy(vp),setViewport:value=>vp.copy(value),
+    getScissor:out=>out.copy(scope),setScissor:value=>scope.copy(value),
+    getScissorTest:()=>enabled,setScissorTest:value=>enabled=value};
+  const owner={renderer:gpu,settings:{graphics:'low',mobile:true},scene:new Scene(),viewScene:new Scene(),camera:new PerspectiveCamera(),
+    viewCamera:new PerspectiveCamera(),muzzle:{visible:false},contextRevision:0,actorModel:actor=>actors.push(actor.id),
+    nativeRender(scene){visible.push(scene===this.scene?'world':scene.name||'weapons');gpu.setRenderTarget('during-draw');if(fail)throw Error('GPU error');},
+    render(game){this.nativeRender(this.scene,this.camera);this.nativeRender(this.viewScene,this.viewCamera);}};
+  const player={id:'analysts-0',team:'analysts',weapon:'smg',inventory:{pistol:{id:'p9'},primary:{id:'smg'}}};
+  const game={state:{mode:'endless'},player,actors:[player]};
+  return {owner,visible,actors,scope,prepare:(signal,stage)=>Renderer.prototype.prepareSpawnFrame.call(owner,game,signal,stage),
+    get target(){return target;},get deleted(){return deleted;}};
 }
 
-test('scope stays intact across yields, successful preparation is reused once per renderer',async()=>{
-  const f=fixture({compile:()=>{assert.deepEqual(f.rect.toArray(),[4,8,620,310]);assert.equal(f.gpu.getScissorTest(),false);}});
-  await f.prepare();
-  assert.deepEqual(f.draws.map(x=>x.scene),['world','weapon']);
-  assert(f.draws.every(x=>x.scissorTest&&x.scope.join(',')==='0,0,1,1'));
-  assert.equal(f.owner.nativeRender,f.original);assert.equal(f.gpu.getScissorTest(),false);
-  await f.prepare();assert.equal(f.draws.length,2);
+test('selected kit, sidearm and world are drawn before readiness, then the matching generation is reusable',async t=>{
+  const f=fixture(t),stages=[];
+  await f.prepare(undefined,stage=>stages.push(stage));
+  assert.deepEqual(stages,['characters','weapons','visuals']);
+  assert.deepEqual(f.visible,['weapons','weapons','world','weapons']);
+  assert.deepEqual(f.actors,['analysts-0']);assert.equal(f.target,null);assert.equal(f.deleted,1);
+  assert(f.owner.spawnFramePrepared);await f.prepare();assert.equal(f.visible.length,4);
+  f.owner.contextRevision++;await f.prepare();assert.equal(f.visible.length,8);
 });
 
-test('cancellation during compile cannot submit a late draw or overwrite a viewport change',async()=>{
-  const controller=new AbortController();
-  const f=fixture({compile:()=>{f.gpu.setScissor(1,2,900,480);controller.abort();}});
-  await f.prepare(controller.signal);
-  assert.deepEqual(f.rect.toArray(),[1,2,900,480]);assert.equal(f.owner.nativeRender,f.original);
-  assert.deepEqual(f.compiles,['world']);assert.deepEqual(f.draws,[]);
-  assert.equal(f.owner.spawnFramePrepared,undefined);
+test('abort during a yielded stage leaves no published readiness or late draw',async t=>{
+  const f=fixture(t),abort=new AbortController();
+  await assert.rejects(f.prepare(abort.signal,stage=>{if(stage==='weapons')abort.abort();}),{name:'AbortError'});
+  assert.equal(f.owner.spawnFramePrepared,false);assert.equal(f.visible.length,0);
 });
 
-test('unsupported or already aborted sessions exit before preparing either pass',async()=>{
-  for(const [extension,signal] of [[false,undefined],[true,AbortSignal.abort()]]){
-    const f=fixture({extension});await f.prepare(signal);assert.equal(f.draws.length,0);assert.equal(f.compiles.length,0);
-  }
+test('a graphics failure restores the draw target and flash state and leaves a retryable generation',async t=>{
+  const f=fixture(t,{fail:true});
+  await assert.rejects(f.prepare(),/GPU error/);
+  assert.equal(f.target,null);assert.equal(f.owner.muzzle.visible,false);assert.equal(f.owner.spawnFramePrepared,false);
 });
 
-test('a shader or GPU fence which never completes runs out of admission time',async t=>{
-  let clock=0;t.mock.method(performance,'now',()=>clock);
-  const shader={isReady(){clock+=3000;return false;},getUniforms(){throw Error('unready program');}};
-  const linking=fixture({program:shader});await linking.prepare();
-  assert.equal(linking.draws.length,0);assert.equal(linking.owner.spawnFramePrepared,undefined);
-  const uploading=fixture({wait:()=>{clock+=3000;return 3;}});await uploading.prepare();
-  assert.equal(uploading.draws.length,1);assert.equal(uploading.deleted,1);assert.equal(uploading.owner.spawnFramePrepared,undefined);
-});
-
-test('unavailable and failed fences restore render state and retire acquired handles',async()=>{
-  for(const [options,deleted] of [[{fence:()=>null},0],[{wait:()=>2},1]]){
-    const f=fixture(options);await f.prepare();
-    assert.equal(f.deleted,deleted);assert.equal(f.owner.spawnFramePrepared,undefined);
-    assert.equal(f.gpu.getScissorTest(),false);assert.deepEqual(f.rect.toArray(),[4,8,620,310]);
-  }
-});
-
-test('layer masks and scissor are restored after every batch, including failed draws',async()=>{
-  for(const throws of [false,true]){
-    let submitted=0;
-    const f=fixture({count:17,draw:()=>{if(++submitted===2&&throws)throw Error('GPU error');}});
-    if(throws)await assert.rejects(f.prepare(),/GPU error/);else await f.prepare();
-    assert.deepEqual(f.draws.map(row=>row.masked),throws?[1,16]:[1,16,1,16]);
-    assert(f.meshes.every(m=>m.layers.mask===5));assert.equal(f.gpu.getScissorTest(),false);
-    assert.deepEqual(f.rect.toArray(),[4,8,620,310]);assert.equal(f.owner.nativeRender,f.original);
-    assert.equal(f.deleted,throws?1:4);
-  }
+test('a cancelled reservation cannot publish its prepared world or enable admission',async()=>{
+  const {NetworkSession}=await import('../src/fps/network/session.mjs');
+  const actor={id:'analysts-0',sessionId:'reserved',team:'analysts',ready:false};
+  const state={mapId:'compact-arena',worldRevision:1,actors:new Map([[actor.id,actor]]),mode:'tdm',time:4};
+  let publish=0,resume,started;
+  const rendezvous=new Promise(resolve=>started=resolve);
+  const owner={worldRevision:0,room:{state,sessionId:actor.sessionId},view:{config:{}},
+    resetWorldBindings(){},onLoading(){},loadWorld:async()=>({anchors:{analysts:[{x:2,y:0,z:1}]}}),
+    selectedClass:()=>({primary:{id:'smg'},secondary:{id:'p9'}}),snapshot(){publish++;},
+    async prepareSeat(display,signal){
+      assert.equal(display.worldRevision,1);assert.equal(display.player.weapon,'smg');assert.equal(display.player.x,2);
+      started();await new Promise(resolve=>resume=resolve);assert(signal.aborted);
+    },disconnect(error){assert.fail(error.message);}};
+  NetworkSession.prototype.prepareRoomWorld.call(owner,state);
+  await rendezvous;assert.equal(owner.worldRevision,0);assert.equal(publish,0);
+  owner.mapAbort.abort();state.worldRevision=2;resume();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(publish,0);assert.equal(owner.worldRevision,0);assert.equal(actor.ready,false);
 });
 
 test('a replacement room world waits for the matching local camera actor or a closed seat',async()=>{
@@ -106,9 +101,8 @@ test('historical light variants match authored daylight and omit live occupants,
   assert.deepEqual(replayLighting(view).children.filter(n=>n.isLight).map(n=>n.type),['HemisphereLight','DirectionalLight','DirectionalLight']);
 });
 
-test('the historical screen-space marker shares the bounded admission pass before first use',async()=>{
-  const f=fixture();f.owner.replayHitMarker=createReplayHitMarker();await f.prepare();
-  assert.deepEqual(f.compiles,['world','weapon','historical-hit']);
-  assert.deepEqual(f.draws.map(r=>r.scene),f.compiles);
+test('the historical screen-space marker shares the bounded admission pass before first use',async t=>{
+  const f=fixture(t);f.owner.replayHitMarker=createReplayHitMarker();await f.prepare();
+  assert.deepEqual(f.visible,['weapons','weapons','historical-hit','world','weapons']);
   f.owner.replayHitMarker.geometry.dispose();f.owner.replayHitMarker.material.dispose();
 });

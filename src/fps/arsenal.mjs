@@ -110,9 +110,17 @@ export function weaponDefinition(id,attachments=[]){
   }
   return {...base,damage:(m.slug?86:base.damage)*m.dmg,range:(m.slug?52:base.range)*m.rng,
     pellets:m.slug?1:base.pellets,spread:(m.slug ? .03 : base.spread)*m.hip,movingSpread:base.movingSpread*m.hip,
-    adsAccuracy:m.adsAcc/m.hip,verticalRecoil:m.vrec,recoil:base.recoil*m.vrec,horizontalRecoil:m.hrec,kick:m.kick,
+    ...(base.donorKey ? {
+      farDamage:(m.slug ? 46 : base.farDamage)*m.dmg,
+      falloffStart:(m.slug ? 16 : base.falloffStart)*m.rng,falloffEnd:(m.slug ? 52 : base.falloffEnd)*m.rng,
+      headMultiplier:m.slug ? 1.5 : base.headMultiplier,legMultiplier:m.slug ? .85 : base.legMultiplier,
+      adsSpread:(m.slug ? .004 : base.adsSpread)*m.adsAcc,
+      reloadEmpty:base.reloadEmpty*m.reload,
+      ...(base.shellTime ? {shellStart:base.shellStart*m.reload,shellTime:base.shellTime*m.reload,shellEnd:base.shellEnd*m.reload} : {}),
+    } : {}),
+    verticalRecoil:m.vrec,recoil:base.recoil*m.vrec,horizontalRecoil:m.hrec,kick:m.kick,
     magazine:id==='shotgun'&&m.mag!==1?base.magazine+2:Math.round(base.magazine*m.mag),reload:base.reload*m.reload,
-    mobility:m.mob,adsTime:m.ads,zoom:m.zoom,laser:!!m.laser,bipod:!!m.bipod,silent:!!m.silent};
+    mobility:m.mob,adsTime:(base.adsTime || 1)*m.ads,zoom:m.zoom,laser:!!m.laser,bipod:!!m.bipod,silent:!!m.silent};
 }
 const cached=new WeakMap();
 export function equippedDefinition(actor,id=actor?.weapon){
@@ -154,7 +162,9 @@ export function applyClassPurchase(game,actor,quote){
     const previous=actor.inventory[slot],item=classWeaponItem(id,spec);
     if(previous?.id===id){
       // Reconfiguring the same magazine must never generate ammunition.
-      item.ammo=Math.min(previous.ammo,item.ammo);item.reserve=previous.reserve;
+      const capacity=item.ammo;
+      item.ammo=Math.min(previous.ammo,capacity);
+      item.reserve=Math.min(item.reserve,previous.reserve+Math.max(0,previous.ammo-capacity));
     }else if(previous)game.dropItem(actor,previous);
     actor.inventory[slot]=item;
   }

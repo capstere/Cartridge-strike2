@@ -12,23 +12,60 @@ export const canAim = weapon => {
   const w = WEAPONS[weapon];
   return !!w && !w.projectile && ['primary', 'pistol'].includes(w.slot);
 };
-export const advanceAim=(amount,wanted,dt)=>amount+((wanted?1:0)-amount)*(1-Math.exp(-14*Math.max(0,Math.min(.1,dt))));
-export const aimFov = (weapon,zoom=1) => (weapon === 'sniper' ? 24 : weapon === 'shotgun' ? 60 : 52) / zoom;
+export function advanceAim(amount, wanted, dt, weapon) {
+  const rate = weapon?.donorKey ? 2.2 / Math.max(.05, weapon.adsTime) : 14;
+  return amount + ((wanted ? 1 : 0) - amount) * (1 - Math.exp(-rate * Math.max(0, Math.min(.1, dt))));
+}
+export function aimFov(weapon, zoom = 1, baseFov = 76) {
+  const base = WEAPONS[weapon];
+  return (base?.adsFov ? baseFov * base.adsFov : weapon === 'sniper' ? 24 : weapon === 'shotgun' ? 60 : 52) / zoom;
+}
 export const isManualOnly = weapon => {
   const w = WEAPONS[weapon];
   return !w || !!w.projectile || ['grenade', 'bomb', 'armor'].includes(w.slot);
 };
 
-/** Preserve old bot/hip-fire balance; precision reduces the human's cone only. */
+/** The slope of the simulated shot cone, projected by the HUD in screen pixels. */
 export function shotSpread(actor, weapon) {
   const w = typeof weapon === 'string' ? WEAPONS[weapon] : weapon;
   if (!w) return 0;
-  const old = (actor.moving > .3 ? w.movingSpread : w.spread) + (actor.recoil || 0) * .18 + (actor.flash || 0) * .12;
-  if ((!actor.isPlayer && actor.controllerType !== 'human') || actor.bot || !canAim(w.id)) return old;
+  if (!w.donorKey) return ((actor.moving || 0) > .3 ? w.movingSpread : w.spread) + (actor.recoil || 0) * .18 + (actor.flash || 0) * .12;
   const aim = clamp01(actor.aimAmount);
-  // Same direction as Riposte: precision reduces movement/bloom, not damage.
-  const stable=w.bipod&&actor.crouching&&actor.moving<.1 ? .35 : 1;
-  return old * (1 - .65 * aim * aim)*(1+((w.adsAccuracy||1)-1)*aim)*stable;
+  const flash = (actor.flash || 0) * .12;
+  if (w.pellets > 1) return w.spread + (w.adsSpread - w.spread) * aim + flash;
+  const moving = Math.min(1.5, (actor.moving || 0) / 4.75);
+  let spread = w.spread + (w.adsSpread - w.spread) * aim * aim;
+  spread += w.movingSpread * moving * (1 - aim * .7) + (actor.shotBloom || 0) * (1 - aim * .6);
+  if (actor.onGround === false) spread += .05;
+  if (actor.crouching) spread *= .8;
+  if (w.bipod && actor.crouching && actor.moving < .4) spread *= .6;
+  if (w.boltTime && aim < .95) spread = Math.max(.06, spread);
+  return spread + flash;
+}
+
+// Uniform disc in the plane perpendicular to the actual camera/authority ray.
+// Slope zero retains that exact ray, even when looking nearly straight up/down.
+export function spreadDirection(forward, spread, random) {
+  if (!spread) return forward;
+  const angle = random() * Math.PI * 2;
+  const radius = Math.sqrt(random()) * spread;
+  const right = Math.cos(angle) * radius, up = Math.sin(angle) * radius;
+  const horizontal = Math.hypot(forward.x, forward.z);
+  const rx = horizontal > 1e-8 ? -forward.z / horizontal : 1;
+  const rz = horizontal > 1e-8 ? forward.x / horizontal : 0;
+  const scale = 1 / Math.sqrt(1 + radius * radius);
+  return {
+    x:(forward.x + rx * right - rz * forward.y * up) * scale,
+    y:(forward.y + horizontal * up) * scale,
+    z:(forward.z + rz * right + rx * forward.y * up) * scale,
+  };
+}
+
+export function firearmDamage(weapon, distance, zone) {
+  if (!weapon.donorKey) return weapon.damage;
+  const fraction = clamp01((distance - weapon.falloffStart) / (weapon.falloffEnd - weapon.falloffStart));
+  const body = weapon.damage + (weapon.farDamage - weapon.damage) * fraction;
+  return body * (zone === 'head' ? weapon.headMultiplier : zone === 'legs' ? weapon.legMultiplier : 1);
 }
 
 /** Friction slows a finger near a VISIBLE enemy. It never changes the aim itself. */
@@ -57,7 +94,7 @@ export function aimFriction(game, yaw, pitch) {
   return friction;
 }
 
-/** Stable empty magazine for 280 ms triggers the existing reload action once. */
+/** Stable empty magazine for 300 ms triggers the existing reload action once. */
 export class EmptyMagazineReload {
   constructor() { this.reset(); }
   reset() { this.item = null; this.actor = null; this.since = null; this.weapon = null; }
@@ -74,7 +111,7 @@ export class EmptyMagazineReload {
       this.item = itemKey; this.actor = actorKey; this.weapon = p.weapon; this.since = game.state.time;
       return false;
     }
-    if (game.state.time - this.since < .28 - 1e-8) return false;
+    if (game.state.time - this.since < .30 - 1e-8) return false;
     this.reset();
     return game.reload(p);
   }

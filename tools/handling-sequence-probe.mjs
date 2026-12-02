@@ -78,7 +78,7 @@ export async function captureLiveSequence(page,out,touch){
     if(touch)await send('touchStart',[outer,fire]);
     else{await page.mouse.down();await page.mouse.up();}
     await stopRush();
-    await page.waitForFunction(touch=>__fps.game.item().ammo===6 && document.getElementById('reload-text').textContent===(touch?'RELOAD':'R · RELOAD'),touch);
+    await page.waitForFunction(touch=>__fps.game.item().ammo===6 && document.getElementById('reload-text').textContent===(touch?'Tap Reload':'R · Reload'),touch);
     await page.evaluate(()=>{
       const g=__fps.game,p=g.player,other=g.actors.find(a=>a!==p&&a.alive);
       Object.assign(other,{x:p.x+1,z:p.z+1.3,y:0,yaw:Math.PI,pitch:-1.45,weapon:'flash',lastWeapon:'knife',nextShot:0});
