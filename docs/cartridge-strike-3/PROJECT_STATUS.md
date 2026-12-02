@@ -8,14 +8,13 @@ Updated 2 December 2026. [PR #82](https://github.com/capstere/Cartridge-strike2/
 
 The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
 
-## Next work and remaining limits
+## Combat and loading candidate
 
-- **Selected next assignment: [combat readability and real loading readiness](combat-readability/PLAN.md).** The [Codex prompt](combat-readability/CODEX_PROMPT.md), source findings and three original owner screenshots are prepared. Scope includes mobile proportions/clarity, real loading preparation, seven coherent Riposte-derived firearm profiles and combat HUD. Implementation and acceptance are pending; no new Pi activation is claimed.
-- The wider mobile image has not been reproduced with viewport telemetry. Automatic resolution reduction and the current hit-marker color override are source-confirmed; the plan keeps these separate from hypotheses and visual acceptance.
-- Menus, lobby and Options remain areas for later refinement; technical release checks do not certify subjective quality. Preserve the #82 same-app/same-tab flows throughout the selected upgrade.
-- The [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) identifies glass-pass shader compilation in the documented Floor 5 cold pause. The proposed prototypes were rejected; a complete fix remains open.
-- Installation on physical iPhone/Android remains unverified in the latest receipt. Emulated touch and installed Linux Chromium are separate evidence.
-- Private backup and isolated restore passed for #82; off-device recovery remains unverified. See [recovery guidance](BACKUP_AND_ROLLBACK.md).
+[PR #85](https://github.com/capstere/Cartridge-strike2/pull/85) carries the seven Riposte-derived weapons, shared ammunition and damage rules, confirmed combat feedback and visual preparation before admission. The isolated candidate and the production release have separate identities and account stores. Jesper has reserved the production release decision. [Build, preview and evidence](combat-readability/STATUS.md)
+
+A controlled resize reproduced the projection fault. The before/after evidence covers the actual canvas, both cameras, multiple resolutions and an emulated phone. The original physical device, mobile installation and physical controller feel remain unverified. Separate native Pi timings cover the cold Floor 5 pause. [Readiness measurements](combat-readability/readiness/README.md)
+
+Production backup and same-device restore were exercised for #82. Off-device recovery remains open. [Recovery guide](BACKUP_AND_ROLLBACK.md)
 
 The original CS3 and Experience programs are completed. Their task states and evidence remain below and in [Experience release history](experience-upgrade/STATUS.md). All old production identities, “next” steps and branch instructions in those archived sections apply only to their dated checkpoints.
 

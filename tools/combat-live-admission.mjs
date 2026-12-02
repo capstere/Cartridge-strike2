@@ -28,7 +28,8 @@ async function family(name){
   const field=page.getByLabel('Server invite code',{exact:true});
   await field.fill(fixture.invite);await page.locator('[data-pilot-form] button[type=submit]').tap();
   await page.locator('#network-name').fill(name);await page.locator('#network-code').fill(fixture.familyPassword);
-  await page.waitForFunction(()=>window.__fps?.renderer);
+  await page.waitForFunction(()=>window.__fps?.renderer || !document.querySelector('#fatal')?.hidden);
+  assert(await page.locator('#fatal').isHidden(),await page.locator('#fatal pre').textContent());
   await page.evaluate(()=>window.initialDoc=document);
   return page;
 }

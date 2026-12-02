@@ -24,21 +24,15 @@ The production receipt records a private backup and isolated restore; preservati
 
 1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. The selected next assignment is [combat readability and real loading readiness](docs/cartridge-strike-3/combat-readability/PLAN.md), with a [ready-to-use Codex prompt](docs/cartridge-strike-3/combat-readability/CODEX_PROMPT.md). Jesper has approved the direction: a clear loading screen, stable mobile proportions, complete Riposte-derived weapon/aiming behavior and coherent combat feedback. Implementation and acceptance are pending. Menu/lobby/Options refinement remains separate feedback, not the current implementation scope.
+3. Review the isolated [combat and loading candidate](docs/cartridge-strike-3/combat-readability/STATUS.md) in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). Jesper makes the release decision after previewing this build. Menu and Options design feedback remains available for a later assignment.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
 ChatGPT normally helps Jesper review results and prepare concrete Codex assignments; Codex on the Pi normally implements and publishes within the user's authorized scope. Discuss the work with Jesper in Swedish. Keep player-facing UI and new technical project documentation in English. Follow the current user request and existing authorization; an archived launch prompt is historical context, not a new assignment.
 
-## Prepared next assignment — combat readability and loading
+## Combat readability and loading candidate
 
-The [plan](docs/cartridge-strike-3/combat-readability/PLAN.md) was prepared from main `cdba2d6a421f211233776bdd4ce7589e6e3002fa`. The available official Riposte source still points to `31ca050d8ce59f4885c01a3237f68cdf186c9b60` (5.6.0); its vendored tree is pinned in the plan. The three original owner screenshots are included there. This is a source-backed implementation brief, not a completed port, new native performance measurement or Pi deployment.
-
-Use an isolated branch/worktree from current main, suggested `cs3/riposte-combat-loading`. Finish a reviewed PR and playable candidate according to the prompt. Keep production activation separate unless Jesper authorizes that release. Do not restart the completed CS3/CS3X programs.
-
-The seven stable firearm IDs map to selected donor families: `p9`→M9, `p12`→USP, `cr4`→M4A1, `ar47`→AK-47, `smg`→MP5, `shotgun`→M1014 and `sniper`→L96. Model replacement and corresponding shared weapon mechanics are in scope; saved IDs/progression, CS3 authority, armor/economy/modes and Cartridge-specific equipment remain supported. A loading timer, a crosshair-only change or a one-weapon demonstration does not complete this assignment.
-
-The mobile stretching cause remains a hypothesis until measured. The cold glass-pass stall is historically profiled. Existing loading, health recovery, flash and donor audio should be extended through their real owners. The plan distinguishes these facts from pending acceptance and includes the confirmed hit-marker CSS conflict.
+The worktree for PR #85 starts at main `d161a126` (PR #84). The isolated preview uses separate accounts and room data. The branch includes the seven Riposte 5.6.0 firearm families, shared Solo/server actions, the confirmed combat HUD and preparation before control. The stable inventory, appearance and progression IDs continue to work. Review the candidate identity, measured trade-offs and recordings before a release decision. [Candidate status and evidence](docs/cartridge-strike-3/combat-readability/STATUS.md)
 
 ## Owner decisions to preserve
 
@@ -57,9 +51,9 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 | Item | Current evidence and next step |
 | --- | --- |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
-| Selected combat/loading upgrade | [Plan and sources](docs/cartridge-strike-3/combat-readability/PLAN.md) and [Codex prompt](docs/cartridge-strike-3/combat-readability/CODEX_PROMPT.md) are prepared. Runtime implementation, before/after evidence and acceptance remain pending. |
-| Mobile wider/coarser image | Owner screenshots are retained in the plan. Automatic quality reduction is confirmed; a viewport/camera mismatch is the leading stretching hypothesis, not a reproduced cause. Measure and address these separately. |
-| Cold first-match pause on Pi / Floor 5 | [PI_FIRST_MATCH.md](docs/cartridge-strike-3/menu-account-polish/PI_FIRST_MATCH.md) profiles the glass transmission shader path. Native trials showed about 3.67–3.90 s gaps; rejected prototypes still left about 1.9 s and added loading time. The fix remains open. These are measurements of the documented build, not a fresh #82 measurement. |
+| Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). Jesper can review the isolated HTTPS build before authorizing a release. |
+| Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
+| Floor 5 first-match rendering | A matched fresh native Pi trial measured a 4,883 ms pause on main. The candidate warms the required draws inside loading. [Raw timing, movies and trade-offs](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Physical mobile installation and feel | The #82 receipt leaves installation on physical iPhone/Android untested. Touch emulation, hosted WebKit/Windows and installed Linux Chromium do not establish physical-phone behavior or finger-to-photon/speaker latency. |
 | Disaster recovery | A private same-device backup/restore is documented. Off-device recovery remains unverified in the [recovery guide](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md). |
 

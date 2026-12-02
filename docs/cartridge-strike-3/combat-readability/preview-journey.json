@@ -1,0 +1,76 @@
+{
+  "source": "f771577533ea642ff85006a9820d7aa4a52e88ac",
+  "build": "06598eddeb5cc3d5a7f18a233b5305a0e0a154c52bcd49137ce50d2e17a9b2ba",
+  "entry": "https://temple-jewish-driver-blank.trycloudflare.com/play/fps/",
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "errors": [],
+  "surfaces": [
+    {
+      "surface": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "steps": [
+        "Create account and return to Main",
+        "Recover the account inside the app",
+        "Sign out and sign in to the existing account",
+        "Family play, invalid invitation and Back",
+        "Enter Family play and return from lobby Options",
+        "Create a private room and leave",
+        "Join by invitation and leave",
+        "Final signed-in Main"
+      ],
+      "extraPages": 0,
+      "topLevelDepartures": 0,
+      "socketsClosed": 3,
+      "sameDocument": true,
+      "status": "PASS"
+    },
+    {
+      "surface": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "steps": [
+        "Create account and return to Main",
+        "Recover the account inside the app",
+        "Sign out and sign in to the existing account",
+        "Family play, invalid invitation and Back",
+        "Enter Family play and return from lobby Options",
+        "Create a private room and leave",
+        "Join by invitation and leave",
+        "Final signed-in Main"
+      ],
+      "extraPages": 0,
+      "topLevelDepartures": 0,
+      "socketsClosed": 3,
+      "sameDocument": true,
+      "status": "PASS"
+    },
+    {
+      "surface": "landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "steps": [
+        "Create account and return to Main",
+        "Recover the account inside the app",
+        "Sign out and sign in to the existing account",
+        "Family play, invalid invitation and Back",
+        "Enter Family play and return from lobby Options",
+        "Create a private room and leave",
+        "Join by invitation and leave",
+        "Final signed-in Main"
+      ],
+      "extraPages": 0,
+      "topLevelDepartures": 0,
+      "socketsClosed": 3,
+      "sameDocument": true,
+      "status": "PASS"
+    }
+  ]
+}

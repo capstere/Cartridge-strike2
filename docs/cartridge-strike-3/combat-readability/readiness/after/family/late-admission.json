@@ -1,5 +1,5 @@
 {
-  "revision": "8ae00f52bc8e95ae6efd7150a7dd9d928b062b56",
+  "revision": "f771577533ea642ff85006a9820d7aa4a52e88ac",
   "browser": "156.0.8078.79",
   "clients": [
     {
@@ -115,30 +115,30 @@
     }
   },
   "actualPreparation": {
-    "wallMs": 4671.969001999998,
-    "ticks": 280,
+    "wallMs": 7126.961829000007,
+    "ticks": 428,
     "hostClientFrames": {
-      "count": 117,
+      "count": 188,
       "p50Ms": 33.30000000000291,
-      "p95Ms": 83.39999999999418,
-      "maxMs": 183.20000000001164,
+      "p95Ms": 66.69999999999709,
+      "maxMs": 216.60000000000582,
       "overThreshold": 0,
       "thresholdMs": 250
     },
     "serverTick": {
-      "count": 286,
-      "p50Ms": 2.210951999993995,
-      "p95Ms": 7.241933999990579,
-      "maxMs": 19.11603200000536,
-      "overThreshold": 1,
+      "count": 428,
+      "p50Ms": 2.107618000009097,
+      "p95Ms": 8.280582999999751,
+      "maxMs": 35.58170899999095,
+      "overThreshold": 8,
       "thresholdMs": 16.666666666666668
     },
     "serverTickInterval": {
-      "count": 285,
-      "p50Ms": 16.273819000009098,
-      "p95Ms": 22.574193999986164,
-      "maxMs": 32.53604500000074,
-      "overThreshold": 13,
+      "count": 427,
+      "p50Ms": 16.26510899999994,
+      "p95Ms": 21.35755099999369,
+      "maxMs": 45.68688999999722,
+      "overThreshold": 19,
       "thresholdMs": 25
     },
     "latestHostRttMs": 0
@@ -172,9 +172,9 @@
         "yaw": 1.570796
       },
       "draw": {
-        "milliseconds": 2818.9000000953674,
+        "milliseconds": 4749.900000095367,
         "glass": true,
-        "stagedMaterials": 317,
+        "stagedMaterials": 312,
         "programs": 87,
         "spawn": {
           "x": 27.4,
@@ -185,15 +185,15 @@
       }
     },
     "issuedSpawn": {
-      "x": 27.4,
+      "x": 29.399999999999995,
       "y": 0,
-      "z": 10.25,
+      "z": 10.499999999999998,
       "yaw": 1.570796
     }
   },
   "preparing": {
     "first": {
-      "tick": 3283,
+      "tick": 3399,
       "phase": "active",
       "matchId": 1,
       "ready": false,
@@ -201,29 +201,29 @@
       "ownsActiveActor": false
     },
     "last": {
-      "tick": 3358,
+      "tick": 3473,
       "phase": "active",
       "matchId": 1,
       "ready": false,
       "enabled": false,
       "ownsActiveActor": false
     },
-    "hostRenderedFrames": 86
+    "hostRenderedFrames": 102
   },
   "admitted": {
-    "tick": 3663,
+    "tick": 3917,
     "phase": "active",
     "matchId": 1,
     "ready": true,
     "enabled": true,
     "ownsActiveActor": true
   },
-  "build": "0b49fa150c0291d1e61c1646ed433bb08201fe51fafedcd8199970ca58f9054e",
+  "build": "06598eddeb5cc3d5a7f18a233b5305a0e0a154c52bcd49137ce50d2e17a9b2ba",
   "reconnect": {
     "sameSeat": true,
     "ready": true,
     "sameMatch": true,
-    "ticksSinceAdmission": 75
+    "ticksSinceAdmission": 100
   },
   "roomsAfter": 0
 }

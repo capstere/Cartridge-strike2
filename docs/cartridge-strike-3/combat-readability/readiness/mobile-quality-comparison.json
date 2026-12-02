@@ -82,8 +82,8 @@
       ]
     },
     "after": {
-      "source": "2dbb3c6e739e7f3fd45262b9c4f3df2d5e22918d",
-      "build": "0b49fa150c0291d1e61c1646ed433bb08201fe51fafedcd8199970ca58f9054e",
+      "source": "f771577533ea642ff85006a9820d7aa4a52e88ac",
+      "build": "06598eddeb5cc3d5a7f18a233b5305a0e0a154c52bcd49137ce50d2e17a9b2ba",
       "includedLegs": [
         1,
         2,
@@ -94,35 +94,14 @@
         {
           "leg": 0,
           "scale": 0.55,
-          "inner": [
-            844,
-            303
-          ],
-          "rect": [
-            844,
-            303
-          ],
-          "visual": [
-            844,
-            303,
-            1
-          ],
-          "dpr": 1,
-          "buffer": [
-            362,
-            129
-          ],
-          "cameras": [
-            2.7854785478547854,
-            2.7854785478547854
-          ]
+          "reason": "The baseline leg had a different surface. All candidate legs have the required dimensions."
         }
       ],
       "profiles": [
         {
           "scale": 0.55,
           "count": 41,
-          "fps": 43.93,
+          "fps": 44.73,
           "p50Ms": 16.7,
           "p95Ms": 33.4,
           "maxMs": 33.4
@@ -130,18 +109,18 @@
         {
           "scale": 0.7,
           "count": 82,
-          "fps": 38.74,
-          "p50Ms": 33.3,
+          "fps": 39.68,
+          "p50Ms": 33.2,
           "p95Ms": 33.4,
-          "maxMs": 50
+          "maxMs": 33.5
         },
         {
           "scale": 1,
           "count": 41,
-          "fps": 33.24,
+          "fps": 33.7,
           "p50Ms": 33.3,
           "p95Ms": 33.4,
-          "maxMs": 50.1
+          "maxMs": 33.4
         }
       ]
     }

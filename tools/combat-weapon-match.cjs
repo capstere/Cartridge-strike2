@@ -19,14 +19,14 @@ async function main(){
    const page=await browser.newPage({viewport,screen:viewport,deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile});
    const result={mobile,viewport,ids:[],errors:[]};report.scenes.push(result);page.on('pageerror',e=>result.errors.push(e.message));
    await page.addInitScript(mobile=>{localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'low',dynamicResolution:false,autoReload:false,mobileAutoFire:false,volume:0,fieldOfView:76,reducedMotion:mobile}));},mobile);
-   await page.goto(origin+'/fps/?test&screen=solo&seed=42',{waitUntil:'domcontentloaded'});
+   await page.goto(origin+(process.env.FPS_TEST_PATH||'/fps/')+'?test&screen=solo&seed=42',{waitUntil:'domcontentloaded'});
    await Promise.race([page.waitForFunction(()=>window.__fps||!document.querySelector('#fatal').hidden,null,{timeout:90000}),
      page.waitForEvent('pageerror',{timeout:90000}).then(e=>{throw Error(e.stack||e.message);})]);
    assert(await page.locator('#fatal').isHidden());
-   result.match=await page.evaluate(async()=>{
+   const prepareEncounter=()=>page.evaluate(async()=>{
     const f=__fps;f.stopFrameLoop();f.start('analysts',{mode:'endless',firefight:true,loadout:'smg',wanderers:false,botFire:false});
     const g=f.game,p=g.player;g.state.phase='active';g.warmupRemaining=0;g.state.time=10;
-    const {WEAPONS}=await import('/src/fps/config.mjs'),{direction,eye}=await import('/src/fps/game.mjs');
+    const {WEAPONS}=await import(new URL('../src/fps/config.mjs',location.href)),{direction,eye}=await import(new URL('../src/fps/game.mjs',location.href));
     const enemy=g.actors.find(a=>a.team!==p.team);
     for(const a of g.actors){a.bot=null;a.spawnProtectedUntil=0;if(a!==enemy&&a!==p){a.x+=1000;a.z+=1000;}}
     const points=[[20,-5.4],[p.x,p.z],[0,0]];let encounter;
@@ -41,9 +41,13 @@ async function main(){
     if(!encounter)throw Error('No clear encounter at the specified positions');
     const gpu=f.renderer.renderer.getContext(),ext=gpu.getExtension('WEBGL_debug_renderer_info');
     window.modelMatch={p,g,f,encounter,enemy,WEAPONS};
-    return {map:f.world.project.name,encounter,eye:eye(p),gpu:ext?gpu.getParameter(ext.UNMASKED_RENDERER_WEBGL):gpu.getParameter(gpu.RENDERER),buffer:[gpu.drawingBufferWidth,gpu.drawingBufferHeight]};
+    const {CONTRACT}=await import(new URL('../shared/multiplayer/build.mjs',location.href));
+    return {build:CONTRACT.buildHash,map:f.world.project.name,encounter,eye:eye(p),gpu:ext?gpu.getParameter(ext.UNMASKED_RENDERER_WEBGL):gpu.getParameter(gpu.RENDERER),buffer:[gpu.drawingBufferWidth,gpu.drawingBufferHeight]};
    });
    for(const id of ['smg','cr4','ar47','p9','p12','shotgun','sniper']){
+    const scene=await prepareEncounter();
+    if(result.match)assert.deepEqual(scene.encounter,result.match.encounter);
+    else result.match=scene;
     const data=await page.evaluate(id=>{
       const {p,g,f,encounter:e,enemy,WEAPONS}=modelMatch,w=WEAPONS[id];
       Object.assign(enemy,{alive:true,hp:100,armor:0,spawnProtectedUntil:0});
@@ -112,7 +116,7 @@ async function main(){
         },optic);assert(accuracy.mounted&&accuracy.target===accuracy.enemy&&accuracy.damage>0,JSON.stringify(accuracy));result.optics.push(accuracy);
       }
       result.wall=await page.evaluate(async()=>{
-       const {p,g,enemy}=modelMatch,{eye,direction}=await import('/src/fps/game.mjs');
+       const {p,g,enemy}=modelMatch,{eye,direction}=await import(new URL('../src/fps/game.mjs',location.href));
        for(let i=0;i<40;i++){const yaw=i*Math.PI/20,dir=direction(yaw),wall=g.world.raycast(eye(p),dir,7,{vision:false});
         if(!wall||wall.distance<.25)continue;
         Object.assign(enemy,{x:p.x+dir.x*(wall.distance+1.5),z:p.z+dir.z*(wall.distance+1.5),alive:true,hp:100});
