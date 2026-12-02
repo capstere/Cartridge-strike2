@@ -1,10 +1,14 @@
-# Lead Codex assignment — Cartridge-Strike 3
+# Codex handover — start with the current release
 
-## Current follow-up: Experience upgrade, 30 November 2026
+Updated 2 December 2026. Read the root [HANDOVER.md](../../HANDOVER.md), [project status](PROJECT_STATUS.md), [unified app guide](unified-app/README.md) and [PR #82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) for current work.
 
-Jesper has resolved the menu, control, regeneration and model-direction decisions for the next assignment. Start with [experience-upgrade/README.md](experience-upgrade/README.md), follow [PLAN.md](experience-upgrade/PLAN.md) and [ACCEPTANCE.md](experience-upgrade/ACCEPTANCE.md), and resume from [STATUS.md](experience-upgrade/STATUS.md) on `develop/cs3-experience-upgrade`. The plan preparation does not implement or deploy the upgrade. The owner's kickoff supplies the execution/release instruction.
+PR #82 is merged and published. The original thirteen CS3 packages and all seven Experience packages are completed. Start new implementation from current `main` and Jesper's current feedback; do not resume `develop/cartridge-strike-3` or `develop/cs3-experience-upgrade` merely because an old instruction below names it.
 
-The original thirteen packages below are completed release history. Retain their architecture, evidence and recovery value; do not restart CS3-00 or follow old intermediate statements that say CS2 is still active. Current production must be checked independently.
+The retained [Experience plan](experience-upgrade/PLAN.md) explains earlier owner decisions. Its old separate-document/origin allowance is superseded by the full game's same-app navigation. Keep the coordination, saved-content and recovery requirements in [AGENTS.md](../../AGENTS.md).
+
+## Historical instructions below
+
+The following release identities, next steps and execution procedure are archived context for their original revisions. They are not the current work queue or a new release authorization.
 
 ## Original CS3 release and archived handover
 
@@ -32,7 +36,7 @@ The [operator correction](https://github.com/capstere/Cartridge-strike2/pull/61)
 
 The branch chain preserves overlapping generated contracts and their individual reviews. After each merge, reconcile status by package and compare all runtime files from each included parent. Physical-phone, speaker and subjective human balance evidence are still separate from Pi Chromium measurements. Production remains subject to CS3-12.
 
-## Lead execution procedure
+## Archived lead execution procedure
 1. Read README, MASTER_PLAN, CURRENT_STATE_AUDIT, decisions, architecture, source matrix, all specifications, task DAG, existing root handover and deploy docs. Use English for player UI and new project documentation. No need to ask owner to repeat prior chats. Recheck current main and backup reference, production revision and exact repo/working tree; do not assume identical. Review any intervening changes. Verify existing CI and Pi CLI agent discovery, current processes and resource limits. 
 2. Start CS3-00: private backup/restore rehearsal, fresh matched baselines, actual comparative reference/CS2 gameplay and code traces, rights/source pin, confirm interface contracts. If unable to reach Pi or devices, state precise blocker; do not fake tests. Do not change production yet.
 3. Create CS3 integration branch from approved preparation merge. Follow tasks.json dependencies and package ownership. Lead delegates with specific worktree/files/tests; at most three delegated threads, one heavy Pi job. Use actual reference source functions before writing replacements, adapt r147 to current r180; preserve existing valuable implementations. If custom agent definitions unsupported, use same scopes sequentially.

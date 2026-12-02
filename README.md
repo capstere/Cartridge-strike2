@@ -1,40 +1,39 @@
-# Cartridge-Strike 2 — FPS testversion
+# Cartridge-Strike 3
 
-**[Spela Cartridge-Strike 2](https://capstere.github.io/Cartridge-strike2/)** · [Öppna FPS-lobbyn](https://capstere.github.io/Cartridge-strike2/fps/)
+**[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/)** · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Transfer saves from the old Pages app](https://capstere.github.io/Cartridge-strike2/fps/)
 
-Detta är en separat testversion av **Cartridge-Strike** som endast innehåller det spelbara FPS-spelet och tillhörande spelresurser. Den påverkar inte originalprojektet `capstere/cartridge-strike`.
+This repository contains the standalone Cartridge-Strike FPS, its shared Solo/multiplayer simulation and the server used by the private family room. It is separate from the original `capstere/cartridge-strike` editor project.
 
-## För Codex
+## Continue development
 
-Läs [HANDOVER.md](HANDOVER.md) och börja med den första öppna uppgiften. Där finns mätningen från Endless, hur den kan upprepas och vad som räknas som färdigt. [Dokumentationsindex](docs/README.md) · [Speltest med skärmbilder](docs/playtest-audit/README.md).
+Start with [HANDOVER.md](HANDOVER.md), then [AGENTS.md](AGENTS.md) and [project status](docs/cartridge-strike-3/PROJECT_STATUS.md). The handover records the latest verified game release, owner decisions, open issues and how to begin a focused follow-up from current `main`. The original CS3 and Experience programs are completed history.
 
-## Spela
+[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) published the unified app on 1 December 2026. Its game release is `6d2684f`, build `0cd7940a`; later documentation commits can advance the repository without activating a new Pi release. Use the linked production receipt and actual running revision when checking deployment status.
 
-- Välj **Analysts** eller **Counter Analysts**, spelläge och karaktär i lobbyn.
-- Tryck **Starta match** direkt. Laddningsskärmen hanterar resten.
-- Den egna låten **Preparation** spelas och loopar endast i lobbyn.
-- Under matchen: **B** för köpläge, **M** för taktisk karta, **Tab** för resultattavla och **Esc** för paus.
-- På mobil rekommenderas **liggande läge**.
+## Play
 
-## Struktur
+- Open the game at `https://cs2.capstere.com/play/fps/`.
+- Choose **Play → Solo**, **Family play**, or **Play → With friends**.
+- **Guest · Sign in** opens sign-in, registration and account recovery inside the game.
+- Account and private-room navigation stay in the same app/window. **Options → Back** preserves the lobby; **Leave room** returns to Main.
+- On mobile, use landscape orientation. Touch settings are available in **Options**.
+- An older Pages installation keeps its own local storage. Export its saves and import them in the new game under **Options → Game**. See the [app and migration guide](docs/cartridge-strike-3/unified-app/README.md).
 
-- `index.html` — öppnar spelet.
-- `fps/` — lobby, HUD, spellägen och responsiv layout.
-- `src/fps/` — spelmotor, botar, vapen och spelsystem.
-- `levels/` — publicerade banor och manifest.
-- `assets/fps/`, `audio/`, `vendor/` — modeller, ljud och Three.js.
-- `furniture-editor/build/` och `furniture-editor/library/` — återanvända **nivå- och modellmoduler som FPS-motorn importerar**, inte åtkomliga redigeringssidor.
-- `credits.html`, `licenses/` — licenser och attribution.
+## Structure
 
-**OBS:** Den här varianten innehåller inga karaktärs- eller banredigerare. Spelmotorn får fortfarande använda lokalt sparade spelkaraktärer och nivåprojekt som redan är kompatibla.
+- `fps/` — game document, menus, HUD and responsive layout.
+- `src/fps/` — simulation, rendering, bots, weapons and shared game systems.
+- `server/` — authoritative multiplayer, accounts and private rooms.
+- `levels/`, `assets/fps/`, `audio/`, `vendor/` — maps, models, sound and dependencies.
+- `furniture-editor/build/` and `furniture-editor/library/` — shared level/model modules imported by the FPS; this repository does not expose the original editors.
+- `deploy/`, `tools/` — deployment, distribution and verification tooling.
+- `docs/` — [current documentation and historical evidence](docs/README.md).
+- `credits.html`, `licenses/` — attribution and licenses.
 
-## Kontroll
+Compatible locally saved characters and levels remain supported. Do not discard their source data during a migration.
 
-Kör från reporoten:
+## Verification and development
 
-```bash
-node --experimental-loader ./tools/vendor-three-test-loader.mjs --test src/fps/*.test.mjs tools/*.test.mjs
-node tools/verify-owner-runtime.mjs
-```
+Use the current commands and prerequisites in [.github/workflows/fps-regression.yml](.github/workflows/fps-regression.yml) and [.github/workflows/release-distribution.yml](.github/workflows/release-distribution.yml). Server dependencies are in `server/package.json`; there is no root npm package.
 
-Serva filerna över HTTP(S), inte via `file://`. GitHub Pages serverar `/fps/` automatiskt från projektroten.
+Serve development files over HTTP(S), not `file://`. The published full app is on the Pi at `/play/fps/`; the old Pages entry provides save migration. See [HANDOVER.md](HANDOVER.md) for the distinction between repository state, deployment evidence and remaining physical-device checks.

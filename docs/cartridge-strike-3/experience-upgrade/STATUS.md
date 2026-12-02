@@ -1,6 +1,12 @@
-# Experience upgrade — current status
+# Experience upgrade — release history
 
-**30 November 2026. The Experience release from PR #79 is live on GitHub Pages and the Raspberry Pi.** The production build and technical release gates are recorded in the [production receipt](evidence/production/README.md).
+**Current continuation: [HANDOVER.md](../../../HANDOVER.md) and [project status](../PROJECT_STATUS.md).** Published [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) supersedes this document's #79 production and rollback identities. All seven Experience packages are complete; the records below apply to their original revisions.
+
+The later [Pi first-match profile](../menu-account-polish/PI_FIRST_MATCH.md) identifies the glass transmission shader path; the fix remains open. Do not interpret the earlier unprofiled observation below as the latest diagnosis.
+
+## Experience release — 30 November 2026
+
+**The Experience release from PR #79 was published on GitHub Pages and the Raspberry Pi.** The production build and technical release gates are recorded in the [production receipt](evidence/production/README.md).
 
 - Integration branch: `develop/cs3-experience-upgrade`.
 - Reviewed base/main: `090fd3d0757649831c4659b694bd9772452fd9d3`.
@@ -72,7 +78,7 @@ The technical release gates are closed. The rollback target is `ea4467672af055c0
 
 ### Confirmed product defects
 
-On published Pages, ordinary Solo Endless on Floor 5 stalled for 3.53 seconds during the first match in a fresh Pi Chromium/V3D session. The check ran without screen or audio recording. The next match in the same session had a 134 ms maximum frame gap. The saved-character flow and tested gameplay actions completed. Root-cause profiling of the cold start and checks on other devices remain open. [Frame probe](evidence/production/gameplay/frame-control.json)
+On published Pages, ordinary Solo Endless on Floor 5 stalled for 3.53 seconds during the first match in a fresh Pi Chromium/V3D session. The check ran without screen or audio recording. The next match in the same session had a 134 ms maximum frame gap. The saved-character flow and tested gameplay actions completed. At this checkpoint the cause was still open. Subsequent [Pi profiling](../menu-account-polish/PI_FIRST_MATCH.md) identified shader compilation in the glass transmission render pass; a complete fix and checks on other devices remain open. [Frame probe](evidence/production/gameplay/frame-control.json)
 
 ### Verification limits
 

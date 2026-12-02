@@ -1,12 +1,14 @@
-# Cartridge-Strike 3 program
+# Cartridge-Strike 3 documentation
 
-[CS3 development program and review gate](cartridge-strike-3/README.md) · [Codex handover](cartridge-strike-3/CODEX_HANDOVER.md). Owner approval is recorded. See [current status](cartridge-strike-3/PROJECT_STATUS.md) for the active package and verification gates.
+Start with the [current handover](../HANDOVER.md) and [project status](cartridge-strike-3/PROJECT_STATUS.md). PR #82 is published; its [production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) identifies the last verified game deployment. Use the [unified app and save transfer guide](cartridge-strike-3/unified-app/README.md) for the current player journey, the [Pi first-match profile](cartridge-strike-3/menu-account-polish/PI_FIRST_MATCH.md) for the open cold-start issue, and [recovery guidance](cartridge-strike-3/BACKUP_AND_ROLLBACK.md) for deployment work.
+
+The [original CS3 program](cartridge-strike-3/README.md) and [Experience upgrade](cartridge-strike-3/experience-upgrade/README.md) are completed release archives. New work follows Jesper's current feedback and starts from current main.
 
 ---
 
-# Cartridge-Strike 2 documentation
+# Cartridge-Strike 2 documentation archive
 
-The [handover](../HANDOVER.md) contains the current work queue. The [November 9 FPS audit](playtest-audit/README.md) contains reproducible findings, hardware limitations and before/after screenshots.
+The current [handover](../HANDOVER.md) takes precedence over historical work queues below. The [November 9 FPS audit](playtest-audit/README.md) contains reproducible findings, hardware limitations and before/after screenshots.
 
 | Area | References |
 | --- | --- |

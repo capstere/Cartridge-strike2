@@ -1,14 +1,66 @@
-# Cartridge-Strike 3 development
+# Cartridge-Strike 3 — current handover
 
-## Unified game and account registration
+Updated **2 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
-[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) brings account and private room navigation into the full game at `/play/fps/`. The [player journey and verification](docs/cartridge-strike-3/unified-app/README.md) include the one-time transfer from a Pages installation. Production remains on the approved #81 release during review.
+## Released game and production evidence
 
-## Cartridge-Strike 3 menu follow-up
+[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy Pages save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [PR #82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446)
 
-The [Family play and menu return follow-up](docs/cartridge-strike-3/menu-flow-fixes/README.md) builds on merged PR #80. It records the player journey, browser checks and separate Pages and Pi revisions.
+PR #82 is merged and published. The production receipt is dated **1 December 2026, 20:05 UTC / 21:05 Sweden**. The repository check on 2 December found its merge at the head of `main` before this documentation update.
 
-Cartridge-Strike 3 is live on GitHub Pages and the existing Pi. All 13 packages are verified. [Production receipt](docs/cartridge-strike-3/evidence/release/production/README.md) · [Project status](docs/cartridge-strike-3/PROJECT_STATUS.md) · [CS2 recovery](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
+| Identity | Last verified release record |
+| --- | --- |
+| Gameplay release / Pi revision | `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82) |
+| Game build | `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6` |
+| Network protocol | 23 |
+| Pi recovery revision | `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81) |
+| Pages and Pi at the release check | Both recorded at the #82 merge revision |
+
+**Repository and deployment revisions are separate.** Documentation commits advance `main` and may trigger Pages publication without activating a new Pi release. The table records the last verified gameplay deployment; it is not a claim that every later Git commit runs on the Pi. Recheck current refs and the actual running release before future implementation or activation. This documentation update does not constitute a fresh live-device test or a Pi deployment.
+
+The production receipt records a private backup and isolated restore; preservation of accounts, progression, loadouts, family settings and access configuration; registration, sign-out/sign-in and Solo; all three private-room routes with Options → Back → Leave; zero extra tabs and app-scope departures; and empty test rooms after cleanup. Keep private backup data, passwords and access codes outside Git and public evidence.
+
+## What a new session should do
+
+1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#82 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
+2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
+3. Use Jesper's new feedback to define the next focused improvement. His latest assessment is that gameplay feels better and the base is usable, while menus, lobby and Options still need refinement. The next gameplay/UX scope has not yet been chosen.
+4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
+5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
+
+ChatGPT normally helps Jesper review results and prepare concrete Codex assignments; Codex on the Pi normally implements and publishes within the user's authorized scope. Discuss the work with Jesper in Swedish. Keep player-facing UI and new technical project documentation in English. Follow the current user request and existing authorization; an archived launch prompt is historical context, not a new assignment.
+
+## Owner decisions to preserve
+
+- **One app/window:** Family play, Create room, Join room, sign-in, registration and account recovery operate inside the full game at `/play/fps/` on desktop and mobile. Do not reintroduce extra tabs or separate account/admission pages into ordinary game navigation. Existing profile, invitation and family links enter the corresponding internal panel.
+- **Predictable navigation:** one clear action per purpose, no duplicate Options/Play navigation and no Back trail through every settings click. Options → Back retains the room connection, seat, class and host role. Leave room closes the connection and returns to Main with the signed-in identity retained. Cancelling admission must invalidate late completions.
+- **Identity and access:** registration is enabled again after #82. Preserve accounts, loadouts, progression, compatible saved private characters, local saves and family access rules. Never put production credentials into public examples or test fixtures.
+- **Visual direction:** restrained Cartridge blue, readable hierarchy and a coherent desktop/mobile design. Amber/gold such as `#E4B55F`, `#E6BD6C` and `#DEA651` belongs to Counter Analysts team presentation, not the main navigation. Windows mouse/keyboard is primary; Mac and mobile remain supported targets.
+- **Gameplay and future characters:** preserve the improved Rush/handling, authoritative health recovery and existing modes while refining surrounding UX. Personal characters remain a longer-term goal. Any model substitution should preserve compatible saved content and justify performance/visual tradeoffs with measurements.
+- **Legacy Pages saves:** the old Pages origin and the Pi origin have separate browser storage. Retain the documented export → new app → import path; do not claim that a previously installed Pages app can silently change its origin. Physical iPhone/Android installation remains a verification gap.
+
+The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgrade/PLAN.md#2-locked-owner-decisions) retain the earlier questionnaire. Later owner feedback and #82 supersede its former allowance for separate account/private-room documents and its old hosting scope.
+
+## Open work and limits
+
+| Item | Current evidence and next step |
+| --- | --- |
+| Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
+| Cold first-match pause on Pi / Floor 5 | [PI_FIRST_MATCH.md](docs/cartridge-strike-3/menu-account-polish/PI_FIRST_MATCH.md) profiles the glass transmission shader path. Native trials showed about 3.67–3.90 s gaps; rejected prototypes still left about 1.9 s and added loading time. The fix remains open. These are measurements of the documented build, not a fresh #82 measurement. |
+| Physical mobile installation and feel | The #82 receipt leaves installation on physical iPhone/Android untested. Touch emulation, hosted WebKit/Windows and installed Linux Chromium do not establish physical-phone behavior or finger-to-photon/speaker latency. |
+| Disaster recovery | A private same-device backup/restore is documented. Off-device recovery remains unverified in the [recovery guide](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md). |
+
+## Existing family-room behavior
+
+Players can join an active JESPERS-ROOM without the host stopping the match. In Team Deathmatch they enter when ready; in an already active Classic round they wait for the next round. Available human seats take priority over bots, subject to room/team capacity and normal private access checks. Joining does not reset the current match. This describes existing code/test coverage, not a new physical-phone production trial: [family lifecycle tests](server/test/family-lifecycle.test.mjs), [Classic tests](server/test/online-classic.test.mjs), [room admission](server/network-room.mjs).
+
+## Reading historical material
+
+[Documentation index](docs/README.md) · [CS3 program archive](docs/cartridge-strike-3/README.md) · [Experience release archive](docs/cartridge-strike-3/experience-upgrade/README.md) · [Recovery procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
+
+All checkpoints below describe their original revisions. Their old “current”, “next”, branch and production statements are history. They do not replace the current handover above or authorize restarting a completed program.
+
+---
 
 ## Earlier development checkpoints
 
@@ -22,7 +74,7 @@ The [November 28 checkpoint](docs/cartridge-strike-3/PROJECT_STATUS.md#november-
 
 ---
 
-# Cartridge-Strike 2 handover
+# Cartridge-Strike 2 handover (archived)
 
 ## Egna matchinställningar i multiplayer
 

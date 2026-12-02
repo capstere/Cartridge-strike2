@@ -1,22 +1,19 @@
 # Cartridge-Strike development
 
-## Current follow-up: CS3 Experience upgrade (30 November 2026)
+## Start here — current CS3 follow-up
 
-When Jesper starts the Experience upgrade assignment, read [its entry point](docs/cartridge-strike-3/experience-upgrade/README.md), [locked plan](docs/cartridge-strike-3/experience-upgrade/PLAN.md), [acceptance](docs/cartridge-strike-3/experience-upgrade/ACCEPTANCE.md) and [current status](docs/cartridge-strike-3/experience-upgrade/STATUS.md). Use `develop/cs3-experience-upgrade` and focused `cs3x/*` branches for this follow-up. The original CS3 program below is completed history; do not restart its task DAG or use its old UI decisions to reopen the owner's settled November 30 choices. Keep the shared coordination, saved-content and recovery rules below. Follow the user's launch instruction for execution and gated release authorization.
+Read [HANDOVER.md](HANDOVER.md) and [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md) before beginning work. They identify the last verified #82 production release, the canonical game at `https://cs2.capstere.com/play/fps/`, retained owner decisions and open limits. Recheck current remote refs and later release evidence; a documentation commit on main is not proof of a Pi deployment.
 
-## Original CS3 program (released)
+Use the current user request to define the assignment. For new implementation, branch from current `main` in an isolated worktree as appropriate. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed. Do not restart their task DAGs or use their old integration branches by default. Their plans, launch prompts and checkpoints are historical unless the current assignment explicitly uses them.
 
-For the authorized CS3 assignment, read the [program](docs/cartridge-strike-3/README.md), [lead handover](docs/cartridge-strike-3/CODEX_HANDOVER.md), [status](docs/cartridge-strike-3/PROJECT_STATUS.md) and task manifest. Jesper approved the preparation review, dependency-ordered development and production release subject to CS3-12. Work on develop/cartridge-strike-3 and focused branches. All listed dependencies must be VERIFIED. Maintain the English player experience, saved content and CS2 recovery path. One writer per shared file, up to three delegated threads and one heavy Pi job. Keep feature changes off main until the release gates pass. The historical CS2 instructions below still govern CS2 maintenance and recovery.
+## Requirements and recovery
 
----
-
-# Working on Cartridge-Strike 2
-
-When Jesper asks the lead agent to read the repo and follow the handover, the lead agent opens [HANDOVER.md](HANDOVER.md) and carries out the first open task.
-
-This repository ships a standalone FPS on GitHub Pages. Keep the Tactical Industrial UI, the Classic and Endless rules, and support for compatible saved characters and levels. The FPS imports shared modules from `furniture-editor/build/` and `furniture-editor/library/`. Keep public entry points focused on the game.
-
-Use the [documentation index](docs/README.md) for supporting material and the [FPS audit](docs/playtest-audit/README.md) for measured baselines. Run the checks in the handover for the systems you change.
+- Preserve the full game's same-app/same-tab account and private-room navigation on desktop and mobile. Keep Options → Back in the same room connection and Leave → Main behavior.
+- Maintain English player-facing UI, Cartridge-blue navigation, saved compatible private characters/levels, accounts, progression and family access. The retained owner decisions are in the current handover.
+- Keep feature changes off main until the applicable review and verification gates pass. Follow the user's existing execution and release authorization; do not infer a new deployment from an archived kickoff.
+- Use the existing [recovery procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md), verify actual active/previous releases and preserve current private state before any production activation. Retain historical CS2 recovery material without treating its old revision as current production.
+- The FPS imports shared modules from `furniture-editor/build/` and `furniture-editor/library/`. Keep public entry points focused on the game.
+- Read the [documentation index](docs/README.md) for supporting material. Run relevant existing checks and applicable repository gates; distinguish physical-device evidence from emulated or hosted browser checks.
 
 ## Agent coordination
 
