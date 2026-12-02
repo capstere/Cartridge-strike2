@@ -82,10 +82,11 @@ html.touch-fps[data-hud] #mobile-controls .mobile-interact{top:auto;right:calc(v
 html.touch-fps[data-hud] #mobile-controls .mobile-weapon{top:auto;right:calc(var(--hud-right) + 72px);bottom:var(--hud-bottom);height:48px;border-radius:8px}
 html.touch-fps[data-hud] #mobile-controls .mobile-reload{top:auto;right:calc(var(--hud-right) + 136px);bottom:var(--hud-bottom);height:48px;border-radius:8px}
 html.touch-fps[data-hud] #mobile-controls .mobile-grenade{
-  right:calc(var(--hud-right) + 148px);bottom:calc(var(--hud-bottom) + 128px);top:auto;
-  align-content:center;gap:2px;white-space:nowrap;
+  right:calc(var(--hud-right) + 142px);bottom:calc(var(--hud-bottom) + 128px);top:auto;
+  width:68px;align-content:center;gap:2px;white-space:nowrap;
 }
 #mobile-controls .grenade-stock{font:600 11px/1.1 var(--h-mono,monospace);letter-spacing:0;color:#d4e8ff}
+#mobile-controls .mobile-grenade.touch-custom .grenade-stock{font-size:clamp(8px,calc(var(--touch-size) / 5.5),11px)}
 #mobile-controls .mobile-grenade[aria-disabled=true] .grenade-stock{color:#bbc3cd}
 html.touch-fps[data-hud] #mobile-controls .mobile-grenade-type{
   right:calc(var(--hud-right) + 152px);bottom:calc(var(--hud-bottom) + 188px);
@@ -139,7 +140,7 @@ html.touch-fps:not(.hud-map-open) #hud .map-panel small{display:none}
   html.touch-fps[data-hud] #hud #round-label{font-size:8.5px!important;letter-spacing:.025em;white-space:normal;line-height:1.1;max-width:none}
   html.touch-fps #mobile-utilities{left:calc(var(--hud-left) + 56px);top:var(--more-top)}
   html.touch-fps[data-hud] #mobile-controls .mobile-grenade{right:var(--hud-right);bottom:calc(var(--hud-bottom) + 196px)}
-  html.touch-fps[data-hud] #mobile-controls .mobile-grenade-type{right:calc(var(--hud-right) + 68px);bottom:calc(var(--hud-bottom) + 202px)}
+  html.touch-fps[data-hud] #mobile-controls .mobile-grenade-type{right:calc(var(--hud-right) + 76px);bottom:calc(var(--hud-bottom) + 202px)}
   html.touch-fps #bonus-controls:not([hidden]):not(.touch-custom){
     left:var(--hud-left);bottom:calc(var(--hud-bottom) + 56px);transform:none
   }

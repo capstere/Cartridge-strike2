@@ -73,6 +73,9 @@ export class CombatHUD {
     this.reset();
   }
   reset() {
+    if(this.game){this.directionCutoff={game:this.game,scope:this.scope};}
+    // Replay exit can reset twice without a live world frame in between.
+    if(this.directionCutoff)this.directionCutoff.time=this.directionCutoff.game.state.time;
     this.scope=null; this.game=null; this.lastSerial=0; this.lastReward=0;
     this.hitUntil=this.warnUntil=this.recoveryUntil=0; this.lastHp=null;
     this.marker.getAnimations().forEach(a=>a.cancel());
@@ -85,7 +88,10 @@ export class CombatHUD {
     const p=g.player;
     const scope=[g.state.round,p.id,p.lifeId,p.controlEpoch].join('/');
     if (this.game===g && this.scope===scope) return;
-    this.reset(); this.game=g; this.scope=scope;
+    if(this.game)this.reset();
+    this.game=g; this.scope=scope;
+    if(this.directionCutoff?.game!==g || this.directionCutoff.scope!==scope ||
+       g.state.time<this.directionCutoff.time) this.directionCutoff=null;
   }
   hit(e) {
     const kind=e.lethal?'kill':e.head?'head':'body',duration=hitDurations[kind];
@@ -124,6 +130,7 @@ export class CombatHUD {
     appendEntry(this.feed,row,e.time+6.2,5);
   }
   damage(e) {
+    if(this.directionCutoff && e.time<=this.directionCutoff.time)return;
     const {x,z}=e.direction||{};
     const length=Math.hypot(x,z);
     if (!(length>.001) || !Number.isFinite(length) || e.sourceId===e.actorId) return;

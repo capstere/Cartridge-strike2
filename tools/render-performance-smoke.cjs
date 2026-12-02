@@ -80,9 +80,12 @@ async function boot(browser,mobile){
     const builds=map.stats.builds;
     for(let n=0;n<100;n++)map.draw(f.world,g,false);
     const cacheBuilds=map.stats.builds-builds;
-    const hiddenBefore=f.minimapCache.stats.draws;
+    const stats=f.minimapCache.stats,compactBefore=stats.draws;
     f.render();f.render();
-    const hiddenDraws=f.minimapCache.stats.draws-hiddenBefore;
+    const compactDraws=stats.draws-compactBefore;
+    const hud=document.querySelector('#hud'),wasHidden=hud.hidden,hiddenBefore=stats.draws;
+    try{hud.hidden=true;f.render();f.render();}finally{hud.hidden=wasHidden;}
+    const hiddenDraws=stats.draws-hiddenBefore;
     p.weapon='smg';p.nextShot=g.state.time;p.reloadUntil=0;p.fireHeld=false;
     const ammo=g.item(p).ammo;
     f.step({fire:true,yaw:p.yaw,pitch:p.pitch},.02);
@@ -92,7 +95,7 @@ async function boot(browser,mobile){
     f.renderer.resetTransient();
     const reset=f.renderer.tracerBatch.count===0&&f.renderer.tracerBatch.geometry===geometry;
     return {maxDifference,rawMaxDifference,differentChannels,rmse:Math.sqrt(squaredError/(pixelCount*3)),changedPixelRatio:changedPixels/pixelCount,commandsIdentical:true,mapShots,cacheBuilds,cacheEntries:map.layers.size,
-     hiddenDraws,wallCount:f.world.data.walls.length,shot,reset};
+     compactDraws,hiddenDraws,wallCount:f.world.data.walls.length,shot,reset};
    },{origin,mobile});
    for(const image of result.mapShots)for(const kind of ['expected','actual'])
     fs.writeFileSync(`test-results/map-${mobile?'mobile':'desktop'}-${image.expanded?'large':'small'}-${kind}.png`,Buffer.from(image[kind].split(',')[1],'base64'));
@@ -104,8 +107,8 @@ async function boot(browser,mobile){
    assert.equal(result.cacheBuilds,0,'Compact/expanded layers should both be reused');
    assert.equal(result.cacheEntries,2);assert.equal(result.shot.spent,1);assert.ok(result.shot.count>0);
    assert.equal(result.shot.legacyObjects,0);assert.ok(result.reset);
-   if(mobile)assert.equal(result.hiddenDraws,0,'Hidden mobile map must draw nothing');
-   else assert.ok(result.hiddenDraws>0);
+   assert(result.compactDraws>0,'The visible compact map draws on both input surfaces');
+   assert.equal(result.hiddenDraws,0,'The hidden HUD skips all map draws');
    if(mobile){await page.locator('#mobile-more').tap();await page.locator('[data-utility=karta]').tap();}
    else await page.keyboard.press('m');
    const opened=await page.evaluate(()=>({draws:__fps.minimapCache.stats.draws,width:document.getElementById('minimap').width,

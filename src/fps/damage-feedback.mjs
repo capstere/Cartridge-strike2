@@ -17,10 +17,8 @@ export class InjuryFeedback {
   reset() {
     // A reconnect or replay can return to this same game and life. A delayed
     // copy of a hit from before that transition must never restart the flash.
-    if (this.scope) {
-      this.barrier = this.scope;
-      this.barrierTime = this.scope.state.time;
-    }
+    this.barrier = this.scope ?? this.barrier;
+    if (this.barrier) this.barrierTime = this.barrier.state.time;
     this.scope = null;
     this.hurt = 0;
     this.shock = 0;

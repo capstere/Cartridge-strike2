@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {Game} from './game.mjs';
 import {respawnActor} from './action-rules.mjs';
 import {InjuryFeedback} from './damage-feedback.mjs';
+import {CombatHUD} from './combat-hud.mjs';
 import {simulationMode, soloSideSize} from './match-modes.mjs';
 import {createWorld} from './world.mjs';
 
@@ -204,4 +205,26 @@ test('damage presentation clears across life, round, map, spectators and reconne
   assert.equal(injury.frame(g,p),false);
   injury.events([hit],g);
   assert.equal(injury.shock,0);
+});
+
+
+test('a late same-life hit from inside a closed replay cannot restart the shock or direction arc', () => {
+  const injury=new InjuryFeedback(), p={id:'local',alive:true,hp:70,lifeId:1,controlEpoch:2};
+  const g={player:p,state:{round:1,time:5,phase:'active'},worldRevision:1};
+  const arc={node:{},at:-Infinity,x:0,z:0};
+  const hud=Object.assign(Object.create(CombatHUD.prototype),{
+    arcs:[arc],marker:{getAnimations:()=>[],dataset:{}},nodes:{'combat-hit-label':{},'combat-warning':{}},
+    feed:{replaceChildren(){}},rewards:{replaceChildren(){}},
+  });
+  const hit={type:'damage',eventId:21,actorId:'local',lifeId:1,controlEpoch:2,amount:30,time:5.95,direction:{x:1,z:0}};
+  injury.frame(g,p);hud.sync(g);
+  injury.reset();hud.reset();                  // enter replay
+  g.state.time=6;injury.reset();hud.reset();   // leave before any live render
+  g.state.time=6.05;hud.sync(g);
+  injury.events([hit],g);hud.damage(hit);
+  assert.equal(injury.shock,0);assert.equal(arc.at,-Infinity);
+  assert(injury.frame(g,p));within(injury.hurt,.3);
+  const fresh={...hit,eventId:22,time:6.05};
+  injury.events([fresh],g);hud.damage(fresh);
+  within(injury.shock,30/90);assert.equal(arc.at,6.05);
 });

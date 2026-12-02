@@ -329,6 +329,8 @@ test('two seats receive one accepted buffered landing slide and cancel a second 
  const both=[host,guest],slides=[[],[]],poses=()=>both.map(peer=>peer.state.actors.get(actor.id).handling);
  both.forEach((peer,i)=>peer.onMessage('events',events=>slides[i].push(...events.filter(e=>e.type==='slide'&&e.actorId===actor.id))));
  Object.assign(actor,{x:20,z:-18,y:0,onGround:true});
+ // Both observers must be within the 30 m slide audio radius on this lane.
+ Object.assign(room.seats.get(guest.sessionId).actor,{x:18,z:-18,y:0,onGround:true});
  const original=room.fixedTick,queue=room.inputs.get(host.sessionId),rush={forward:1,sprint:true,yaw:Math.PI};
  // Step on each real SDK arrival so the pre-landing gesture is repeatable.
  room.fixedTick=function(){if(queue.size)original.call(this);};

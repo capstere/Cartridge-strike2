@@ -11,6 +11,9 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTi
 try{
   await page.addInitScript(()=>localStorage.setItem('cartridge-settings',JSON.stringify({graphics:'standard',
     reducedMotion:false,reducedFlash:false,blood:'standard',dynamicResolution:false,volume:0})));
+  await page.addInitScript(()=>{
+    window.addEventListener('click',e=>{if(e.target.closest?.('#start'))window.injuryDeploymentStart=performance.now();},{capture:true});
+  });
   await page.goto(origin+'/fps/?screen=solo&seed=42',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#loading').hidden);
   await page.evaluate(async baseline=>{
@@ -32,8 +35,6 @@ try{
       };
       InjuryComposite.prototype.render=function(...args){report.injuredDraws++;return draw.apply(this,args);};
     }
-    const start=document.querySelector('#start');
-    start.addEventListener('click',()=>{report.start=performance.now();},{capture:true,once:true});
   },baseline);
   await page.locator('#lb-mode-seg [data-value=endless]').click();await page.locator('#solo-class').selectOption('assault');
   await page.locator('#start').click();
@@ -45,11 +46,12 @@ try{
   await page.waitForFunction(()=>document.querySelector('#pause').hidden&&document.querySelector('#deployment-countdown').hidden&&document.pointerLockElement?.id==='game');
   const data=await page.evaluate(()=>{
     const r=injuryReadRenderer,g=r.presentationGame,s=injuryReadiness,gl=r.renderer.getContext();
-    return {build:s.build,msToControl:performance.now()-s.start,spawnPreparationMs:s.prepare,shaderCpuSubmitMs:s.shaderPreparations,
+    return {build:s.build,msToControl:performance.now()-window.injuryDeploymentStart,spawnPreparationMs:s.prepare,shaderCpuSubmitMs:s.shaderPreparations,
       injuredDrawsAtControl:s.injuredDraws,hpAtControl:g.player.hp,round:g.state.round,map:r.world.project.name,
       matchingPrograms:r.renderer.info.programs.filter(p=>p.name==='confirmed-injury').length,
       gpu:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||gl.RENDERER)};
   });
+  assert(Number.isFinite(data.msToControl)&&data.msToControl>0,'Deployment click timestamp is required');
   assert(data.spawnPreparationMs.length>0&&data.hpAtControl===100);
   if(!baseline){assert(data.matchingPrograms>0);assert(data.shaderCpuSubmitMs.length>0);assert.equal(data.injuredDrawsAtControl,0);}
   assert.deepEqual(errors,[]);

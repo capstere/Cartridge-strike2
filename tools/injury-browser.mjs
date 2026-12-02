@@ -36,7 +36,8 @@ try{
       for(const a of g.actors){a.bot=null;a.armor=0;a.spawnProtectedUntil=0;if(a!==enemy&&a!==p){a.x+=1000;a.z+=1000;}}
       enemy.controllerType='human';
       let sight=null;
-      for(const [x,z] of [[20,-5.4],[p.x,p.z],[0,0]]){
+      const origins=f.renderer.neutralLighting?[[20,-5.4],[p.x,p.z],[0,0]]:[[p.x,p.z],[0,0],[20,-5.4]];
+      for(const [x,z] of origins){
         Object.assign(p,{x,z,y:0});
         for(let i=0;i<48;i++){
           const yaw=-2.36+i*Math.PI/24, d=direction(yaw), pitch=-.034;
@@ -52,10 +53,11 @@ try{
       return {build:CONTRACT.buildHash,gpu,sight,map:f.world.project?.name||'Classic facility',
         neutralLighting:f.renderer.neutralLighting,depthSupported:f.renderer.visualDepth?.supported??false,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight]};
     }));
-    for(const action of ['healthy','hit','critical','settled','reduced-blood','off','reduced-flash','reduced-motion','os-motion','recovering','recovered','dead','respawn']){
-      if(baseline&&['reduced-blood','off','reduced-flash','reduced-motion','os-motion'].includes(action))continue;
+    if(process.env.CS3_INJURY_EXPECT)assert.equal(result.build,process.env.CS3_INJURY_EXPECT);
+    for(const action of ['healthy','hit','critical','settled','reduced-blood','off','reduced-flash','reduced-motion','os-motion','arc-fading','flash','recovering','recovered','dead','respawn']){
+      if(baseline&&['reduced-blood','off','reduced-flash','reduced-motion','os-motion','arc-fading','flash'].includes(action))continue;
       if(action==='os-motion')await page.emulateMedia({reducedMotion:'reduce'});
-      if(action==='recovering')await page.emulateMedia({reducedMotion:'no-preference'});
+      if(action==='arc-fading'||action==='recovering')await page.emulateMedia({reducedMotion:'no-preference'});
       const frame=await page.evaluate(action=>{
         const {f,g,p,enemy,sight}=injuryFixture, t=g.state;
         Object.assign(f.settings,{blood:'standard',reducedMotion:false,reducedFlash:false});
@@ -71,6 +73,11 @@ try{
         if(action==='off')f.settings.blood='off';
         if(action==='reduced-flash')f.settings.reducedFlash=true;
         if(action==='reduced-motion')f.settings.reducedMotion=true;
+        if(action==='arc-fading')t.time+=.88;
+        if(action==='flash'){
+          const forward={x:-Math.sin(sight.yaw),z:-Math.cos(sight.yaw)};
+          g.detonateGrenade({type:'flash',ownerId:enemy.id,x:p.x+forward.x,y:p.y+p.height-1,z:p.z+forward.z});
+        }
         if(action==='recovering'||action==='recovered'){
           const ticks=action==='recovering'?62:75;
           if(action==='recovering')t.time=p.hurtTime+4.5;
@@ -94,10 +101,31 @@ try{
             pulse:injuryComposite.uniforms.pulseAmount.value,transient:injuryComposite.uniforms.shock.value}:null,
           arcs:[...document.querySelector('#damage-direction').children].filter(n=>!n.hidden)
             .map(n=>({opacity:n.style.opacity,transform:n.style.transform})),
-          displayedHP:document.querySelector('#health').textContent,depthPasses:f.renderer.visualDepth?.renderCount||0,drawCalls:f.renderer.stats.drawCalls};
+          displayedHP:document.querySelector('#health').textContent,
+          flashOpacity:Number(document.querySelector('#flash-overlay').style.opacity),depthPasses:f.renderer.visualDepth?.renderCount||0,drawCalls:f.renderer.stats.drawCalls};
       },action);
+      if(name==='portrait' && action==='healthy'){
+        const rotate=page.getByRole('button',{name:'Continue in portrait',exact:true});
+        if(await rotate.isVisible()){await rotate.tap();result.continuedInPortrait=true;}
+        await page.locator('.cs-rotate').waitFor({state:'hidden'});
+      }
       result.frames.push(frame);
       await page.screenshot({path:join(output,name+'-'+action+'.jpg'),type:'jpeg',quality:90});
+      if(!baseline && action==='dead'){
+        const skip=page.locator('#replay-skip');
+        if(await skip.isVisible())await skip.click();
+        result.spectating=await page.evaluate(()=>{
+          const {f,g,p,sight}=injuryFixture;
+          const observer=g.actors.find(a=>a.alive&&a.team===p.team);
+          Object.assign(observer,{x:sight.x,y:p.y,z:sight.z,yaw:sight.yaw,pitch:sight.pitch});
+          f.step({},0);
+          return {spectating:!document.querySelector('#spectate').hidden,
+            hurt:f.renderer.injury.hurt,shock:f.renderer.injury.shock,view:f.renderer.viewActorId,local:p.id};
+        });
+        assert(result.spectating.spectating&&result.spectating.view!==result.spectating.local);
+        assert.equal(result.spectating.hurt,0);assert.equal(result.spectating.shock,0);
+        await page.screenshot({path:join(output,name+'-spectating.jpg'),type:'jpeg',quality:90});
+      }
       if(!baseline && action==='settled'){
         result.pixels=await page.evaluate(()=>{
           const {f,g,p}=injuryFixture,r=f.renderer,pass=r.injuryComposite,gpu=r.renderer,gl=gpu.getContext();
@@ -132,14 +160,17 @@ try{
         result.frameCost=await page.evaluate(async()=>{
           const {f,g,p}=injuryFixture,r=f.renderer,pass=r.injuryComposite,draw=pass.render;
           const gl=r.renderer.getContext(), samples={direct:[],injured:[]};
+          const pixel=new Uint8Array(4);
+          const completed=()=>gl.readPixels(gl.drawingBufferWidth-1,gl.drawingBufferHeight-1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
           // The same critical-HP scene and weapon are frozen. Only the completed
           // framebuffer copy and injury draw vary. Wait for GPU completion in
-          // both cases; production never calls finish() here.
+          // both cases with a one-pixel CPU readback. A browser can defer
+          // commands submitted by finish(); ordinary play reads no pixels.
           try{
             for(let pair=0;pair<10;pair++){
               for(const mode of (pair%2?['injured','direct']:['direct','injured'])){
                 pass.render=mode==='injured'?draw:()=>{};
-                gl.finish();const start=performance.now();r.render(g,p,0);gl.finish();
+                completed();const start=performance.now();r.render(g,p,0);completed();
                 if(pair>1)samples[mode].push(performance.now()-start);
               }
             }
@@ -147,11 +178,11 @@ try{
             // Batched wall time also resolves a small pass above timer precision.
             const ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');
             const query=ext&&gl.createQuery();
-            gl.finish();const start=performance.now(),repeats=12;
+            completed();const start=performance.now(),repeats=12;
             if(query)gl.beginQuery(ext.TIME_ELAPSED_EXT,query);
             for(let i=0;i<repeats;i++)draw.call(pass,r.injury,g.state.time,f.settings);
             if(query)gl.endQuery(ext.TIME_ELAPSED_EXT);
-            gl.finish();samples.isolatedPassWallMs=(performance.now()-start)/repeats;
+            completed();samples.isolatedPassWallMs=(performance.now()-start)/repeats;
             samples.isolatedPassGpuMs=null;
             if(query){
               for(let i=0;i<100&&!gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE);i++)
@@ -177,6 +208,9 @@ try{
       assert.equal(by.healthy.injury.hurt,0);assert(by.hit.injury.shock>0);
       assert(by.critical.injury.hurt>by.hit.injury.hurt);
       assert.equal(by['reduced-motion'].injury.pulse,0);assert.equal(by['os-motion'].injury.pulse,0);
+      assert.equal(by['arc-fading'].arcs.length,1);
+      assert(Number(by['arc-fading'].arcs[0].opacity)>.15&&Number(by['arc-fading'].arcs[0].opacity)<.4);
+      assert(by.flash.flashOpacity>.75 && by.flash.hp===15 && by.recovering.flashOpacity===0);
       assert.equal(by['reduced-flash'].injury.pulse,0);assert.equal(by.off.injury.blood,0);
       assert.equal(by.dead.injury.shock,0);assert.equal(by.respawn.injury.hurt,0);
     }

@@ -151,6 +151,7 @@ async function mapControls(desktop,mobile,room){
     const {minimapCache}=__fps;
     const panel=document.querySelector('#hud .map-panel'),edges=panel.getBoundingClientRect();
     return {open:!!panel.getClientRects().length&&minimapCache.canvas.width===448,
+      compact:!!panel.getClientRects().length&&minimapCache.canvas.width===224,left:edges.left,
       legend:document.querySelector('#map-legend').textContent,locked:document.pointerLockElement?.id==='game',
       right:edges.right,aimLeft:document.querySelector('#crosshair').getBoundingClientRect().left,
       events:getComputedStyle(panel).pointerEvents,
@@ -194,18 +195,30 @@ async function mapControls(desktop,mobile,room){
   for(const mode of ['clean','full']){
     await setTouchHud(mobile,mode);
     if(mode==='full'){
+      await mobile.locator('#mobile-more').tap();
       for(const id of ['#mobile-more','[data-mobile-action=buy]'])assert(await mobile.locator(id).evaluate(button=>{
         const {x,y,width,height}=button.getBoundingClientRect();
         return x>=59&&document.elementFromPoint(x+width/2,y+height/2)===button;
       }),id+' stays inside the safe area and keeps its touch target in Full HUD');
+      await mobile.locator('#mobile-more').tap();
     }
     await touch();
     const first=await check(mobile);
     await touch();
-    const hidden=await read(mobile);
-    assert(!hidden.open);
-    await mobile.waitForFunction(skips=>__fps.minimapCache.stats.hiddenSkips>skips+1,hidden.skips);
-    assert.equal((await read(mobile)).draws,hidden.draws,'hidden touch map does not draw');
+    const compact=await read(mobile);
+    assert(compact.compact&&!compact.open&&compact.left>=59&&compact.events==='none');
+    await mobile.waitForFunction(draws=>__fps.minimapCache.stats.draws>draws+1,compact.draws);
+    assert.equal((await read(mobile)).builds,first.builds,'the visible compact map reuses static geometry');
+    await mobile.locator('[data-mobile-action=pause]').tap();
+    await mobile.locator('#pause').waitFor();
+    const paused=await mobile.evaluate(()=>{
+      const stats=__fps.minimapCache.stats,before={...stats};
+      __fps.render();__fps.render();
+      return {draws:stats.draws-before.draws,skips:stats.hiddenSkips-before.hiddenSkips};
+    });
+    assert.equal(paused.draws,0,'The covered online map does not draw');
+    assert(paused.skips>=2);
+    await mobile.locator('#resume').tap();
     await touch();
     assert.equal((await check(mobile)).builds,first.builds,'warm reopen reuses the cached expanded map');
     await touch();

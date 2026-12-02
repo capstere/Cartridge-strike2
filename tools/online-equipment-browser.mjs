@@ -3,6 +3,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 import '../server/register-shared.mjs';
 const {createLocalServer}=await import('../server/local-server.mjs');
+const {MAP_LOAD_MS}=await import('../server/room-world.mjs');
 import {verifyRoomAudio} from './network-audio-observer.mjs';
 import {glassCrossing} from './network-glass-fixture.mjs';
 import {resumeDesktop, waitForActiveHud} from './network-browser-resume.mjs';
@@ -43,7 +44,9 @@ try{
     saveArsenal({...defaultArsenal(),selected:'scout'});
   });
   await desktop.locator('[data-create=true]').click();
-  await desktop.waitForFunction(()=>document.querySelector('#room-kit')?.textContent?.includes('Scout ·'));
+  // Both the published build and this candidate take over 30 s on a cold Pi
+  // with two renderers. Admission still has the room's real map-load deadline.
+  await desktop.waitForFunction(()=>document.querySelector('#room-kit')?.textContent?.includes('Scout ·'),null,{timeout:MAP_LOAD_MS});
   assert.match(await desktop.locator('#room-kit').innerText(),/Scout · .+ · Knife · 1 Smoke Cartridge/);
   assert.equal(await desktop.locator('#room-primary').inputValue(),'sniper');
   await desktop.locator('#room-primary').selectOption('ar47');
@@ -56,6 +59,7 @@ try{
   const room=[...local.rooms][0],game=room.sim.game,host=[...room.seats.values()][0].actor;
   assert.equal(room.bots.size,9);assert.equal(host.weapon,'ar47');
   await mobile.locator('#network-room').fill(room.roomId);await mobile.locator('[data-create=false]').tap();
+  await mobile.locator('#resume').waitFor({state:'visible',timeout:MAP_LOAD_MS});
   await mobile.locator('#resume').tap();assert.equal(room.bots.size,8);
   await observe(desktop);await observe(mobile);
   const guest=[...room.seats.values()].find(s=>s.actor!==host).actor;
