@@ -1,5 +1,15 @@
 # Backup and rollback
 
+## Latest verified recovery point — PR #82
+
+The [1 December 2026 production receipt](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) records gameplay release/Pi revision `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, build `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6`, and retained Pi recovery revision `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81). A fresh private backup and isolated restore passed; existing account and family data were preserved.
+
+Use [HANDOVER.md](../../HANDOVER.md) and actual active/previous release state before any operation. Later documentation or Pages commits do not prove a Pi activation. The CS2 and original-CS3 revisions below are historical recovery records, not the ordinary rollback target for #82. Keep private backups and credentials out of Git. Off-device recovery is still unverified.
+
+## Historical recovery procedures and evidence
+
+The original baselines and procedures below retain their audit value. Select the current pinned management tool and compatible data backup from the actual deployment; do not blindly execute an archived SHA or treat an old “CS2 active” statement as current state.
+
 ## GitHub baseline — verified
 - Recoverable CS2 baseline: 239b15b01040c2b0a1fd394f3be158cfb006d82a
 - tree: 55f0c61077b49c0cd4b0f16cf8864fb24bcee3c3

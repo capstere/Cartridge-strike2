@@ -1,14 +1,23 @@
 # Persistent project status
 
-## Unified game and account registration
+## Latest gameplay release — PR #82 published
 
-[PR #82](https://github.com/capstere/Cartridge-strike2/pull/82) previews the full game at `/play/fps/`. The PR lists the current isolated preview, exact runtime revision and hosted checks. The recorded walkthrough uses `f3579324c50d194183f1426be8e575fbd8c81aa5`. The [walkthrough and verification](unified-app/README.md) cover the account panel, private rooms, installed window and one-time Pages save transfer. The next step is review of the focused PR.
+Updated 2 December 2026. [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) is merged and published. Its 1 December production receipt records Pi and Pages at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, build `0cd7940aa1df40e24a3aeaaf1492120c7f47aec5890ea2f193fe2a19d2892da6`, with retained Pi recovery revision `3c5605142dc7e35987b7fd02ed10983521a1cba1` (#81).
 
-Production runs the [#81 menu follow-up](menu-flow-fixes/README.md) at `3c5605142dc7e35987b7fd02ed10983521a1cba1` on Pages and Pi. The earlier [menu candidate](menu-account-polish/README.md) and [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) retain their measured evidence.
+**Start a new session with [HANDOVER.md](../../HANDOVER.md).** It contains the current player entry, owner decisions, next-work guidance and open verification limits. Later documentation commits may advance `main` and Pages without a new Pi activation; verify the actual running release separately.
 
-The Experience upgrade is published. Its exact production identity, follow-up evidence and recovery revision are in [Experience status](experience-upgrade/STATUS.md). The original CS3 record follows.
+The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
 
-## Original CS3 program
+## Next work and remaining limits
+
+- Jesper's next feedback defines the next focused UX/gameplay change. Menus, lobby and Options remain areas for refinement; technical release checks do not certify subjective quality.
+- The [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) identifies glass-pass shader compilation in the documented Floor 5 cold pause. The proposed prototypes were rejected; a complete fix remains open.
+- Installation on physical iPhone/Android remains unverified in the latest receipt. Emulated touch and installed Linux Chromium are separate evidence.
+- Private backup and isolated restore passed for #82; off-device recovery remains unverified. See [recovery guidance](BACKUP_AND_ROLLBACK.md).
+
+The original CS3 and Experience programs are completed. Their task states and evidence remain below and in [Experience release history](experience-upgrade/STATUS.md). All old production identities, “next” steps and branch instructions in those archived sections apply only to their dated checkpoints.
+
+## Original CS3 program (archived)
 
 **All 13 packages are verified.** Cartridge-Strike 3 is live on GitHub Pages and the existing Raspberry Pi at protocol 22. The previous CS2 release and its recovery state are retained. [Production verification](evidence/release/production/README.md) · [Release PR #72](https://github.com/capstere/Cartridge-strike2/pull/72)
 

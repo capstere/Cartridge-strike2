@@ -1,8 +1,12 @@
-# Cartridge-Strike 3 — Experience upgrade
+# Cartridge-Strike 3 — Experience upgrade archive
 
-**Owner decisions confirmed on 30 November 2026. [Current implementation status](STATUS.md).**
+**Completed release history.** All seven Experience packages shipped in #79; later menu/account work culminated in published [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446). Start a new session with [HANDOVER.md](../../../HANDOVER.md), [current project status](../PROJECT_STATUS.md) and the [unified app guide](../unified-app/README.md).
 
-This is the next assignment after the released CS3 program. Jesper reviewed the first impression and gameplay response, answered the design questionnaire, and requested a concrete continuation plan. Questions 1–22 are resolved to the first/recommended answer, including Yes for the Yes/No questions. His refinements to character replacement and device priorities are recorded in [PLAN.md](PLAN.md).
+The branch instructions and kickoff below describe the completed November 30 assignment. They are retained as history and must not restart that program. Later owner feedback and #82 supersede the old allowance for separate account/private-room documents. Earlier owner decisions remain in [PLAN.md](PLAN.md), with the historical implementation record in [STATUS.md](STATUS.md).
+
+## Original assignment — 30 November 2026
+
+This was the next assignment after the original CS3 release. Jesper reviewed the first impression and gameplay response, answered the design questionnaire, and requested a concrete continuation plan. Questions 1–22 are resolved to the first/recommended answer, including Yes for the Yes/No questions. His refinements to character replacement and device priorities are recorded in [PLAN.md](PLAN.md).
 
 ## Start here
 
@@ -19,6 +23,8 @@ The plan is self-contained for a new Codex chat. The previous 20-hour conversati
 A visibly simpler blue Cartridge-Strike menu system; predictable Back/Escape; one coherent Solo setup and normal Start action; unified profile/private-room presentation; directly reused Riposte click feedback and a deliberate sound mix; Shift Rush and configurable controls; clear low-health feedback and authoritative regeneration; a bounded improvement of costly or unsuitable models while keeping future personal characters possible.
 
 ## Ready-to-send kickoff
+
+Historical kickoff for the completed Experience release; do not resend it as the next assignment.
 
 ```text
 Implement the Cartridge-Strike 3 Experience upgrade in capstere/Cartridge-strike2.
@@ -53,4 +59,4 @@ with playable links, what changed, actual verification, remaining limitations
 and the recovery revision. Start with CS3X-00 now.
 ```
 
-Sending that kickoff supplies the execution/release instruction. This documentation preparation itself changes no game runtime or production service.
+The owner supplied the execution/release instruction for that completed assignment. The archived kickoff does not launch new work; follow the current user request and root handover.

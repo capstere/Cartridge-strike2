@@ -1,5 +1,7 @@
 # CS3 Experience upgrade — implementation plan
 
+> **Historical plan, completed in the Experience release.** Start new work with [HANDOVER.md](../../../HANDOVER.md) and [current project status](../PROJECT_STATUS.md). Owner decisions below remain useful where not superseded by later feedback. Published [PR #82](https://github.com/capstere/Cartridge-strike2/pull/82#issuecomment-7324015446) requires account and private-room navigation inside the full game at `/play/fps/`; it supersedes the separate-document/origin allowance and hosting restriction in sections 4.1 and 4.3. Old branch names, kickoff instructions and package sequencing are not the next assignment.
+
 ## 1. Assignment and baseline
 
 Owner: Jesper. Decisions confirmed on 30 November 2026 (Europe/Stockholm). Repository: `capstere/Cartridge-strike2`. Integration branch: `develop/cs3-experience-upgrade`.
@@ -84,7 +86,7 @@ Reference versions must remain explicit. The uploaded donor identifies as 5.6.0,
 | Pause | Resume / Options / Return to lobby. | Resume keeps the current match; Options returns to Pause. |
 | News | Readable centered release notes with small metadata. | Main. |
 
-Profile, account, invitation, family-room and ordinary private-lobby documents must use the same visual components and navigation language even where separate origins/pages remain necessary. Keep existing access scopes, remembered grants, stable family URL and account protections. Do not introduce a hosting/authentication migration to solve styling.
+**Historical scope, superseded by #82's [unified app contract](../unified-app/README.md):** Profile, account, invitation, family-room and ordinary private-lobby documents must use the same visual components and navigation language even where separate origins/pages remain necessary. Keep existing access scopes, remembered grants, stable family URL and account protections. Do not introduce a hosting/authentication migration to solve styling.
 
 The main header should not contain a second Options, a second Play/family shortcut, or competing music/fullscreen buttons. Put music controls in Audio and fullscreen in Video. Keep a consistent contextual Back placement on subviews. Selected team must not recolor the global menu: Counter Analysts gold belongs to its swatch/badge/team roster only. Natural colors in world artwork are not navigation accents.
 
@@ -104,7 +106,7 @@ Use semantic parent and return context as explicit navigation state. Opening Opt
 
 Do not implement game Back as unqualified `history.back()`. Reconcile URL/deep-link state with browser Back/Forward so genuine page navigation still works. Restore focus to the opener, preserve applicable configuration, cancel obsolete requests, and prevent history loops. The existing donor stack is not itself the desired solution.
 
-GitHub Pages guest state and Pi account sessions have distinct origins. A visual unification must not pretend they share cookies or IndexedDB. Keep same-origin authenticated requests and existing generation/reset guards. When a document change is necessary, make the return destination and any reconnect explicit and use existing authorization. A simple Options visit from an active room should not disconnect its seat.
+**Historical two-origin flow; see the [current app and migration guide](../unified-app/README.md):** GitHub Pages guest state and Pi account sessions have distinct origins. A visual unification must not pretend they share cookies or IndexedDB. Keep same-origin authenticated requests and existing generation/reset guards. When a document change is necessary, make the return destination and any reconnect explicit and use existing authorization. A simple Options visit from an active room should not disconnect its seat.
 
 ### 4.4 Solo configuration and one normal Start
 
