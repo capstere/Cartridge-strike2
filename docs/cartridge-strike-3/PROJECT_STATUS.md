@@ -10,7 +10,9 @@ The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/f
 
 ## Next work and remaining limits
 
-- Jesper's next feedback defines the next focused UX/gameplay change. Menus, lobby and Options remain areas for refinement; technical release checks do not certify subjective quality.
+- **Selected next assignment: [combat readability and real loading readiness](combat-readability/PLAN.md).** The [Codex prompt](combat-readability/CODEX_PROMPT.md), source findings and three original owner screenshots are prepared. Scope includes mobile proportions/clarity, real loading preparation, seven coherent Riposte-derived firearm profiles and combat HUD. Implementation and acceptance are pending; no new Pi activation is claimed.
+- The wider mobile image has not been reproduced with viewport telemetry. Automatic resolution reduction and the current hit-marker color override are source-confirmed; the plan keeps these separate from hypotheses and visual acceptance.
+- Menus, lobby and Options remain areas for later refinement; technical release checks do not certify subjective quality. Preserve the #82 same-app/same-tab flows throughout the selected upgrade.
 - The [Pi first-match profile](menu-account-polish/PI_FIRST_MATCH.md) identifies glass-pass shader compilation in the documented Floor 5 cold pause. The proposed prototypes were rejected; a complete fix remains open.
 - Installation on physical iPhone/Android remains unverified in the latest receipt. Emulated touch and installed Linux Chromium are separate evidence.
 - Private backup and isolated restore passed for #82; off-device recovery remains unverified. See [recovery guidance](BACKUP_AND_ROLLBACK.md).

@@ -4,6 +4,8 @@ Start with the [current handover](../HANDOVER.md) and [project status](cartridge
 
 The [original CS3 program](cartridge-strike-3/README.md) and [Experience upgrade](cartridge-strike-3/experience-upgrade/README.md) are completed release archives. New work follows Jesper's current feedback and starts from current main.
 
+**Prepared next assignment:** [combat readability and real loading readiness](cartridge-strike-3/combat-readability/PLAN.md), with [Codex execution prompt](cartridge-strike-3/combat-readability/CODEX_PROMPT.md) and the owner's original screenshots. The plan covers mobile dimensions/clarity, seven coherent Riposte-derived weapon profiles and combat feedback. Runtime implementation and acceptance remain pending.
+
 ---
 
 # Cartridge-Strike 2 documentation archive
