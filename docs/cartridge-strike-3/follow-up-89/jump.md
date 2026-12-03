@@ -1,6 +1,6 @@
 # Jump timing and crouch-jump
 
-The comparison uses the #88 game in main `44d95b24` and candidate source `07a2e433` (movement `3ca23bc3`, blocked slide press `fa64c70b`). Both run at 60 Hz with the existing 5.4 m/s jump impulse and 18 m/s² gravity. Protocol 26 sends the physical press separately from its held level and replicates the two timing deadlines. A receiver can replay a landing from a snapshot captured after the press and before contact.
+The comparison uses the #88 game in main `44d95b24` and the rendered candidate `07a2e433` (movement `3ca23bc3`, blocked slide press `fa64c70b`). The subsequent network correction is `03253b1a`. Both run at 60 Hz with the existing 5.4 m/s jump impulse and 18 m/s² gravity. Protocol 26 sends the physical press separately from its held level and replicates the two timing deadlines. A receiver can replay a landing from a snapshot captured after the press and before contact.
 
 ## Before and after
 
@@ -23,7 +23,9 @@ At fixed-step resolution, a press 116.7 ms before contact succeeds and 133.3 ms 
 - Two local Colyseus SDK clients joined a real Floor 5 room. A press and a release arrived in the same authority tick. Both clients received the pending deadline, the crouched upward pose and the same single jump event. Quiet input ticks preserved the held stance. Disabling controls cleared the waiting request for both seats. A second test compared an independently simulated client directly to authority through 12 unacknowledged input steps and SDK replay, including the contact tick. Height, position, vertical velocity and jump timing agreed.
 - Lifecycle checks exercise Solo pause, death, respawn, deployment and Classic round changes. Network admission initializes fresh jump state, and the reconnect test covers rejection of a press carrying the previous control epoch.
 
-All 51 scoped checks passed. Run them from the repository root with the following command.
+Independent review reproduced a same-life pause race. A press at 0.09 m above the floor, falling at 2 m/s, left a pending jump in a snapshot taken before opening Options. After a quick resume, that late acknowledgement restored a deadline of 0.136667 s on the client while the authority held zero. The session now records the last sent input sequence and its SDK epoch at the control transition. It discards cleared movement requests from acknowledgements through that sequence. Newer inputs still replay and newer authoritative buffers still restore normally. With five neutral steps both simulations now land without jumping. With a fresh post-resume press both jump once, even when the press precedes the delayed acknowledgement.
+
+All 53 scoped checks passed. Run them from the repository root with the following command.
 
 ```sh
 node --import ./server/register-shared.mjs --test --test-concurrency=1 \

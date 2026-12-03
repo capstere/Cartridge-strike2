@@ -580,7 +580,10 @@ export class NetworkSession {
           this.metrics.adoptionDistance.push(d);if(this.metrics.adoptionDistance.length>512)this.metrics.adoptionDistance.shift();
           w.dynamics.adopt(this.room.state);
           copyPose(w.actor,s);copyWeaponHandling(w.actor,s.handling);w.actor.weapon=s.weapon;w.actor.inventory=this.view.player?.inventory;
-          if(!this.enabled){w.actor.slideBuffer=0;resetJump(w.actor);}
+          const reset=this.movementResetAt;
+          if(!this.enabled || (reset && this.input.epoch===reset.epoch && this.input.lastProcessed<=reset.sequence)){
+            w.actor.slideBuffer=0;resetJump(w.actor);
+          }
           w.actor.reloadStartedAt=s.handling?.reloadStartedAt||0;w.actor.reloadDuration=s.handling?.reloadDuration||0;
           w.actor.bonusEffect=publicBonus(s);w.actor.reloadUntil=s.reloadUntil;w.actor.cartridge=s.handling?.cartridgeStart || null;w.actor.action=s.actionType?{type:s.actionType}:null;w.actor.alive=s.alive;w.actor.lifeId=s.lifeId;w.game.state.time=this.room.state.time;
           w.game.hostages=this.view.hostages;
@@ -790,6 +793,10 @@ export class NetworkSession {
     this.trigger=false;this.enabled=enabled;this.view.state.paused=!enabled;
     this.keepRocketEffects();
     if(this.room&&this.lifeId&&this.connectionState!=='reconnecting')this.room.send('controls',{enabled,lifeId:this.lifeId,controlEpoch:this.controlEpoch});
+    // A snapshot acknowledging only pre-menu frames may arrive after resume.
+    // The ordered socket puts the next input after the controls command. Its
+    // acknowledgement is the first safe source for transient movement intent.
+    if(this.input)this.movementResetAt={epoch:this.input.epoch,sequence:this.input.sentCount};
     if(enabled&&this.prediction)this.prediction.reset();
     discardMovementRequests(this);
   }

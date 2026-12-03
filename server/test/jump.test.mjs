@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Client} from '@colyseus/sdk';
 import {copyPose} from '../../shared/multiplayer/rules.mjs';
+import {resetJump} from '../../src/fps/movement.mjs';
 import {validateNetworkInput} from '../../shared/multiplayer/protocol.mjs';
 import {createLocalServer} from '../local-server.mjs';
 import {options,ready,send,until} from './helpers.mjs';
@@ -38,6 +39,37 @@ test('a released crouch-jump replays from a still-buffered authoritative snapsho
   assert.equal(session.metrics.replays,12);
   for(const key of ['y','vy','height','onGround','jumpBufferUntil'])assert.equal(predicted[key],actor[key],key);
   assert.equal(game.drainEvents().filter(e=>e.type==='jump'&&e.actorId===actor.id).length,1);
+});
+
+for(const fresh of [false,true])test('a late pre-pause acknowledgement with '+(fresh?'a new resume press':'neutral resume input'),async t=>{
+  const {game,actor,schema,state,session}=await predictedSeat(t);
+  const predicted=session.prediction.world.actor;
+  const snapshot=()=>{copyPose(schema,actor);state.time=game.state.time;};
+  const step=controls=>{
+    session.advanceFrame(performance.now(),controls);
+    const frame=session.input.at(session.input.sentCount);
+    game.stepActors(new Map([[actor.id,validateNetworkInput(frame,actor,state.tick)]]));
+  };
+  const samePose=()=>{
+    for(const key of ['jumpBufferUntil','edgeGraceUntil','jumpHeld','y','vy','onGround'])assert.equal(predicted[key],actor[key],key);
+  };
+  Object.assign(actor,{y:.09,vy:-2,onGround:false});snapshot();session.prediction.reset();
+  step({jump:true,jumpEdge:true});snapshot();samePose();
+  assert(schema.handling.jumpBufferUntil>0);
+  // Controls messages reach the authority. Its earlier snapshot and acknowledgement
+  // are still in flight; the SDK input counter does not reset when opening Options.
+  session.room.send=type=>{assert.equal(type,'controls');resetJump(actor);};
+  session.setInputEnabled(false);session.setInputEnabled(true);samePose();
+  assert.equal(actor.jumpBufferUntil,0);
+  step({jump:false,jumpEdge:fresh});
+  session.input.lastProcessed=1;session.prediction.tick(performance.now());samePose();
+  assert.equal(actor.jumpBufferUntil>0,fresh);
+  // The next acknowledgement belongs to a post-resume frame. Its real buffer
+  // must be restored even though the SDK no longer replays that input.
+  snapshot();session.input.lastProcessed=2;session.prediction.tick(performance.now());samePose();
+  for(let i=0;i<5;i++){step({jump:false,jumpEdge:false});samePose();}
+  assert.equal(actor.onGround,!fresh);
+  assert.equal(game.drainEvents().filter(e=>e.type==='jump'&&e.actorId===actor.id).length,Number(fresh));
 });
 
 test('both seats see the same crouched landing jump after a coalesced press/release and quiet ticks',{timeout:15000},async t=>{
