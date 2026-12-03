@@ -1,8 +1,22 @@
 # Backup and rollback
 
-## Latest verified recovery point — PR #85
+## Latest verified recovery point — PR #88
 
-The Pi is running `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. The retained recovery release is #82 at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, protocol 23, also compatible with account schema 5. The private backup, isolated recovery and public two-client results are in the [#85 production receipt](combat-readability/production.json). Off-device recovery remains unverified.
+The Raspberry Pi runs `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Its `previous` pointer selects #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Both releases use account schema 5. The same-device rehearsal ran #85 on restored account and family data, played a two-client match and checked all 12 family settings after a restart. The backup also contains the private configuration, service definitions and a verified source bundle for #85 and #82. Off-device recovery remains unverified. [Production receipt and backup identifiers](mobile-feel/production.json)
+
+For this release pair, confirm that `current` is #88 and `previous` is #85, then wait for zero rooms and players, including reconnect reservations. The pinned manager switches the client and authority together and verifies public multiplayer. Keep the current schema-5 database and family settings through an ordinary rollback.
+
+```sh
+manager=/opt/cartridge-strike2-pilot/operations/42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca/deploy/online/manage.py
+sudo /usr/bin/python3 -I "$manager" status
+readlink -f /opt/cartridge-strike2-pilot/previous
+sudo /usr/bin/python3 -I "$manager" rollback
+sudo /usr/bin/python3 -I "$manager" verify
+```
+
+## Previous verified recovery point — PR #85
+
+On 2 December the Pi ran `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Its retained recovery release was #82 at `6d2684f8e735480fceb6a79d83aa74a121a09b2b`, protocol 23, also compatible with account schema 5. The private backup, isolated recovery and public two-client results are in the [#85 production receipt](combat-readability/production.json). Off-device recovery remains unverified.
 
 ## Previous verified recovery point — PR #82
 

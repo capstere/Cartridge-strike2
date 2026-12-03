@@ -4,32 +4,30 @@ Updated **3 December 2026**. This is the starting point for a new ChatGPT or Cod
 
 ## Released game and production evidence
 
-[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [#85 production receipt](docs/cartridge-strike-3/combat-readability/production.json)
+[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [#88 production receipt](docs/cartridge-strike-3/mobile-feel/production.json)
 
-Jesper played and approved #85. The Raspberry Pi and the public Pages entry were verified on 2026-12-02 21:25 UTC. [Release approval](https://github.com/capstere/Cartridge-strike2/pull/85#issuecomment-7357710656)
+PR #88 for issue #87 is live on the Raspberry Pi. Production verification finished at 2026-12-03 10:47 UTC. The canonical HTTPS client and running authority reported the same contract.
 
-| Running release | Verified identity |
+| Production identity | Verified value |
 | --- | --- |
-| Pi and Pages revision | `65596ae1f38c38c414d46aae42d735334f8bdbbe` (#85) |
-| Game build | `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84` |
-| Network protocol | 24 |
-| Pi recovery revision | `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82), protocol 23 |
+| Pi release | `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca` (#88 merge) |
+| Game build | `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3` |
+| Network protocol | 25 |
+| Pi rollback target | `65596ae1f38c38c414d46aae42d735334f8bdbbe` (#85), build `355e2320`, protocol 24 |
 
-Two independent clients played over the public HTTPS/WSS endpoint. The signed-in browser deployed in Solo and retained its room seat, class, host state and socket through Options → Back in Family, Create and Join. Leave returned to signed-in Main on all three routes. All three sockets closed, with zero extra tabs or app departures. The Pages entry offered old saves for export and returned to the signed-in game's import screen. Post-activation checks compared the original account, loadout and progression records, family settings and access configuration against the private backup. The final probe counted zero rooms and players. Recheck the running revision before a future deployment. [Production measurements](docs/cartridge-strike-3/combat-readability/production.json)
+A returning test account signed in and deployed in Solo. On Family play, Create room and Join room, Options → Back retained the same socket, player seat, class and host or guest role. Leave closed each socket and returned to signed-in Main in the original tab and document. Two independent public clients moved, fired and reloaded on Floor 5. In emulated touch Chromium, the player opened and closed the map, then moved and looked while holding and releasing one grenade. [Production measurements](docs/cartridge-strike-3/mobile-feel/production.json)
 
-## PR #88 merged — production activation pending
+The manager switched releases with zero occupied or reserved rooms. A private same-Pi restore ran #85 with two clients before activation. After the public checks, all original account, loadout and progression rows matched the backup, as did the family settings and access configuration. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 
-On 3 December 2026, Jesper authorized merging [PR #88](https://github.com/capstere/Cartridge-strike2/pull/88). The reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8` merged into `main` as `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, completing implementation issue #87. All 17 applicable GitHub jobs passed on that head; three jobs were skipped by their workflow conditions. The final code review had no findings and both earlier review threads were resolved. [Final delivery and review receipt](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399)
+## PR #88 implementation and review
 
-This merge task did not activate the candidate on the Raspberry Pi. The latest verified Pi release remains #85 in the production evidence above; an automatic Pages update does not establish a Pi activation. The isolated candidate uses build `5b4a5b97`, protocol 25. Physical iPhone/Android input and installation, physical controller feel and human headphone listening remain unverified.
-
-The next scoped assignment should start from current `main`, including this merge. If it includes releasing #88, follow the [recovery procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md): recheck actual releases and room occupancy, preserve current private state, activate the matching client/server release, verify public gameplay and account/room navigation, and record a new production receipt. Do not repeat the completed #87 implementation.
+The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8`. All 17 applicable jobs passed there, with three conditional skips. The two earlier review threads were resolved. Later commit `261d5c6a` changed documentation only. [Final review](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399) · [Mobile controls, movement sound and injury measurements](docs/cartridge-strike-3/mobile-feel/STATUS.md)
 
 ## What a new session should do
 
-1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#85 production receipt](docs/cartridge-strike-3/combat-readability/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
+1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#88 production receipt](docs/cartridge-strike-3/mobile-feel/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. [PR #88](https://github.com/capstere/Cartridge-strike2/pull/88) has merged the [mobile feel implementation](docs/cartridge-strike-3/mobile-feel/STATUS.md) for [issue #87](https://github.com/capstere/Cartridge-strike2/issues/87). Its evidence includes before/after captures, recorded stereo movement and independent review. The isolated [playable preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) was verified at build `5b4a5b97`, protocol 25. Use the merge checkpoint above and the latest production receipt to determine remaining release work.
+3. Physical iPhone and Android input and installation, physical controller feel, subjective gameplay feel, and listening on phones or headphones remain unverified for #88. The [mobile evidence](docs/cartridge-strike-3/mobile-feel/STATUS.md) identifies the hardware and recordings used.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
@@ -60,6 +58,7 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 | Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Floor 5 first-match rendering | A matched fresh native Pi trial measured a 4,883 ms pause on main. The published release warms the required draws inside loading. [Raw timing, movies and trade-offs](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Physical mobile installation and feel | The #82 receipt leaves installation on physical iPhone/Android untested. Touch emulation, hosted WebKit/Windows and installed Linux Chromium do not establish physical-phone behavior or finger-to-photon/speaker latency. |
+| Pi health timer | The scheduled check already failed on #85. Its configured script path is absent from both packaged runtimes. Direct authority and connector readiness checks passed on #88. Repairing the scheduled check remains open. [Production receipt](docs/cartridge-strike-3/mobile-feel/production.json) |
 | Disaster recovery | A private same-device backup/restore is documented. Off-device recovery remains unverified in the [recovery guide](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md). |
 
 ## Existing family-room behavior

@@ -1,20 +1,20 @@
 # Persistent project status
 
-## Latest gameplay release — PR #85 published
+## Latest gameplay release — PR #88 published on the Pi
 
-At 2026-12-02 21:25 UTC, the running Pi and public Pages entry were verified at `65596ae1f38c38c414d46aae42d735334f8bdbbe` (#85), build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Pi recovery points to `6d2684f8e735480fceb6a79d83aa74a121a09b2b` (#82), protocol 23. The public browser exercised registration, sign-in, Solo, all three room routes and Pages save transfer. Two clients exercised the production authority. [Production receipt](combat-readability/production.json) · [Owner approval](https://github.com/capstere/Cartridge-strike2/pull/85#issuecomment-7357710656)
+At 2026-12-03 10:47 UTC, the Raspberry Pi served the #88 merge `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. The public client contract matched the running server. The retained rollback release is #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e2320`, protocol 24. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](mobile-feel/production.json)
+
+The signed-in browser deployed in Solo and entered Family, Create and Join. Options → Back retained the authoritative seat and socket on all three routes. Leave returned to signed-in Main in the same document. Two public SDK clients moved, fired and reloaded. Pi Chromium exercised the compact and expanded minimap and a three-contact grenade throw with emulated touch. A private #85 restore passed before cutover, and post-release comparisons preserved the original account rows and family state. The scheduled readiness check has a pre-existing missing-script error. Direct server and tunnel checks passed. [Recovery guide](BACKUP_AND_ROLLBACK.md)
 
 **Start a new session with [HANDOVER.md](../../HANDOVER.md).** It contains the current player entry, owner decisions, next-work guidance and open verification limits. Later documentation commits may advance `main` and Pages without a new Pi activation; verify the actual running release separately.
 
-The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
+The earlier #85 release also verified registration and the one-time transfer of saves from the Pages origin. [#85 receipt](combat-readability/production.json) · [Unified app and save transfer guide](unified-app/README.md)
 
 ## Mobile feel implementation for issue #87 — merged in PR #88
 
 On 3 December 2026, [PR #88](https://github.com/capstere/Cartridge-strike2/pull/88) merged reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8` into `main` at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`; implementation issue #87 is closed as completed. All 17 applicable jobs passed on the reviewed head, with three conditional skips, no final review findings and both earlier threads resolved. [Final delivery receipt](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399)
 
-This GitHub merge did not activate #88 on the Pi. The latest verified production release above is still #85. Start new work from current `main`; any #88 release must separately verify current private state, recovery and actual public activation. Physical-phone input and installation, physical controller feel and human headphone listening remain open.
-
-The isolated Raspberry Pi candidate uses gameplay revision `6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c`, build `5b4a5b97`, protocol 25. It adds direct touch throws, the compact map, Riposte movement sound and the final injury composite. The client and authority use the same Rush and slide rules while a grenade is prepared. The comparison starts at published #85. [Preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Before and after, device coverage and listening evidence](mobile-feel/STATUS.md)
+The release adds direct touch throws, the compact minimap, Riposte movement sound and injury feedback. The client and authority use the same Rush and slide rules while a grenade is prepared. Physical phone input and installation, controller feel, human listening and subjective gameplay feel remain unverified. [Implementation evidence and recordings](mobile-feel/STATUS.md)
 
 ## Published combat and loading changes
 

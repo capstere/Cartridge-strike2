@@ -1,5 +1,7 @@
 # Mobile controls, movement sound and injury feedback
 
+The Raspberry Pi serves the reviewed #88 build at merge `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, protocol 25. [Play the published game](https://cs2.capstere.com/play/fps/) · [Production receipt](production.json) · [Touch controls and minimap in production](production-touch.jpg)
+
 [Play the isolated Raspberry Pi preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Owner brief and original reference images](README.md) · [Issue #87](https://github.com/capstere/Cartridge-strike2/issues/87)
 
 The preview runs gameplay revision `6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. The comparison uses the published #85 build `355e2320`. The branch starts at main `6cbd53c5`, which contains the production receipt. The preview has its own accounts, progression and family room. The quick tunnel is reachable while its Pi connector runs. [Published #85 receipt](../combat-readability/production.json)
