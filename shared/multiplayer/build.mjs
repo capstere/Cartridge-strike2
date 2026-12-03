@@ -4,10 +4,10 @@ export const CONTRACT = Object.freeze({
   "protocolVersion": 25,
   "protocolHash": "03cf341943bec06139b9fb6e0a53c221acafffb79125522de0228f64f6e0dd52",
   "configHash": "d4afebd24cbaa19fa8b46a955fd794eebce06309333ec5c0614404430ac64734",
-  "buildHash": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "buildHash": "ec993c2eeb79f1a6b091d18f4858a01cf6f2469533e5f2ad9f661ad20cc985ef",
   "tickRate": 60,
   "patchMs": 50,
   "mapId": "floor5-prepared",
   "mapHash": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
-  "collisionHash": "a5351e073a01ac95466acf4346acf9812f4265224e56712ce3e889085a42b6d9"
+  "collisionHash": "929ed754e2b947532d89e16e56b6574c271f27e2bdc4dcbb0de1976aa5075ce7"
 });

@@ -7,6 +7,30 @@ import {resolveProjectScene,floor5Baseline,projectWallPieces} from '../../furnit
 
 import {cabinExclusions} from '../../furniture-editor/build/walkable-spaces.mjs?v=5.8.0';
 
+import {proceduralOf,diningChairParts,deskParts,legacyTableParts} from '../../furniture-editor/library/procedural.mjs?v=5.8.0';
+import {modelFront} from '../../furniture-editor/model-alignment.mjs?v=5.8.0';
+
+// The studio gives these open frames a single movement footprint. The shot
+// query uses their actual upright seat, back, tabletop and legs instead.
+function furnitureRayParts(item){
+ if(item.collision==='none'||(item.wallMount&&item.wallRoll))return;
+ const shape=proceduralOf(item)?.shape;
+ let build;
+ if(shape==='dining-chair'||(!item.assetId&&item.kind==='chair'))build=diningChairParts;
+ else if(shape==='desk'||shape==='table')build=deskParts;
+ else if(!item.assetId&&['table','desk','coffee-table'].includes(item.kind))build=legacyTableParts;
+ else return;
+ const across=modelFront(item).endsWith('x');
+ const mirrorX=item.mirrored&&!across?-1:1,mirrorZ=item.mirrored&&across?-1:1;
+ const angle=item.yaw||0,c=Math.cos(angle),s=Math.sin(angle),parts=[];
+ const add=(x,y,z,w,h,d)=>{
+  x*=mirrorX;z*=mirrorZ;
+  parts.push({x:item.x+c*x+s*z,y:(item.elevation||0)+y,z:item.z-s*x+c*z,w,h,d});
+ };
+ build(item,add);
+ return parts;
+}
+
 const polygon=r=>[[r.x0,r.z0],[r.x1,r.z0],[r.x1,r.z1],[r.x0,r.z1]];
 const point=p=>({x:p.x,y:0,z:p.z,yaw:p.yaw||0});
 const doorKind=k=>['door','card-door','elevator-door','terrace-door'].includes(k);
@@ -38,7 +62,7 @@ export function levelProjectToWorldData(input){
   door.startElevator=true;door.lockedUntilImplemented=false;
  }
  const obstacles=[...scene.fixed,...scene.items.map(o=>({id:o.id,name:o.assetName||o.kind,
-  polygon:corners(o),x:o.x,z:o.z,w:o.w,d:o.d,elevation:o.elevation||0,height:o.height,kind:o.kind,roomId:o.roomId,yaw:o.yaw,collision:o.collision||'solid',studioVisual:true}))];
+  polygon:corners(o),x:o.x,z:o.z,w:o.w,d:o.d,elevation:o.elevation||0,height:o.height,kind:o.kind,roomId:o.roomId,yaw:o.yaw,collision:o.collision||'solid',studioVisual:true,rayParts:furnitureRayParts(o)}))];
  const hints=project.navHints.length?project.navHints:doors.filter(d=>!d.blocked).map(d=>{
   const dx=d.b[0]-d.a[0],dz=d.b[1]-d.a[1],n=Math.hypot(dx,dz),x=d.center[0],z=d.center[1];
   return {id:'NH-'+d.id,points:[[x-dz/n*.7,z+dx/n*.7],[x,z],[x+dz/n*.7,z-dx/n*.7]]};

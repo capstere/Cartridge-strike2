@@ -22,7 +22,7 @@ test('the Meltem pilot is selectable only in its reviewed modes',async()=>{
 });
 
 test('Meltem retains all source collision volumes, layered routes and the ten reviewed spawn anchors',()=>{
-  assert.equal(world.staticBoxes.length,791);
+  assert.equal(world.staticBoxes.length,791+2); // source volumes and the two shot-only pier chapel jambs
   assert.deepEqual(world.navigation.statistics,{nodes:5376,edges:31504,source:'Riposte layered walk graph'});
   for(const a of world.anchors.analysts)for(const b of world.anchors.counterAnalysts){
     assert.ok(world.canOccupy(a.x,a.z,.215,1.7,a.y)&&world.canOccupy(b.x,b.z,.215,1.7,b.y));
@@ -156,3 +156,15 @@ for(const {id,volumes,nodes,goals,zone} of variants){
     }
   });
 }
+
+
+test('Meltem chapel jambs stop shots on their visible face and leave the entrance open',()=>{
+ for(const side of [-1,1]){
+  const p={x:-37,y:1.55,z:side*1.04},direction={x:-1,y:0,z:0};
+  const hit=world.raycast(p,direction,.8);
+  assert.ok(Math.abs(hit.distance-.37)<1e-6);
+  assert.equal(world.staticBoxes.find(b=>b.id===hit.id).rayOnly,true);
+  assert.equal(world.raycast({...p,z:side*.95},direction,.8),null);
+  assert.ok(Math.abs(world.raycast({...p,z:side*1.25},direction,.8).distance-.4)<1e-6);
+ }
+});

@@ -56,3 +56,20 @@ export function upgradeLegacyOrangeChair(project){let count=0;
 export function proceduralOf(item){return PROCEDURAL_MAP.get(item?.assetId)||null;}
 export function placementRole(item){return proceduralOf(item)?.placement||'floor';}
 export function roundTable(item){return proceduralOf(item)?.shape==='round';}
+
+/** Local box geometry used by both the rendered furniture and its hitscan surfaces. */
+export function diningChairParts({w,d},put,body,metal){
+ put(0,.46,0,w,.075,d,body);
+ put(0,.73,d*.31,w,.48,.06,body);
+ for(const x of [-w*.32,w*.32])for(const z of [-d*.32,d*.32])put(x,.225,z,.026,.45,.026,metal);
+}
+export function deskParts({w,d,height},put,top,metal){
+ put(0,height-.035,0,w,.07,d,top);
+ const legTop=height-.06;
+ for(const x of [-w*.44,w*.44])for(const z of [-d*.4,d*.4])put(x,legTop/2,z,.045,legTop-.04,.045,metal);
+}
+// Early LevelProject files store these tables by kind without a catalog asset.
+export function legacyTableParts({w,d,height},put,top,metal){
+ put(0,height-.04,0,w,.08,d,top);
+ for(const x of [-1,1])for(const z of [-1,1])put(x*(w/2-.06),height/2,z*(d/2-.06),.05,height,.05,metal);
+}
