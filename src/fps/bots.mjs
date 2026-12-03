@@ -59,7 +59,9 @@ export class BotController {
     this.machine.add('objective', new ObjectiveState()).add('combat', new CombatState()).add('investigate', new InvestigateState()).changeTo('objective');
     this.mode = 'objective'; this.nextDecision = 0; this.nextPath = 0; this.path = []; this.goal = null;
     this.teamOrder = null;
-    this.target = null; this.records = []; this.heardSerial = 0; this.nextGrenade = game.state.time + 5;
+    this.target = null; this.records = []; this.nextGrenade = game.state.time + 5;
+    // Sound events outlive a controller. A new life can hear the next event.
+    this.heardSerial = game.eventSerial;
     this.stuckTime = 0; this.replans = 0; this.lastPosition = position(actor); this.lastProgress = game.state.time; this.lastReplan = game.state.time;
     this.command = {}; this.distanceTravelled = 0;
     this.routeJobs = {tactical:null,movement:null};
@@ -184,12 +186,13 @@ export class BotController {
       input.yaw = actor.yaw + Math.max(-turn, Math.min(turn, angleDelta(this.aimGoal.yaw, actor.yaw)));
       input.pitch = actor.pitch + Math.max(-turn, Math.min(turn, this.aimGoal.pitch - actor.pitch));
     }
-    if(input.fire&&!friendlyLineClear(this))input.fire=false;
-    if (input.fire && !game.config.botFire) input.fire = false;
-    // A cached visual record must not allow a shot after the target crosses a
-    // wall/smoke between perception ticks. Recheck physical sight each shot.
-    if (input.fire && this.target && !game.canSee(eye(actor), eye(this.target.entity))) input.fire = false;
-    if (input.fire && !this.canFireBurst()) input.fire = false;
+    if (input.fire) {
+      // A cached firing command can span death, respawn or loss of physical sight.
+      // Respawn removes the previous life's Yuka record even when the seat is reused.
+      const target = this.target;
+      input.fire = !!target && target.entity.alive && this.memory.getRecord(target.entity) === target &&
+        game.config.botFire && friendlyLineClear(this) && game.canSee(eye(actor), eye(target.entity)) && this.canFireBurst();
+    }
     const travelled = distance(actor, this.lastPosition);
     this.distanceTravelled += travelled; this.lastPosition = position(actor);
     if (travelled > .006) this.lastProgress = now;

@@ -114,7 +114,19 @@ export function createPhysics(description,data){
   // Decorative objects remain visible but never enter the physical broadphase.
   const decorativeIds=data.__custom?new Set(data.obstacles.filter(o=>o.collision==='none').map(o=>o.id)):new Set();
   const staticBoxes=description.boxes.filter(b=>b.w>0&&b.h>0&&b.d>0&&!decorativeIds.has(b.id)&&!b.decorative).map(b=>({...b,cos:Math.cos(b.angle||0),sin:Math.sin(b.angle||0)}));
-  for(const b of staticBoxes)boxIndex.insert(b,boxBounds(b));
+  const furnitureParts=new Map(data.obstacles.filter(o=>o.rayParts).map(o=>[o.id,o.rayParts]));
+  const rayIndex=furnitureParts.size?new SpatialIndex():boxIndex;
+  for(const b of staticBoxes){
+    const bounds=boxBounds(b);
+    boxIndex.insert(b,bounds);
+    if(rayIndex===boxIndex)continue;
+    const parts=furnitureParts.get(b.id);
+    if(!parts){rayIndex.insert(b,bounds);continue;}
+    for(const part of parts){
+      const rayBox={...part,id:b.id,material:b.material,angle:b.angle,cos:b.cos,sin:b.sin};
+      rayIndex.insert(rayBox,boxBounds(rayBox));
+    }
+  }
   // Low glazing rails stay physical, but can be stepped over inside a broken,
   // standing-height pane. Keep them out of the immutable triangle tree.
   const glassRails=new Map(),activeGlassRails=new Set(),railIndex=new SpatialIndex(),railScratch=[];
@@ -266,7 +278,17 @@ export function createPhysics(description,data){
     // Standing is legal only if the extra head volume is clear, including tables and lintels.
     const y=actor.y||0,r=actor.radius||ACTOR_RADIUS;
     if(y+height>CEILING_HEIGHT+.001)return false;
-    for(const b of boxIndex.nearby(actor.x,actor.z,r))if(b.y+b.h/2>y+(actor.height||1.08)-.02&&b.y-b.h/2<y+height&&circleHitsBox(actor.x,actor.z,r,b))return false;
+    // Sweep only the additional head volume. The same capsule and Octree
+    // used by move include the solid underside of standalone table surfaces.
+    capsule.radius=r;
+    capsule.start.set(actor.x,y+(actor.height||height)-r,actor.z);
+    capsule.end.set(actor.x,y+height-r,actor.z);
+    const contact=octree.capsuleIntersect(capsule);
+    if(contact && contact.depth>EPS)return false;
+    for(const b of dynamicIndex.query(actor.x,actor.z,r,motionScratch)){
+      const radius=capsuleFootprintRadius(b,y,height,r);
+      if(b.y+b.h/2>y+(actor.height||height)-.02 && radius>0 && circleHitsBox(actor.x,actor.z,radius,b))return false;
+    }
     return true;
   }
   function move(actor,dx,dy,dz){
@@ -343,8 +365,8 @@ export function createPhysics(description,data){
       const t=Math.max(0,enter);const normal=[0,0,0];if(axis>=0)normal[axis]=sign;
       best=t;hit={distance:t,point:{x:o.x+dir.x*t,y:o.y+dir.y*t,z:o.z+dir.z*t},normal:{x:b.cos*normal[0]+b.sin*normal[2],y:normal[1],z:-b.sin*normal[0]+b.cos*normal[2]},id:b.id,material:b.material};
         };
-    const testCell=(ix,iz)=>{const key=`${ix},${iz}`,cell=boxIndex.cells.get(key);if(cell)for(const b of cell)test(b);if(!staticOnly){const moving=dynamicIndex.cells.get(key);if(moving)for(const b of moving)test(b);}};
-    const size=boxIndex.size,sx=Math.sign(dir.x),sz=Math.sign(dir.z);
+    const testCell=(ix,iz)=>{const key=`${ix},${iz}`,cell=rayIndex.cells.get(key);if(cell)for(const b of cell)test(b);if(!staticOnly){const moving=dynamicIndex.cells.get(key);if(moving)for(const b of moving)test(b);}};
+    const size=rayIndex.size,sx=Math.sign(dir.x),sz=Math.sign(dir.z);
     let ix=Math.floor(o.x/size),iz=Math.floor(o.z/size);
     const deltaX=sx?size/Math.abs(dir.x):Infinity,deltaZ=sz?size/Math.abs(dir.z):Infinity;
     let nextX=sx?((ix+(sx>0?1:0))*size-o.x)/dir.x:Infinity;

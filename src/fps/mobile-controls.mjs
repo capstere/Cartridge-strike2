@@ -168,6 +168,7 @@ export class MobileControls {
           if (this.grenadePointer===null) this.onGrenade?.('cycle');
           return;
         }
+        if(action==='jump' && !this.state.jump)this.jumpEdge=true;
         if(action==='crouch' && !this.state.crouch)this.crouchEdge=true;
         if (action==='run') {
           if(this.scopeSteady){
@@ -273,7 +274,7 @@ export class MobileControls {
     if (this.autoFire) this.state.fire = false;
   }
 
-  input() { const frame={...this.state,fire:this.state.fire||!!this.firePulse,crouchEdge:!!this.crouchEdge};this.crouchEdge=false;this.firePulse=false;return frame; }
+  input() { const frame={...this.state,fire:this.state.fire||!!this.firePulse,crouchEdge:!!this.crouchEdge,jumpEdge:!!this.jumpEdge};this.crouchEdge=false;this.jumpEdge=false;this.firePulse=false;return frame; }
 
   cancelGrenade() {
     // A quick tap may still await authority after the finger is up.
@@ -288,7 +289,7 @@ export class MobileControls {
   // Weapon changes release held actions without stealing the thumbs' drag ownership.
   clearActions({preserveGrenade=false}={}) {
     if(!preserveGrenade)this.cancelGrenade();
-    this.crouchEdge=false;this.firePulse=false;
+    this.crouchEdge=false;this.jumpEdge=false;this.firePulse=false;
     if (this.scopedFinger!=null) this.scopeTrigger?.('cancel');
     this.scopedFinger=this.steadyPointer=null;this.state.steady=false;
     for(const id of this.buttonDrags?.keys()||[])if(id!==this.grenadePointer)this.buttonDrags.delete(id);

@@ -10,13 +10,14 @@ import {parseArgs} from 'node:util';
 const {values}=parseArgs({options:{
   root:{type:'string',default:'.'},out:{type:'string'},
   maps:{type:'string',default:'floor5-prepared,compact-arena,meltem,embruns,tephra'},
-  diagnose:{type:'boolean',default:false},profiles:{type:'string',default:'authority,solo'},seeds:{type:'string',default:'17,42,93'},ticks:{type:'string',default:'1800'},
+  ffa:{type:'boolean',default:false},diagnose:{type:'boolean',default:false},profiles:{type:'string',default:'authority,solo'},seeds:{type:'string',default:'17,42,93'},ticks:{type:'string',default:'1800'},
 }});
 const root=pathToFileURL(resolve(values.root)+'/'),ticks=Number(values.ticks);
 assert(Number.isSafeInteger(ticks)&&ticks>=60);
 const {createHeadlessSimulation,loadHeadlessWorld}=await import(new URL('server/headless.mjs',root));
 const {NETWORK_CONFIG,CLASSIC_NETWORK_CONFIG}=await import(new URL('shared/multiplayer/rules.mjs',root));
 const {Game}=await import(new URL('src/fps/game.mjs',root));
+const {respawnActor}=await import(new URL('src/fps/action-rules.mjs',root));
 const {prepareNetworkWorld}=await import(new URL('shared/multiplayer/world.mjs',root));
 const players=Object.fromEntries(['analysts','counterAnalysts'].flatMap(team=>
   Array.from({length:5},(_,i)=>[team+'-'+i,team==='analysts'&&i===0?'human':'bot'])));
@@ -31,28 +32,35 @@ const report={cpu:cpus()[0]?.model,temperatureAtStartC:await temperature(),loadA
   node:process.version,arch:process.arch,ticksPerRun:ticks,runs:[]};
 for(const profile of values.profiles.split(','))for(const seed of values.seeds.split(',').map(Number))for(const mapId of values.maps.split(',')){
   assert(['authority','solo'].includes(profile));
-  const startup=performance.now(),classic=mapId==='floor5-prepared';
+  const startup=performance.now(),classic=!values.ffa&&mapId==='floor5-prepared';
+  const mode=values.ffa?'ffa':classic?'classic':'endless';
   let game,advance,sourceHash;
   if(profile==='authority'){
     const roomSeats=Object.fromEntries(Object.keys(players).map(id=>[id,'human']));
     const sim=await createHeadlessSimulation({mapId,seed,controllers:roomSeats,
-      config:{...(classic?CLASSIC_NETWORK_CONFIG:NETWORK_CONFIG),buyTime:1}});
+      config:{...(classic?CLASSIC_NETWORK_CONFIG:NETWORK_CONFIG),mode,buyTime:1}});
     sourceHash=sim.sourceHash;game=sim.game;prepareNetworkWorld(game.world);
     // The room first allocates human seat templates, then assigns its vacant
     // seats to bots before beginRound constructs their real controllers.
     for(const a of game.actors)a.controllerType=players[a.id];
     game.state.round=0;game.beginRound();
+    if(values.ffa){
+      // Room admission and bot fills choose a free-for-all spawn before live ticks.
+      for(const actor of game.actors)actor.alive=false;
+      for(const actor of game.actors)assert(respawnActor(game,actor));
+    }
     if(classic)game.world.networkDynamics.elevatorOpenAt=Math.max(0,game.state.buyDeadline-1.5);
     sim.controllers.bind('driver','analysts-0');
     advance=input=>sim.tick(new Map([['driver',input]]));
   }else{
     const loaded=await loadHeadlessWorld(mapId),world=loaded.world;sourceHash=loaded.sourceHash;
     game=new Game(world,{seed,controllers:players,localPlayerId:'analysts-0',
-      config:{mode:classic?'classic':'endless',buyTime:1,wanderers:false,zombies:false,danceman:false}}).start();
+      config:{mode,buyTime:1,wanderers:false,zombies:false,danceman:false}}).start();
     advance=input=>{game.step(1/60,input);return game.drainEvents();};
   }
   const readyMs=performance.now()-startup,world=game.world;
-  assert.equal(game.actors.filter(a=>a.bot).length,9);
+  const expectedBots=values.ffa && profile==='solo'?7:9;
+  assert.equal(game.actors.filter(a=>a.bot).length,expectedBots);
   const tickWork=[],tickRoute=[],tickStarts=[],botStartsPerTick=[],sliceTimes=[],requestWork=[],responseTicks=[],slowQueries=[];
   let tick=0,starts=0,botStarts=0,spent=0,finished=0,empty=0,shots=0,kills=0,earlyShots=0;
   const objectives={plantStarts:0,defuseStarts:0,plants:0,defuses:0,rescues:0,results:[]};
@@ -96,19 +104,31 @@ for(const profile of values.profiles.split(','))for(const seed of values.seeds.s
     if(path?.length)requestToPath.push(tick-(firstRequests.get(previous)??tick));
     return path;
   };
+  const tickBotWork=[];
+  const updateBot=botPrototype.update;
+  let botWork=0,botUpdates=0,botTotalMs=0;
+  botPrototype.update=function(dt){
+    const start=performance.now();
+    const input=updateBot.call(this,dt);
+    botWork+=performance.now()-start;
+    botUpdates++;
+    return input;
+  };
   let activeAt=null;
+  const cpuAtStart=process.cpuUsage();
   for(;tick<ticks;tick++){
-    starts=0;botStarts=0;spent=0;
+    starts=0;botStarts=0;spent=0;botWork=0;
     const input={yaw:Math.sin(tick/180)*Math.PI,forward:tick%180<110?.8:0,
       strafe:tick%240<100?.35:-.35,fire:tick%90<20,reload:tick%480===0};
     const start=performance.now(),events=advance(input),elapsed=performance.now()-start;
     if(game.phase==='active'){
       activeAt??=tick;
-      if(firstMovement.size<9)for(const a of game.actors){
+      if(firstMovement.size<expectedBots)for(const a of game.actors){
         if(a.bot&&a.moving>.1&&!firstMovement.has(a.id))firstMovement.set(a.id,tick-activeAt);
       }
     }
-    tickWork.push(elapsed);tickRoute.push(spent);tickStarts.push(starts);botStartsPerTick.push(botStarts);
+    botTotalMs+=botWork;
+    tickWork.push(elapsed);tickBotWork.push(botWork);tickRoute.push(spent);tickStarts.push(starts);botStartsPerTick.push(botStarts);
     for(const event of events){
       if(event.type==='shot'){shots++;if(event.reactionAt>event.time+1e-7)earlyShots++;}
       if(event.type==='kill')kills++;
@@ -127,12 +147,16 @@ for(const profile of values.profiles.split(','))for(const seed of values.seeds.s
       if(a.bot.stuckTime>.5)behavior.stuckOverHalfSecond++;
     }
   }
+  const cpuUsed=process.cpuUsage(cpuAtStart);
+  botPrototype.update=updateBot;
   if(advanceRoute)botPrototype.advanceRoute=advanceRoute;
   const actors=game.actors.filter(a=>a.bot);
   assert.equal(earlyShots,0);assert(tickStarts.some(n=>n>0));
   assert(actors.every(a=>[a.x,a.y,a.z].every(Number.isFinite)&&world.scopeAllowed(a.x,a.z,a.radius)));
-  const row={mapId,sourceHash,profile,mode:classic?'classic':profile==='authority'?'tdm':'endless',seed,readyMs:Number(readyMs.toFixed(1)),
-    tickMs:quantiles(tickWork),routeWorkPerTickMs:quantiles(tickRoute),startsPerTick:quantiles(tickStarts),botStartsPerTick:quantiles(botStartsPerTick),
+  const row={mapId,sourceHash,profile,mode:mode==='endless'&&profile==='authority'?'tdm':mode,seed,readyMs:Number(readyMs.toFixed(1)),
+    cpuMsPerTick:Number(((cpuUsed.user+cpuUsed.system)/1000/ticks).toFixed(3)),
+    meanMsPerBotUpdate:Number((botTotalMs/botUpdates).toFixed(4)),botUpdates,
+    tickMs:quantiles(tickWork),botWorkPerTickMs:quantiles(tickBotWork),routeWorkPerTickMs:quantiles(tickRoute),startsPerTick:quantiles(tickStarts),botStartsPerTick:quantiles(botStartsPerTick),
     routeSliceMs:quantiles(sliceTimes),completedRequestCpuMs:quantiles(requestWork),responseTicks:quantiles(responseTicks),
     firstMovementFromActiveTicks:Object.fromEntries(firstMovement),
     requestToUsefulPathTicks:advanceRoute?quantiles(requestToPath):null,

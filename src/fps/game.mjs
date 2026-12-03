@@ -3,7 +3,7 @@ import {BONUSES,activeBonus,bonusTick,bonusOrigin,eligibleBonusKill,earnBonusKil
 import {applyClassPurchase,equippedDefinition,quoteClass} from './arsenal.mjs';
 import {purchaseReasons} from './game-english.mjs';
 import {resetRush,interruptRush,rushReady,queueShot,takeReadyShot} from './rush.mjs';
-import {moveActor,moveBody} from './movement.mjs';
+import {moveActor,moveBody,resetJump} from './movement.mjs';
 import {rejoinNavigation} from './body-recovery.mjs';
 import {populateZombies,tickZombies,tickDance,reactZombie} from './zombies.mjs';
 import {zombieRay,zombiePosition} from './zombie-poses.mjs';
@@ -124,6 +124,7 @@ export class Game {
   }
   beginRound() {
     this.beforeBeginRound?.();
+    this.jumpEdge=false;
     this.world.glass?.reset();
     const s = this.state;
     if (s.pendingDifficulty) { s.difficulty = s.pendingDifficulty; s.pendingDifficulty = null; }
@@ -140,10 +141,10 @@ export class Game {
       Object.assign(actor, { ...point(spawn), yaw: spawn.yaw ?? 0, pitch: 0, hp: this.config.health, alive: true,
         height: this.config.standingHeight, vy: 0, onGround: true, crouching: false, reloadUntil: 0, reloadStartedAt:0, reloadDuration:0,
         nextShot: s.time, action: null, moving: 0, distanceWalked: 0, recoil: 0,
-        lastStep: s.time, fireHeld: false, interactHeld: false, jumpHeld: false, lastWeapon: 'knife', hurtTime: -Infinity, hurtDirection: null, deathAt: null, deathCause: null, deathVariant: '',
+        lastStep: s.time, fireHeld: false, interactHeld: false, lastWeapon: 'knife', hurtTime: -Infinity, hurtDirection: null, deathAt: null, deathCause: null, deathVariant: '',
         weapon: actor.inventory.primary?.id ?? actor.inventory.pistol?.id ?? 'knife',
       });
-      actor.directGrenade=null;actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);resetWeaponHandling(actor);clearFlash(actor);
+      actor.directGrenade=null;actor.cartridge=null;actor.waitTriggerRelease=false;resetRush(actor);resetJump(actor);resetWeaponHandling(actor);clearFlash(actor);
       actor.bot = actor.controllerType === 'bot' ? new BotController(this, actor) : null;
     }
     s.hostages = (finiteActionMode(this.config.mode)||this.config.networkSlice && this.config.mode !== 'classic' ? [] : this.world.anchors.hostages).map((p, i) => ({ ...point(p), id: `hostage-${i}`, name: `Hostage ${i + 1}`, height: 1.6, radius: this.config.radius, vy: 0, onGround: true, rescued: false, escortId: null, path: [], pathAt: 0, distanceWalked: 0 }));
@@ -175,25 +176,36 @@ export class Game {
   }
   weaponItem(id) { const w = WEAPONS[id]; return { id, ammo: w.magazine, reserve: w.reserve }; }
   item(actor = this.player) { const w = equippedDefinition(actor); return actor.inventory[w?.slot] ?? null; }
-  pause(value = true) { this.state.paused = Boolean(value); this.accumulator = 0; this.firePress = null; this.crouchEdge=false; for (const a of this.actors) { a.bonusRequest=null;this.interruptCartridge(a);interruptRush(a,this.state.time);a.waitTriggerRelease=false; a.fireHeld = false; a.interactHeld = false; a.jumpHeld = false; a.action = null; } }
+  pause(value = true) { this.state.paused = Boolean(value); this.accumulator = 0; this.firePress = null; this.crouchEdge=false;this.jumpEdge=false; for (const a of this.actors) { a.bonusRequest=null;this.interruptCartridge(a);interruptRush(a,this.state.time);a.waitTriggerRelease=false; a.fireHeld = false; a.interactHeld = false; resetJump(a); a.action = null; } }
   advanceWarmup(dt,input) {
     if(!this.warmupRemaining)return false;
     if(Number.isFinite(input.yaw))this.player.yaw=input.yaw;
     if(Number.isFinite(input.pitch))this.player.pitch=clamp(input.pitch,-1.49,1.49);
+    this.jumpDown=!!input.jump;this.jumpEdge=false;
     this.warmupRemaining=Math.max(0,this.warmupRemaining-Math.max(0,dt));
     if(this.warmupRemaining<EPS)this.warmupRemaining=0;
     this.firePress=null;this.crouchEdge=false;
     return true;
   }
   update(dt, input = {}) {
-    if (this.state.paused || ['menu', 'match'].includes(this.phase)) return;
+    if (this.state.paused || ['menu', 'match'].includes(this.phase)) {this.jumpDown=!!input.jump;return;}
     if(this.advanceWarmup(dt, input))return;
-    if(input.crouchEdge && this.phase==='active')this.crouchEdge=true;
-    if (input.firePress && this.phase==='active') this.firePress ??= input.firePress;
+    const active=this.phase==='active';
+    if (active && this.player?.alive) this.jumpEdge ||= input.jumpEdge ?? (!!input.jump && !this.jumpDown);
+    this.jumpDown=!!input.jump;
+    if (active && input.crouchEdge) this.crouchEdge=true;
+    if (active && input.firePress) this.firePress ??= input.firePress;
     this.accumulator += Math.min(Math.max(0, dt), this.config.maxCatchUp);
-    while (this.accumulator + EPS >= this.config.fixedStep) { this.step(this.config.fixedStep, this.firePress || this.crouchEdge ? {...input,firePress:this.firePress,crouchEdge:this.crouchEdge} : input); this.firePress=null;this.crouchEdge=false;
-      if(input.firePress || input.crouchEdge)input={...input,firePress:null,crouchEdge:false};
-      this.accumulator -= this.config.fixedStep; }
+    if(this.accumulator + EPS < this.config.fixedStep)return;
+    const sampled={...input,firePress:this.firePress,jumpEdge:!!this.jumpEdge};
+    if(this.crouchEdge)sampled.crouchEdge=true;
+    this.firePress=null;this.crouchEdge=false;this.jumpEdge=false;
+    while (this.accumulator + EPS >= this.config.fixedStep) {
+      this.step(this.config.fixedStep,sampled);
+      sampled.firePress=null;sampled.jumpEdge=false;
+      if(sampled.crouchEdge)sampled.crouchEdge=false;
+      this.accumulator -= this.config.fixedStep;
+    }
   }
   /** One externally clocked authoritative tick; never enters update's accumulator. */
   stepActors(inputsByActor = new Map()) { this.step(this.config.fixedStep, {}, inputsByActor); }
@@ -497,7 +509,8 @@ export class Game {
     if(target.kind==='zombie')reactZombie(this,target,kind,detail,owner&&!currentSource?undefined:source);
     if (target.hp > 0) return true;
     if(target.controllerType){
-      this.interruptCartridge(target);target.waitTriggerRelease=false;resetRush(target);
+      if(target===this.player)this.jumpEdge=false;
+      this.interruptCartridge(target);target.waitTriggerRelease=false;resetRush(target);resetJump(target);
       clearActorBonus(target,true);
     }
     target.alive = false; target.deaths++; target.action = null; resetWeaponHandling(target); target.deathAt = this.state.time;
@@ -722,6 +735,7 @@ export class Game {
   }
   finishRound(result) {
     const s = this.state; if (isEndless(this)||s.result || s.phase !== 'active') return false;
+    this.jumpEdge=false;
     s.result = { ...result, round: s.round }; s.history.push(s.result); s.phase = 'result'; s.resultDeadline = s.time + this.config.resultTime;
     if (result.winner) s.score[result.winner]++;
     for (const team of Object.keys(TEAMS)) {
@@ -730,7 +744,7 @@ export class Game {
       else if (result.winner) { reward = Math.min(this.config.maxLossMoney, this.config.lossMoney + this.config.lossIncrement * s.lossStreak[team]); s.lossStreak[team]++; }
       for (const a of this.actors.filter(actor => actor.team === team)) a.money = Math.min(this.config.maxMoney, a.money + reward);
     }
-    for (const a of this.actors) { clearActorBonus(a);a.directGrenade=null;a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);clearFlash(a);a.action = null; resetWeaponHandling(a); }
+    for (const a of this.actors) { clearActorBonus(a);a.directGrenade=null;a.cartridge=null;a.waitTriggerRelease=false;resetRush(a);resetJump(a);clearFlash(a);a.action = null; resetWeaponHandling(a); }
     s.grenades = []; s.smokes = []; this.soundEvents = [];
     if (this.config.networkSlice) s.projectiles = [];
     s.bomb.status = result.reason === 'detonation' ? 'detonated' : result.reason === 'defuse' ? 'defused' : 'inactive';

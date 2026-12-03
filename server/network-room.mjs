@@ -1,6 +1,6 @@
 import {RoomReplays} from './room-replays.mjs';
 import {receiveBonus,flushBonuses} from './bonus-channel.mjs';
-import {movementSoundRange} from '../src/fps/movement.mjs';
+import {movementSoundRange,resetJump} from '../src/fps/movement.mjs';
 import {queueShot,interruptRush} from '../src/fps/rush.mjs';
 import {Room,ServerError} from '@colyseus/core';
 import {createHash,timingSafeEqual,randomBytes} from 'node:crypto';
@@ -131,7 +131,7 @@ export class NetworkRoom extends Room {
       if(!seat?.ready||!seat.connected||seat.client!==client||message?.lifeId!==seat.actor.lifeId||
         (message.controlEpoch??0)!==seat.epoch||typeof message.enabled!=='boolean')return;
       if(seat.enabled===message.enabled)return;
-      seat.actor.bonusRequest=null;this.sim.game.interruptCartridge(seat.actor);seat.holdThrow=false;seat.actor.waitTriggerRelease=false;interruptRush(seat.actor,this.sim.game.state.time);seat.enabled=message.enabled;seat.interactUntil=0;seat.actor.action=null;seat.aim=false;seat.trigger=false;seat.actor.aimAmount=0;this.inputs.get(client.sessionId).clear();
+      seat.actor.bonusRequest=null;this.sim.game.interruptCartridge(seat.actor);seat.holdThrow=false;seat.actor.waitTriggerRelease=false;interruptRush(seat.actor,this.sim.game.state.time);resetJump(seat.actor);seat.enabled=message.enabled;seat.interactUntil=0;seat.actor.action=null;seat.aim=false;seat.trigger=false;seat.actor.aimAmount=0;this.inputs.get(client.sessionId).clear();
       if(!seat.enabled)this.teamComms.prune();
     });
     this.onMessage(SPECTATOR_LISTENER_TYPE,(client,message)=>{
@@ -283,7 +283,7 @@ export class NetworkRoom extends Room {
     Object.assign(a,{x:p.x,y:p.y||0,z:p.z,yaw:p.yaw||0,alive,lifeId:(a.lifeId||0)+1,money:g.config.startMoney,inventory:g.startInventory(a.team),
       armor:0,hp:g.config.health,weapon:a.team==='analysts'?'p9':'p12',lastWeapon:'knife',bot:null,action:null,
       aimAmount:0,aiming:false,respawnAt:null,spawnProtectedUntil:0,hurtTime:-Infinity,hurtDirection:null});
-    clearFlash(a);
+    clearFlash(a);resetJump(a);
   }
   fillVacancies(roundBoundary=false){
     if(this.classic&&['countdown','active'].includes(this.state.phase)&&!roundBoundary)return;
@@ -358,7 +358,7 @@ export class NetworkRoom extends Room {
       // renderer sent catch-up frames faster than the server timer could drain.
       // Coalesce controls, never simulation time. Preserve a short fire press
       // with ITS orientation/tick/stamp even if a release follows in this batch.
-      let latest,shot,crouchEdge=false,shellStop=false,reload=false,consumed=0;
+      let latest,shot,jumpEdge=false,crouchEdge=false,shellStop=false,reload=false,consumed=0;
       for(let f;(f=buffer.next());){
         consumed++;
         try{
@@ -366,6 +366,7 @@ export class NetworkRoom extends Room {
           if(f.sampleTick<seat.lastSampleTick)throw Error('Regressed input tick');
           seat.lastSampleTick=f.sampleTick;
           latest={input,frame:f,stamp:buffer.renderTime};
+          jumpEdge ||= !!input.jumpEdge;
           crouchEdge ||= !!input.crouchEdge;
           shellStop ||= seat.actor.reloadPhase === 'shell' && input.fire;
           const freshPress=f.fireEdge && f.fireId>seat.lastFire;
@@ -389,7 +390,12 @@ export class NetworkRoom extends Room {
       this.metrics.coalesced+=Math.max(0,consumed-1);
       if(!latest){
         const interact=this.classic&&seat.interactUntil>this.clock.elapsedTime;
-        if(seat.aim || interact || (seat.holdThrow && (seat.actor.cartridge || seat.actor.waitTriggerRelease || seat.actor.pendingShot)))frames.set(client.sessionId,{aim:!!seat.aim,interact,holdThrow:!!seat.holdThrow});
+        // A missing movement sample stops travel. Stance persists until release
+        // and a held level cannot turn into a second physical jump press.
+        if(seat.aim || interact || seat.actor.crouchHeld || seat.actor.jumpHeld || (seat.holdThrow && (seat.actor.cartridge || seat.actor.waitTriggerRelease || seat.actor.pendingShot))){
+          frames.set(client.sessionId,{aim:!!seat.aim,interact,holdThrow:!!seat.holdThrow,
+            crouch:!!seat.actor.crouchHeld,crouchEdge:false,jump:!!seat.actor.jumpHeld,jumpEdge:false});
+        }
         continue;
       } // no cached held movement/fire on silence
       const input=latest.input;
@@ -398,7 +404,7 @@ export class NetworkRoom extends Room {
         if(rewindStamp!==null)queueShot(seat.actor,{...shot,rewindStamp},this.sim.game.state.time);
       }
       if (shellStop) input.fire=true;
-      input.crouchEdge=crouchEdge;input.reload=reload;
+      input.jumpEdge=jumpEdge;input.crouchEdge=crouchEdge;input.reload=reload;
       frames.set(client.sessionId,input);
     }
     this.teamComms.prune();
@@ -570,7 +576,7 @@ export class NetworkRoom extends Room {
     const seat=this.seats.get(client.sessionId);if(!seat||seat.client!==client)return;
     if(!seat.ready)this.state.actors.get(seat.waitId).connected=false;
     this.releaseObjectives(seat.actor,false);seat.interactUntil=0;
-    seat.enabled=false;seat.aim=seat.trigger=false;if(seat.actor){seat.actor.disconnected=true;seat.actor.bonusRequest=null;this.sim.game.interruptCartridge(seat.actor);seat.holdThrow=false;seat.actor.waitTriggerRelease=false;seat.actor.aimAmount=0;interruptRush(seat.actor,this.sim.game.state.time);}seat.connected=false;seat.playerReady=false;this.inputs.get(client.sessionId).clear();
+    seat.enabled=false;seat.aim=seat.trigger=false;if(seat.actor){seat.actor.disconnected=true;seat.actor.bonusRequest=null;this.sim.game.interruptCartridge(seat.actor);seat.holdThrow=false;seat.actor.waitTriggerRelease=false;seat.actor.aimAmount=0;interruptRush(seat.actor,this.sim.game.state.time);resetJump(seat.actor);}seat.connected=false;seat.playerReady=false;this.inputs.get(client.sessionId).clear();
     this.sim.controllers.unbind(client.sessionId);this.metrics.drops++;this.project();
     // Protocol violations, payload limits and server shutdown never reserve a seat.
     if(seat.admitted&&!seat.revoked&&[1000,1001,1005,1006].includes(code))this.allowReconnection(client,RECONNECT_SECONDS).catch(()=>{});

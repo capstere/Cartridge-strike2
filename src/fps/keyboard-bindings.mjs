@@ -92,6 +92,7 @@ export class KeyboardBindings {
   #pressed = new Set();
   #crouchToggled = false;
   #crouchEdge = false;
+  #jumpEdge = false;
 
   constructor(settings) {
     this.#settings = settings;
@@ -132,6 +133,7 @@ export class KeyboardBindings {
     if (!action || repeat || this.#pressed.has(code)) return null;
     const wasHeld = this.held(action);
     this.#pressed.add(code);
+    if (action === 'jump' && !wasHeld) this.#jumpEdge = true;
     if (action === 'crouchHold' && !wasHeld) this.#crouchEdge = true;
     if (action === 'crouchToggle') {
       this.#crouchToggled = !this.#crouchToggled;
@@ -146,6 +148,12 @@ export class KeyboardBindings {
 
   get crouched() { return this.#crouchToggled || this.held('crouchHold'); }
 
+  takeJumpEdge() {
+    const edge = this.#jumpEdge;
+    this.#jumpEdge = false;
+    return edge;
+  }
+
   takeCrouchEdge() {
     const edge = this.#crouchEdge;
     this.#crouchEdge = false;
@@ -154,6 +162,7 @@ export class KeyboardBindings {
 
   clear() {
     this.#pressed.clear();
+    this.#jumpEdge = false;
     this.#crouchToggled = false;
     this.#crouchEdge = false;
   }

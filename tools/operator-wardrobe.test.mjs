@@ -151,3 +151,27 @@ test('repeated issued avatars share fitted footwear geometry and keep bones and 
   }
   assert.equal(firstGeometryDisposals,1);
 });
+
+test('both issued rigs keep the crouched head pose in flight and use the ordinary jump clip on release',async()=>{
+  installCharacterTemplates(await originalOperator('male'),await originalOperator('female'));
+  try{
+    for(const gender of ['male','female']){
+      const rig=createAuthoredAvatar('analysts','jump',false,{gender});
+      const actor={x:0,z:0,height:1.08,crouching:true,onGround:true,moving:0,weapon:'smg'};
+      let time=0;
+      const head=()=>{
+        for(let i=0;i<30;i++)animateAuthored(rig,actor,time+=1/60);
+        return rig.bones.get('Head').getWorldPosition(new Vector3()).y;
+      };
+      const grounded=head();assert.equal(rig.activeBase,'Crouch_Idle_Loop');
+      Object.assign(actor,{onGround:false,moving:2});
+      const tucked=head();assert.equal(rig.activeBase,'Crouch_Idle_Loop');
+      assert(Math.abs(tucked-grounded)<.04);
+      Object.assign(actor,{crouching:false,height:1.7});
+      assert(head()>tucked+.15);assert.equal(rig.activeBase,'Jump_Loop');
+      Object.assign(actor,{height:1.08,crouching:true});animateAuthored(rig,actor,time+=1/60);
+      assert(rig.bones.get('Head').getWorldPosition(new Vector3()).y<actor.height);
+      disposeAvatar(rig);
+    }
+  }finally{disposeCharacterLibrary();}
+});

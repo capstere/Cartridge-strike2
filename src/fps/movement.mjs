@@ -18,6 +18,22 @@ export function movementSoundRange(type){
   return 0;
 }
 
+const JUMP_BUFFER = .120, EDGE_GRACE = .100;
+
+export function resetJump(actor) {
+  actor.jumpHeld = false;
+  actor.jumpBufferUntil = 0;
+  actor.edgeGraceUntil = 0;
+}
+
+function launchJump(game,actor,mode,effects) {
+  actor.jumpBufferUntil = 0;
+  actor.edgeGraceUntil = 0;
+  actor.onGround = false;
+  actor.vy = game.config.jumpSpeed;
+  if (effects) game.emit('jump',actor,{surface:game.world.materialAt(actor.x,actor.z,actor.y),mode:actor.rushing?'rush':mode});
+}
+
 export function moveActor(game, actor, input, dt, effects = true) {
   if (Number.isFinite(input.yaw)) actor.yaw = input.yaw;
   if (Number.isFinite(input.pitch)) actor.pitch = clamp(input.pitch, -1.49, 1.49);
@@ -30,19 +46,29 @@ export function moveActor(game, actor, input, dt, effects = true) {
   if(started)actor.slideSpeed/=speedScale;
   if(started && effects)game.emit('slide',actor,{surface:game.world.materialAt(actor.x,actor.z,actor.y)});
   const sliding=actor.slideUntil>time;
-  const slideJump=sliding && input.jump && !actor.jumpHeld && actor.onGround &&
+  // Physical edges survive a tap between render/fixed steps. Level-only
+  // simulation callers retain the original one-press semantics.
+  const pressed = input.jumpEdge ?? (!!input.jump && !actor.jumpHeld);
+  actor.jumpHeld = !!input.jump;
+  if (pressed) actor.jumpBufferUntil = time + JUMP_BUFFER;
+  else if (actor.jumpBufferUntil && time > actor.jumpBufferUntil + 1e-8) actor.jumpBufferUntil = 0;
+  if (actor.edgeGraceUntil && time > actor.edgeGraceUntil + 1e-8) actor.edgeGraceUntil = 0;
+  const jumpReady = !!actor.jumpBufferUntil && (actor.onGround || !!actor.edgeGraceUntil);
+  const slideJump=sliding && jumpReady && actor.onGround &&
     (!game.world.canStand || game.world.canStand(actor,game.config.standingHeight));
   const queuedRush=actor.slideBuffer>0 && input.sprint && input.forward>.3;
-  const crouching = !slideJump && (sliding || (!!input.crouch && !queuedRush));
+  const crouching = (sliding && !slideJump) || (!!input.crouch && (!queuedRush || !actor.onGround || jumpReady));
   if (crouching) actor.height = game.config.crouchingHeight;
-  else if (!game.world.canStand || game.world.canStand(actor, game.config.standingHeight)) actor.height = game.config.standingHeight;
+  else if (actor.height !== game.config.standingHeight && (!game.world.canStand || game.world.canStand(actor, game.config.standingHeight))) actor.height = game.config.standingHeight;
   actor.crouching = actor.height < game.config.standingHeight;
   let forward = clamp(input.forward || 0, -1, 1), strafe = clamp(input.strafe || 0, -1, 1);
   const magnitude = Math.hypot(forward, strafe);
   if (magnitude > 1) { forward /= magnitude; strafe /= magnitude; }
   const rush = wantsRush(actor,input,forward,time) && !sliding;
   const mode = rush ? 'rush' : actor.crouching ? 'crouch' : input.sneak ? 'sneak' : 'run';
-  const speed = speedScale*(rush ? game.config.runSpeed*RUSH.speed : actor.crouching ? game.config.crouchSpeed : input.sneak ? game.config.sneakSpeed : actor.bot ? game.config.botSpeed : game.config.runSpeed);
+  // A queued airborne slide keeps its incoming travel while its capsule tucks.
+  const crouchPace = actor.crouching && !(queuedRush && !actor.onGround);
+  const speed = speedScale*(rush ? game.config.runSpeed*RUSH.speed : crouchPace ? game.config.crouchSpeed : input.sneak ? game.config.sneakSpeed : actor.bot ? game.config.botSpeed : game.config.runSpeed);
   let dx = (-Math.sin(actor.yaw) * forward + Math.cos(actor.yaw) * strafe) * speed * dt;
   let dz = (-Math.cos(actor.yaw) * forward - Math.sin(actor.yaw) * strafe) * speed * dt;
   if(actor.slideBuffer>0 && !actor.onGround && !magnitude){
@@ -64,12 +90,10 @@ export function moveActor(game, actor, input, dt, effects = true) {
     dx=distance*actor.travelDirX;dz=distance*actor.travelDirZ;
   }
   if (input.moveWorld) { dx = input.moveWorld.x; dz = input.moveWorld.z; }
-  if (input.jump && !actor.jumpHeld && actor.onGround && !actor.crouching) {
-    actor.vy=game.config.jumpSpeed;
-    actor.onGround=false;
-    if(effects)game.emit('jump',actor,{surface:game.world.materialAt(actor.x,actor.z,actor.y),mode:actor.rushing?'rush':mode});
+  if (jumpReady) {
+    if (!sliding || slideJump) launchJump(game,actor,mode,effects);
+    else actor.jumpBufferUntil = 0; // A grounded slide hit its overhead clearance check.
   }
-  actor.jumpHeld = !!input.jump;
   actor.vy -= game.config.gravity * dt;
   const before = point(actor), wasGrounded = actor.onGround;
   const impactSpeed=Math.max(0,-actor.vy);
@@ -78,7 +102,18 @@ export function moveActor(game, actor, input, dt, effects = true) {
   if (!game.world.layeredTerrain && actor.y <= .001) { actor.y = Math.max(0, actor.y); actor.onGround = true; }
   if (actor.onGround && actor.vy < 0) actor.vy = 0;
   if (result.ceiling && actor.vy > 0) actor.vy = 0;
-  if (effects && !wasGrounded && actor.onGround) game.emit('land', actor, {surface:game.world.materialAt(actor.x,actor.z,actor.y), impactSpeed, mode});
+  // A deliberate launch already cleared onGround before its sweep. Only
+  // leaving actual support can arm grace, so a jump cannot grant another.
+  if (wasGrounded && !actor.onGround) actor.edgeGraceUntil = time + EDGE_GRACE;
+  if (actor.onGround) {
+    actor.edgeGraceUntil = 0;
+    if (!wasGrounded) {
+      if (effects) game.emit('land', actor, {surface:game.world.materialAt(actor.x,actor.z,actor.y), impactSpeed, mode});
+      // Consume on the contact tick, even when the deadline would expire
+      // before the next 60 Hz update. The capsule supplies the landing.
+      if (actor.jumpBufferUntil && !sliding) launchJump(game,actor,mode,effects);
+    }
+  }
   const moved = distance(actor, before); actor.moving = moved / dt; actor.distanceWalked += moved;
   advanceRush(actor,rush,dt,runSpeed);
   if((actor.rushing || (actor.slideBuffer>0 && !sliding)) && moved>.001){

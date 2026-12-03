@@ -113,6 +113,17 @@
   font-size: 12px;
   line-height: 1.45;
 }
+.options-layout .video-diagnostics-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 9em;
+  padding: 8px;
+  resize: vertical;
+  color: #ddecff;
+  background: #101c2a;
+  border: 1px solid var(--opt-line);
+  font: 13px/1.4 monospace;
+}
 .options-layout .setting-note:empty { display: none }
 .options-layout .options-pages button { margin: 7px 6px 7px 0 }
 

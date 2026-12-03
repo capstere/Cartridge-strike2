@@ -8,7 +8,7 @@ import {networkEndpoint} from './connection.mjs';
 import '../../../vendor/colyseus/colyseus.js';
 import {Game,WEAPONS} from '../game.mjs';
 import {seededRandom} from '../config.mjs';
-import {moveActor} from '../movement.mjs';
+import {moveActor,resetJump} from '../movement.mjs';
 import {flashImpairment} from '../flash.mjs';
 import {multiplayerMapAnchors} from '../minimap-cache.mjs';
 import {SPECTATOR_LISTENER_TYPE,DIRECT_GRENADE_TYPE,actorCommandScope,sameActorCommandScope,TEAM_COMMS_TYPE,TEAM_COMMS_COMMANDS,TEAM_COMMS_RATE_MS,TEAM_COMMS_LIFETIME} from '../../../shared/multiplayer/protocol.mjs';
@@ -37,10 +37,9 @@ const wait=async(predicate,timeout=15000)=>{
 function headshotResultTime(room){
   return room.state.time+Math.max(0,room.clock.serverNow()-room.state.resultsAtMs)/1000;
 }
-function discardSlideRequest(session){
+function discardMovementRequests(session){
   const predicted=session.prediction?.world?.actor;
-  if(predicted)predicted.slideBuffer=0;
-  if(session.view?.player)session.view.player.slideBuffer=0;
+  for(const actor of [predicted,session.view?.player])if(actor){actor.slideBuffer=0;resetJump(actor);}
 }
 function publicBonus(s){
   const handling=s.handling;
@@ -476,7 +475,7 @@ export class NetworkSession {
       this.clearTeamComms();
     }
     if(newMatch||newPhase||modeChanged){
-      this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.confirmedLocalShots?.clear();
+      this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.confirmedLocalShots?.clear();
       this.matchId=state.matchId;this.matchPhase=state.phase;
       this.resultsAt=state.phase==='results'?this.lastPatch:undefined;
       this.view.state.headshotTime=this.resultsAt!==undefined?headshotResultTime(this.room):undefined;
@@ -581,7 +580,10 @@ export class NetworkSession {
           this.metrics.adoptionDistance.push(d);if(this.metrics.adoptionDistance.length>512)this.metrics.adoptionDistance.shift();
           w.dynamics.adopt(this.room.state);
           copyPose(w.actor,s);copyWeaponHandling(w.actor,s.handling);w.actor.weapon=s.weapon;w.actor.inventory=this.view.player?.inventory;
-          if(!this.enabled)w.actor.slideBuffer=0;
+          const reset=this.movementResetAt;
+          if(!this.enabled || (reset && this.input.epoch===reset.epoch && this.input.lastProcessed<=reset.sequence)){
+            w.actor.slideBuffer=0;resetJump(w.actor);
+          }
           w.actor.reloadStartedAt=s.handling?.reloadStartedAt||0;w.actor.reloadDuration=s.handling?.reloadDuration||0;
           w.actor.bonusEffect=publicBonus(s);w.actor.reloadUntil=s.reloadUntil;w.actor.cartridge=s.handling?.cartridgeStart || null;w.actor.action=s.actionType?{type:s.actionType}:null;w.actor.alive=s.alive;w.actor.lifeId=s.lifeId;w.game.state.time=this.room.state.time;
           w.game.hostages=this.view.hostages;
@@ -590,7 +592,7 @@ export class NetworkSession {
         },
         step:(ctx,w,f)=>{
           if(ctx.isReplay)this.metrics.replays++;
-          if(this.room.state.phase!=='active'||this.room.state.mode==='classic'&&this.room.state.roundPhase!=='active'||!w.actor.alive||f.lifeId!==w.actor.lifeId||f.controlEpoch!==this.controlEpoch)return;
+          if(!this.enabled||this.room.state.phase!=='active'||this.room.state.mode==='classic'&&this.room.state.roundPhase!=='active'||!w.actor.alive||f.lifeId!==w.actor.lifeId||f.controlEpoch!==this.controlEpoch)return;
           // The gesture travels separately from firearm input. Reuse its original state on each replayed step.
           w.actor.directGrenade=ctx.memo('directGrenade',()=>this.directGrenadeIntent || undefined);
           w.game.state.time+=ctx.dt;
@@ -609,7 +611,7 @@ export class NetworkSession {
       this.lifeId=self.lifeId;this.alive=self.alive;this.metrics.resets++;
       // Reset the replay controller, NOT InputHandle's reliable wire counters.
       this.prediction.reset();if(newLife||newConnection){this.predictedShots.clear();this.actionTimes?.clear();}this.nextCosmetic=0;
-      this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.confirmedLocalShots?.clear();
+      this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.confirmedLocalShots?.clear();
       this.fireId=0;this.reloadId=0;this.trigger=false;
       this.keepRocketEffects();
     }
@@ -692,15 +694,17 @@ export class NetworkSession {
     const stocked=throwing?cartridgeCount(self,self.weapon)>0:self.ammo>0 || self.weapon==='knife';
     const stale=performance.now()-this.lastPatch>1000;
     if(this.enabled && !stale && self.alive && state.phase==='active' && (state.mode!=='classic'||state.roundPhase==='active')){
+      this.jumpEdge ||= controls.jumpEdge ?? (!!controls.jump && !this.jumpDown);
       if(controls.crouchEdge)this.crouchEdge=true;
       if(controls.firePress)this.firePress ??= controls.firePress;
-    }else{this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;}
+    }else{this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;}
+    this.jumpDown=!!controls.jump;
     for(let i=0;i<steps;i++){
       if(state.phase!=='active'||!this.enabled||!self.alive||stale)break;
       const data=this.input.data;
       Object.assign(data,{lifeId:self.lifeId,controlEpoch:self.controlEpoch,sampleTick:state.tick,fireId:this.fireId,reloadId:this.reloadId,
         forward:controls.forward||0,strafe:controls.strafe||0,yaw:wrapYaw(controls.yaw??self.yaw),pitch:controls.pitch??self.pitch,
-        holdThrow:throwing && stocked && !!controls.fire && !controls.autoFire,jump:!!controls.jump,crouch:!!controls.crouch,crouchEdge:!!this.crouchEdge,sneak:!!controls.sneak,sprint:!!controls.sprint,
+        holdThrow:throwing && stocked && !!controls.fire && !controls.autoFire,jump:!!controls.jump,jumpEdge:!!this.jumpEdge,crouch:!!controls.crouch,crouchEdge:!!this.crouchEdge,sneak:!!controls.sneak,sprint:!!controls.sprint,
         fireEdge:!!weapon && !!this.firePress,shotYaw:wrapYaw(this.firePress?.yaw??0),shotPitch:this.firePress?.pitch??0,interact:!!controls.interact,aim:!!controls.aim,fire:!!weapon && !!controls.fire});
       const time=this.prediction.world.game.state.time;
       const shotReady=!!weapon && (!self.handling?.waitTriggerRelease || data.fireEdge) && !self.handling?.cartridgeStart && (state.mode!=='classic'||state.roundPhase==='active')&&time+1e-8>=Math.max(this.nextCosmetic,self.nextShot)&&
@@ -721,7 +725,7 @@ export class NetworkSession {
         this.pendingCosmetic={weapon:self.weapon,id:data.fireId,yaw:data.fireEdge?data.shotYaw:data.yaw,
           pitch:data.fireEdge?data.shotPitch:data.pitch,until:time+RUSH.edgeLifetime};
       }
-      this.crouchEdge=false;this.firePress=null;
+      this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;
       const pending=this.pendingCosmetic;
       if(pending && (pending.weapon!==self.weapon || self.reloadUntil || time>pending.until))this.pendingCosmetic=null;
       else if(pending && shouldered){
@@ -785,12 +789,16 @@ export class NetworkSession {
     if(this.enabled===enabled && this.lastControlGeneration===generation)return;
     this.lastControlGeneration=generation;
     if(!enabled)this.directGrenadeIntent=null;
-    this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
+    this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
     this.trigger=false;this.enabled=enabled;this.view.state.paused=!enabled;
     this.keepRocketEffects();
     if(this.room&&this.lifeId&&this.connectionState!=='reconnecting')this.room.send('controls',{enabled,lifeId:this.lifeId,controlEpoch:this.controlEpoch});
+    // A snapshot acknowledging only pre-menu frames may arrive after resume.
+    // The ordered socket puts the next input after the controls command. Its
+    // acknowledgement is the first safe source for transient movement intent.
+    if(this.input)this.movementResetAt={epoch:this.input.epoch,sequence:this.input.sentCount};
     if(enabled&&this.prediction)this.prediction.reset();
-    discardSlideRequest(this);
+    discardMovementRequests(this);
   }
   checkConnection(now){
     if(this.closed||this.connectionState!=='connected')return;
@@ -809,8 +817,8 @@ export class NetworkSession {
       // map. Its private reply might have been lost with the old transport.
       this.mapAbort.abort();this.loadingRevision=null;
     }
-    this.lobbyPreparation?.abort();this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
-    discardSlideRequest(this);
+    this.lobbyPreparation?.abort();this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
+    discardMovementRequests(this);
     this.replay.reset();this.progression=null;
     this.privateBonus=null;
     if(this.view.player){this.view.player.bonus=null;this.view.player.uavSamples=null;}
