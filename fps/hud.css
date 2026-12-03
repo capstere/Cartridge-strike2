@@ -732,7 +732,21 @@ html.touch-fps[data-hud=clean] #bonus-controls kbd:not([hidden]) {
   }
 }
 @media (orientation:landscape) {
-  html.touch-fps[data-hud=clean]:has(#bonus-controls:not([hidden]):not(.touch-custom)) #hud #grenade-preview-note {
+  html.touch-fps[data-hud=clean]:has(#bonus-controls:not([hidden]):not(.touch-custom)) #grenade-assist-hud #grenade-preview-note {
     bottom:calc(max(8px,env(safe-area-inset-bottom)) + 48px);
+  }
+}
+
+/* At short landscape heights the right-hand feed would cross TYPE and FIRE.
+   Keep the same two reports in the space below the compact map. */
+@media (orientation:landscape) and (max-height:360px) {
+  html.touch-fps[data-hud=clean] #hud #killfeed {
+    left:var(--hud-left);
+    right:auto;
+    top:max(calc(var(--optional-top) + 4px),calc(var(--hud-top) + 102px));
+    align-items:flex-start;
+  }
+  html.touch-fps[data-hud=clean]:has(#mobile-controls :is(.mobile-sneak,.mobile-drop,.mobile-inspect):not([hidden])) #hud #killfeed {
+    top:max(calc(var(--optional-top) + 48px),calc(var(--hud-top) + 102px));
   }
 }

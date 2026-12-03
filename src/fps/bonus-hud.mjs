@@ -44,7 +44,7 @@ export class BonusHud {
     doc.addEventListener('pointerup', event => {
       const button = this.presses.get(event.pointerId);
       this.presses.delete(event.pointerId);
-      this.release = button?.contains(event.target) && !button.disabled ? {button, id:event.pointerId} : null;
+      this.release = button?.contains(event.target) && !button.disabled ? button : null;
     }, true);
     const cancel = event => this.presses.delete(event.pointerId);
     root.addEventListener('pointercancel', cancel);
@@ -64,7 +64,9 @@ export class BonusHud {
       button.addEventListener('click', event => {
         const release = this.release;
         this.release = null;
-        if (event.detail === 0 || (release?.button === button && (event.pointerId == null || event.pointerId === release.id)))
+        // WebKit can give the compatibility click a different pointer ID.
+        // The down/up pair above already established which button was tapped.
+        if (event.detail === 0 || release === button)
           activate(item.slot);
       });
       root.append(button);
@@ -101,7 +103,7 @@ export class BonusHud {
       if (button.disabled !== disabled) {
         button.disabled = disabled;
         if (disabled) {
-          if (this.release?.button === button) this.release = null;
+          if (this.release === button) this.release = null;
           for (const [id, origin] of this.presses) if (origin === button) this.presses.delete(id);
         }
       }

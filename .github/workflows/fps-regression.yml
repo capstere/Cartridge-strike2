@@ -118,6 +118,8 @@ jobs:
       - run: npm ci --prefix server --ignore-scripts
       - run: npm ci --prefix frontline/source/tools/dev
       - run: node frontline/source/tools/dev/node_modules/playwright-core/cli.js install chromium webkit
+      - name: Confirm bonus taps and camera contact on WebKit and Chromium
+        run: node tools/bonus-pointer-browser.mjs
       - name: Exercise actual accounts, scan the QR, join privately and moderate an opted-in room
         env:
           FPS_NETWORK_ANGLE: metal
@@ -191,6 +193,7 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
           node tools/mobile-profile-browser.mjs
+          node tools/mobile-hud-targets.mjs
           node tools/gamepad-menu-browser.mjs
           node tools/mobile-pwa-browser.mjs
       - uses: actions/upload-artifact@v4

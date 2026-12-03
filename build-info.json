@@ -1571,8 +1571,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 52305,
-      "sha256": "b0bbf198a2f9ef18a709f36ce26116753dc2b22ee74cbfd40fb3c9566fb58fb1"
+      "bytes": 52937,
+      "sha256": "1537b7328eae499fd90bb3d151d556f2507ec54077c212468c8b5f98d11f7037"
     },
     {
       "path": "fps/icon-192.png",
@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58323,
-      "sha256": "c8187cb8023d01d69c9ea5d1470f3288f22f3a4a7bfff9cddc98d10345ef989d"
+      "sha256": "1c0271e457c66a66d624b96680c0ef6816ed1414462758cc7f1a66f3f3876932"
     },
     {
       "path": "fps/lobby.css",
@@ -2937,7 +2937,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "ed348d32246f7d404fadc68b442ba65d8b9e20fc3a60e3cfdf06b5a559f9e51c"
+      "sha256": "94643e4bb10d547d2790d855ce3d78a9edc9a1ef9793ae8d6505dbd54933b4fb"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2957,7 +2957,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "2da4ea47d43bb9c141e5ab2ee9dfe4d0d326a3f6d28cd4c98a9a1937248acb58"
+      "sha256": "d121ec7440c0dd05e2ca76a7adc04d8abf57d4f83041b41cbd37be0af1e08b6d"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3071,8 +3071,8 @@
     },
     {
       "path": "src/fps/bonus-hud.mjs",
-      "bytes": 6360,
-      "sha256": "00766539327a9f11800f7d2769585c0714cb43e7dd916998a9b0def65ca00fb8"
+      "bytes": 6411,
+      "sha256": "9429542171ddcbc869ead81cbaf612a5a7280f6bea46bef9a3a311c5128b6d72"
     },
     {
       "path": "src/fps/bonuses.mjs",
@@ -4185,7 +4185,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82784329,
+  "bytes": 82785012,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",
