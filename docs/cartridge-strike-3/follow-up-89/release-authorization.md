@@ -1,6 +1,6 @@
 # Issue #89 — owner acceptance and production activation
 
-Recorded on 3 December 2026. **Status: owner accepted; Pi activation authorized and pending.**
+Recorded on 3 December 2026. The owner accepted the game and authorized this release. Pi activation and production verification have been completed. [Production receipt](production.json)
 
 ## Owner decision
 
@@ -17,12 +17,12 @@ No further owner publication decision is pending for this same approved build. U
 | Reviewed preview | `ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2` |
 | Expected build | `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009` |
 | Expected protocol | 26 |
-| Last verified production | #88, `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25 |
-| Last recorded current rollback | #85, `65596ae1f38c38c414d46aae42d735334f8bdbbe`, protocol 24 |
+| Production before activation | #88, `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25 |
+| Rollback before activation | #85, `65596ae1f38c38c414d46aae42d735334f8bdbbe`, protocol 24 |
 
 The release runtime and tests match the reviewed preview. The merge's additional files and subsequent main commits are documentation/evidence. All 17 applicable jobs passed on each final PR head; the merge and handover push workflows also passed. [Merge review](merge-review.json) · [Preview evidence](README.md)
 
-## Latest external observation
+## External observation before activation
 
 Read-only public HTTP checks on **2026-12-03 at 16:06–16:08 UTC** showed:
 

@@ -1,24 +1,22 @@
 # Persistent project status
 
-## Latest gameplay release — PR #88 published on the Pi
+## Latest gameplay release — issue #89 published on the Pi
 
-At 2026-12-03 10:47 UTC, the Raspberry Pi served the #88 merge `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. The public client contract matched the running server. The retained rollback release is #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e2320`, protocol 24. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](mobile-feel/production.json)
+The canonical game serves the PR #95 merge `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The release manager verified the public match at 16:21 UTC on 3 December 2026. A returning Chromium profile loaded the same contract as the authority. The immediate rollback is #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25. #85 remains available as an older recovery release. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](follow-up-89/production.json)
 
-The signed-in browser deployed in Solo and entered Family, Create and Join. Options → Back retained the authoritative seat and socket on all three routes. Leave returned to signed-in Main in the same document. Two public SDK clients moved, fired and reloaded. Pi Chromium exercised the compact and expanded minimap and a three-contact grenade throw with emulated touch. A private #85 restore passed before cutover, and post-release comparisons preserved the original account rows and family state. The repaired systemd monitor passed both HTTP probes on a manual start and on its regular timer. The game and tunnel kept their original processes. [Pi monitor receipt](operations/health-monitor.json) [Recovery guide](BACKUP_AND_ROLLBACK.md)
+Public checks covered returning-account Solo, Family/Create/Join navigation, preserving the room seat during Options, retaining sign-in on Leave, two-client play, crouched jumps and landing, pause/resume, the corrected Floor 5 desk shot and Copy diagnostics. The natural health timer probed the authority and tunnel. The private restore ran #88 with two clients before cutover. The post-test comparison preserved accounts, progression, loadouts, family settings and operator configuration. [Recovery guide](BACKUP_AND_ROLLBACK.md) · [Previous production release](mobile-feel/production.json)
 
 **Start a new session with [HANDOVER.md](../../HANDOVER.md).** It contains the current player entry, owner decisions, next-work guidance and open verification limits. Later documentation commits may advance `main` and Pages without a new Pi activation; verify the actual running release separately.
 
 The earlier #85 release also verified registration and the one-time transfer of saves from the Pages origin. [#85 receipt](combat-readability/production.json) · [Unified app and save transfer guide](unified-app/README.md)
 
-## Issue #89 merged and owner accepted — Pi activation authorized
+## Issue #89 implementation and owner acceptance
 
 [PR #95](https://github.com/capstere/Cartridge-strike2/pull/95) merged at `fd9c254da32a5a70ddb41cd178783083ba8278c6` on 3 December 2026. Its four focused PRs #91–#94 are marked merged. The reviewed head `ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2` passed all 17 applicable hosted jobs, as did each focused final head; three checks per head were conditionally skipped. The merged runtime and tests match that reviewed head. The additional merge differences are documentation and evidence already on main. [Merge review](follow-up-89/merge-review.json)
 
 The isolated preview uses build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. Source and evidence review accepted the final movement/prediction, visible-cover, bot-fairness and Video-diagnostics changes without a merge blocker. Public preview checks covered Solo, clipboard and fallback, family-room continuity and two-client play. [Preview receipt](follow-up-89/README.md)
 
-Jesper reported a good playtest on 3 December 2026 and explicitly authorized publishing the latest approved game to the server and GitHub. The device/browser and exact test cases were not supplied. The public client still served #88's build `5b4a5b97`, protocol 25, in the 16:07 UTC HTTP check. Current GitHub workflows verify the package and publish Pages; Pi activation uses the existing host-local manager. [Approved release assignment](follow-up-89/release-authorization.md)
-
-Execute that assignment with the existing private-state backup, isolated restore and drained-room cutover procedure. After activation, verify #88 as the immediate rollback target, retain #85 as older recovery, check a natural health-timer run and update the production/recovery receipts. The owner's playtest acceptance is recorded; device-specific input/installation/performance, dedicated listening and off-device recovery remain unverified. Activation itself is still pending.
+Jesper accepted the game after playing it and authorized publication. His device, browser and individual test cases were unspecified. Physical phone input, installation and performance, physical controller and listening checks, and recovery from another device remain open. [Owner decision](follow-up-89/release-authorization.md)
 
 Long Floor 5 FFA route waits remain separate follow-up work. The highest recorded per-run p99 is 166 ticks (2.77 s) in both versions. The collision benchmark's 5,120 under-budget steps combine baseline and candidate in an isolated no-bot/no-transport scenario; the bot workloads separately contain occasional over-budget ticks. Future performance work should use published merged SHAs for fresh baselines.
 

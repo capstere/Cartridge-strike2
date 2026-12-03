@@ -1,10 +1,26 @@
 # Backup and rollback
 
-## Latest verified recovery point — PR #88
+## Current production and immediate rollback — issue #89
 
-The Raspberry Pi runs `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Its `previous` pointer selects #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Both releases use account schema 5. The same-device rehearsal ran #85 on restored account and family data, played a two-client match and checked all 12 family settings after a restart. The backup also contains the private configuration, service definitions and a verified source bundle for #85 and #82. Off-device recovery remains unverified. [Production receipt and backup identifiers](mobile-feel/production.json)
+Production runs `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The Pi's `previous` link points to #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Both use account schema 5. #85 remains installed at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, protocol 24. [Production and recovery evidence](follow-up-89/production.json)
 
-For this release pair, confirm that `current` is #88 and `previous` is #85, then wait for zero rooms and players, including reconnect reservations. The pinned manager switches the client and authority together and verifies public multiplayer. Keep the current schema-5 database and family settings through an ordinary rollback.
+The fresh same-Pi backup `20261203T161806954749Z` contains a consistent copy of the account database, family settings and operator configuration. The isolated #88 authority started twice from restored data. Two clients played and replicated all 12 family settings after a restart. The operator also verified the #88/#85 source bundle. The cutover configuration backup is `20261203T162048345565Z`. Both backups are private under `/var/lib/cartridge-strike2-online/backups/`. Off-device restoration remains unverified.
+
+For an ordinary rollback from #89 to #88, retain the live schema-5 data and current family file. Confirm the release links, wait for the connected and reserved rooms to drain, and use the pinned #89 manager. It verifies the public client and authority with two clients. The root-owned health monitor uses its stable path independently of both releases.
+
+```sh
+manager=/opt/cartridge-strike2-pilot/operations/fd9c254da32a5a70ddb41cd178783083ba8278c6/deploy/online/manage.py
+sudo /usr/bin/python3 -I "$manager" status
+readlink -f /opt/cartridge-strike2-pilot/previous
+sudo /usr/bin/python3 -I "$manager" rollback
+sudo /usr/bin/python3 -I "$manager" verify
+```
+
+## Previous verified recovery point — PR #88
+
+At the #88 cutover, the Raspberry Pi ran `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Its `previous` pointer selected #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84`, protocol 24. Both releases use account schema 5. The same-device rehearsal ran #85 on restored account and family data, played a two-client match and checked all 12 family settings after a restart. The backup also contains the private configuration, service definitions and a verified source bundle for #85 and #82. Off-device recovery remains unverified. [Production receipt and backup identifiers](mobile-feel/production.json)
+
+For the historical #88-to-#85 rollback, confirm that `current` is #88 and `previous` is #85, then wait for zero rooms and players, including reconnect reservations. The pinned manager switches the client and authority together and verifies public multiplayer. Keep the current schema-5 database and family settings through an ordinary rollback.
 
 ```sh
 manager=/opt/cartridge-strike2-pilot/operations/42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca/deploy/online/manage.py
