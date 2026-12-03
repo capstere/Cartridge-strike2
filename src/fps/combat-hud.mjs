@@ -55,6 +55,19 @@ function span(tag,text,className) {
   return el;
 }
 
+function controlStatus(flow, team, inside, distance, compact) {
+  if (flow.contested) return compact ? 'Contested' : 'CONTESTED · BOTH TEAMS PRESENT';
+  const percent = Math.round(flow.progress * 100);
+  if (flow.capturing === team) return compact ? `Capturing ${percent}%` : `CAPTURING ${percent} %`;
+  if (compact && flow.capturing) return `Enemy taking ${percent}%`;
+  if (flow.owner === team) {
+    if (compact) return inside ? 'Holding' : 'Held';
+    return inside ? 'HOLD THE ZONE · CONTROL POINTS' : 'YOUR TEAM CONTROLS THE ZONE';
+  }
+  if (flow.owner) return compact ? 'Enemy held' : 'ENEMY CONTROL';
+  return compact ? 'Capture' : `CAPTURE · ${distance} m`;
+}
+
 export class CombatHUD {
   constructor(settings) {
     this.settings=settings;
@@ -191,11 +204,12 @@ export class CombatHUD {
    setText(card.querySelector('small'),`CONTROL ZONE · FF ${g.config.friendlyFire?'ON':'OFF'}`);
    setText(this.nodes['control-name'],z.name);
    const inside=f.occupants.includes(p.id),distance=Math.round(Math.hypot(p.x-z.x,p.z-z.z));
-   setText(this.nodes['control-state'],f.contested?'CONTESTED · BOTH TEAMS PRESENT':f.capturing===g.team?`CAPTURING ${Math.round(f.progress*100)} %`:f.owner===g.team?(inside?'HOLD THE ZONE · CONTROL POINTS':'YOUR TEAM CONTROLS THE ZONE'):f.owner?'ENEMY CONTROL':`CAPTURE · ${distance} m`);
+   const compact=this.settings.hudMode==='clean' && document.documentElement.classList.contains('touch-fps');
+   setText(this.nodes['control-state'],controlStatus(f,g.team,inside,distance,compact));
    card.dataset.state=f.contested?'contested':f.owner===g.team?'owned':'neutral';card.querySelector('i').style.width=`${f.capturing?f.progress*100:f.owner?100:0}%`;
    const bearing=Math.atan2(-(z.x-p.x),-(z.z-p.z))-p.yaw,relative=Math.atan2(Math.sin(bearing),Math.cos(bearing));
    setText(this.nodes['control-clock'],`${distance<3?'●':Math.abs(relative)<.55?'↑':relative>0?'←':'→'} ${distance} m · moves in ${Math.max(0,Math.ceil(f.rotateAt-t))} s`);
-   setText(this.nodes['control-score'],`A ${f.scores.analysts} · CA ${f.scores.counterAnalysts}`);
+   setText(this.nodes['control-score'],`${compact?'Zone ':''}A ${f.scores.analysts} · CA ${f.scores.counterAnalysts}`);
   }
     const c=p.combat, session=this.nodes['combat-session'];
     session.hidden=!c;

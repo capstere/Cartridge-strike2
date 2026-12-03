@@ -1571,8 +1571,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 44142,
-      "sha256": "75455ce41af478a61b80ca6e76d38eb40991772b6ecbdb15baa5d00d4b815bfc"
+      "bytes": 52305,
+      "sha256": "b0bbf198a2f9ef18a709f36ce26116753dc2b22ee74cbfd40fb3c9566fb58fb1"
     },
     {
       "path": "fps/icon-192.png",
@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58323,
-      "sha256": "8c8e683f8533e87f34ed24f789b10511c61e12152ffa859c6a02e465d45b5c58"
+      "sha256": "c8187cb8023d01d69c9ea5d1470f3288f22f3a4a7bfff9cddc98d10345ef989d"
     },
     {
       "path": "fps/lobby.css",
@@ -2937,7 +2937,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "7ee76e2885ca9a37ae3816efdebcd891fd5e9e10ec5c75f128af00bb43af0b42"
+      "sha256": "ed348d32246f7d404fadc68b442ba65d8b9e20fc3a60e3cfdf06b5a559f9e51c"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2957,7 +2957,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "f908395604a9bb671d620427e0bfe4a4bf47cbb549fba25ab3c50258fcbac28f"
+      "sha256": "2da4ea47d43bb9c141e5ab2ee9dfe4d0d326a3f6d28cd4c98a9a1937248acb58"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3071,8 +3071,8 @@
     },
     {
       "path": "src/fps/bonus-hud.mjs",
-      "bytes": 4203,
-      "sha256": "e8586a9a81b83b7e008d7357114e079205e85cb2854e669ca03778d7f3f78d83"
+      "bytes": 6360,
+      "sha256": "00766539327a9f11800f7d2769585c0714cb43e7dd916998a9b0def65ca00fb8"
     },
     {
       "path": "src/fps/bonuses.mjs",
@@ -3166,8 +3166,8 @@
     },
     {
       "path": "src/fps/combat-hud.mjs",
-      "bytes": 12707,
-      "sha256": "02ccc43c2926f2ed35e75898baf6f3dab7027b13652acdf02a0d415a1803ebc2"
+      "bytes": 13307,
+      "sha256": "21d6d32aaf74c3e2cd4baa816d8600e7193f1191565f6126370dfa8c0d1699ed"
     },
     {
       "path": "src/fps/combat-visuals.mjs",
@@ -4185,7 +4185,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82773409,
+  "bytes": 82784329,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

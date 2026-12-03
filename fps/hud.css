@@ -530,5 +530,209 @@ html:has(#hud[hidden]) #damage-direction{display:none}
 }
 @media (prefers-reduced-motion:reduce){#combat-rewards>div{animation:none}}
 #bonus-controls button { border-radius:2px; font:600 11px/1.1 var(--h-body); font-variant-numeric:tabular-nums }
+#bonus-controls .bonus-field { display:contents }
 #bonus-controls kbd { font:600 10px var(--h-mono); color:#c6e0ff }
 @media (pointer:fine){#bonus-controls button{min-height:32px}#bonus-controls button[data-state=ready]{display:grid;grid-template-columns:1fr auto;column-gap:5px}#bonus-controls kbd{grid-column:2;grid-row:1/3;align-self:center}}
+
+/* Mobile Clean paints onto the existing touch layout. The text keeps its own
+   contrast over either sky or shadow; saved control opacity still applies. */
+html.touch-fps[data-hud=clean] {
+  --clean-surface:rgb(8 15 23 / .55);
+  --clean-edge:rgb(224 237 249 / .58);
+  --clean-ink:0 1px 2px #03080e, 0 0 2px #03080e;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-button {
+  background:var(--clean-surface)!important;
+  border-color:var(--clean-edge)!important;
+  text-shadow:var(--clean-ink)!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-fire {
+  background:rgb(70 26 22 / .58)!important;
+  border-color:#ffb3a5!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-button:is(:active,.pressed,.active,[aria-pressed=true],[aria-expanded=true]) {
+  color:#fff!important;
+  background:#174c7de8!important;
+  border-color:#c5e5ff!important;
+  box-shadow:inset 0 0 0 1px #77bcff!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-fire:is(:active,.pressed) {
+  background:#983d30eb!important;
+  border-color:#ffd5c8!important;
+  box-shadow:inset 0 0 0 1px #ffa792!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-stick {
+  background:rgb(10 20 30 / .18)!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-stick:not(.active) {
+  border-color:var(--clean-edge)!important;
+}
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-stick.active:not(.rushing) { border-color:#88c2ff!important }
+html.touch-fps[data-hud=clean] #mobile-controls .mobile-stick.active:not(.rushing) .mobile-stick-nub {
+  background:#528fbdcc!important;
+  border-color:#c4e6ff!important;
+}
+
+html.touch-fps[data-hud=clean] #hud :is(.score,.round-clock) {
+  padding-block:2px!important;
+  background:var(--clean-surface)!important;
+  text-shadow:var(--clean-ink);
+}
+html.touch-fps[data-hud=clean] #hud .score.analysts { border-radius:4px 0 0 4px!important }
+html.touch-fps[data-hud=clean] #hud .score.counter { border-radius:0 4px 4px 0!important }
+html.touch-fps[data-hud=clean] #hud .score.analysts>strong { color:#82bbff }
+html.touch-fps[data-hud=clean] #hud .score.counter>strong { color:#ffca76 }
+html.touch-fps[data-hud=clean] #hud :is(.score,.round-clock) small { color:#e7eff9!important }
+html.touch-fps[data-hud=clean] #hud .round-clock small { letter-spacing:.08em }
+
+html.touch-fps[data-hud=clean] #hud #control-card {
+  top:calc(var(--hud-top) + 48px);
+  width:max-content;
+  max-width:min(340px,calc(100% - var(--hud-left) * 2 - var(--compact-map) * 2 - 8px));
+  min-height:0;
+  padding:3px 6px 5px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  gap:1px 6px;
+  background:var(--clean-surface)!important;
+  border-block-color:#e0edfa54!important;
+  border-right-color:#e0edfa54!important;
+  border-radius:3px!important;
+  text-shadow:var(--clean-ink);
+}
+html.touch-fps[data-hud=clean] #hud #control-card[hidden] { display:none }
+html.touch-fps[data-hud=clean] #hud #control-card footer { display:contents }
+html.touch-fps[data-hud=clean] #hud #control-name {
+  max-height:none;
+  overflow:visible;
+  font:700 12px/1.15 var(--h-disp);
+  overflow-wrap:anywhere;
+}
+html.touch-fps[data-hud=clean] #hud #control-state,
+html.touch-fps[data-hud=clean] #hud #control-card footer {
+  font:600 11px/1.2 var(--h-disp);
+  color:#edf5ff!important;
+}
+html.touch-fps[data-hud=clean] #hud #control-state { text-transform:uppercase; color:#fff!important }
+html.touch-fps[data-hud=clean] #hud :is(#control-state,#control-clock,#control-score) {
+  border-inline-start:1px solid #e8f1ff59;
+  padding-inline-start:4px;
+}
+html.touch-fps[data-hud=clean] #hud #control-card[data-state=owned] #control-state { color:#b5dbff!important }
+html.touch-fps[data-hud=clean] #hud #control-card[data-state=contested] #control-state { color:#ffda8b!important }
+html.touch-fps[data-hud=clean] #hud #control-card[data-state=contested] .control-progress i { background:#ffc36a!important }
+html.touch-fps[data-hud=clean] #hud #zone-control span,
+html.touch-fps[data-hud=clean] #hud #killfeed>div {
+  background:var(--clean-surface);
+  text-shadow:var(--clean-ink);
+}
+html.touch-fps[data-hud=clean]:not(.hud-map-open) #hud .map-panel {
+  background:var(--clean-surface)!important;
+  border-color:#e0edf975!important;
+  border-radius:3px!important;
+}
+html.touch-fps[data-hud=clean] #hud #location { text-shadow:var(--clean-ink) }
+html.touch-fps[data-hud=clean]:not(.hud-map-open) #hud #minimap { background:#08142150 }
+html.touch-fps[data-hud=clean] #hud .vitals,
+html.touch-fps[data-hud=clean] #hud .ammo {
+  text-shadow:var(--clean-ink);
+  border-radius:4px!important;
+}
+html.touch-fps[data-hud=clean] #hud .vitals {
+  background:linear-gradient(90deg,#0b152034,#0b15204d 70%,transparent)!important;
+  border-bottom-color:transparent!important;
+}
+html.touch-fps[data-hud=clean].hud-low-health #hud .vitals { border-bottom-color:var(--h-red)!important }
+html.touch-fps[data-hud=clean] #hud .ammo {
+  background:var(--clean-surface)!important;
+  border-bottom-color:#dbe9fc80!important;
+}
+html.touch-fps[data-hud=clean].hud-low-ammo #hud .ammo { border-bottom-color:var(--h-amber)!important }
+html.touch-fps[data-hud=clean] #hud .ammo strong span,
+html.touch-fps[data-hud=clean] #hud .ammo>small { color:#e4edf9!important }
+html.touch-fps[data-hud=clean] #hud .ammo>small {
+  white-space:normal;
+  overflow:visible;
+  font-size:11px!important;
+  line-height:1;
+  letter-spacing:.025em!important;
+}
+html.touch-fps[data-hud=clean] #hud :is(#health-meter,#armor-meter) { box-shadow:0 0 0 1px #101b29b3 }
+
+/* Keep the real button as wide as its original ready label and as tall as
+   its saved/default target. Only a fresh touch on an enabled slot can act. */
+html.touch-fps[data-hud=clean] #bonus-controls { pointer-events:none }
+html.touch-fps[data-hud=clean] #bonus-controls button {
+  position:relative;
+  background:transparent;
+  border:2px solid transparent;
+  pointer-events:none;
+}
+html.touch-fps[data-hud=clean] #bonus-controls button:enabled { pointer-events:auto }
+html.touch-fps[data-hud=clean] #bonus-controls button::before {
+  content:attr(data-bonus-name);
+  visibility:hidden;
+  font-weight:bolder;
+}
+html.touch-fps[data-hud=clean] #bonus-controls .bonus-field {
+  position:absolute;
+  inset-inline:-1px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-evenly;
+  gap:0 2px;
+  padding:3px 1px;
+  border:1px solid var(--clean-edge);
+  border-radius:3px;
+  color:#f1f5fb;
+  background:var(--clean-surface);
+  font:600 11px/1.1 var(--h-disp);
+  font-variant-numeric:tabular-nums;
+  text-shadow:var(--clean-ink);
+  pointer-events:none;
+}
+html.touch-fps[data-hud=clean] #bonus-controls [data-state=locked] .bonus-field { padding-bottom:6px }
+html.touch-fps[data-hud=clean] #bonus-controls [data-state=locked] .bonus-field::after {
+  content:'';
+  position:absolute;
+  inset:auto 3px 2px;
+  height:2px;
+  background:linear-gradient(to right,#a7d2ff var(--bonus-progress),#8d9baea6 var(--bonus-progress));
+}
+html.touch-fps[data-hud=clean] #bonus-controls [data-state=ready]:enabled .bonus-field {
+  padding-block:5px;
+  border-color:#a6d4ff;
+  background:#174574eb;
+  box-shadow:inset 0 -2px #86c3ff;
+}
+html.touch-fps[data-hud=clean] #bonus-controls [data-state=active] .bonus-field {
+  border-color:#98e6ca;
+  background:#13483be0;
+}
+html.touch-fps[data-hud=clean] #bonus-controls .bonus-field>span { white-space:nowrap }
+html.touch-fps[data-hud=clean] #bonus-controls kbd:not([hidden]) {
+  position:absolute;
+  bottom:100%;
+  justify-self:center;
+  white-space:nowrap;
+  background:#12253de6;
+}
+@media (orientation:portrait) {
+  html.touch-fps[data-hud=clean] #hud #control-card {
+    left:calc(var(--hud-left) + var(--compact-map) + 5px);
+    right:var(--hud-right);
+    max-width:none;
+    width:auto;
+    transform:none;
+  }
+}
+@media (orientation:landscape) {
+  html.touch-fps[data-hud=clean]:has(#bonus-controls:not([hidden]):not(.touch-custom)) #hud #grenade-preview-note {
+    bottom:calc(max(8px,env(safe-area-inset-bottom)) + 48px);
+  }
+}
