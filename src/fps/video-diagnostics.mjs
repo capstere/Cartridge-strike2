@@ -40,14 +40,15 @@ export function videoDiagnostics({renderer, canvas, settings, mapId, mode, view}
   const size = canvas?.getBoundingClientRect();
   const gl = renderer?.renderer.getContext();
   const applied = renderer?.viewport;
-  const nav = view.performance?.getEntriesByType('navigation')[0];
+  const nav = view.performance?.getEntriesByType?.('navigation')?.[0];
   const revision = nav?.serverTiming?.find(entry => entry.name === 'cs3-release')?.description;
   const frames = renderer?.frameTimes;
   let timing = 'no rendered frames';
   if (frames?.count) {
     const samples = frames.samples.slice(0, frames.count).sort();
     const p95 = samples[Math.ceil(samples.length * .95) - 1];
-    timing = samples.length + ' frames, mean ' + number(frames.mean) + ' ms, p95 ' + number(p95) + ' ms';
+    const count = samples.length === 1 ? '1 frame' : samples.length + ' frames';
+    timing = count + ', mean ' + number(frames.mean) + ' ms, p95 ' + number(p95) + ' ms';
   }
   const on = flag => flag ? 'on' : 'off';
   return [

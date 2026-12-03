@@ -36,3 +36,13 @@ test('static, uninitialized and private levels produce a selectable-safe report 
   assert.match(text,/no rendered frames/);
   assert.ok(!text.includes(privateUrl));
 });
+
+test('one frame is reported on browsers without navigation timing', () => {
+  const frames = new FrameTimeWindow();
+  frames.push(16);
+  const browser = {...view(revision), performance: {}};
+  const renderer = {frameTimes:frames, camera:{}, viewCamera:{}, renderer:{getContext:()=>null}};
+  const text = videoDiagnostics({renderer, settings, view:browser});
+  assert.match(text, /Git revision  unavailable/);
+  assert.match(text, /1 frame, mean 16 ms, p95 16 ms/);
+});
