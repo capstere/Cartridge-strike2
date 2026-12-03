@@ -1,0 +1,237 @@
+{
+  "reviewedAtUtc": "2026-12-03 14:00:39 UTC",
+  "outcome": "No merge-blocking finding in the final source and recorded evidence",
+  "scope": "Read-only source, regression-test and evidence review by the lead and three independent specialist reviewers; GitHub head, check-run, review-thread and ancestry checks. No Pi/browser/physical-device tests were rerun by this review.",
+  "repository": "capstere/Cartridge-strike2",
+  "issue": 89,
+  "pullRequest": 95,
+  "reviewedHead": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2",
+  "reviewedTree": "40506dc8faaab3fa2a40525d0224b20bb14a9946",
+  "mergeCommit": "fd9c254da32a5a70ddb41cd178783083ba8278c6",
+  "mergeParents": [
+    "42a5dcef3ca1ecd09d944e708cfc38e971a2b0e7",
+    "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2"
+  ],
+  "runtimeAndTestsMatchReviewedHead": true,
+  "mergeDifferencesFromReviewedHead": [
+    "HANDOVER.md",
+    "docs/cartridge-strike-3/PROJECT_STATUS.md",
+    "docs/cartridge-strike-3/follow-up-89/README.md",
+    "docs/cartridge-strike-3/follow-up-89/airborne-crouched.png",
+    "docs/cartridge-strike-3/follow-up-89/airborne-upright.png",
+    "docs/cartridge-strike-3/follow-up-89/diagnostics.jpg",
+    "docs/cartridge-strike-3/follow-up-89/preview.json"
+  ],
+  "focusedHeads": [
+    {
+      "pr": 91,
+      "head": "a7f89356b105595bd605dcd6dcb1cb3d4ca58c94",
+      "includedAsAncestor": true,
+      "merged": true
+    },
+    {
+      "pr": 92,
+      "head": "5fc11e648375389adffbda555148865281373d37",
+      "includedAsAncestor": true,
+      "merged": true
+    },
+    {
+      "pr": 93,
+      "head": "00c7452de9bb4895c7a458749a699284f4deff52",
+      "includedAsAncestor": true,
+      "merged": true
+    },
+    {
+      "pr": 94,
+      "head": "7f26717f95f224a57690a43eb40a228131610f4d",
+      "includedAsAncestor": true,
+      "merged": true
+    }
+  ],
+  "checks": [
+    {
+      "pr": 91,
+      "head": "a7f89356b105595bd605dcd6dcb1cb3d4ca58c94",
+      "successful": 17,
+      "skipped": [
+        "authoritative-soak",
+        "experience-windows-desktop",
+        "publish"
+      ],
+      "unresolvedReviewThreads": 0,
+      "workflowRuns": [
+        {
+          "name": "Release distributions",
+          "id": 47098878002,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878002"
+        },
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098878184,
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878184"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098878039,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878039"
+        }
+      ]
+    },
+    {
+      "pr": 92,
+      "head": "5fc11e648375389adffbda555148865281373d37",
+      "successful": 17,
+      "skipped": [
+        "authoritative-soak",
+        "experience-windows-desktop",
+        "publish"
+      ],
+      "unresolvedReviewThreads": 0,
+      "workflowRuns": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098143851,
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143851"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47098143826,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143826"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098143879,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143879"
+        }
+      ]
+    },
+    {
+      "pr": 93,
+      "head": "00c7452de9bb4895c7a458749a699284f4deff52",
+      "successful": 17,
+      "skipped": [
+        "authoritative-soak",
+        "experience-windows-desktop",
+        "publish"
+      ],
+      "unresolvedReviewThreads": 0,
+      "workflowRuns": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47099883652,
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883652"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47099883668,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883668"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47099883649,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883649"
+        }
+      ]
+    },
+    {
+      "pr": 94,
+      "head": "7f26717f95f224a57690a43eb40a228131610f4d",
+      "successful": 17,
+      "skipped": [
+        "authoritative-soak",
+        "experience-windows-desktop",
+        "publish"
+      ],
+      "unresolvedReviewThreads": 0,
+      "workflowRuns": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098331254,
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331254"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47098331408,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331408"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098331310,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331310"
+        }
+      ]
+    },
+    {
+      "pr": 95,
+      "head": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2",
+      "successful": 17,
+      "skipped": [
+        "authoritative-soak",
+        "experience-windows-desktop",
+        "publish"
+      ],
+      "unresolvedReviewThreads": 0,
+      "workflowRuns": [
+        {
+          "name": "Release distributions",
+          "id": 47100076957,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100076957"
+        },
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47100077002,
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100077002"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47100077056,
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100077056"
+        }
+      ]
+    }
+  ],
+  "finalSourceReview": {
+    "movement": "Shared input edge, crouched capsule/headroom and replicated 120 ms buffer / 100 ms grace. Final pause fence checked across old acknowledgement, neutral resume and fresh post-resume replay.",
+    "cover": "Visible procedural parts share indexed ray geometry; original movement footprint retained. Final combined physics includes both movement and ray changes.",
+    "bots": "Hearing starts at current life, stale/dead target bursts stop, and only allies share cover reservations. Existing difficulty and navigation scheduling retained.",
+    "diagnostics": "Explicit bounded report, controlled fields, live dimensions, separate adaptive multiplier/pixel density, selectable same-panel fallback and no private account/invitation data.",
+    "operations": "Installed root-owned monitor is outside release links. Receipt identifies distinct manual and natural scheduled invocations; next activation still needs a fresh timer result."
+  },
+  "automaticReviewCommentLimit": "GitHub automatic review summaries for #91, #93 and #95 refer to earlier heads. The recorded Pi independent re-review and this review explicitly cover the final source, including subsequent corrections.",
+  "performanceLimits": [
+    "The 5120 collision steps combine 2560 baseline and 2560 candidate steps, two human slots with no bots, input or transport.",
+    "Browser ray cost increased in the corrected geometry scenarios; the receipt reports this tradeoff.",
+    "Bot scenarios contain occasional complete simulation ticks over 16.67 ms; the collision result is not a general 60 Hz or 60 fps guarantee.",
+    "Dense Floor 5 FFA highest per-run path-wait p99 remains 166 ticks (2.77 s) before and after.",
+    "Focused performance receipts use local intermediate source identifiers; no fresh benchmark of the final merged SHA is claimed."
+  ],
+  "lastVerifiedProduction": {
+    "revision": "42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca",
+    "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+    "protocol": 25,
+    "rollbackRevision": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "receipt": "../mobile-feel/production.json"
+  },
+  "nextBoundedTask": "Stage and activate the merged #89 runtime on the Pi, after private backup, isolated #88 restore and natural room/reservation drain. Verify canonical client/authority contract, account/Solo/family/create/join continuity, two-client gameplay, jumping, diagnostics, natural health timer and private-state preservation. Retain #88 as immediate rollback and #85 as older recovery. Publish an updated sanitized production/recovery receipt.",
+  "remainingUnverified": [
+    "Physical iPhone/Android/controller input and installation",
+    "Physical handset performance",
+    "Subjective movement, bot and audio feel",
+    "Off-device disaster recovery"
+  ]
+}

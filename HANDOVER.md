@@ -19,9 +19,15 @@ A returning test account signed in and deployed in Solo. On Family play, Create 
 
 The manager switched releases with zero occupied or reserved rooms. A private same-Pi restore ran #85 with two clients before activation. After the public checks, all original account, loadout and progression rows matched the backup, as did the family settings and access configuration. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 
-## Issue #89 is playable in preview
+## Issue #89 merged — Pi activation is the next bounded task
 
-The four game changes are integrated at `ec07d6b2`, build `2c9cd768`, protocol 26. The preview passed public Solo, Video diagnostics and two-client play. Independent review caught a delayed pre-pause acknowledgement that could restore a discarded jump. The fix passed re-review. The next decision is whether to publish this preview. [Playable preview](https://surgeon-mit-scene-follow.trycloudflare.com/play/fps/) · [Before/after results, limits and pull requests](docs/cartridge-strike-3/follow-up-89/README.md)
+On 3 December 2026, [PR #95](https://github.com/capstere/Cartridge-strike2/pull/95) merged the four reviewed changes at `fd9c254da32a5a70ddb41cd178783083ba8278c6`. The focused PRs #91–#94 are also marked merged. The reviewed preview head is `ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The merge preserves its runtime and tests; the additional differences are the existing main-branch documentation and evidence.
+
+All 17 applicable hosted jobs passed on each of the five final heads, with three conditional skips per head. A fresh source and evidence review covered the final pause-acknowledgement correction, visible-cover changes, bot fairness and diagnostics. No merge blocker was found. [Merge review](docs/cartridge-strike-3/follow-up-89/merge-review.json) · [Before/after results and limits](docs/cartridge-strike-3/follow-up-89/README.md) · [Playable preview](https://surgeon-mit-scene-follow.trycloudflare.com/play/fps/)
+
+The latest verified Pi gameplay release remains #88 as recorded above. This GitHub merge does not activate #89 on the Pi. The next bounded Codex assignment is to stage the merged release, preserve current private state, rehearse restoration of #88, activate only after occupied and reserved seats drain, and verify the canonical client/server, account and room journeys, two-client play, jumping, diagnostics and a natural health-timer firing. After successful activation, #88 should be the immediate rollback target; retain #85 as older recovery. Record the actual production and rollback identities before starting another feature assignment.
+
+Dense Floor 5 FFA route waits remain a separate follow-up candidate: the highest recorded per-run p99 was 166 ticks (2.77 s) before and after #89. Any later performance task should begin with a fresh baseline from a published merged SHA. Physical devices and subjective play/audio feel remain unverified.
 
 ## PR #88 implementation and review
 

@@ -58,7 +58,7 @@
         }
       ],
       "passedJobs": 17,
-      "skippedJobs": 2,
+      "skippedJobs": 3,
       "failures": []
     },
     {
@@ -90,7 +90,7 @@
         }
       ],
       "passedJobs": 17,
-      "skippedJobs": 2,
+      "skippedJobs": 3,
       "failures": []
     },
     {
@@ -122,7 +122,7 @@
         }
       ],
       "passedJobs": 17,
-      "skippedJobs": 2,
+      "skippedJobs": 3,
       "failures": []
     },
     {
@@ -154,7 +154,7 @@
         }
       ],
       "passedJobs": 17,
-      "skippedJobs": 2,
+      "skippedJobs": 3,
       "failures": []
     },
     {
@@ -186,7 +186,7 @@
         }
       ],
       "passedJobs": 17,
-      "skippedJobs": 2,
+      "skippedJobs": 3,
       "failures": []
     }
   ],
@@ -394,5 +394,15 @@
     "firstAttemptJob": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878039/job/144227279524",
     "cause": "GitHub macOS runner hit registry.npmjs.org EIDLETIMEOUT during npm ci before the map test.",
     "retry": "Same final head. Only the affected job was requested again."
+  },
+  "checkRunAccounting": {
+    "correctedAtUtc": "2026-12-03 14:00:39 UTC",
+    "source": "GitHub check-runs API for each of the five recorded final head SHAs",
+    "explanation": "The original skippedJobs value omitted the check for the wholly skipped authoritative-soak workflow. Each final head has 17 successful and 3 skipped check runs; no test was rerun for this bookkeeping correction.",
+    "skippedChecks": [
+      "authoritative-soak",
+      "experience-windows-desktop",
+      "publish"
+    ]
   }
 }
