@@ -1,0 +1,101 @@
+{
+  "issue": 96,
+  "kind": "Isolated playable preview",
+  "verifiedAt": "2026-12-03T20:36:12.383831+00:00",
+  "sourceRevision": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+  "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+  "protocol": 26,
+  "entry": "https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/",
+  "publicBytes": {
+    "htmlSha256": "1c0271e457c66a66d624b96680c0ef6816ed1414462758cc7f1a66f3f3876932",
+    "hudStyle": "hud.css?asset=1537b7328eae499f",
+    "cssSha256": "1537b7328eae499fd90bb3d151d556f2507ec54077c212468c8b5f98d11f7037",
+    "matchedStagedRelease": true
+  },
+  "isolation": {
+    "separateAuthority": true,
+    "separateConnector": true,
+    "separateAccountsAndRoomState": true,
+    "localPort": 33796
+  },
+  "solo": {
+    "verifiedAt": "2026-12-03T20:35:21.914Z",
+    "entry": "https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/",
+    "revision": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+    "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+    "protocol": 26,
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "device": "Chromium emulated touch on the Pi",
+    "testQuery": false,
+    "mainToGuestSolo": true,
+    "match": "ENDLESS ACTION \u221e",
+    "clock": "0:02",
+    "hp": "100",
+    "armour": "60 armor",
+    "ammo": "30 / 180",
+    "weapon": "Pulse SMG",
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "clean": "clean",
+    "jump": {
+      "width": 56,
+      "height": 56
+    },
+    "mapVisible": true,
+    "laterClock": "0:03",
+    "expandedAndCompactMap": true,
+    "pausedAndResumed": true,
+    "tabs": 1,
+    "uncaughtErrors": []
+  },
+  "twoPublicClients": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 81,
+    "movementMetres": [
+      0.28,
+      0.28
+    ],
+    "ammoAfterFire": [
+      28,
+      28
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      2,
+      2
+    ],
+    "consentedLeaves": 2
+  },
+  "afterProbe": {
+    "rooms": 0,
+    "players": 0
+  },
+  "production": {
+    "revision": "fd9c254da32a5a70ddb41cd178783083ba8278c6",
+    "buildPrefix": "2c9cd768",
+    "protocol": 26,
+    "immediateRollback": "42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca"
+  },
+  "deviceEvidence": "Chromium touch emulation on a Raspberry Pi. Physical phone readability, touch feel and owner acceptance of this build remain open."
+}

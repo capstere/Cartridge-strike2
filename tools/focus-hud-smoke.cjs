@@ -89,9 +89,13 @@ async function inspectButtons(page, center=true){
    });
    assert(['he','flash','smoke'].includes(held.id));assert.equal(held.id,held.cartridge);
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   const cast=await page.evaluate(id=>{
-     for(let i=0;i<12;i++)__fps.step(null,1/60);
-     const g=__fps.game,p=g.player;
+   const cast=await page.evaluate(async id=>{
+     const {CARTRIDGE}=await import(new URL('../src/fps/grenade-physics.mjs',location.href));
+     const g=__fps.game,p=g.player,tick=1/60;
+     // An early release still finishes the pull before the throw animation.
+     const releaseAt=Math.max(g.state.time+tick,p.cartridge.started+CARTRIDGE.pull)+CARTRIDGE.release;
+     const frames=Math.ceil((releaseAt-g.state.time)/tick)+1;
+     for(let i=0;i<frames;i++)__fps.step(null,tick);
      return {stock:p.inventory[id],projectiles:g.state.grenades.filter(v=>v.ownerId===p.id&&v.type===id).length,weapon:p.weapon};
    },held.id);
    assert.equal(cast.stock,held.stock-1);assert.equal(cast.projectiles,1);assert.equal(cast.weapon,original);
@@ -161,7 +165,15 @@ async function inspectButtons(page, center=true){
    await mode(d,'full');
    assert.ok(await d.locator('#perf').isVisible(),'Full HUD restores diagnostics');
    assert.ok(await d.locator('.key-hints').isVisible(),'Full HUD restores hints');
-   assert.equal(await d.locator('#mobile-more').count(),0,'No touch drawer on desktop');
+   // The shared layout can construct touch controls before an input-device change.
+   const touchUi=await d.evaluate(()=>{
+     const root=document.getElementById('mobile-controls');
+     const drawn=[...root.querySelectorAll('button')].some(el=>el.getClientRects().length);
+     const points=[[24,24],[innerWidth-24,24],[innerWidth/2,innerHeight/2],[innerWidth-24,innerHeight-24]];
+     const hit=points.some(([x,y])=>root.contains(document.elementFromPoint(x,y)));
+     return {enabled:__fps.mobile.enabled,drawn,hit};
+   });
+   assert.deepEqual(touchUi,{enabled:false,drawn:false,hit:false},'Desktop touch controls stay inactive and transparent to input');
    assert.deepEqual(desktop.errors,[]);assert.equal(await d.locator('#fatal').isVisible(),false);
    console.log('FOCUS DESKTOP PASS: clean/full, essentials, map key, objectives, no touch controls');
    await desktop.context.close();

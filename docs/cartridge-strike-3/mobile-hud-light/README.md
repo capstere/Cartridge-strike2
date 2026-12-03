@@ -1,8 +1,19 @@
-# Next assignment: lighter mobile gameplay HUD
+# Issue #96 — lighter mobile gameplay HUD
 
-**Priority: next Codex implementation task.** Tracking issue: **[#96](https://github.com/capstere/Cartridge-strike2/issues/96)**. Jesper approved the concept below on 3 December 2026 and asked for his iPhone screenshot and the reference to be placed next in the work queue. This takes priority over the proposed outfit colour pilot. The task is queued; the lighter HUD is not implemented or published by this planning update.
+[Play the isolated preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) in **Play → Solo**. It runs `9836ae9cb867860f89dd2da2e69e564025e022f5`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26, with its own authority, accounts, room settings and Cloudflare Tunnel. The temporary link lasts for the connector session. [Preview receipt](preview.json) · [Focused PR #97](https://github.com/capstere/Cartridge-strike2/pull/97)
 
-[Codex launch prompt](CODEX_PROMPT.md) · [Current handover](../../../HANDOVER.md) · [Reference provenance](reference-manifest.json)
+| Actual game captures | Before | Preview |
+| --- | --- | --- |
+| Operations Office, Rush and a held zone | [Office before](evidence/office-before.webp) | [Office after](evidence/office-after.webp) |
+| Darker Cargo Lift, critical health, AIM and ready UAV | [Lift before](evidence/lift-aim-before.webp) | [Lift after](evidence/lift-aim-after.webp) |
+| Grenade preparation and active UAV | [Grenade before](evidence/grenade-before.webp) | [Grenade after](evidence/grenade-after.webp) |
+| Short landscape with 25% larger HUD text | [Large text before](evidence/larger-text-before.webp) | [Large text after](evidence/larger-text-after.webp) |
+
+At 844 × 390 CSS pixels the equivalent opaque area fell from **25.10% to 14.91%**. The held-zone panel went from 45 to 23.8 pixels high. The first locked bonus draws in 23.09 pixels and still has its original 44-pixel activation height when ready. The nine pictured actions retained their hit regions. The paired screenshots use identical Floor 5 scenes and timestamps. [Render settings, measurements and screenshots](evidence/README.md) · [Input measurements](input/receipt.json)
+
+The independent reviewer reproduced a fresh WebKit tap that failed to activate a ready bonus, a grenade caption obscured by the bonus row and a kill feed obscured by TYPE and FIRE at the short viewport. All three corrections passed on this runtime. A new camera contact can begin over inactive bonus fields and retain ownership if a bonus becomes ready under the finger. A fresh tap can then activate that bonus. [Independent review and retests](review.json)
+
+The production game continues to serve #89. The original owner iPhone capture documents the earlier HUD. Readability and finger reach on a physical iPhone, Android touch feel and owner acceptance of this implementation remain open. [Production receipt for #89](../follow-up-89/production.json) · [Tracking issue](https://github.com/capstere/Cartridge-strike2/issues/96) · [Original assignment](CODEX_PROMPT.md)
 
 ## Owner feedback and approved direction
 
@@ -52,25 +63,24 @@ Do not add expensive full-screen blur, post-processing or a new HUD configuratio
 
 Use relevant existing checks and the repository's applicable gates. Add targeted checks only for changed behaviour or a concrete regression risk. Capture actual rendered evidence from the final candidate and identify its commit, build and protocol.
 
-- [ ] Before/after captures use a matched scene and viewport; compare at the same displayed size. Show less opaque HUD coverage without reducing essential information or effective touch targets.
-- [ ] Normal play and a darker scene both keep labels, scores, health/ammo and minimap readable. Check text scaling/overflow, actual landscape safe areas and a second supported viewport.
-- [ ] Include states for active AIM, conditional FIRE, grenade preparation, a ready bonus, an active bonus and an occupied/contested zone. Retain each independent score and accurate bonus progress.
-- [ ] Verify move + camera + grenade together, AIM dragging, crouch-jump, manual reload, weapon switching, bonus activation, cancel/pause and return. Verify no new pointer overlap or camera dead areas.
-- [ ] Check Clean, Full, a saved custom layout, both minimap views and a desktop smoke test. Preserve all enabled actions and saved preferences.
-- [ ] Run the applicable CI/review gates on the final candidate. An independent reviewer checks the source and final rendered evidence, including contrast and interaction boundaries.
-- [ ] Deliver one focused implementation PR, an isolated playable preview and concise before/after evidence. Distinguish automated/emulated checks from physical iPhone testing. Use the real iPhone for final feel/readability when available; record any remaining hardware limitation honestly.
-- [ ] Update this checklist and the handover with actual results. Do not mark implementation, physical-device acceptance or production activation complete based on the concept image or planning commit.
+- [x] Captured four matched before/after pairs. Camera, FOV, buffer scale, world and score inputs match within each pair. The unobstructed Office world matched pixel for pixel. [Frames and measurements](evidence/README.md)
+- [x] Checked the bright office and darker lift, 844 × 390 and 667 × 320 CSS pixels, emulated landscape safe-area values, and 25% larger glyphs. [Render receipt](evidence/rendered.json)
+- [x] Captured Rush, AIM, conditional FIRE, grenade preparation, ready and active bonuses and a contested zone. Match score 81–11, zone score 140–16 and locked progress 2/3, 2/5 and 2/8 came from the game. [Capture states](evidence/README.md)
+- [x] Checked camera and movement with direct grenade preparation/release, cancellation, AIM dragging, crouch-jump, manual reload, weapon switching, bonus activation and pause/resume. Compared active hit-test routes across 89,232 sampled positions. [Input receipt](input/receipt.json)
+- [x] Checked Clean, Full, saved custom controls and opacity, both minimap views and desktop play. [Input results](input/receipt.json) · [Full and desktop comparison](evidence/rendered.json)
+- [x] Reviewed the final source and rendered candidate independently, corrected the reproduced findings and ran the repository checks. [Review receipt](review.json) · [Final PR checks](https://github.com/capstere/Cartridge-strike2/pull/97/checks)
+- [x] Delivered one focused PR, an isolated playable preview, a public gameplay check and linked comparison images. [Public preview receipt](preview.json)
+- [x] Updated the task and [handover](../../../HANDOVER.md) with the verified candidate and device limits.
+- [ ] Play the implementation on a physical iPhone to assess finger reach, glare, real insets and readability during play.
 
 ## Boundaries and delivery context
 
-Start from current remote `main` in a focused branch/worktree and preserve concurrent work. The planning baseline was `44a3faa821fce542b1c6ca81d60b71a2f6fed351`; the last documented Pi release is #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. Recheck these when implementation begins.
+Development started at remote main `5ded87331f5f0caa01a519cf923eec4dcf8516d1`. The isolated candidate and production authority use separate ports, data and tunnels. Production serves #89 at `fd9c254d`, build `2c9cd768`, protocol 26, with #88 as its immediate recovery release. [Preview and production identities](preview.json)
 
-This assignment does not include outfit/palette or character-model work, bot pathfinding, gameplay tuning, a new gesture system or a general menu redesign. The immediate deliverable is the reviewed playable HUD candidate. This request to queue the approved visual direction is not a record of production activation; use the current release authorization and existing recovery procedure for any later deployment.
+The first pass covers HUD presentation and touch ownership. The original task defers outfit colours, bots, gameplay tuning and new gestures. The next publication decision follows playtesting of the preview.
 
 ## Relevant implementation entry points
 
-- [Touch presentation](../../../fps/focus-hud.css) and [Clean/Full visibility](../../../src/fps/focus-hud.mjs).
+- [Mobile Clean appearance](../../../fps/hud.css), [touch layout](../../../fps/focus-hud.css) and [Clean/Full visibility](../../../src/fps/focus-hud.mjs).
 - [Touch gestures](../../../src/fps/mobile-controls.mjs), [saved touch layout](../../../src/fps/mobile-layout.mjs) and [tactical actions](../../../src/fps/tactical-controls.mjs).
 - [Bonuses](../../../src/fps/bonus-hud.mjs), [zone/combat HUD](../../../src/fps/combat-hud.mjs) and [main application](../../../src/fps/app.mjs).
-
-Source pointers identify the current architecture; inspect the current implementation before selecting the smallest coherent change.

@@ -1,10 +1,8 @@
 # Persistent project status
 
-## Next assignment — issue #96: lighter mobile gameplay HUD
+## Issue #96 — playable mobile Clean HUD preview
 
-Jesper approved the lighter HUD concept based on his physical iPhone screenshot and asked for this to be the next Codex task, ahead of the proposed outfit colour pilot. The [task and original/approved images](mobile-hud-light/README.md), [launch prompt](mobile-hud-light/CODEX_PROMPT.md) and [reference provenance](mobile-hud-light/reference-manifest.json) are ready. [Tracking issue](https://github.com/capstere/Cartridge-strike2/issues/96).
-
-Scope: improve existing mobile Clean presentation with shallower information panels, lighter controls and compact bonus status, preserving all functions, current gestures, effective hit regions and saved layouts. Deliver a focused PR and isolated playable preview with final rendered evidence and independent review. Status: **queued; visual direction approved; implementation and final physical-device verification pending**. The planning update does not change the Pi release recorded below.
+The [preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) serves `9836ae9cb867860f89dd2da2e69e564025e022f5`, build `ee299eb2`, protocol 26. The [task checklist and before/after images](mobile-hud-light/README.md) cover the match and zone strips, touch controls, bonus progress, health, ammunition and minimap. Touch emulation and a desktop smoke test are recorded in [PR #97](https://github.com/capstere/Cartridge-strike2/pull/97). Physical iPhone readability and handling are open. Jesper’s earlier iPhone screenshot and concept approval describe the visual direction.
 
 ## Latest gameplay release — issue #89 published on the Pi
 

@@ -11,53 +11,102 @@ export function bonusBindings(saved, allowed) {
   return allowed.slice(0, BONUSES.length);
 }
 
+const progressFor = (bonus, item) => Math.min(item.threshold, bonus?.progress || 0);
+
 export function bonusPresentation(bonus, item, tick) {
   if (bonus?.active?.id === item.id && bonus.active.endTick > tick) {
     return ['active', Math.ceil((bonus.active.endTick - tick) / BONUS_HZ) + ' s'];
   }
   if (bonus?.charges?.[item.id]) return ['ready','Ready'];
   if (bonus?.earnedMask & (1 << (item.slot - 1))) return ['spent','Used'];
-  return ['locked', Math.min(item.threshold, bonus?.progress || 0) + '/' + item.threshold];
+  return ['locked', progressFor(bonus, item) + '/' + item.threshold];
 }
 
 export class BonusHud {
   constructor(root, settings, activate) {
     this.root = root;
+    this.preferences = settings;
     this.keys = bonusBindings(settings.bonusKeys, BONUS_KEYS);
     this.pad = bonusBindings(settings.bonusPad, BONUS_PAD);
+    this.presses = new Map();
+    this.release = null;
+    // A mobile browser can synthesize a click on a freshly enabled button
+    // when the finger originally went down on the look surface underneath.
+    const doc = root.ownerDocument;
+    doc.addEventListener('pointerdown', event => {
+      this.release = null;
+      this.presses.delete(event.pointerId);
+      if (event.button !== 0 || !root.contains(event.target)) return;
+      const button = event.target.closest?.('button');
+      if (button?.parentNode === root && !button.disabled)
+        this.presses.set(event.pointerId, button);
+    }, true);
+    doc.addEventListener('pointerup', event => {
+      const button = this.presses.get(event.pointerId);
+      this.presses.delete(event.pointerId);
+      this.release = button?.contains(event.target) && !button.disabled ? button : null;
+    }, true);
+    const cancel = event => this.presses.delete(event.pointerId);
+    root.addEventListener('pointercancel', cancel);
+    root.addEventListener('lostpointercapture', cancel);
     this.buttons = BONUSES.map(item => {
       const button = document.createElement('button');
+      const field = document.createElement('span');
       const title = document.createElement('strong');
       const state = document.createElement('span');
       const key = document.createElement('kbd'); key.hidden=true;
       button.type = 'button';
+      button.dataset.bonusName = item.name;
+      field.className = 'bonus-field';
       title.textContent = item.name;
-      button.append(title,state,key);
-      button.addEventListener('click', () => activate(item.slot));
+      field.append(title,state);
+      button.append(field,key);
+      button.addEventListener('click', event => {
+        const release = this.release;
+        this.release = null;
+        // WebKit can give the compatibility click a different pointer ID.
+        // The down/up pair above already established which button was tapped.
+        if (event.detail === 0 || release === button)
+          activate(item.slot);
+      });
       root.append(button);
       return {button,state,key};
     });
   }
   update(game, blocked, mode='keyboard') {
     this.root.hidden = blocked || game.phase !== 'active' || !game.player?.alive;
-    if (this.root.hidden) return;
+    if (this.root.hidden) {
+      this.presses.clear();
+      this.release = null;
+      return;
+    }
     const bonus = game.player.bonus;
     for (const [i,item] of BONUSES.entries()) {
       const {button,state,key} = this.buttons[i];
       const [kind,text] = bonusPresentation(bonus,item,bonusTick(game.state.time));
-      const label = item.name + ', ' + text + ', ' + this.keys[i].slice(3) + ' or ' + padNames[this.pad[i]];
+      const compact = mode === 'touch' && this.preferences.hudMode === 'clean';
+      const status = kind === 'active' ? (compact ? 'On ' : 'Active · ') + text : text;
+      const label = item.name + ', ' + status + ', ' + this.keys[i].slice(3) + ' or ' + padNames[this.pad[i]];
       if (button.getAttribute('aria-label') !== label) {
         button.dataset.state = kind;
         button.setAttribute('aria-label', label);
         button.title = label;
-        state.textContent = kind === 'active' ? 'Active · ' + text : text;
+        state.textContent = status;
+        if (kind === 'locked') button.style.setProperty('--bonus-progress', progressFor(bonus, item) / item.threshold * 100 + '%');
       }
       if(key){
         key.hidden=kind!=='ready' || mode==='touch';
         const binding=mode==='pad'?padNames[this.pad[i]]:this.keys[i].slice(3);
         if(!key.hidden && key.textContent!==binding)key.textContent=binding;
       }
-      button.disabled = kind !== 'ready' || Boolean(bonus?.active);
+      const disabled = kind !== 'ready' || Boolean(bonus?.active);
+      if (button.disabled !== disabled) {
+        button.disabled = disabled;
+        if (disabled) {
+          if (this.release === button) this.release = null;
+          for (const [id, origin] of this.presses) if (origin === button) this.presses.delete(id);
+        }
+      }
     }
   }
   settings(panel, settings, save) {
