@@ -2,6 +2,12 @@
 
 Updated **3 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
+## Next assignment — lighter mobile gameplay HUD
+
+**Next Codex task: [issue #96](https://github.com/capstere/Cartridge-strike2/issues/96).** Jesper supplied an iPhone gameplay screenshot, reported that the HUD was too crowded, approved the lighter concept and requested it next. Implement the first presentation pass of the existing mobile Clean HUD with the same controls, gestures and effective touch targets. This takes priority over the proposed outfit colour pilot.
+
+Read the [task and both reference images](docs/cartridge-strike-3/mobile-hud-light/README.md) and use the [Codex launch prompt](docs/cartridge-strike-3/mobile-hud-light/CODEX_PROMPT.md). The original capture and generated concept are preserved with provenance. The concept is approved visual direction; implementation and final device verification remain open. The immediate deliverable is one focused PR and an isolated playable preview.
+
 ## Released game and production evidence
 
 [Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [#89 production receipt](docs/cartridge-strike-3/follow-up-89/production.json)
@@ -40,7 +46,7 @@ The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f7
 
 1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#89 production receipt](docs/cartridge-strike-3/follow-up-89/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. Jesper accepted #89 after playing it. The device and individual cases were unspecified. Physical iPhone and Android input, installation, controller and listening checks remain open. The [mobile evidence](docs/cartridge-strike-3/mobile-feel/STATUS.md) identifies the hardware and recordings used.
+3. The next implementation is [issue #96: lighter mobile HUD](docs/cartridge-strike-3/mobile-hud-light/README.md). Read both images and the bounded launch prompt. The later owner iPhone screenshot is concrete HUD feedback, but it does not establish all device-specific input, installation, controller or listening cases. Keep those verification limits explicit.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
@@ -66,6 +72,7 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 
 | Item | Current evidence and next step |
 | --- | --- |
+| **Next: lighter mobile gameplay HUD (#96)** | Owner-approved visual direction and original iPhone screenshot are in the [task](docs/cartridge-strike-3/mobile-hud-light/README.md). First implement lighter presentation with existing actions and hit regions; deliver a reviewed preview. |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
 | Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). The [Pi and Pages receipt](docs/cartridge-strike-3/combat-readability/production.json) records the approved activation. |
 | Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |

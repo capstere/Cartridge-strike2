@@ -1,5 +1,11 @@
 # Persistent project status
 
+## Next assignment — issue #96: lighter mobile gameplay HUD
+
+Jesper approved the lighter HUD concept based on his physical iPhone screenshot and asked for this to be the next Codex task, ahead of the proposed outfit colour pilot. The [task and original/approved images](mobile-hud-light/README.md), [launch prompt](mobile-hud-light/CODEX_PROMPT.md) and [reference provenance](mobile-hud-light/reference-manifest.json) are ready. [Tracking issue](https://github.com/capstere/Cartridge-strike2/issues/96).
+
+Scope: improve existing mobile Clean presentation with shallower information panels, lighter controls and compact bonus status, preserving all functions, current gestures, effective hit regions and saved layouts. Deliver a focused PR and isolated playable preview with final rendered evidence and independent review. Status: **queued; visual direction approved; implementation and final physical-device verification pending**. The planning update does not change the Pi release recorded below.
+
 ## Latest gameplay release — issue #89 published on the Pi
 
 The canonical game serves the PR #95 merge `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The release manager verified the public match at 16:21 UTC on 3 December 2026. A returning Chromium profile loaded the same contract as the authority. The immediate rollback is #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25. #85 remains available as an older recovery release. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](follow-up-89/production.json)
@@ -238,4 +244,3 @@ The lead reviewed both fetched branches and the full preparation program with ga
 [Draft release PR #70](https://github.com/capstere/Cartridge-strike2/pull/70) records the fresh [CS2 two-client restoration](evidence/release/recovery.json), [CS3 state conversion](evidence/release/migration.json) and [performance comparisons](evidence/release/performance.md). [PR #69](https://github.com/capstere/Cartridge-strike2/pull/69) merged after all 12 hosted checks. It retains cancellation of stale held input at 180 ms. Sustained handset latency and the original uninstrumented double start remain open.
 
 The configured Pages publisher is the root of main. The [first official Pages and pilot build](https://github.com/capstere/Cartridge-strike2/actions/runs/46160080979) compared every Pages file with the verified public export and staged the immutable private package twice. The previous CS2 release remains active. The final candidate adds explicit Solo class confirmation and cancellation before spawn, selected-map briefing and build-linked English news. Pending gates include the full rendered journeys, final hosted endurance, native authority profile, independent review, exact candidate staging and two-client public cutover.
-

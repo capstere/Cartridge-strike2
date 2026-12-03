@@ -1,0 +1,31 @@
+{
+  "recorded_date": "2026-12-03",
+  "owner": "Jesper",
+  "status": "Approved visual direction; next implementation task queued separately.",
+  "scope": "Lighter mobile gameplay HUD presentation with existing control behavior preserved.",
+  "base_main": "44a3faa821fce542b1c6ca81d60b71a2f6fed351",
+  "last_documented_production": "fd9c254da32a5a70ddb41cd178783083ba8278c6",
+  "capture_limits": "Phone model, browser, viewport CSS size, HUD mode, custom touch profile and exact capture build are not established by the source screenshot. The capture is not a complete physical-device test receipt.",
+  "concept_limits": "The generated concept is a visual reference, not exact implementation geometry or evidence of behavior. Preserve real source data and world rendering; do not reproduce reconstruction artifacts or infer changed camera/FOV.",
+  "files": [
+    {
+      "file": "owner-iphone-gameplay.webp",
+      "bytes": 62404,
+      "width": 1536,
+      "height": 706,
+      "sha256": "766ee2c6606b707e0addac8466293835d0fcfc193a0f5f702d6c29fa6bf412f7",
+      "git_blob_sha1": "92ed0a609dfa922d1959ae36d2e1bc1c753e82c0",
+      "provenance": "Owner-supplied physical iPhone gameplay screenshot; source HUD crowding reference."
+    },
+    {
+      "file": "approved-hud-concept.png",
+      "bytes": 1644589,
+      "width": 1850,
+      "height": 850,
+      "sha256": "d1160dddad794f52cb787c01b6558ffe49b85f6b13d39f9e1256ba9c0dff2376",
+      "git_blob_sha1": "024bbc4025dc9a12bf7926628c72a0f75f874a8a",
+      "provenance": "AI-generated edit of the owner screenshot, approved by Jesper as the visual direction; not an implemented or tested game screenshot."
+    }
+  ],
+  "tracking_issue": "https://github.com/capstere/Cartridge-strike2/issues/96"
+}
