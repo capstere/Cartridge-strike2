@@ -1,0 +1,335 @@
+{
+  "status": "PASS",
+  "baselineRevision": "5ded87331f5f0caa01a519cf923eec4dcf8516d1",
+  "baselineBuild": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+  "runtimeRevisionOnGitHub": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+  "measuredWorktreeRevision": "e23b67ddf6df7cc3ed1857db75a32731ead5ee1f",
+  "identicalSourceTree": "524025871fb0d8430a6edff8d4c58da774337cb9",
+  "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+  "protocol": 26,
+  "browser": "156.0.8078.79",
+  "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "method": "Raspberry Pi Chromium with emulated touch, controlled live Solo, native browser hit testing and trusted touch events. Inventory, bonus eligibility and the clock were set by the test. The normal input listeners and Game handled each gesture.",
+  "comparison": {
+    "driver": "tools/mobile-hud-targets.mjs",
+    "hudModes": [
+      "Clean",
+      "Full"
+    ],
+    "bonusCasesInOrder": [
+      "locked with automatic fire",
+      "all ready with manual fire",
+      "active, spent and blocked-ready with automatic fire"
+    ],
+    "profiles": [
+      {
+        "width": 844,
+        "height": 390,
+        "savedCustom": false,
+        "emulatedInsets": {
+          "top": 0,
+          "left": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "sampledLocationsPerState": 5194,
+        "cleanPassiveInterceptionsBefore": [
+          120,
+          6,
+          144
+        ],
+        "cleanPassiveInterceptionsAfter": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "width": 667,
+        "height": 320,
+        "savedCustom": false,
+        "emulatedInsets": {
+          "top": 14,
+          "left": 26,
+          "bottom": 15,
+          "right": 24
+        },
+        "sampledLocationsPerState": 3360,
+        "cleanPassiveInterceptionsBefore": [
+          105,
+          5,
+          120
+        ],
+        "cleanPassiveInterceptionsAfter": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "width": 932,
+        "height": 430,
+        "savedCustom": true,
+        "emulatedInsets": {
+          "top": 8,
+          "left": 44,
+          "bottom": 21,
+          "right": 44
+        },
+        "sampledLocationsPerState": 6318,
+        "cleanPassiveInterceptionsBefore": [
+          114,
+          6,
+          114
+        ],
+        "cleanPassiveInterceptionsAfter": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "sampledLocationsPerBuild": 89232,
+    "matches": "All 18 pointer-routing fingerprints matched after accounting for the area recovered from passive bonus fields and gaps. Normal and custom controls retained the original rectangles, corner hit tests and nine edge/centre/interior tests. Enabled targets had no overlapping rectangles. The three Clean bonus slots kept their original ready rectangles in each state.",
+    "defaultTargetSizesCssPxAt844x390": {
+      "bonus-UAV": [
+        50,
+        44
+      ],
+      "bonus-Rage": [
+        50,
+        44
+      ],
+      "bonus-Immortal": [
+        61.922,
+        44
+      ],
+      "pause": [
+        52,
+        44
+      ],
+      "reload": [
+        56,
+        48
+      ],
+      "weapon": [
+        56,
+        48
+      ],
+      "grenade": [
+        68,
+        56
+      ],
+      "grenadeType": [
+        48,
+        44
+      ],
+      "fire": [
+        64,
+        64
+      ],
+      "jump": [
+        56,
+        56
+      ],
+      "crouch": [
+        56,
+        56
+      ],
+      "aim": [
+        56,
+        56
+      ],
+      "mobile-more": [
+        52,
+        44
+      ]
+    },
+    "persistedLayout": {
+      "grenade": {
+        "x": 0.65,
+        "y": 0.45,
+        "size": 62,
+        "opacity": 0.8
+      },
+      "reload": {
+        "x": 0.72,
+        "y": 0.9,
+        "size": 46,
+        "opacity": 0.7
+      },
+      "bonuses": {
+        "x": 0.49,
+        "y": 0.9,
+        "size": 48,
+        "opacity": 0.75
+      }
+    }
+  },
+  "trustedInput": {
+    "scopeAutoFireRelease": [
+      5,
+      4
+    ],
+    "aimDragHoldAndToggle": true,
+    "grenadeDragAndThrow": {
+      "weapon": "smg",
+      "ammo": 30,
+      "stock": 0,
+      "projectiles": 1
+    },
+    "crouchJump": {
+      "takeoffs": 1,
+      "rise": 0.765000000000001,
+      "landed": true,
+      "crouched": true
+    },
+    "afterPause": {
+      "jump": false,
+      "edge": false,
+      "fire": false,
+      "ground": true
+    },
+    "reload": [
+      29,
+      30
+    ],
+    "weapon": [
+      "smg",
+      "p9"
+    ],
+    "bonus": {
+      "cancelRetainedCharge": true,
+      "stationaryAndMovingRelease": true,
+      "dragYaw": 0.07568000000000019,
+      "chargeOnRelease": 1,
+      "freshTap": "uav",
+      "keyboardEnter": true
+    }
+  },
+  "shortLandscape": {
+    "driver": "tools/mobile-zone-controls-browser.mjs",
+    "trustedTypeTaps": 57,
+    "allChecksPassed": true,
+    "minimumSeparationCssPx": 4,
+    "smallestViewportCssPx": [
+      568,
+      320
+    ],
+    "widestNotchCssPx": 44,
+    "savedType": {
+      "saved": {
+        "x": 0.81,
+        "y": 0.23,
+        "size": 50,
+        "opacity": 0.75
+      },
+      "center": [
+        540.265625,
+        73.59375
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "opacity": "0.75"
+    },
+    "adjacentInputs": {
+      "aimToggled": true,
+      "manualFire": {
+        "before": 30,
+        "after": 29
+      }
+    }
+  },
+  "existingGestureSuite": {
+    "driver": "tools/mobile-feel-browser.mjs",
+    "mapFromMoreAndBack": true,
+    "surfaces": [
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "mapCssWidth": [
+          62.2,
+          344
+        ],
+        "throws": [
+          "smoke",
+          "flash",
+          "he"
+        ],
+        "threeConcurrentTouches": true,
+        "unarmedCancelAddedProjectiles": 0,
+        "armedCancelDropVelocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "viewport": [
+          844,
+          328
+        ],
+        "mapCssWidth": [
+          108,
+          238.2
+        ],
+        "throws": [
+          "smoke",
+          "flash",
+          "he"
+        ],
+        "threeConcurrentTouches": true,
+        "unarmedCancelAddedProjectiles": 0,
+        "armedCancelDropVelocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "extraProfileAndPauseChecks": [
+      "Version 1 profile import and persistence",
+      "optional Run, Sneak, Drop and Inspect",
+      "sniper Steady hold/release",
+      "direct bomb drop in Classic"
+    ]
+  },
+  "existingFocusSuite": {
+    "driver": "tools/focus-hud-smoke.cjs",
+    "passed": [
+      "mobile Clean/Full toggle with saved mode",
+      "both map views",
+      "pause Options and Resume",
+      "resizing through portrait and landscape",
+      "desktop Clean/Full, keyboard map and objectives",
+      "zero enabled/drawn/intercepting desktop touch UI"
+    ],
+    "legacyFixtureCorrections": [
+      "The previous 12-tick throw sample observed an in-progress pull on main. The unchanged scene had stock 1 at ticks 12 and 15 and stock 0 with exactly one projectile by tick 18. The check now samples the existing pull and release deadline.",
+      "Both main and the candidate create the shared hidden controls on desktop. The smoke now checks the input mode, drawn button rectangles and actual hit testing."
+    ]
+  },
+  "unitTests": {
+    "passed": 49,
+    "failed": 0,
+    "files": [
+      "src/fps/bonus-hud.test.mjs",
+      "src/fps/bonus-game.test.mjs",
+      "src/fps/jump.test.mjs",
+      "tools/direct-grenade.test.mjs",
+      "tools/mobile-input-ownership.test.mjs",
+      "tools/mobile-profile.test.mjs",
+      "tools/mobile-install-controls.test.mjs"
+    ]
+  },
+  "reproduceComparison": [
+    "Serve baseline and candidate checkouts on separate loopback ports. From the candidate checkout with the locked Playwright tools installed, run the following against each server. CHROMIUM_PATH can select the Pi browser.",
+    "FPS_TEST_ORIGIN=http://127.0.0.1:8764 CS3_HUD_TARGETS=/tmp/hud-before.json node tools/mobile-hud-targets.mjs --baseline",
+    "FPS_TEST_ORIGIN=http://127.0.0.1:8765 CS3_HUD_BASELINE=/tmp/hud-before.json node tools/mobile-hud-targets.mjs"
+  ],
+  "limits": "CSS pixels, emulated safe areas and synthetic touch hardware on Chromium. Physical iPhone/Android safe areas, fingers, timing and in-hand readability still require device play."
+}

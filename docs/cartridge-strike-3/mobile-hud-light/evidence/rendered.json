@@ -1,0 +1,3311 @@
+{
+  "before": {
+    "revision": "5ded87331f5f0caa01a519cf923eec4dcf8516d1",
+    "browser": "156.0.8078.79",
+    "build": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+    "protocol": 26,
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "mode": "clean",
+    "stick": "floating",
+    "customLayout": {},
+    "graphics": "low",
+    "fov": 76,
+    "team": "analysts",
+    "actors": 10,
+    "seed": "96",
+    "enlargedLabels": 42,
+    "compositor": {
+      "equivalentOpaqueViewportPercent": 25.096,
+      "viewportOver80PercentOpaque": 24.266,
+      "meanEffectiveAlphaByRectanglePercent": {
+        "match": 89.075,
+        "zone": 87.506,
+        "map": 90.804,
+        "location": 90.835,
+        "hp": 79.194,
+        "ammo": 80.443,
+        "bonuses": 90.406,
+        "stick": 60.024,
+        "aim": 67.371,
+        "pause": 86.169,
+        "grenade": 67.759,
+        "reload": 84.425
+      }
+    },
+    "samples": {
+      "bright": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick active rushing",
+          "rim": "rgb(229, 182, 66)",
+          "puck": "rgb(237, 191, 77)"
+        },
+        "rects": {
+          "match": [
+            254.47,
+            12,
+            335.06,
+            39.89
+          ],
+          "zone": [
+            252,
+            64,
+            340,
+            45
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            145.52,
+            48
+          ],
+          "ammo": [
+            729,
+            321,
+            68,
+            48
+          ],
+          "bonuses": [
+            339.04,
+            325,
+            165.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            741,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              339.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              339.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              392.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              392.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              445.04,
+              325,
+              59.92,
+              44
+            ],
+            "progress": "",
+            "field": [
+              445.04,
+              325,
+              59.92,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "YOUR TEAM CONTROLS THE ZONE",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            28,
+            "grenadeType"
+          ]
+        },
+        "observedGlyphContrastP90": {
+          "zone": 8.48,
+          "zoneClock": 8.3,
+          "zoneScore": 8.3,
+          "alive": 8.3,
+          "mapLocation": 16.24,
+          "hp": 17.74,
+          "reserve": 6.25,
+          "aim": 14.44,
+          "jump": 17.56,
+          "grenadeStock": 15.46,
+          "bonus": 8.07,
+          "bonusStatus": 7.06
+        },
+        "file": "office-before.webp"
+      },
+      "full": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "full",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            135.04,
+            2,
+            573.92,
+            35.21
+          ],
+          "zone": [
+            282,
+            90,
+            280,
+            60
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            191.59,
+            358.69,
+            117,
+            29.31
+          ],
+          "ammo": [
+            535.41,
+            346.53,
+            117,
+            41.47
+          ],
+          "bonuses": [
+            339.04,
+            325,
+            165.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "interact": [
+            605,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            741,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              339.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              339.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              392.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              392.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              445.04,
+              325,
+              59.92,
+              44
+            ],
+            "progress": "",
+            "field": [
+              445.04,
+              325,
+              59.92,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "YOUR TEAM CONTROLS THE ZONE",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            35,
+            "grenade"
+          ]
+        }
+      },
+      "dark-aim": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.23333333333352,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "true",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            254.47,
+            12,
+            335.06,
+            39.89
+          ],
+          "zone": [
+            252,
+            64,
+            340,
+            45
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            124.94,
+            48
+          ],
+          "ammo": [
+            729,
+            321,
+            68,
+            48
+          ],
+          "bonuses": [
+            339.04,
+            325,
+            165.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "fire": [
+            733,
+            177,
+            64,
+            64
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            669,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nReady",
+            "state": "ready",
+            "enabled": true,
+            "bounds": [
+              339.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              339.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              392.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              392.04,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              445.04,
+              325,
+              59.92,
+              44
+            ],
+            "progress": "",
+            "field": [
+              445.04,
+              325,
+              59.92,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED · BOTH TEAMS PRESENT",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            28,
+            "grenadeType"
+          ]
+        },
+        "observedGlyphContrastP90": {
+          "zone": 9.28,
+          "zoneClock": 8.48,
+          "zoneScore": 9.31,
+          "alive": 9.6,
+          "mapLocation": 18.14,
+          "hp": 15.83,
+          "reserve": 6.47,
+          "aim": 7.11,
+          "jump": 17.53,
+          "grenadeStock": 15.75,
+          "bonus": 14.56,
+          "bonusStatus": 13.87
+        },
+        "file": "lift-aim-before.webp"
+      },
+      "grenade": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.86666666666736,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "he",
+        "magazine": null,
+        "aim": "false",
+        "held": "he",
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            254.47,
+            12,
+            335.06,
+            39.89
+          ],
+          "zone": [
+            252,
+            64,
+            340,
+            45
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            124.94,
+            48
+          ],
+          "ammo": [
+            729,
+            321,
+            68,
+            48
+          ],
+          "bonuses": [
+            327.41,
+            325,
+            189.19,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nActive · 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              327.41,
+              325,
+              73.27,
+              44
+            ],
+            "progress": "",
+            "field": [
+              327.41,
+              325,
+              73.27,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              403.67,
+              325,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              403.67,
+              325,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              456.67,
+              325,
+              59.92,
+              44
+            ],
+            "progress": "",
+            "field": [
+              456.67,
+              325,
+              59.92,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED · BOTH TEAMS PRESENT",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            28,
+            "grenadeType"
+          ]
+        },
+        "file": "grenade-before.webp"
+      },
+      "short": {
+        "viewport": [
+          667,
+          320
+        ],
+        "safePadding": "14px 24px 15px 26px",
+        "buffer": [
+          520,
+          249
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.90000000000072,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            183.38,
+            14,
+            403.63,
+            39.89
+          ],
+          "zone": [
+            163.5,
+            64,
+            340,
+            45
+          ],
+          "map": [
+            30,
+            18,
+            85.38,
+            60.22
+          ],
+          "location": [
+            31,
+            81.22,
+            83.38,
+            12.09
+          ],
+          "hp": [
+            26,
+            257,
+            124.94,
+            48
+          ],
+          "ammo": [
+            575,
+            257,
+            68,
+            48
+          ],
+          "bonuses": [
+            238.91,
+            261,
+            189.19,
+            44
+          ],
+          "stick": [
+            84.06,
+            172.64,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            591,
+            14,
+            52,
+            44
+          ],
+          "reload": [
+            451,
+            257,
+            56,
+            48
+          ],
+          "weapon": [
+            515,
+            257,
+            56,
+            48
+          ],
+          "grenade": [
+            433,
+            121,
+            68,
+            56
+          ],
+          "grenadeType": [
+            519,
+            65,
+            48,
+            44
+          ],
+          "fire": [
+            579,
+            113,
+            64,
+            64
+          ],
+          "jump": [
+            515,
+            185,
+            56,
+            56
+          ],
+          "crouch": [
+            587,
+            185,
+            56,
+            56
+          ],
+          "aim": [
+            515,
+            121,
+            56,
+            56
+          ],
+          "mobile-more": [
+            127.38,
+            14,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nActive · 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              238.91,
+              261,
+              73.27,
+              44
+            ],
+            "progress": "",
+            "field": [
+              238.91,
+              261,
+              73.27,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              315.17,
+              261,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              315.17,
+              261,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              368.17,
+              261,
+              59.92,
+              44
+            ],
+            "progress": "",
+            "field": [
+              368.17,
+              261,
+              59.92,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED · BOTH TEAMS PRESENT",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            6,
+            "mobile-more"
+          ]
+        }
+      },
+      "large-text": {
+        "viewport": [
+          667,
+          320
+        ],
+        "safePadding": "14px 24px 15px 26px",
+        "buffer": [
+          520,
+          249
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.90000000000072,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            183.38,
+            14,
+            403.63,
+            47.88
+          ],
+          "zone": [
+            163.5,
+            64,
+            340,
+            65.56
+          ],
+          "map": [
+            30,
+            18,
+            85.38,
+            60.22
+          ],
+          "location": [
+            31,
+            81.22,
+            83.38,
+            15.13
+          ],
+          "hp": [
+            26,
+            257,
+            144.33,
+            48
+          ],
+          "ammo": [
+            575,
+            257,
+            68,
+            48
+          ],
+          "bonuses": [
+            226.27,
+            261,
+            214.47,
+            44
+          ],
+          "stick": [
+            84.06,
+            172.64,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            591,
+            14,
+            52,
+            44
+          ],
+          "reload": [
+            451,
+            257,
+            56,
+            48
+          ],
+          "weapon": [
+            515,
+            257,
+            56,
+            48
+          ],
+          "grenade": [
+            433,
+            121,
+            68,
+            56
+          ],
+          "grenadeType": [
+            519,
+            65,
+            48,
+            44
+          ],
+          "fire": [
+            579,
+            113,
+            64,
+            64
+          ],
+          "jump": [
+            515,
+            185,
+            56,
+            56
+          ],
+          "crouch": [
+            587,
+            185,
+            56,
+            56
+          ],
+          "aim": [
+            515,
+            121,
+            56,
+            56
+          ],
+          "mobile-more": [
+            127.38,
+            14,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nActive · 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              226.27,
+              261,
+              87.58,
+              44
+            ],
+            "progress": "",
+            "field": [
+              226.27,
+              261,
+              87.58,
+              44
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              316.84,
+              261,
+              50,
+              44
+            ],
+            "progress": "",
+            "field": [
+              316.84,
+              261,
+              50,
+              44
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              369.84,
+              261,
+              70.89,
+              44
+            ],
+            "progress": "",
+            "field": [
+              369.84,
+              261,
+              70.89,
+              44
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED · BOTH TEAMS PRESENT",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            -8.560000000000002,
+            "grenade"
+          ]
+        },
+        "file": "larger-text-before.webp"
+      },
+      "desktop": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "safePadding": "0px",
+        "buffer": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "mode": "clean",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "rects": {
+          "match": [
+            435.02,
+            12,
+            409.97,
+            45.89
+          ],
+          "zone": [
+            475,
+            68,
+            330,
+            58.19
+          ],
+          "map": [
+            24,
+            43.39,
+            144,
+            101.56
+          ],
+          "location": [
+            24,
+            24,
+            144,
+            15.39
+          ],
+          "hp": [
+            16,
+            658.02,
+            166.25,
+            49.98
+          ],
+          "ammo": [
+            1136,
+            636.2,
+            128,
+            71.8
+          ],
+          "bonuses": [
+            557.04,
+            679.81,
+            165.92,
+            32.19
+          ],
+          "stick": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "buttons": {},
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              557.04,
+              679.81,
+              50,
+              32.19
+            ],
+            "progress": "",
+            "field": [
+              557.04,
+              679.81,
+              50,
+              32.19
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              610.04,
+              679.81,
+              50,
+              32.19
+            ],
+            "progress": "",
+            "field": [
+              610.04,
+              679.81,
+              50,
+              32.19
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              663.04,
+              679.81,
+              59.92,
+              32.19
+            ],
+            "progress": "",
+            "field": [
+              663.04,
+              679.81,
+              59.92,
+              32.19
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "YOUR TEAM CONTROLS THE ZONE",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": null
+        }
+      }
+    },
+    "pageErrors": []
+  },
+  "after": {
+    "revision": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+    "browser": "156.0.8078.79",
+    "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+    "protocol": 26,
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "mode": "clean",
+    "stick": "floating",
+    "customLayout": {},
+    "graphics": "low",
+    "fov": 76,
+    "team": "analysts",
+    "actors": 10,
+    "seed": "96",
+    "enlargedLabels": 42,
+    "compositor": {
+      "equivalentOpaqueViewportPercent": 14.913,
+      "viewportOver80PercentOpaque": 4.433,
+      "meanEffectiveAlphaByRectanglePercent": {
+        "match": 62.934,
+        "zone": 69.489,
+        "map": 80.193,
+        "location": 75.47,
+        "hp": 36.744,
+        "ammo": 67.533,
+        "bonuses": 34.459,
+        "stick": 21.59,
+        "aim": 46.294,
+        "pause": 61.125,
+        "grenade": 48.472,
+        "reload": 59.881
+      }
+    },
+    "samples": {
+      "bright": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick active rushing",
+          "rim": "rgb(229, 182, 66)",
+          "puck": "rgb(237, 191, 77)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              701.7,
+              66,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              716.23,
+              92.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            262.63,
+            12,
+            318.73,
+            35.89
+          ],
+          "zone": [
+            266.38,
+            56,
+            311.25,
+            23.8
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            145.52,
+            48
+          ],
+          "ammo": [
+            733,
+            321,
+            64,
+            48
+          ],
+          "bonuses": [
+            338.04,
+            325,
+            167.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            741,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              338.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              339.04,
+              335.45,
+              48,
+              23.09
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              391.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "40%",
+            "field": [
+              392.04,
+              335.45,
+              48,
+              23.09
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              444.04,
+              325,
+              61.92,
+              44
+            ],
+            "progress": "25%",
+            "field": [
+              445.04,
+              335.45,
+              59.92,
+              23.09
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "HELD",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "Zone A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            43.379999999999995,
+            "mobile-more"
+          ]
+        },
+        "observedGlyphContrastP90": {
+          "zone": 11.61,
+          "zoneClock": 15.25,
+          "zoneScore": 15.42,
+          "alive": 13.03,
+          "mapLocation": 15.99,
+          "hp": 17.77,
+          "reserve": 16.18,
+          "aim": 16.66,
+          "jump": 17.69,
+          "grenadeStock": 15.44,
+          "bonus": 17.98,
+          "bonusStatus": 17.0
+        },
+        "file": "office-after.webp"
+      },
+      "full": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "full",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              696.83,
+              65,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              711.36,
+              92.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            135.04,
+            2,
+            573.92,
+            35.21
+          ],
+          "zone": [
+            282,
+            90,
+            280,
+            60
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            191.59,
+            358.69,
+            117,
+            29.31
+          ],
+          "ammo": [
+            535.41,
+            346.53,
+            117,
+            41.47
+          ],
+          "bonuses": [
+            339.04,
+            325,
+            165.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "interact": [
+            605,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            741,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              339.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              392.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "40%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              445.04,
+              325,
+              59.92,
+              44
+            ],
+            "progress": "25%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "YOUR TEAM CONTROLS THE ZONE",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            35,
+            "grenade"
+          ]
+        }
+      },
+      "dark-aim": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.23333333333352,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "true",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(224, 237, 249, 0.58)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              701.7,
+              66,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              716.23,
+              92.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            262.63,
+            12,
+            318.73,
+            35.89
+          ],
+          "zone": [
+            258.71,
+            56,
+            326.58,
+            23.8
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            124.94,
+            48
+          ],
+          "ammo": [
+            733,
+            321,
+            64,
+            48
+          ],
+          "bonuses": [
+            338.04,
+            325,
+            167.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "reload": [
+            605,
+            321,
+            56,
+            48
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "fire": [
+            733,
+            177,
+            64,
+            64
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "aim": [
+            669,
+            185,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nReady",
+            "state": "ready",
+            "enabled": true,
+            "bounds": [
+              338.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              339.04,
+              334.95,
+              48,
+              24.09
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              391.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "60%",
+            "field": [
+              392.04,
+              335.45,
+              48,
+              23.09
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              444.04,
+              325,
+              61.92,
+              44
+            ],
+            "progress": "37.5%",
+            "field": [
+              445.04,
+              335.45,
+              59.92,
+              23.09
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "Zone A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            35.70999999999998,
+            "mobile-more"
+          ]
+        },
+        "observedGlyphContrastP90": {
+          "zone": 12.64,
+          "zoneClock": 15.59,
+          "zoneScore": 15.9,
+          "alive": 16.56,
+          "mapLocation": 17.83,
+          "hp": 15.43,
+          "reserve": 16.83,
+          "aim": 18.54,
+          "jump": 17.69,
+          "grenadeStock": 15.85,
+          "bonus": 17.83,
+          "bonusStatus": 16.97
+        },
+        "file": "lift-aim-after.webp"
+      },
+      "grenade": {
+        "viewport": [
+          844,
+          390
+        ],
+        "safePadding": "0px 47px 21px",
+        "buffer": [
+          658,
+          304
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.86666666666736,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "he",
+        "magazine": null,
+        "aim": "false",
+        "held": "he",
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(224, 237, 249, 0.58)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": {
+          "box": [
+            353.85,
+            299,
+            136.3,
+            22
+          ],
+          "title": "TRAJECTORY · HE · 5.0 m"
+        },
+        "killfeed": [
+          {
+            "box": [
+              701.7,
+              66,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              716.23,
+              92.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            262.63,
+            12,
+            318.73,
+            35.89
+          ],
+          "zone": [
+            258.71,
+            56,
+            326.58,
+            23.8
+          ],
+          "map": [
+            51,
+            12,
+            108,
+            76.17
+          ],
+          "location": [
+            52,
+            91.17,
+            106,
+            12.09
+          ],
+          "hp": [
+            47,
+            321,
+            124.94,
+            48
+          ],
+          "ammo": [
+            731.91,
+            321,
+            65.09,
+            48
+          ],
+          "bonuses": [
+            338.04,
+            325,
+            167.92,
+            44
+          ],
+          "stick": [
+            134,
+            224,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            745,
+            8,
+            52,
+            44
+          ],
+          "weapon": [
+            669,
+            321,
+            56,
+            48
+          ],
+          "grenade": [
+            587,
+            185,
+            68,
+            56
+          ],
+          "grenadeType": [
+            597,
+            137,
+            48,
+            44
+          ],
+          "jump": [
+            669,
+            249,
+            56,
+            56
+          ],
+          "crouch": [
+            741,
+            249,
+            56,
+            56
+          ],
+          "mobile-more": [
+            171,
+            8,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nOn 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              338.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              339.04,
+              330.91,
+              48,
+              32.19
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              391.04,
+              325,
+              50,
+              44
+            ],
+            "progress": "60%",
+            "field": [
+              392.04,
+              335.45,
+              48,
+              23.09
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              444.04,
+              325,
+              61.92,
+              44
+            ],
+            "progress": "37.5%",
+            "field": [
+              445.04,
+              335.45,
+              59.92,
+              23.09
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "Zone A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            35.70999999999998,
+            "mobile-more"
+          ]
+        },
+        "file": "grenade-after.webp"
+      },
+      "short": {
+        "viewport": [
+          667,
+          320
+        ],
+        "safePadding": "14px 24px 15px 26px",
+        "buffer": [
+          520,
+          249
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.90000000000072,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(224, 237, 249, 0.58)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              26,
+              116,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              26,
+              142.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            183.38,
+            14,
+            403.63,
+            35.89
+          ],
+          "zone": [
+            170.21,
+            62,
+            326.58,
+            23.8
+          ],
+          "map": [
+            30,
+            18,
+            85.38,
+            60.22
+          ],
+          "location": [
+            31,
+            81.22,
+            83.38,
+            12.09
+          ],
+          "hp": [
+            26,
+            257,
+            124.94,
+            48
+          ],
+          "ammo": [
+            579,
+            257,
+            64,
+            48
+          ],
+          "bonuses": [
+            249.54,
+            261,
+            167.92,
+            44
+          ],
+          "stick": [
+            84.06,
+            172.64,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            591,
+            14,
+            52,
+            44
+          ],
+          "reload": [
+            451,
+            257,
+            56,
+            48
+          ],
+          "weapon": [
+            515,
+            257,
+            56,
+            48
+          ],
+          "grenade": [
+            433,
+            121,
+            68,
+            56
+          ],
+          "grenadeType": [
+            519,
+            65,
+            48,
+            44
+          ],
+          "fire": [
+            579,
+            113,
+            64,
+            64
+          ],
+          "jump": [
+            515,
+            185,
+            56,
+            56
+          ],
+          "crouch": [
+            587,
+            185,
+            56,
+            56
+          ],
+          "aim": [
+            515,
+            121,
+            56,
+            56
+          ],
+          "mobile-more": [
+            127.38,
+            14,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nOn 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              249.54,
+              261,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              250.54,
+              266.91,
+              48,
+              32.19
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              302.54,
+              261,
+              50,
+              44
+            ],
+            "progress": "60%",
+            "field": [
+              303.54,
+              271.45,
+              48,
+              23.09
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              355.54,
+              261,
+              61.92,
+              44
+            ],
+            "progress": "37.5%",
+            "field": [
+              356.54,
+              271.45,
+              59.92,
+              23.09
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "Zone A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            4,
+            "mobile-more"
+          ]
+        }
+      },
+      "large-text": {
+        "viewport": [
+          667,
+          320
+        ],
+        "safePadding": "14px 24px 15px 26px",
+        "buffer": [
+          520,
+          249
+        ],
+        "dpr": 2,
+        "mode": "clean",
+        "position": [
+          -20.541,
+          0,
+          -30.03999,
+          3.141592653589793,
+          -0.27
+        ],
+        "time": 224.90000000000072,
+        "location": "CARGO LIFT",
+        "armor": 8,
+        "hp": 26,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(224, 237, 249, 0.58)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              26,
+              116,
+              155.42,
+              27.5
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              26,
+              146.5,
+              137.27,
+              27.5
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            183.38,
+            14,
+            403.63,
+            43.88
+          ],
+          "zone": [
+            163.5,
+            62,
+            340,
+            45
+          ],
+          "map": [
+            30,
+            18,
+            85.38,
+            60.22
+          ],
+          "location": [
+            31,
+            81.22,
+            83.38,
+            15.13
+          ],
+          "hp": [
+            26,
+            257,
+            144.33,
+            48
+          ],
+          "ammo": [
+            579,
+            257,
+            64,
+            48
+          ],
+          "bonuses": [
+            249.54,
+            261,
+            167.92,
+            44
+          ],
+          "stick": [
+            84.06,
+            172.64,
+            112,
+            112
+          ]
+        },
+        "buttons": {
+          "pause": [
+            591,
+            14,
+            52,
+            44
+          ],
+          "reload": [
+            451,
+            257,
+            56,
+            48
+          ],
+          "weapon": [
+            515,
+            257,
+            56,
+            48
+          ],
+          "grenade": [
+            433,
+            121,
+            68,
+            56
+          ],
+          "grenadeType": [
+            519,
+            65,
+            48,
+            44
+          ],
+          "fire": [
+            579,
+            113,
+            64,
+            64
+          ],
+          "jump": [
+            515,
+            185,
+            56,
+            56
+          ],
+          "crouch": [
+            587,
+            185,
+            56,
+            56
+          ],
+          "aim": [
+            515,
+            121,
+            56,
+            56
+          ],
+          "mobile-more": [
+            127.38,
+            14,
+            52,
+            44
+          ]
+        },
+        "bonuses": [
+          {
+            "text": "UAV\nOn 15 s",
+            "state": "active",
+            "enabled": false,
+            "bounds": [
+              249.54,
+              261,
+              50,
+              44
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              250.54,
+              263.88,
+              48,
+              38.25
+            ]
+          },
+          {
+            "text": "Rage\n3/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              302.54,
+              261,
+              50,
+              44
+            ],
+            "progress": "60%",
+            "field": [
+              303.54,
+              262.38,
+              48,
+              41.25
+            ]
+          },
+          {
+            "text": "Immortal\n3/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              355.54,
+              261,
+              61.92,
+              44
+            ],
+            "progress": "37.5%",
+            "field": [
+              356.54,
+              262.38,
+              59.92,
+              41.25
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "CONTESTED",
+          "control-clock": "↑ 6 m · moves in 17 s",
+          "control-score": "Zone A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 2,
+          "contested": true
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": [
+            4,
+            "mobile-more"
+          ]
+        },
+        "file": "larger-text-after.webp"
+      },
+      "desktop": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "safePadding": "0px",
+        "buffer": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "mode": "clean",
+        "position": [
+          42,
+          0,
+          6.3,
+          -1.5707963267948966,
+          0
+        ],
+        "time": 224.01666666666668,
+        "location": "OPERATIONS OFFICE",
+        "armor": 42,
+        "hp": 100,
+        "weapon": "smg",
+        "magazine": 18,
+        "aim": "false",
+        "held": null,
+        "stickPaint": {
+          "classes": "mobile-stick",
+          "rim": "rgba(255, 255, 255, 0.25)",
+          "puck": "rgba(238, 242, 247, 0.17)"
+        },
+        "trajectory": null,
+        "killfeed": [
+          {
+            "box": [
+              1133.7,
+              60,
+              130.3,
+              23.59
+            ],
+            "text": "A-02\nPulse Carbine\nC-01"
+          },
+          {
+            "box": [
+              1148.23,
+              86.59,
+              115.77,
+              23.59
+            ],
+            "text": "C-01\nPulse SMG\nA-02"
+          }
+        ],
+        "rects": {
+          "match": [
+            435.02,
+            12,
+            409.97,
+            45.89
+          ],
+          "zone": [
+            475,
+            68,
+            330,
+            58.19
+          ],
+          "map": [
+            24,
+            43.39,
+            144,
+            101.56
+          ],
+          "location": [
+            24,
+            24,
+            144,
+            15.39
+          ],
+          "hp": [
+            16,
+            658.02,
+            166.25,
+            49.98
+          ],
+          "ammo": [
+            1136,
+            636.2,
+            128,
+            71.8
+          ],
+          "bonuses": [
+            557.04,
+            679.81,
+            165.92,
+            32.19
+          ],
+          "stick": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "buttons": {},
+        "bonuses": [
+          {
+            "text": "UAV\n2/3",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              557.04,
+              679.81,
+              50,
+              32.19
+            ],
+            "progress": "66.66666666666666%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "Rage\n2/5",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              610.04,
+              679.81,
+              50,
+              32.19
+            ],
+            "progress": "40%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "Immortal\n2/8",
+            "state": "locked",
+            "enabled": false,
+            "bounds": [
+              663.04,
+              679.81,
+              59.92,
+              32.19
+            ],
+            "progress": "25%",
+            "field": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "fields": {
+          "score-a": "81",
+          "alive-a": "5 ALIVE",
+          "round-label": "ENDLESS ACTION ∞",
+          "timer": "3:45",
+          "alive-ca": "5 ALIVE",
+          "score-ca": "11",
+          "control-name": "Technical Storage",
+          "control-state": "YOUR TEAM CONTROLS THE ZONE",
+          "control-clock": "← 70 m · moves in 17 s",
+          "control-score": "A 140 · CA 16"
+        },
+        "zone": {
+          "owner": "analysts",
+          "occupants": 0,
+          "contested": false
+        },
+        "textFit": {
+          "glyphsOutsideCell": [],
+          "zoneGlyphOverlaps": [],
+          "nearestButtonToZone": null
+        }
+      }
+    },
+    "pageErrors": [],
+    "captureCheckout": "e23b67ddf6df7cc3ed1857db75a32731ead5ee1f",
+    "verifiedEqualGitTree": "524025871fb0d8430a6edff8d4c58da774337cb9"
+  },
+  "pixelComparisons": {
+    "bare-world": {
+      "width": 1688,
+      "height": 780,
+      "differentPixels": 0,
+      "totalPixels": 1316640,
+      "decodedRgbSha256Before": "245f5e1c33541beea8a94d1f75d71ebd8a9437f66f738633c5013be1facd5ba9",
+      "decodedRgbSha256After": "245f5e1c33541beea8a94d1f75d71ebd8a9437f66f738633c5013be1facd5ba9"
+    },
+    "full": {
+      "width": 1688,
+      "height": 780,
+      "differentPixels": 3683,
+      "totalPixels": 1316640,
+      "decodedRgbSha256Before": "c33ba698f75a9cb0e6c079dc5c7da17c154bb88ea5d10a94a5ea23c2de4b8aaa",
+      "decodedRgbSha256After": "fc90dd4433e9db5488f42d9bafa168545156def38e549a7c2ad11bde8760e11b"
+    },
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "differentPixels": 0,
+      "totalPixels": 921600,
+      "decodedRgbSha256Before": "a8472782c1d48302987b7c80ecd88656df70fa6b1a3b3df89492ab9946b920e4",
+      "decodedRgbSha256After": "a8472782c1d48302987b7c80ecd88656df70fa6b1a3b3df89492ab9946b920e4"
+    }
+  }
+}

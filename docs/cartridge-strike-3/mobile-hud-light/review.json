@@ -1,0 +1,74 @@
+{
+  "review": "Independent implementation and rendered evidence review",
+  "reviewedAtUtc": "2026-12-03T20:33:39.418941+00:00",
+  "sourceRevision": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+  "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+  "protocol": 26,
+  "tree": "524025871fb0d8430a6edff8d4c58da774337cb9",
+  "baselineRevision": "5ded87331f5f0caa01a519cf923eec4dcf8516d1",
+  "findingsResolved": [
+    {
+      "case": "Fresh touch on a ready bonus in WebKit",
+      "reproducedOn": "9d9ef40187b863d9b8e65dc94511a8e0815aa745",
+      "observed": "WebKit 26.6 emitted a trusted raw down/up pair with pointer ID 2 and a compatibility click with ID 1. The previous guard rejected the legitimate activation. The original build accepted the tap.",
+      "correction": "Validate the raw pointer down/up pair and its button, then consume its release when the compatibility click reaches that button.",
+      "verification": [
+        {
+          "browser": "WebKit",
+          "version": "26.6",
+          "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+          "freshTouch": true,
+          "staleLookContactIgnored": true,
+          "freshTouchAfterRearming": true,
+          "mouse": true,
+          "enter": true,
+          "space": true
+        },
+        {
+          "browser": "Chromium",
+          "version": "156.0.8078.79",
+          "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+          "freshTouch": true,
+          "staleLookContactIgnored": true,
+          "freshTouchAfterRearming": true,
+          "mouse": true,
+          "enter": true,
+          "space": true
+        }
+      ]
+    },
+    {
+      "case": "Grenade trajectory label under the active bonus",
+      "reproducedOn": "9d9ef40187b863d9b8e65dc94511a8e0815aa745",
+      "observed": "The selector targeted a descendant of the main HUD. The grenade caption lives in its sibling overlay.",
+      "verification": "The final captured frame shows the complete HE trajectory text above the UAV active timer.",
+      "image": "evidence/grenade-after.webp"
+    },
+    {
+      "case": "Kill feed behind TYPE and FIRE at 667 \u00d7 320 with larger type",
+      "reproducedOn": "9d9ef40187b863d9b8e65dc94511a8e0815aa745",
+      "observed": "The first right-side feed row overlapped TYPE and the second reached FIRE.",
+      "verification": "Both rows appear below the minimap with visible action labels and separate zone scores.",
+      "image": "evidence/larger-text-after.webp"
+    }
+  ],
+  "reviewed": [
+    "Opened the owner iPhone capture and approved concept, then both recorded lighting conditions, grenade/bonus, larger text, Full and desktop frames.",
+    "Compared exact published and captured Git trees, build identity and decoded RGB for all eight WebP exports against the original PNG browser captures.",
+    "Inspected the active joystick ring, independent match/zone scores, progress math, occupied/contested state, full-action size, gesture ownership, disabled/ready transitions and keyboard path.",
+    "The desktop smoke and bare-world frames matched pixel for pixel. Full retained its geometry; differences were confined to the fading kill feed."
+  ],
+  "limits": "Pi browser automation and emulation. Physical iPhone/Android readability, touch feel, and owner acceptance of the implementation remain open.",
+  "publicPreview": {
+    "entry": "https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/",
+    "documentStatus": 200,
+    "serverTimingRevision": "9836ae9cb867860f89dd2da2e69e564025e022f5",
+    "htmlAndLinkedAssetsByteMatched": {
+      "fps/hud.css": "1537b7328eae499fd90bb3d151d556f2507ec54077c212468c8b5f98d11f7037",
+      "src/fps/bonus-hud.mjs": "9429542171ddcbc869ead81cbaf612a5a7280f6bea46bef9a3a311c5128b6d72",
+      "src/fps/combat-hud.mjs": "21d6d32aaf74c3e2cd4baa816d8600e7193f1191565f6126370dfa8c0d1699ed",
+      "shared/multiplayer/build.mjs": "94643e4bb10d547d2790d855ce3d78a9edc9a1ef9793ae8d6505dbd54933b4fb"
+    }
+  },
+  "verdict": "PASS for the isolated preview. All reproduced review findings are resolved."
+}
