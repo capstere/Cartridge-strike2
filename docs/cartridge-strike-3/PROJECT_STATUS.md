@@ -1,8 +1,10 @@
 # Persistent project status
 
-## Issue #96 — playable mobile Clean HUD preview
+## Issue #96 — merged; authorized Pi activation pending
 
-The [preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) serves `9836ae9cb867860f89dd2da2e69e564025e022f5`, build `ee299eb2`, protocol 26. The [task checklist and before/after images](mobile-hud-light/README.md) cover the match and zone strips, touch controls, bonus progress, health, ammunition and minimap. Touch emulation and a desktop smoke test are recorded in [PR #97](https://github.com/capstere/Cartridge-strike2/pull/97). Physical iPhone readability and handling are open. Jesper’s earlier iPhone screenshot and concept approval describe the visual direction.
+[PR #97](https://github.com/capstere/Cartridge-strike2/pull/97) merged at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`. Its tree exactly matches reviewed final head `fdd3aa2d1e455594ef89ddbee354d49a1ce26f07`; the application matches the isolated preview at `9836ae9c`, build `ee299eb2`, protocol 26. The exact final head passed 17 applicable CI jobs with three conditional skips. Independent source, image/evidence and release reviews found no blocker. [Merge review](mobile-hud-light/merge-review.json)
+
+Jesper authorized merge and production publication if the review passed. **Next: execute the [Pi release assignment](mobile-hud-light/release-authorization.md)** using the exact merge revision and retain #89 as the next rollback. The review session verified production still serving #89 and has not activated the Pi. The [four image pairs](mobile-hud-light/evidence/README.md) and [input receipt](mobile-hud-light/input/receipt.json) document the candidate. Physical iPhone/Android touch feel and readability remain untested; no owner playtest of this implementation is claimed.
 
 ## Latest gameplay release — issue #89 published on the Pi
 

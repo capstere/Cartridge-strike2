@@ -1,5 +1,7 @@
 # Issue #96 — lighter mobile gameplay HUD
 
+**Merged and authorized for Pi publication:** PR #97 merged at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, with the exact reviewed tree and build `ee299eb2`, protocol 26. The independent follow-up review and 17 applicable final-head CI jobs passed. Jesper’s conditional publication instruction is now satisfied. **Activation remains pending:** follow the [release assignment](release-authorization.md), then record the production receipt. [Merge review](merge-review.json).
+
 [Play the isolated preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) in **Play → Solo**. It runs `9836ae9cb867860f89dd2da2e69e564025e022f5`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26, with its own authority, accounts, room settings and Cloudflare Tunnel. The temporary link lasts for the connector session. [Preview receipt](preview.json) · [Focused PR #97](https://github.com/capstere/Cartridge-strike2/pull/97)
 
 | Actual game captures | Before | Preview |
@@ -13,7 +15,7 @@ At 844 × 390 CSS pixels the equivalent opaque area fell from **25.10% to 14.91%
 
 The independent reviewer reproduced a fresh WebKit tap that failed to activate a ready bonus, a grenade caption obscured by the bonus row and a kill feed obscured by TYPE and FIRE at the short viewport. All three corrections passed on this runtime. A new camera contact can begin over inactive bonus fields and retain ownership if a bonus becomes ready under the finger. A fresh tap can then activate that bonus. [Independent review and retests](review.json)
 
-The production game continues to serve #89. The original owner iPhone capture documents the earlier HUD. Readability and finger reach on a physical iPhone, Android touch feel and owner acceptance of this implementation remain open. [Production receipt for #89](../follow-up-89/production.json) · [Tracking issue](https://github.com/capstere/Cartridge-strike2/issues/96) · [Original assignment](CODEX_PROMPT.md)
+At the follow-up review’s public HTTP check, production still served #89. The original owner iPhone capture documents the earlier HUD. Physical iPhone/Android readability and touch feel remain unverified. Jesper has authorized publication after review; he has not reported a physical playtest of this implementation. [Production receipt for #89](../follow-up-89/production.json) · [Tracking issue](https://github.com/capstere/Cartridge-strike2/issues/96) · [Original assignment](CODEX_PROMPT.md)
 
 ## Owner feedback and approved direction
 
@@ -71,13 +73,15 @@ Use relevant existing checks and the repository's applicable gates. Add targeted
 - [x] Reviewed the final source and rendered candidate independently, corrected the reproduced findings and ran the repository checks. [Review receipt](review.json) · [Final PR checks](https://github.com/capstere/Cartridge-strike2/pull/97/checks)
 - [x] Delivered one focused PR, an isolated playable preview, a public gameplay check and linked comparison images. [Public preview receipt](preview.json)
 - [x] Updated the task and [handover](../../../HANDOVER.md) with the verified candidate and device limits.
+- [x] Merge the independently reviewed candidate after all applicable final-head CI jobs pass. Merge: `b010ddd6`; reviewed head: `fdd3aa2d`.
+- [ ] Complete the authorized Pi activation and publish its actual production receipt, preserving #89 as immediate rollback.
 - [ ] Play the implementation on a physical iPhone to assess finger reach, glare, real insets and readability during play.
 
 ## Boundaries and delivery context
 
 Development started at remote main `5ded87331f5f0caa01a519cf923eec4dcf8516d1`. The isolated candidate and production authority use separate ports, data and tunnels. Production serves #89 at `fd9c254d`, build `2c9cd768`, protocol 26, with #88 as its immediate recovery release. [Preview and production identities](preview.json)
 
-The first pass covers HUD presentation and touch ownership. The original task defers outfit colours, bots, gameplay tuning and new gestures. The next publication decision follows playtesting of the preview.
+The first pass covers HUD presentation and touch ownership. The original task defers outfit colours, bots, gameplay tuning and new gestures. Jesper’s later instruction authorizes production publication after a satisfactory review; that review has passed. The remaining release action is the [Pi activation and verification](release-authorization.md), with physical-device evidence still reported separately.
 
 ## Relevant implementation entry points
 

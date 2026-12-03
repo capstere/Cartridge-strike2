@@ -1,5 +1,7 @@
 # Codex launch prompt — lighter mobile gameplay HUD
 
+**Completed implementation assignment.** PR #97 is merged. The current next step is the already-authorized [Pi release assignment](release-authorization.md). The original prompt below is retained as scope/history; do not restart implementation.
+
 Work in `capstere/Cartridge-strike2` on issue **#96**, the next owner-prioritised assignment.
 
 Read `AGENTS.md`, the current section of `HANDOVER.md`, `docs/cartridge-strike-3/PROJECT_STATUS.md`, and `docs/cartridge-strike-3/mobile-hud-light/README.md`. Open both images under that directory's `reference/` folder. Jesper supplied the physical iPhone gameplay screenshot, approved the lighter generated concept and asked for this to be the next task. The concept is a visual target, not evidence of implemented behaviour or exact geometry.

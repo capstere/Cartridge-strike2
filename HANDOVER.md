@@ -2,11 +2,13 @@
 
 Updated **3 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
-## Issue #96 — lighter mobile HUD preview
+## Issue #96 — merged; Raspberry Pi publication authorized
 
-[Play the isolated preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) and choose **Play → Solo**. The mobile Clean HUD has a shallow match header and zone strip, translucent controls and compact bonus progress fields. Compare the same bright office and dark lift before and after in the [task checklist and screenshots](docs/cartridge-strike-3/mobile-hud-light/README.md).
+[PR #97](https://github.com/capstere/Cartridge-strike2/pull/97) is merged at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, with the exact tree of reviewed final head `fdd3aa2d1e455594ef89ddbee354d49a1ce26f07`. The build is `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. All 17 applicable final-head CI jobs passed, with three conditional skips. Independent source, visual/evidence and release reviews found no blocker. [Merge review](docs/cartridge-strike-3/mobile-hud-light/merge-review.json)
 
-The preview runs `9836ae9cb867860f89dd2da2e69e564025e022f5`, build `ee299eb2`, protocol 26, with dedicated accounts and room data. The focused [PR #97](https://github.com/capstere/Cartridge-strike2/pull/97) contains the rendered comparisons, touch checks and review. The next step is Jesper’s playtest of this build on an iPhone, including readability and finger reach. Production continues to serve #89.
+**Next action: complete the already-authorized [Pi release assignment](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md).** Jesper requested publication if the review was satisfactory; that condition is met. The review session verified public production still serving #89 and lacked Pi administrative access, so activation is pending. Do not ask for the same publication permission again. After activation, retain #89 as the immediate rollback and record the actual public verification.
+
+The [isolated preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) runs the same application code at `9836ae9c`. [Actual before/after frames and task](docs/cartridge-strike-3/mobile-hud-light/README.md). Physical iPhone/Android readability and touch feel remain open; the current release instruction is not a claim that those tests occurred.
 
 ## Released game and production evidence
 
@@ -46,7 +48,7 @@ The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f7
 
 1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#89 production receipt](docs/cartridge-strike-3/follow-up-89/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. For #96, use the [reviewed preview, screenshots and verification limits](docs/cartridge-strike-3/mobile-hud-light/README.md) when collecting device feedback and deciding on publication.
+3. For #96, complete the [authorized Pi activation and production receipt](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md). The code is merged and publication approved after review; preserve the documented physical-device limits. Do not restart the completed HUD implementation or begin the deferred colour pilot during this release.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
@@ -72,7 +74,7 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 
 | Item | Current evidence and next step |
 | --- | --- |
-| Lighter mobile gameplay HUD (#96) | [Playable preview, comparison images and task checklist](docs/cartridge-strike-3/mobile-hud-light/README.md). Physical iPhone readability and touch feel await playtesting. |
+| **Next: publish the merged mobile HUD (#96)** | PR #97 is merged and publication is authorized. Execute the [Pi release assignment](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md), verify the actual public build and record the production receipt. Physical-device feel remains an explicit limit. |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
 | Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). The [Pi and Pages receipt](docs/cartridge-strike-3/combat-readability/production.json) records the approved activation. |
 | Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
