@@ -10,6 +10,24 @@ Install the official ARM64 cloudflared binary in `/opt/cartridge-strike2-pilot/b
 
 A first installation needs a root-owned directory `/etc/cartridge-strike2-pilot` (0755) and `invite.env` (root, 0600). Generate its single setting, `CS2_PILOT_INVITE`, with Python's `secrets.token_urlsafe(24)`. Keep the value off GitHub. Changing it and restarting the pilot service revokes previous login sessions.
 
+### Install or update the scheduled health check
+
+Install the probe and its service from the reviewed checkout. The probe lives beside the operator tools so a release switch or rollback can keep using it. On an existing Pi this updates only the monitor. The timer keeps its regular schedule.
+
+```sh
+sudo install -d -o root -g root -m 0755 /opt/cartridge-strike2-pilot/bin
+sudo install -o root -g root -m 0755 deploy/pilot/check-pilot.sh /opt/cartridge-strike2-pilot/bin/check-pilot.sh.new
+sudo mv -fT /opt/cartridge-strike2-pilot/bin/check-pilot.sh.new /opt/cartridge-strike2-pilot/bin/check-pilot.sh
+sudo install -o root -g root -m 0644 deploy/pilot/cartridge-strike2-pilot-check.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start cartridge-strike2-pilot-check.service
+sudo journalctl --namespace=cartridge-strike2-online -u cartridge-strike2-pilot-check.service -n 8
+```
+
+A successful active pilot logs HTTP 200 for both `Authority /health` and `Tunnel /ready`. Each active invocation probes both endpoints. A connection error or a different HTTP status fails the unit. An expired temporary pilot keeps its existing idle behavior.
+
+### First installation of the pilot
+
 Install the four systemd units from this directory under `/etc/systemd/system/`, run `sudo systemctl daemon-reload`, then activate the release as follows from the release checkout. Stop the connector before changing the running release. A restart disconnects active players.
 
 ```sh
