@@ -26,6 +26,8 @@ lagring samt sju dagars retention. Råa tunnelmeddelanden med eventuella
 WebSocket-token skrivs inte till journalen. Tvåminuterskontrollen bevakar både
 spelserver och tunnelns readiness. Den ersätter inte gameplay-kontrollen.
 
+For a fresh installation or monitor update, follow the [scheduled health check installation](../pilot/README.md#install-or-update-the-scheduled-health-check). The root-owned probe in `/opt/cartridge-strike2-pilot/bin/` survives switching the active game release.
+
 ## Uppdatera och återställ
 
 Utgå från en granskad commit med godkända CI-kontroller i en separat checkout.
