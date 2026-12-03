@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58226,
-      "sha256": "8f3bfa16286e4392e61b8a884f368c3fabbd7c7ff02cd87d4360c531f61a25b4"
+      "sha256": "21ba98afdee81aeb57da15269cca49b48d5bf649b6450aa14c7788224cf7a0fc"
     },
     {
       "path": "fps/lobby.css",
@@ -2937,7 +2937,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "5dbeba576691a8579d0a89e2fb3adb28cb437e650afecfd76ecc7dcf9fee23c6"
+      "sha256": "1298e16640d56fe48d03ecf61f37a8a5e5f1a3eba74295feecc091420e03233b"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2951,13 +2951,13 @@
     },
     {
       "path": "shared/multiplayer/input.mjs",
-      "bytes": 2823,
-      "sha256": "f3ba8fc9aca4f865427d1efa6aa4e138502f3b9f2adc776415df19a2a6ff384e"
+      "bytes": 2835,
+      "sha256": "0cb9bdd611c6d845013b147416a1cedbf258503c83e9665732f430a908ce4c19"
     },
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "dc29918133d27c386e754504afec8b210f0ed263857a81d3ff9d9f38222a2cd0"
+      "sha256": "38bf01472324b17ffc804e54cc758fad926ab01070a0e4a9b2be40d65fe7e7bf"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2966,8 +2966,8 @@
     },
     {
       "path": "shared/multiplayer/protocol.mjs",
-      "bytes": 2489,
-      "sha256": "0afa38c210edaad3fb4ce1a81dbb79d376178cac652fb1b9dda507240c38c210"
+      "bytes": 2511,
+      "sha256": "bee0e0f656de9a1b89c66fc948198c3b8cd7bf9802dd74c0fc3327ba19f1cff3"
     },
     {
       "path": "shared/multiplayer/replay.mjs",
@@ -2976,8 +2976,8 @@
     },
     {
       "path": "shared/multiplayer/rules.mjs",
-      "bytes": 4990,
-      "sha256": "66f48195bb58ea22b03c14c7c5d834ff7de026b2130977b5575fdafe764167b2"
+      "bytes": 5096,
+      "sha256": "669a836ac8b5c8a1f8f1d649b36fce7d34b645e1c8c8b4cb7fb413bf6ffd95f9"
     },
     {
       "path": "shared/multiplayer/world.mjs",
@@ -3011,8 +3011,8 @@
     },
     {
       "path": "src/fps/action-rules.mjs",
-      "bytes": 15231,
-      "sha256": "d890021852f43059ef4102e437f45d140bfc8ef426e708b296b04472e0137f4a"
+      "bytes": 15271,
+      "sha256": "8b572e7eab6f2fe573bf8bf22591d0baa94866ca2ce5302ffaa7349db7ef7c96"
     },
     {
       "path": "src/fps/action-visuals.mjs",
@@ -3031,8 +3031,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 91983,
-      "sha256": "ef7494752699c6aa6c64e2b41d943f0541ab12808eae9b66c05e3835fcb4fad1"
+      "bytes": 92092,
+      "sha256": "7e386ffa4e0972f745e7a2cd2c27aa715fd4b6e2ffc3f180b611b331cd770f36"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3121,8 +3121,8 @@
     },
     {
       "path": "src/fps/character-library.mjs",
-      "bytes": 29260,
-      "sha256": "afddfda5e8989027efe8ea29b5e798c9a39be2c4a4b9772d7a9e20f3c79f9a13"
+      "bytes": 29703,
+      "sha256": "e8f30a898294d991c1b098835c4b31b4f9ff2352eef148434728d8ea89537eca"
     },
     {
       "path": "src/fps/character-overrides.mjs",
@@ -3306,13 +3306,13 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 53934,
-      "sha256": "1df166466de5dc859efe5e69c3c4c2fb92d891b0992a5e925395a545bf9803bb"
+      "bytes": 54459,
+      "sha256": "c2bae8fc2aa388fe3b147c7cc3997f5db3f84942dc2569f69c4ae87da6c23a86"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
-      "bytes": 6466,
-      "sha256": "ccb21caaa42b7545d777496e9c61fa16851b355bf2551e16c48a3897f583c7c0"
+      "bytes": 6483,
+      "sha256": "ddd555b229efa1a5d4128cc5f1cc28bf892e3b2e056845d58953d4e7f5d7c265"
     },
     {
       "path": "src/fps/glass-visuals.mjs",
@@ -3356,8 +3356,8 @@
     },
     {
       "path": "src/fps/keyboard-bindings.mjs",
-      "bytes": 9066,
-      "sha256": "392f292ac2ab5ab0257e50bc80c8e6ca899214f1d996e1a21a3f969328f61935"
+      "bytes": 9279,
+      "sha256": "3e530001598fa278976779c1989469f2bee43c89733d985cc3ec8e795d4d3a8f"
     },
     {
       "path": "src/fps/level-adapter.mjs",
@@ -3426,8 +3426,8 @@
     },
     {
       "path": "src/fps/mobile-controls.mjs",
-      "bytes": 15990,
-      "sha256": "d835be6daae42c638562b40ef84ea2976360f70ed5a9b31d7525d2789afa4d3f"
+      "bytes": 16122,
+      "sha256": "962a6de311e6904609ee8ecc8493ccf33cefdd9ad50ccc0a8550b47455ab1128"
     },
     {
       "path": "src/fps/mobile-layout.mjs",
@@ -3451,8 +3451,8 @@
     },
     {
       "path": "src/fps/movement.mjs",
-      "bytes": 9963,
-      "sha256": "702fb9109e09b26b4bc25a0453a809584e4918f034d9954ac7458ce71884cd5b"
+      "bytes": 11615,
+      "sha256": "798f990be81c69433571f20ce0485a0ca6e5a740031ee166b3aaad4473cf3f30"
     },
     {
       "path": "src/fps/navigation.mjs",
@@ -3486,8 +3486,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 55509,
-      "sha256": "405e84761b490ecf6b843f9745b64e331b1536fe54b7f481aa6915873b3dc5db"
+      "bytes": 55831,
+      "sha256": "8fa6f7512b9d8e2923083011744f1bb2fbd678cb18c5725c084e665acde70d23"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3511,8 +3511,8 @@
     },
     {
       "path": "src/fps/physics.mjs",
-      "bytes": 24514,
-      "sha256": "4290cf6b646d373997a030a2c4b46472292d8fa147b0719cb90351388f2173c3"
+      "bytes": 24995,
+      "sha256": "dc02154ae232509f967bcdb3a951e985638432e264ec2ac94b28b56226164e3d"
     },
     {
       "path": "src/fps/player-names.mjs",
@@ -4180,7 +4180,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82760651,
+  "bytes": 82764725,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

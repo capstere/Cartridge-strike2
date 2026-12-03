@@ -148,6 +148,7 @@ exclude:
   - "src/fps/fullscreen.test.mjs"
   - "src/fps/handling-effects.test.mjs"
   - "src/fps/health.test.mjs"
+  - "src/fps/jump.test.mjs"
   - "src/fps/keyboard-bindings.test.mjs"
   - "src/fps/level-adapter.test.mjs"
   - "src/fps/match-presentation.test.mjs"

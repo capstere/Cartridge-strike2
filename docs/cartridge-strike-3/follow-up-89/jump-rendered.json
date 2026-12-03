@@ -1,0 +1,131 @@
+{
+  "scenario": "A local Chromium Floor 5 Solo game with native desktop DOM events, an emulated touch button and a controlled in-frustum airborne opponent.",
+  "baselineSource": "44d95b246bfbcf0c6ba87ada79edd8ca85b34a28",
+  "candidateSource": "07a2e433",
+  "baseline": {
+    "tag": "baseline",
+    "browser": "156.0.8078.79",
+    "pageErrors": [],
+    "keyboard": {
+      "ctrlAndSpace": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": true,
+        "vy": 0
+      },
+      "heldThroughLanding": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": true,
+        "vy": 0
+      },
+      "released": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": true,
+        "vy": 0
+      },
+      "cToggleAndShortSpace": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": true,
+        "vy": 0
+      }
+    },
+    "remoteAndCamera": {
+      "visible": true,
+      "clip": "Jump_Loop",
+      "headYFromFeet": 1.5788,
+      "cameraYFromFeet": 0.96
+    },
+    "emulatedTouch": {
+      "tapReleasedBeforeFixedStep": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": true,
+        "vy": 0
+      },
+      "landed": {
+        "jumps": 0,
+        "y": 0,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": true,
+        "vy": 0
+      }
+    }
+  },
+  "candidate": {
+    "tag": "candidate",
+    "browser": "156.0.8078.79",
+    "pageErrors": [],
+    "keyboard": {
+      "ctrlAndSpace": {
+        "jumps": 1,
+        "y": 0.085,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": false,
+        "vy": 5.1
+      },
+      "heldThroughLanding": {
+        "jumps": 1,
+        "y": 0,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": true,
+        "vy": 0
+      },
+      "released": {
+        "jumps": 1,
+        "y": 0,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": true,
+        "vy": 0
+      },
+      "cToggleAndShortSpace": {
+        "jumps": 2,
+        "y": 0.085,
+        "height": 1.08,
+        "crouching": true,
+        "onGround": false,
+        "vy": 5.1
+      }
+    },
+    "remoteAndCamera": {
+      "visible": true,
+      "clip": "Crouch_Idle_Loop",
+      "headYFromFeet": 0.7836,
+      "cameraYFromFeet": 0.96
+    },
+    "emulatedTouch": {
+      "tapReleasedBeforeFixedStep": {
+        "jumps": 1,
+        "y": 0.085,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": false,
+        "vy": 5.1
+      },
+      "landed": {
+        "jumps": 1,
+        "y": 0,
+        "height": 1.7,
+        "crouching": false,
+        "onGround": true,
+        "vy": 0
+      }
+    }
+  }
+}

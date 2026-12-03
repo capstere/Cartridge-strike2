@@ -354,8 +354,17 @@ export function animateAuthored(state,actor,time,options={}){
  const speed=Math.max(0,Math.min(5,Number.isFinite(actor.moving)?actor.moving:!reset&&elapsed>0?travel/elapsed:state.motionSpeed));
  state.motionSpeed=speed;
  const previous=state.activeBase,walkThreshold=previous==='Idle_Loop'?.16:.08,jogThreshold=previous==='Jog_Fwd_Loop'?1.8:2.15,sprintThreshold=previous==='Sprint_Loop'?3.25:3.6;
- const name=actor.onGround===false?'Jump_Loop':sliding?'Crouch_Idle_Loop':crouch?(speed>(previous==='Crouch_Fwd_Loop'?.07:.16)?'Crouch_Fwd_Loop':'Crouch_Idle_Loop'):(actor.rushing || (actor.controllerType!=='human' && speed>sprintThreshold))?'Sprint_Loop':speed>jogThreshold?'Jog_Fwd_Loop':speed>walkThreshold?'Walk_Loop':'Idle_Loop';
- play(state,state.base,name,'activeBase');const action=state.base.get(name);
+ // A crouched capsule stays tucked in flight, even when it carries lateral slide momentum.
+ const airborne=actor.onGround===false;
+ let name;
+ if(airborne || sliding)name=airborne && !crouch?'Jump_Loop':'Crouch_Idle_Loop';
+ else if(crouch)name=speed>(previous==='Crouch_Fwd_Loop'?.07:.16)?'Crouch_Fwd_Loop':'Crouch_Idle_Loop';
+ else if(actor.rushing || (actor.controllerType!=='human' && speed>sprintThreshold))name='Sprint_Loop';
+ else name=speed>jogThreshold?'Jog_Fwd_Loop':speed>walkThreshold?'Walk_Loop':'Idle_Loop';
+ // The collision stance changes on one fixed tick. Avoid a tall silhouette
+ // through most of a crouch-jump while retaining ordinary locomotion blends.
+ const airborneStance=airborne && (crouch || previous?.startsWith('Crouch'));
+ play(state,state.base,name,'activeBase',airborneStance?1/60:.16);const action=state.base.get(name);
  action.timeScale=/^(Walk|Jog|Sprint|Crouch_Fwd)/.test(name)?Math.min(1.65,speed/(crouch?1.2:name==='Walk_Loop'?1.4:name==='Jog_Fwd_Loop'?3:4.2)):1;
  if(!state.isHostage){
   const upper=actor.reloadUntil>time?'Pistol_Reload':time-(options.shotAt??-Infinity)<.14?'Pistol_Shoot':/^(knife|bomb|smoke|flash|he)$/.test(actor.weapon)?'Idle_Loop':'Pistol_Idle_Loop';

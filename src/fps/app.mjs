@@ -889,7 +889,7 @@ function input(dt=1/60){
    const scale=3.4*dt*(holding?1:tactical.lookScale(false,yaw,pitch)),before=pitch;
    yaw-=pad.lookX*scale;pitch=Math.max(-1.49,Math.min(1.49,pitch-pad.lookY*scale*(settings.invertLookY?-1:1)));recoil.counter(pitch-before);
  }
- if(holding){firePress=null;keyboard.takeCrouchEdge();return {yaw,pitch};}
+ if(holding){firePress=null;keyboard.takeCrouchEdge();keyboard.takeJumpEdge();return {yaw,pitch};}
  if(pad){
    const bonusIndex = bonusHud.pad.findIndex(button => pad.pressedEdges & (1 << button));
    if (bonusIndex >= 0) requestBonus(bonusIndex+1);
@@ -926,6 +926,7 @@ function input(dt=1/60){
    forward:Math.max(-1,Math.min(1,f+(touch?.forward||0)+(pad?.forward||0))),
    strafe:Math.max(-1,Math.min(1,x+(touch?.strafe||0)+(pad?.strafe||0))),
    jump:keyboard.held('jump')||!!touch?.jump||!!pad?.jump,
+   jumpEdge:keyboard.takeJumpEdge()||!!touch?.jumpEdge||!!pad?.jumpEdge,
    crouchEdge,crouch:keyboard.crouched||!!touch?.crouch||!!pad?.crouch,
    sneak:keyboard.held('sneak')||!!touch?.sneak,
    fire:!directGrenade && (fire||!!touch?.fire||!!pad?.fire||autoFire),
@@ -1193,7 +1194,7 @@ window.addEventListener('keydown',event=>{
  const controlChord=event.ctrlKey&&!['ControlLeft','ControlRight'].includes(code);
  const locomotion=['forward','back','left','right','turnLeft','turnRight','jump'].includes(assigned);
  if(event.metaKey||event.altKey||controlChord&&!locomotion)return;
- if(!controlChord&&['scoreboard','jump','crouchHold','turnLeft','turnRight'].includes(assigned))event.preventDefault();
+ if(assigned==='jump'||!controlChord&&['scoreboard','crouchHold','turnLeft','turnRight'].includes(assigned))event.preventDefault();
  if(holdingDeployment()){
    if(['turnLeft','turnRight'].includes(assigned))keyboard.down(code,repeat);
    return;

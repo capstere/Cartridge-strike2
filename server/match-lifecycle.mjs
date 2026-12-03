@@ -1,6 +1,7 @@
 import {FFA,DOMINATION,DOMINATION_LIMIT,simulationMode,modeWinner,rankFFA,modeReachedTarget,resetModeObjectives} from '../src/fps/match-modes.mjs';
 import {createBonusState,clearActorBonus} from '../src/fps/bonuses.mjs';
 import {resetWeaponHandling} from '../src/fps/weapon-actions.mjs';
+import {resetJump} from '../src/fps/movement.mjs';
 import {resetRush} from '../src/fps/rush.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
 import {BOT_DIFFICULTY_IDS,CLASSIC_NETWORK_CONFIG,MATCH_DEFAULTS,NETWORK_CONFIG,RECONNECT_SECONDS} from '../shared/multiplayer/rules.mjs';
@@ -247,7 +248,7 @@ export class MatchLifecycle {
       results:JSON.stringify({matchId:this.state.matchId,winner,reason,score:{...score},players:players.map(a=>({id:a.id,name:a.name,team:a.team,kills:a.kills,deaths:a.deaths,points:a.combat?.points??0,captures:a.combat?.captures??0}))})});
     r.finishAccountMatch?.(winner);
     g.state.paused=true;g.state.projectiles=[];g.state.grenades=[];g.state.smokes=[];g.state.drops=[];
-    for(const actor of g.actors){clearActorBonus(actor);resetRush(actor);clearFlash(actor);resetWeaponHandling(actor);actor.directGrenade=null;actor.cartridge=null;actor.waitTriggerRelease=false;}
+    for(const actor of g.actors){clearActorBonus(actor);resetRush(actor);resetJump(actor);clearFlash(actor);resetWeaponHandling(actor);actor.directGrenade=null;actor.cartridge=null;actor.waitTriggerRelease=false;}
     for(const [sid,seat] of r.seats){seat.enabled=false;seat.holdThrow=false;r.inputs.get(sid).clear();}
   }
 }

@@ -266,7 +266,17 @@ export function createPhysics(description,data){
     // Standing is legal only if the extra head volume is clear, including tables and lintels.
     const y=actor.y||0,r=actor.radius||ACTOR_RADIUS;
     if(y+height>CEILING_HEIGHT+.001)return false;
-    for(const b of boxIndex.nearby(actor.x,actor.z,r))if(b.y+b.h/2>y+(actor.height||1.08)-.02&&b.y-b.h/2<y+height&&circleHitsBox(actor.x,actor.z,r,b))return false;
+    // Sweep only the additional head volume. The same capsule and Octree
+    // used by move include the solid underside of standalone table surfaces.
+    capsule.radius=r;
+    capsule.start.set(actor.x,y+(actor.height||height)-r,actor.z);
+    capsule.end.set(actor.x,y+height-r,actor.z);
+    const contact=octree.capsuleIntersect(capsule);
+    if(contact && contact.depth>EPS)return false;
+    for(const b of dynamicIndex.query(actor.x,actor.z,r,motionScratch)){
+      const radius=capsuleFootprintRadius(b,y,height,r);
+      if(b.y+b.h/2>y+(actor.height||height)-.02 && radius>0 && circleHitsBox(actor.x,actor.z,radius,b))return false;
+    }
     return true;
   }
   function move(actor,dx,dy,dz){
