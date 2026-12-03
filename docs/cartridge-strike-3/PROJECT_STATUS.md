@@ -10,6 +10,10 @@ The signed-in browser deployed in Solo and entered Family, Create and Join. Opti
 
 The earlier #85 release also verified registration and the one-time transfer of saves from the Pages origin. [#85 receipt](combat-readability/production.json) · [Unified app and save transfer guide](unified-app/README.md)
 
+## Issue #89 ready for a publication decision
+
+The isolated preview serves `ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. Movement and prediction, shot collision, bot fairness and Video diagnostics passed their focused checks and independent review. Public checks covered Solo, the clipboard and fallback in the current app, family-room continuity and two-client play. The receipt records measured ray and bot costs, long FFA route waits and the outstanding physical-device and play-feel checks. [Preview receipt](follow-up-89/README.md) · [Combined PR #95](https://github.com/capstere/Cartridge-strike2/pull/95)
+
 ## Mobile feel implementation for issue #87 — merged in PR #88
 
 On 3 December 2026, [PR #88](https://github.com/capstere/Cartridge-strike2/pull/88) merged reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8` into `main` at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`; implementation issue #87 is closed as completed. All 17 applicable jobs passed on the reviewed head, with three conditional skips, no final review findings and both earlier threads resolved. [Final delivery receipt](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399)

@@ -19,6 +19,10 @@ A returning test account signed in and deployed in Solo. On Family play, Create 
 
 The manager switched releases with zero occupied or reserved rooms. A private same-Pi restore ran #85 with two clients before activation. After the public checks, all original account, loadout and progression rows matched the backup, as did the family settings and access configuration. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 
+## Issue #89 is playable in preview
+
+The four game changes are integrated at `ec07d6b2`, build `2c9cd768`, protocol 26. The preview passed public Solo, Video diagnostics and two-client play. Independent review caught a delayed pre-pause acknowledgement that could restore a discarded jump. The fix passed re-review. The next decision is whether to publish this preview. [Playable preview](https://surgeon-mit-scene-follow.trycloudflare.com/play/fps/) · [Before/after results, limits and pull requests](docs/cartridge-strike-3/follow-up-89/README.md)
+
 ## PR #88 implementation and review
 
 The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8`. All 17 applicable jobs passed there, with three conditional skips. The two earlier review threads were resolved. Later commit `261d5c6a` changed documentation only. [Final review](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399) · [Mobile controls, movement sound and injury measurements](docs/cartridge-strike-3/mobile-feel/STATUS.md)

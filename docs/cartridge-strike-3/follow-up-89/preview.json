@@ -1,0 +1,398 @@
+{
+  "status": "PASS",
+  "completedUtc": "2026-12-03T13:04:01.653125+00:00",
+  "issue": 89,
+  "preview": {
+    "status": "PASS",
+    "utc": "2026-12-03T11:52:44.888603+00:00",
+    "revision": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2",
+    "build": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+    "protocol": 26,
+    "entry": "https://surgeon-mit-scene-follow.trycloudflare.com/play/fps/",
+    "clientAndAuthorityMatched": true,
+    "previousPreview": "3e1b3bbb2f23c92ad92f93b665a42e693cd7b08f",
+    "beforeSwitch": {
+      "rooms": 0,
+      "players": 0
+    }
+  },
+  "production": {
+    "utc": "2026-12-03T13:04:01.596412+00:00",
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "revision": "42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca",
+    "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+    "protocol": 25,
+    "previousRelease": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "canonicalClientBytesMatchRelease": true,
+    "authorityHealth": 200,
+    "tunnelReadiness": 200,
+    "monitorTimer": "active"
+  },
+  "checks": [
+    {
+      "branch": "cs3/89-video-diagnostics",
+      "pr": 91,
+      "sha": "a7f89356b105595bd605dcd6dcb1cb3d4ca58c94",
+      "green": true,
+      "runs": [
+        {
+          "name": "Release distributions",
+          "id": 47098878002,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878002"
+        },
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098878184,
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878184"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098878039,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878039"
+        }
+      ],
+      "passedJobs": 17,
+      "skippedJobs": 2,
+      "failures": []
+    },
+    {
+      "branch": "cs3/89-bots",
+      "pr": 92,
+      "sha": "5fc11e648375389adffbda555148865281373d37",
+      "green": true,
+      "runs": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098143851,
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143851"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47098143826,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143826"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098143879,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098143879"
+        }
+      ],
+      "passedJobs": 17,
+      "skippedJobs": 2,
+      "failures": []
+    },
+    {
+      "branch": "cs3/89-jump",
+      "pr": 93,
+      "sha": "00c7452de9bb4895c7a458749a699284f4deff52",
+      "green": true,
+      "runs": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47099883652,
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883652"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47099883668,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883668"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47099883649,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47099883649"
+        }
+      ],
+      "passedJobs": 17,
+      "skippedJobs": 2,
+      "failures": []
+    },
+    {
+      "branch": "cs3/89-cover",
+      "pr": 94,
+      "sha": "7f26717f95f224a57690a43eb40a228131610f4d",
+      "green": true,
+      "runs": [
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47098331254,
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331254"
+        },
+        {
+          "name": "Release distributions",
+          "id": 47098331408,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331408"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47098331310,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098331310"
+        }
+      ],
+      "passedJobs": 17,
+      "skippedJobs": 2,
+      "failures": []
+    },
+    {
+      "branch": "cs3/89-preview",
+      "pr": 95,
+      "sha": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2",
+      "green": true,
+      "runs": [
+        {
+          "name": "Release distributions",
+          "id": 47100076957,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100076957"
+        },
+        {
+          "name": "Multiplayer 30-minute soak",
+          "id": 47100077002,
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100077002"
+        },
+        {
+          "name": "FPS regression",
+          "id": 47100077056,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47100077056"
+        }
+      ],
+      "passedJobs": 17,
+      "skippedJobs": 2,
+      "failures": []
+    }
+  ],
+  "diagnostics": {
+    "testedAt": "2026-12-03T11:54:26.979Z",
+    "browser": "156.0.8078.79",
+    "revision": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2",
+    "checks": [
+      "Main copy to the browser clipboard",
+      "Pause fallback selects the whole report and retains the pause",
+      "Room copy retains the roster, class, connection and document; Leave closes the socket"
+    ],
+    "productionBaseline": {
+      "revision": "42ecc1b5",
+      "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+      "buttonCount": 0
+    },
+    "mainReport": "Cartridge-Strike graphics diagnostics\nBuild  2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009 (protocol 26)\nGit revision  ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2\nMap / mode  Floor 5 Laboratory / Classic\nBrowser / system  Chrome 156 / Linux / touch points 1\nLayout viewport  844 × 390 CSS px\nVisual viewport  844 × 390 CSS px\nCanvas CSS  844 × 390 px\nDrawing buffer  658 × 304 px\nCamera aspect (world / first person)  2.1641 / 2.1641\nDevice pixel ratio  1   Adaptive render scale  1\nBuffer pixels per CSS pixel (x / y)  0.78 / 0.779\nGraphics  Low   Field of view  76\nDynamic resolution  on   Power saving  off   Ambient occlusion  on\nRecent frame timing  1 frame, mean 8074.9 ms, p95 8074.9 ms",
+    "pauseReport": "Cartridge-Strike graphics diagnostics\nBuild  2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009 (protocol 26)\nGit revision  ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2\nMap / mode  Floor 5 Laboratory / Classic\nBrowser / system  Chrome 156 / Linux / touch points 1\nLayout viewport  844 × 390 CSS px\nVisual viewport  844 × 390 CSS px\nCanvas CSS  844 × 390 px\nDrawing buffer  658 × 304 px\nCamera aspect (world / first person)  2.1641 / 2.1641\nDevice pixel ratio  1   Adaptive render scale  1\nBuffer pixels per CSS pixel (x / y)  0.78 / 0.779\nGraphics  Low   Field of view  76\nDynamic resolution  on   Power saving  off   Ambient occlusion  on\nRecent frame timing  120 frames, mean 32.92 ms, p95 48.4 ms",
+    "roomReport": "Cartridge-Strike graphics diagnostics\nBuild  2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009 (protocol 26)\nGit revision  ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2\nMap / mode  Floor 5 Laboratory / Team Deathmatch\nBrowser / system  Chrome 156 / Linux / touch points 0\nLayout viewport  1024 × 640 CSS px\nVisual viewport  1024 × 640 CSS px\nCanvas CSS  1024 × 640 px\nDrawing buffer  1024 × 640 px\nCamera aspect (world / first person)  1.6 / 1.6\nDevice pixel ratio  1   Adaptive render scale  1\nBuffer pixels per CSS pixel (x / y)  1 / 1\nGraphics  Standard   Field of view  76\nDynamic resolution  on   Power saving  off   Ambient occlusion  on\nRecent frame timing  1 frame, mean 51.9 ms, p95 51.9 ms",
+    "emulatedTouch": {
+      "width": 844,
+      "height": 390
+    },
+    "status": "PASS"
+  },
+  "publicSdk": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 81,
+    "movementMetres": [
+      0.28,
+      0.28
+    ],
+    "ammoAfterFire": [
+      28,
+      28
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      2,
+      2
+    ],
+    "consentedLeaves": 2
+  },
+  "publicSolo": {
+    "started": "2026-12-03T11:53:08.504Z",
+    "errors": [],
+    "screenshots": [
+      "airborne-upright.png",
+      "airborne-crouched.png"
+    ],
+    "browser": "156.0.8078.79",
+    "build": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+    "protocol": 26,
+    "ordinarySolo": {
+      "menuPath": [
+        "Main",
+        "Play",
+        "Solo",
+        "Endless",
+        "Deploy"
+      ],
+      "testQueryPresent": false,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "pointerLock": true,
+      "keyboard": [
+        {
+          "input": "Hold Ctrl and tap Space",
+          "spaceHeldMs": 83.8,
+          "trustedKeyEvents": true,
+          "oneTakeoffAndLanding": true,
+          "renderedAirborneFrames": 11,
+          "feetRiseMetres": 0.765,
+          "crouchedHeightMetres": 1.08,
+          "observedCameraHeightMetres": 0.96,
+          "returnedToStanding": true
+        },
+        {
+          "input": "Toggle C and tap Space",
+          "spaceHeldMs": 70.1,
+          "trustedKeyEvents": true,
+          "oneTakeoffAndLanding": true,
+          "renderedAirborneFrames": 11,
+          "feetRiseMetres": 0.765,
+          "crouchedHeightMetres": 1.08,
+          "observedCameraHeightMetres": 0.96,
+          "returnedToStanding": true
+        }
+      ]
+    },
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "emulatedTouch": {
+      "method": "Existing Jump control, trusted touch tap released before next controlled Solo simulation sample",
+      "contacts": [
+        {
+          "kind": "pointerdown",
+          "trusted": true,
+          "pointer": "touch"
+        },
+        {
+          "kind": "pointerup",
+          "trusted": true,
+          "pointer": "touch"
+        }
+      ],
+      "first": {
+        "feetRiseMetres": 0.085,
+        "vy": 5.1000000000000005,
+        "onGround": false,
+        "jumps": 1
+      },
+      "landed": true,
+      "totalJumps": 1
+    },
+    "authoredPose": {
+      "method": "Two controlled views of the same airborne opposing operator, fixed Floor 5 camera, native game renderer. One empty sight-line frame checks that the operator contributed visible pixels.",
+      "airborneUpright": {
+        "clip": "Jump_Loop",
+        "headYFromFeet": 1.5757,
+        "inFrustum": true,
+        "headPx": {
+          "x": 425.7029115395735,
+          "y": 139.4589391490801
+        },
+        "feetPx": {
+          "x": 421.9999999999996,
+          "y": 302.54644830542173
+        },
+        "rendererFrame": 105
+      },
+      "airborneCrouched": {
+        "clip": "Crouch_Idle_Loop",
+        "headYFromFeet": 0.7678,
+        "inFrustum": true,
+        "headPx": {
+          "x": 419.93628277642927,
+          "y": 217.4153673914018
+        },
+        "feetPx": {
+          "x": 421.9999999999996,
+          "y": 302.54644830542173
+        },
+        "rendererFrame": 169
+      },
+      "pixelCheck": {
+        "bodyRegionPx": [
+          379,
+          125,
+          469,
+          307
+        ],
+        "pixelsChangingByOver28Levels": {
+          "upright": 5744,
+          "crouched": 2430,
+          "betweenPoses": 6544
+        }
+      }
+    },
+    "status": "PASS",
+    "finished": "2026-12-03T11:54:15.596Z",
+    "revision": "ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2"
+  },
+  "review": {
+    "outcome": "All four areas accepted after correction and re-review",
+    "reviewedIntegratedTree": "40506dc8faaab3fa2a40525d0224b20bb14a9946",
+    "corrected": [
+      "A delayed pre-pause acknowledgement could restore a discarded jump on the predicted client. The reviewer verified a late acknowledgement while paused and after resume, and a fresh deliberate jump.",
+      "The graphics report labels the adaptive scale and shows measured horizontal and vertical buffer density separately."
+    ],
+    "extraCollisionCheck": "176 mesh-centre comparisons, including rotated and mirrored old saves and two model fronts, agreed within 0.000001 m."
+  },
+  "unverified": [
+    "Physical iPhone, Android and controller input or installation",
+    "Physical handset performance",
+    "Subjective movement, bot fairness and audio feel"
+  ],
+  "knownLimitations": [
+    "The highest observed Floor 5 FFA route wait at p99 was 166 simulation ticks (2.77 s) before and after the bot change.",
+    "The preview URL uses a temporary Cloudflare Tunnel tied to the preview connector process."
+  ],
+  "ciRetry": {
+    "pullRequest": 91,
+    "job": "multiplayer-maps",
+    "firstAttemptJob": "https://github.com/capstere/Cartridge-strike2/actions/runs/47098878039/job/144227279524",
+    "cause": "GitHub macOS runner hit registry.npmjs.org EIDLETIMEOUT during npm ci before the map test.",
+    "retry": "Same final head. Only the affected job was requested again."
+  }
+}
