@@ -1,14 +1,16 @@
 # Persistent project status
 
-## Issue #96 — merged; authorized Pi activation pending
+## Current Pi release — issue #96 lighter mobile HUD
 
-[PR #97](https://github.com/capstere/Cartridge-strike2/pull/97) merged at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`. Its tree exactly matches reviewed final head `fdd3aa2d1e455594ef89ddbee354d49a1ce26f07`; the application matches the isolated preview at `9836ae9c`, build `ee299eb2`, protocol 26. The exact final head passed 17 applicable CI jobs with three conditional skips. Independent source, image/evidence and release reviews found no blocker. [Merge review](mobile-hud-light/merge-review.json)
+The Pi runs the [PR #97 merge](https://github.com/capstere/Cartridge-strike2/pull/97) at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`. Public HTML, HUD CSS and modules, and the authority agree on build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The manager verified public gameplay on 3 December 2026 at 23:16 UTC (4 December at 00:16 CET). All 17 applicable final PR checks passed, and the merge and preflight main passed their push workflows. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](mobile-hud-light/production.json) · [Merge review](mobile-hud-light/merge-review.json)
 
-Jesper authorized merge and production publication if the review passed. **Next: execute the [Pi release assignment](mobile-hud-light/release-authorization.md)** using the exact merge revision and retain #89 as the next rollback. The review session verified production still serving #89 and has not activated the Pi. The [four image pairs](mobile-hud-light/evidence/README.md) and [input receipt](mobile-hud-light/input/receipt.json) document the candidate. Physical iPhone/Android touch feel and readability remain untested; no owner playtest of this implementation is claimed.
+Production checks covered a normal upgrade of a previously used browser with saved settings, returning-account Solo and three room flows, retained seats and sockets, signed-in Leave, two-client movement/fire/reload and the mobile HUD in Chromium touch emulation. A natural health timer recorded HTTP 200 for both probes. Physical handset input, readability, native iOS text scaling and safe areas, and subjective game and audio feel remain open. [Input and image evidence](mobile-hud-light/README.md)
 
-## Latest gameplay release — issue #89 published on the Pi
+The immediate rollback is #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. Its two-client recovery rehearsal used a fresh schema-5 backup on the Pi. The final state comparison covered accounts, progression, loadouts, family settings and service configuration. #88 remains installed as older recovery. [Rollback procedure](BACKUP_AND_ROLLBACK.md)
 
-The canonical game serves the PR #95 merge `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The release manager verified the public match at 16:21 UTC on 3 December 2026. A returning Chromium profile loaded the same contract as the authority. The immediate rollback is #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25. #85 remains available as an older recovery release. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](follow-up-89/production.json)
+## Previous Pi release — issue #89
+
+On 3 December at 16:21 UTC, the Pi verified the PR #95 merge `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. At that cutover #88 was the immediate rollback, with #85 retained as older recovery. [#89 production receipt](follow-up-89/production.json)
 
 Public checks covered returning-account Solo, Family/Create/Join navigation, preserving the room seat during Options, retaining sign-in on Leave, two-client play, crouched jumps and landing, pause/resume, the corrected Floor 5 desk shot and Copy diagnostics. The natural health timer probed the authority and tunnel. The private restore ran #88 with two clients before cutover. The post-test comparison preserved accounts, progression, loadouts, family settings and operator configuration. [Recovery guide](BACKUP_AND_ROLLBACK.md) · [Previous production release](mobile-feel/production.json)
 

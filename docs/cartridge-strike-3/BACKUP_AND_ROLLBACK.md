@@ -1,12 +1,28 @@
 # Backup and rollback
 
-## Current production and immediate rollback — issue #89
+## Current production and immediate rollback — issue #96
 
-Production runs `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The Pi's `previous` link points to #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Both use account schema 5. #85 remains installed at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, protocol 24. [Production and recovery evidence](follow-up-89/production.json)
+Production runs `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The verified `previous` link selects #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. #88 is retained as older recovery. The public client and authority were checked together after activation. [Production receipt](mobile-hud-light/production.json)
+
+The same-Pi private backup `20261203T231404379874Z` contains the consistent schema-5 database, family settings, operator configuration, service definitions and a verified source bundle for #89 and #88. The isolated restore matched all 16 account tables. The #89 authority ran a two-client match and served all 12 family settings again after a restart. The manager recorded its own cutover backup `20261203T231613643548Z`. The post-release comparison checked accounts, progression, loadouts, family settings and service configuration. Both backups are root-private under `/var/lib/cartridge-strike2-online/backups/`. Off-device restoration remains unverified.
+
+For an ordinary rollback to #89, preserve the current schema-5 database and family file. Check that `current` is the release above and `previous` is #89. Wait for occupied rooms and reconnect reservations to drain. The pinned manager switches both client and authority and exercises two clients through the public origin. A pending cutover uses the operator guide’s recovery procedure. [Operator guide](../../deploy/online/README.md)
+
+```sh
+manager=/opt/cartridge-strike2-pilot/operations/b010ddd6dd9c2d658db0dd4caea904c23da5c244/deploy/online/manage.py
+sudo /usr/bin/python3 -I "$manager" status
+readlink -f /opt/cartridge-strike2-pilot/previous
+sudo /usr/bin/python3 -I "$manager" rollback
+sudo /usr/bin/python3 -I "$manager" verify
+```
+
+## Previous verified recovery point — issue #89
+
+At the #89 cutover, production ran `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. The Pi's `previous` link then pointed to #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3`, protocol 25. Both use account schema 5. #85 remains installed at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, protocol 24. [Production and recovery evidence](follow-up-89/production.json)
 
 The fresh same-Pi backup `20261203T161806954749Z` contains a consistent copy of the account database, family settings and operator configuration. The isolated #88 authority started twice from restored data. Two clients played and replicated all 12 family settings after a restart. The operator also verified the #88/#85 source bundle. The cutover configuration backup is `20261203T162048345565Z`. Both backups are private under `/var/lib/cartridge-strike2-online/backups/`. Off-device restoration remains unverified.
 
-For an ordinary rollback from #89 to #88, retain the live schema-5 data and current family file. Confirm the release links, wait for the connected and reserved rooms to drain, and use the pinned #89 manager. It verifies the public client and authority with two clients. The root-owned health monitor uses its stable path independently of both releases.
+For the historical #89-to-#88 rollback, retain the live schema-5 data and current family file. Confirm the release links, wait for the connected and reserved rooms to drain, and use the pinned #89 manager. It verifies the public client and authority with two clients. The root-owned health monitor uses its stable path independently of both releases.
 
 ```sh
 manager=/opt/cartridge-strike2-pilot/operations/fd9c254da32a5a70ddb41cd178783083ba8278c6/deploy/online/manage.py

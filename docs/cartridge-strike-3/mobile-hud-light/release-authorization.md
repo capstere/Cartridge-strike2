@@ -1,6 +1,8 @@
 # Authorized Raspberry Pi release — issue #96 / PR #97
 
-## Decision and current state
+**Completed.** The Pi activated this release on 3 December 2026 at 23:16 UTC (4 December, 00:16 CET), and the post-release checks passed. #89 is the immediate rollback. [Production receipt](production.json)
+
+## Decision and state at authorization
 
 Jesper instructed ChatGPT to review Codex's delivery carefully and, if satisfactory, make it the new server version and push/merge it on GitHub. The independent source, visual/evidence and release reviews found no blocker. All 17 applicable CI jobs passed on the final PR head, with three conditional skips. **The review condition has been met and publication is authorized.** A further release-permission question is not required solely because the earlier preview handover deferred that decision.
 

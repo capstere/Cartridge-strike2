@@ -1,32 +1,24 @@
 # Cartridge-Strike 3 — current handover
 
-Updated **3 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
+Updated **4 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
-## Issue #96 — merged; Raspberry Pi publication authorized
+## Current production — issue #96 lighter mobile HUD
 
-[PR #97](https://github.com/capstere/Cartridge-strike2/pull/97) is merged at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, with the exact tree of reviewed final head `fdd3aa2d1e455594ef89ddbee354d49a1ce26f07`. The build is `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. All 17 applicable final-head CI jobs passed, with three conditional skips. Independent source, visual/evidence and release reviews found no blocker. [Merge review](docs/cartridge-strike-3/mobile-hud-light/merge-review.json)
+[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [Production verification](docs/cartridge-strike-3/mobile-hud-light/production.json) · [Family room](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/)
 
-**Next action: complete the already-authorized [Pi release assignment](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md).** Jesper requested publication if the review was satisfactory; that condition is met. The review session verified public production still serving #89 and lacked Pi administrative access, so activation is pending. Do not ask for the same publication permission again. After activation, retain #89 as the immediate rollback and record the actual public verification.
+The Raspberry Pi activated the [PR #97 merge](https://github.com/capstere/Cartridge-strike2/pull/97) on 4 December 2026 at 00:16 CET (23:16 UTC on 3 December). After the switch, two clients joined a public match, moved, fired and reloaded. The remaining production checks finished at 23:21 UTC on 3 December.
 
-The [isolated preview](https://robots-thereby-appropriations-depends.trycloudflare.com/play/fps/) runs the same application code at `9836ae9c`. [Actual before/after frames and task](docs/cartridge-strike-3/mobile-hud-light/README.md). Physical iPhone/Android readability and touch feel remain open; the current release instruction is not a claim that those tests occurred.
+| Deployment | Pi revision | Build | Protocol |
+| --- | --- | --- | --- |
+| Active #96 / PR #97 | `b010ddd6dd9c2d658db0dd4caea904c23da5c244` | `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c` | 26 |
+| Immediate rollback #89 / PR #95 | `fd9c254da32a5a70ddb41cd178783083ba8278c6` | `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009` | 26 |
+| Older recovery #88 | `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca` | `5b4a5b97` | 25 |
 
-## Released game and production evidence
+The canonical HTML, HUD assets and running authority matched the reviewed build. An existing Chromium profile upgraded from #89 by normal navigation and retained its saved settings. A returning account deployed in Solo and entered Family, Create and Join. In all three rooms, Options → Back preserved the socket and seat, and Leave returned to signed-in Main in the same tab. The separate release verification repeated the two-client match. [Production measurements](docs/cartridge-strike-3/mobile-hud-light/production.json)
 
-[Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [JESPERS-ROOM](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/) · [#89 production receipt](docs/cartridge-strike-3/follow-up-89/production.json)
+Guest Solo checks exercised Clean and Full, both minimap views, conditional FIRE, a saved touch layout and the reviewed gesture and bonus cases in Pi Chromium touch emulation. Physical iPhone/Android readability and touch feel, native iOS scaling and safe areas, and subjective sound and gameplay feel remain unverified for this release. [Matched before/after frames](docs/cartridge-strike-3/mobile-hud-light/evidence/README.md) · [Independent review](docs/cartridge-strike-3/mobile-hud-light/merge-review.json)
 
-Issue #89 is live on the Raspberry Pi. At 16:21 UTC on 3 December 2026, two public clients verified the switch. Production verification finished at 16:26 UTC.
-
-| Production identity | Verified value |
-| --- | --- |
-| Pi release | `fd9c254da32a5a70ddb41cd178783083ba8278c6` (PR #95 merge) |
-| Game build | `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009` |
-| Network protocol | 26 |
-| Immediate rollback | #88 at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`, build `5b4a5b97`, protocol 25 |
-| Older recovery | #85 at `65596ae1f38c38c414d46aae42d735334f8bdbbe`, build `355e2320`, protocol 24 |
-
-A Chromium profile that had loaded #88 received #89 on normal navigation. A returning account deployed in Solo and entered Family, Create and Join. Options → Back retained the seat, class, host or guest role and socket. Leave returned to signed-in Main in the same tab. Two public clients moved, fired and reloaded. Pi Chromium exercised crouch-jump, landing, pause/resume, the corrected Floor 5 desk shot and graphics diagnostics in Main, paused Solo and the family room. [Public measurements](docs/cartridge-strike-3/follow-up-89/production.json)
-
-The pinned manager waited for zero occupied or reserved rooms. The recovery drill restored #88 from the private backup and ran a two-client match on the Pi. After the public checks, account, loadout and progression records, existing access and family settings matched the backup. A natural timer invocation checked both the authority and tunnel after the switch. [Recovery procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
+The pinned manager waited for zero players and rooms, including reconnect reservations. A fresh private backup restored #89 for a two-client rehearsal. Public checks preserved account data, progression, loadouts and family settings. A scheduled health check returned HTTP 200 from both the authority and tunnel. Off-device recovery remains untested. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md) · [#89 production history](docs/cartridge-strike-3/follow-up-89/production.json)
 
 ## Issue #89 implementation and owner acceptance
 
@@ -40,15 +32,15 @@ Dense Floor 5 FFA route waits remain a separate follow-up candidate: the highest
 
 ## PR #88 implementation and review
 
-The previous Pi release verified signed-in navigation, emulated touch grenade input and the minimap. It is the immediate recovery release for #89. [#88 production receipt](docs/cartridge-strike-3/mobile-feel/production.json)
+At its cutover, #88 verified signed-in navigation, emulated touch grenade input and the minimap. It served as the recovery release for #89. [#88 production receipt](docs/cartridge-strike-3/mobile-feel/production.json)
 
 The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8`. All 17 applicable jobs passed there, with three conditional skips. The two earlier review threads were resolved. Later commit `261d5c6a` changed documentation only. [Final review](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399) · [Mobile controls, movement sound and injury measurements](docs/cartridge-strike-3/mobile-feel/STATUS.md)
 
 ## What a new session should do
 
-1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#89 production receipt](docs/cartridge-strike-3/follow-up-89/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
+1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#96 production receipt](docs/cartridge-strike-3/mobile-hud-light/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. For #96, complete the [authorized Pi activation and production receipt](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md). The code is merged and publication approved after review; preserve the documented physical-device limits. Do not restart the completed HUD implementation or begin the deferred colour pilot during this release.
+3. The #96 publication is complete. A physical phone session can assess finger reach, real insets, text scaling and readability in play. Use Jesper’s next request to select further work.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
@@ -74,13 +66,13 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 
 | Item | Current evidence and next step |
 | --- | --- |
-| **Next: publish the merged mobile HUD (#96)** | PR #97 is merged and publication is authorized. Execute the [Pi release assignment](docs/cartridge-strike-3/mobile-hud-light/release-authorization.md), verify the actual public build and record the production receipt. Physical-device feel remains an explicit limit. |
+| Lighter mobile HUD (#96) | Published and verified on the Pi. Physical phone assessment remains open. [Production receipt](docs/cartridge-strike-3/mobile-hud-light/production.json) |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
 | Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). The [Pi and Pages receipt](docs/cartridge-strike-3/combat-readability/production.json) records the approved activation. |
 | Mobile wider/coarser image | A measured canvas resize reproduced the distortion on emulated touch Chromium. Both cameras now follow the rendered surface. The original owner phone and its browser state remain unmeasured. [Images and dimensions](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Floor 5 first-match rendering | A matched fresh native Pi trial measured a 4,883 ms pause on main. The published release warms the required draws inside loading. [Raw timing, movies and trade-offs](docs/cartridge-strike-3/combat-readability/readiness/README.md) |
 | Physical mobile installation and feel | The #82 receipt leaves installation on physical iPhone/Android untested. Touch emulation, hosted WebKit/Windows and installed Linux Chromium do not establish physical-phone behavior or finger-to-photon/speaker latency. |
-| Pi health timer | The root-owned monitor now checks both the authority and tunnel every two minutes. Manual and scheduled invocations logged HTTP 200 for each probe on #88, and the natural timer firing after #89 activation did the same. The helper is installed outside both release directories. [Pi installation and checks](docs/cartridge-strike-3/operations/health-monitor.json) |
+| Pi health timer | The root-owned monitor now checks both the authority and tunnel every two minutes. Manual and scheduled invocations logged HTTP 200 for each probe on #88, and natural timer firings after the #89 and #96 activations did the same. The helper is installed outside both release directories. [Pi installation and checks](docs/cartridge-strike-3/operations/health-monitor.json) |
 | Disaster recovery | A private same-device backup/restore is documented. Off-device recovery remains unverified in the [recovery guide](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md). |
 
 ## Existing family-room behavior
