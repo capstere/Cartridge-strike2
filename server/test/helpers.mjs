@@ -19,6 +19,7 @@ export async function ready(room){
 }
 export function send(room,overrides={}){
  const a=own(room),input=reliableRoomInput(room);
+ const jumpEdge=!!overrides.jump && !input.data.jump;
  Object.assign(input.data,{lifeId:a.lifeId,controlEpoch:a.controlEpoch,sampleTick:room.state.tick,fireId:0,reloadId:0,
- forward:0,strafe:0,yaw:0,pitch:0,jump:false,crouch:false,sneak:false,fire:false,...overrides});input.send();return input;
+ forward:0,strafe:0,yaw:0,pitch:0,jump:false,jumpEdge,crouch:false,sneak:false,fire:false,...overrides});input.send();return input;
 }

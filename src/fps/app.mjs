@@ -7,6 +7,7 @@ import {SoloReplays,presentReplayAudio} from './replay-playback.mjs';
 import {drawReplay,disposeReplayRender} from './replay-render.mjs';
 import {MODE_NAMES,MODE_GUIDES,matchWinnerName,rankPlayers,leadingPlayer,zoneCaption} from './match-presentation.mjs';
 import {canOfferInstall} from '../../ui/cs-install.mjs';
+import {videoDiagnostics} from './video-diagnostics.mjs';
 import {layoutOptions,captureOptionsFocus} from './options-menu.mjs';
 import {normalizeTouchProfile,TOUCH_DEFAULTS,touchHelp,touchSettingsMarkup,displaySettingsMarkup,describeGraphics,PresentationPacer} from './mobile-profile.mjs';
 import {applyTouchLayout,editTouchLayout} from './mobile-layout.mjs';
@@ -110,6 +111,7 @@ async function preparePrivateCharacter(){
 // Character and weapon caches are shared within a renderer. Finish tearing down
 // the previous world before preparing another one on this page.
 let presentationQueue=Promise.resolve(),displayMapId=null;
+let soloMapId=null;
 function releaseWorldPresentation(){
  preparingContext?.abort();preparingContext=null;
  grenadeAssist?.dispose();grenadeAssist=null;
@@ -172,6 +174,7 @@ async function selectedLevel(){
  // Local previews and the original built-in level keep working offline.
  const manifest=id==='preview'||id==='classic-floor5'?{levels:[]}:await loadSoloManifest();
  const selection=resolveSoloSelection(manifest,query,settings.mode);
+ soloMapId=selection.id;
  let project=null;
  if(selection.id==='preview'){
    const saved=localStorage.getItem('cartridge-level-preview');
@@ -382,6 +385,9 @@ function settingsPanel(target){
    touch:mobile.enabled || mobile.touchCapable && settings.touchMode==='auto',controller:gamepad.active,
    fullscreen:target==='menu-settings'?menuFullscreen:null,focus,
    music:target==='menu-settings'?menuMusicControls:null,
+   diagnostics:()=>videoDiagnostics({renderer,canvas:$('game'),settings,view:window,
+     mapId:networkMode?networkSession?.room?.state.mapId:soloMapId,
+     mode:networkMode?networkSession?.room?.state.mode:game?.phase==='menu'?$('game-mode').value:game?.state.mode}),
    mountKeyboard:group=>mountKeyboardBindings(group,keyboard,()=>{clearInput();saveSettings();syncKeyboardHelp();})
  });
 }
@@ -889,7 +895,7 @@ function input(dt=1/60){
    const scale=3.4*dt*(holding?1:tactical.lookScale(false,yaw,pitch)),before=pitch;
    yaw-=pad.lookX*scale;pitch=Math.max(-1.49,Math.min(1.49,pitch-pad.lookY*scale*(settings.invertLookY?-1:1)));recoil.counter(pitch-before);
  }
- if(holding){firePress=null;keyboard.takeCrouchEdge();return {yaw,pitch};}
+ if(holding){firePress=null;keyboard.takeCrouchEdge();keyboard.takeJumpEdge();return {yaw,pitch};}
  if(pad){
    const bonusIndex = bonusHud.pad.findIndex(button => pad.pressedEdges & (1 << button));
    if (bonusIndex >= 0) requestBonus(bonusIndex+1);
@@ -926,6 +932,7 @@ function input(dt=1/60){
    forward:Math.max(-1,Math.min(1,f+(touch?.forward||0)+(pad?.forward||0))),
    strafe:Math.max(-1,Math.min(1,x+(touch?.strafe||0)+(pad?.strafe||0))),
    jump:keyboard.held('jump')||!!touch?.jump||!!pad?.jump,
+   jumpEdge:keyboard.takeJumpEdge()||!!touch?.jumpEdge||!!pad?.jumpEdge,
    crouchEdge,crouch:keyboard.crouched||!!touch?.crouch||!!pad?.crouch,
    sneak:keyboard.held('sneak')||!!touch?.sneak,
    fire:!directGrenade && (fire||!!touch?.fire||!!pad?.fire||autoFire),
@@ -1193,7 +1200,7 @@ window.addEventListener('keydown',event=>{
  const controlChord=event.ctrlKey&&!['ControlLeft','ControlRight'].includes(code);
  const locomotion=['forward','back','left','right','turnLeft','turnRight','jump'].includes(assigned);
  if(event.metaKey||event.altKey||controlChord&&!locomotion)return;
- if(!controlChord&&['scoreboard','jump','crouchHold','turnLeft','turnRight'].includes(assigned))event.preventDefault();
+ if(assigned==='jump'||!controlChord&&['scoreboard','crouchHold','turnLeft','turnRight'].includes(assigned))event.preventDefault();
  if(holdingDeployment()){
    if(['turnLeft','turnRight'].includes(assigned))keyboard.down(code,repeat);
    return;

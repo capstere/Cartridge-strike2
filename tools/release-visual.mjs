@@ -130,6 +130,16 @@ try {
     const focus = active.locator(key?`[data-setting=${key}]`:'[data-touch-help]');
     await focus.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     await photograph(id,active);
+    if (category === 'video') {
+      // Exercise the player-visible fallback in browsers that deny clipboard access.
+      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:undefined}));
+      await active.getByRole('button', {name:'Copy diagnostics'}).tap();
+      const text = active.getByRole('textbox', {name:'Graphics diagnostics'});
+      await text.waitFor();
+      assert((await text.inputValue()).includes(report.build));
+      assert(await text.evaluate(el => el.selectionStart === 0 && el.selectionEnd === el.value.length));
+      await page.evaluate(() => { delete navigator.clipboard; });
+    }
   }
   await back(); await open('play'); await open('solo');
   await page.locator('[data-value="endless"]').tap();

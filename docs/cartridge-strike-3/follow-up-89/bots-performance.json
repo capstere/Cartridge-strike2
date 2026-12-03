@@ -1,0 +1,1234 @@
+{
+  "hardware": "Cortex-A76",
+  "architecture": "arm64",
+  "node": "v26.13.0",
+  "ticksPerRun": 900,
+  "simulatedHz": 60,
+  "harnessFile": "tools/bot-navigation-load.mjs",
+  "cohorts": {
+    "classicEndlessTdm": {
+      "beforeSource": "44d95b246bfbcf0c6ba87ada79edd8ca85b34a28",
+      "afterSource": "52ebb2e482014f1ed90d2748014bf8e6a6392336",
+      "beforeTemperatureAtStartC": 47.4,
+      "afterTemperatureAtStartC": 46.3,
+      "beforeLoadAtStart": [
+        2.86,
+        2.29,
+        1.27
+      ],
+      "afterLoadAtStart": [
+        2.93,
+        2.27,
+        1.25
+      ],
+      "runs": [
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "classic",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 1.064,
+            "meanMsPerBotUpdate": 0.029,
+            "botUpdates": 7569,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.108,
+              "p95": 0.825,
+              "p99": 1.635,
+              "max": 18.01
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.546,
+              "p95": 1.579,
+              "p99": 2.911,
+              "max": 24.449
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 92,
+              "p50": 0,
+              "p95": 2,
+              "p99": 45,
+              "max": 45
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 1.006,
+            "meanMsPerBotUpdate": 0.0267,
+            "botUpdates": 7569,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.099,
+              "p95": 0.761,
+              "p99": 1.509,
+              "max": 17.517
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.509,
+              "p95": 1.399,
+              "p99": 2.149,
+              "max": 23.818
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 92,
+              "p50": 0,
+              "p95": 2,
+              "p99": 45,
+              "max": 45
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "compact-arena",
+          "mapSha256": "a4def125e3bde49f7b5632e93ec3743dd6ed3830fd631f484e4fa59d3ade357c",
+          "mode": "tdm",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.994,
+            "meanMsPerBotUpdate": 0.0436,
+            "botUpdates": 6888,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.105,
+              "p95": 1.3,
+              "p99": 2.2,
+              "max": 6.539
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.376,
+              "p95": 1.779,
+              "p99": 3.242,
+              "max": 7.165
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 198,
+              "p50": 0,
+              "p95": 3,
+              "p99": 5,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 1.03,
+            "meanMsPerBotUpdate": 0.0441,
+            "botUpdates": 6710,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.093,
+              "p95": 1.356,
+              "p99": 2.213,
+              "max": 4.341
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.365,
+              "p95": 1.764,
+              "p99": 3.715,
+              "max": 5.892
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 192,
+              "p50": 0,
+              "p95": 3,
+              "p99": 5,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "meltem",
+          "mapSha256": "c25fcc797cc6f96e79e144c14a00332e65745ea7b8c835d21df6a5e2617b818f",
+          "mode": "tdm",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.68,
+            "meanMsPerBotUpdate": 0.0256,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.067,
+              "p95": 1.018,
+              "p99": 1.809,
+              "max": 9.326
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.262,
+              "p95": 1.325,
+              "p99": 2.847,
+              "max": 9.706
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 69,
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 8
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.656,
+            "meanMsPerBotUpdate": 0.0234,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.062,
+              "p95": 0.916,
+              "p99": 2.159,
+              "max": 10.219
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.26,
+              "p95": 1.234,
+              "p99": 2.754,
+              "max": 10.582
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 69,
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 8
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "embruns",
+          "mapSha256": "b38f94b347eba2ef922380982024e49efb399268eabb7add9cbcc8c6977964d3",
+          "mode": "tdm",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.567,
+            "meanMsPerBotUpdate": 0.0223,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.062,
+              "p95": 0.94,
+              "p99": 1.427,
+              "max": 4.804
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.244,
+              "p95": 1.18,
+              "p99": 1.874,
+              "max": 11.071
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 76,
+              "p50": 1,
+              "p95": 8,
+              "p99": 10,
+              "max": 10
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.562,
+            "meanMsPerBotUpdate": 0.0215,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.056,
+              "p95": 0.831,
+              "p99": 1.466,
+              "max": 10.834
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.215,
+              "p95": 1.018,
+              "p99": 1.748,
+              "max": 11.072
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 76,
+              "p50": 1,
+              "p95": 8,
+              "p99": 10,
+              "max": 10
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "tephra",
+          "mapSha256": "d393ca328b0907db8687557fb4b00d35dbfc7af2adc18e0741e2ee5ec7c90f1b",
+          "mode": "tdm",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.54,
+            "meanMsPerBotUpdate": 0.0195,
+            "botUpdates": 8064,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.057,
+              "p95": 0.832,
+              "p99": 1.368,
+              "max": 10.948
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.204,
+              "p95": 1.053,
+              "p99": 1.817,
+              "max": 11.167
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 86,
+              "p50": 1,
+              "p95": 5,
+              "p99": 6,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.509,
+            "meanMsPerBotUpdate": 0.017,
+            "botUpdates": 8064,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.043,
+              "p95": 0.796,
+              "p99": 1.302,
+              "max": 5.779
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.182,
+              "p95": 0.95,
+              "p99": 1.611,
+              "max": 11.439
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 86,
+              "p50": 1,
+              "p95": 5,
+              "p99": 6,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "classic",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 1.292,
+            "meanMsPerBotUpdate": 0.0287,
+            "botUpdates": 7569,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.107,
+              "p95": 0.831,
+              "p99": 1.734,
+              "max": 15.044
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.732,
+              "p95": 1.675,
+              "p99": 2.816,
+              "max": 18.243
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 91,
+              "p50": 0,
+              "p95": 1,
+              "p99": 45,
+              "max": 45
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 1.26,
+            "meanMsPerBotUpdate": 0.0295,
+            "botUpdates": 7569,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.102,
+              "p95": 0.832,
+              "p99": 1.791,
+              "max": 14.931
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.693,
+              "p95": 1.641,
+              "p99": 2.909,
+              "max": 19.062
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 91,
+              "p50": 0,
+              "p95": 1,
+              "p99": 45,
+              "max": 45
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "compact-arena",
+          "mapSha256": "a4def125e3bde49f7b5632e93ec3743dd6ed3830fd631f484e4fa59d3ade357c",
+          "mode": "endless",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.671,
+            "meanMsPerBotUpdate": 0.0343,
+            "botUpdates": 6636,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.1,
+              "p95": 1.095,
+              "p99": 1.994,
+              "max": 3.311
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.315,
+              "p95": 1.407,
+              "p99": 3.054,
+              "max": 6.687
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 148,
+              "p50": 0,
+              "p95": 2,
+              "p99": 3,
+              "max": 4
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.675,
+            "meanMsPerBotUpdate": 0.0348,
+            "botUpdates": 6642,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.085,
+              "p95": 1.083,
+              "p99": 2.194,
+              "max": 4.323
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.315,
+              "p95": 1.468,
+              "p99": 3.428,
+              "max": 4.777
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 146,
+              "p50": 0,
+              "p95": 2,
+              "p99": 3,
+              "max": 4
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "meltem",
+          "mapSha256": "c25fcc797cc6f96e79e144c14a00332e65745ea7b8c835d21df6a5e2617b818f",
+          "mode": "endless",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.667,
+            "meanMsPerBotUpdate": 0.0219,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.055,
+              "p95": 0.932,
+              "p99": 1.899,
+              "max": 8.512
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.204,
+              "p95": 1.227,
+              "p99": 2.151,
+              "max": 9.044
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 64,
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 8
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.599,
+            "meanMsPerBotUpdate": 0.0178,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.052,
+              "p95": 0.773,
+              "p99": 1.177,
+              "max": 3.084
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.202,
+              "p95": 1.029,
+              "p99": 1.572,
+              "max": 8.853
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 64,
+              "p50": 2,
+              "p95": 6,
+              "p99": 8,
+              "max": 8
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "embruns",
+          "mapSha256": "b38f94b347eba2ef922380982024e49efb399268eabb7add9cbcc8c6977964d3",
+          "mode": "endless",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.393,
+            "meanMsPerBotUpdate": 0.0197,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.038,
+              "p95": 0.824,
+              "p99": 1.242,
+              "max": 9.74
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.169,
+              "p95": 0.977,
+              "p99": 1.458,
+              "max": 9.958
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 76,
+              "p50": 1,
+              "p95": 8,
+              "p99": 10,
+              "max": 10
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.439,
+            "meanMsPerBotUpdate": 0.0218,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.042,
+              "p95": 0.879,
+              "p99": 1.575,
+              "max": 10.114
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.178,
+              "p95": 1.099,
+              "p99": 2.067,
+              "max": 10.313
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 76,
+              "p50": 1,
+              "p95": 8,
+              "p99": 10,
+              "max": 10
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "tephra",
+          "mapSha256": "d393ca328b0907db8687557fb4b00d35dbfc7af2adc18e0741e2ee5ec7c90f1b",
+          "mode": "endless",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 0.536,
+            "meanMsPerBotUpdate": 0.0185,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.045,
+              "p95": 0.733,
+              "p99": 1.284,
+              "max": 11.202
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.195,
+              "p95": 0.921,
+              "p99": 1.522,
+              "max": 11.617
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 88,
+              "p50": 1,
+              "p95": 5,
+              "p99": 6,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 0.389,
+            "meanMsPerBotUpdate": 0.0171,
+            "botUpdates": 8100,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.039,
+              "p95": 0.682,
+              "p99": 1.153,
+              "max": 10.988
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 0.167,
+              "p95": 0.83,
+              "p99": 1.329,
+              "max": 11.21
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 88,
+              "p50": 1,
+              "p95": 5,
+              "p99": 6,
+              "max": 6
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        }
+      ]
+    },
+    "floor5FreeForAll": {
+      "beforeSource": "44d95b246bfbcf0c6ba87ada79edd8ca85b34a28",
+      "afterSource": "bc8ed11424c03fc893d2e0a701a393c3e0e03cca",
+      "beforeTemperatureAtStartC": 46.3,
+      "afterTemperatureAtStartC": 46.85,
+      "beforeLoadAtStart": [
+        2.67,
+        2.57,
+        1.69
+      ],
+      "afterLoadAtStart": [
+        2.41,
+        2.52,
+        1.68
+      ],
+      "runs": [
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 2.774,
+            "meanMsPerBotUpdate": 0.1765,
+            "botUpdates": 7839,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.509,
+              "p95": 3.036,
+              "p99": 3.929,
+              "max": 5.992
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 2.051,
+              "p95": 3.908,
+              "p99": 5.74,
+              "max": 17.59
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 79,
+              "p50": 8,
+              "p95": 91,
+              "p99": 159,
+              "max": 159
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.932,
+            "meanMsPerBotUpdate": 0.1862,
+            "botUpdates": 7858,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.58,
+              "p95": 3.137,
+              "p99": 4.16,
+              "max": 6.413
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 2.185,
+              "p95": 4.142,
+              "p99": 5.854,
+              "max": 18.545
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 82,
+              "p50": 8,
+              "p95": 81,
+              "p99": 159,
+              "max": 159
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 1.998,
+            "meanMsPerBotUpdate": 0.1521,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.945,
+              "p95": 2.266,
+              "p99": 2.972,
+              "max": 9.338
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.487,
+              "p95": 2.996,
+              "p99": 4.448,
+              "max": 17.71
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 58,
+              "p50": 4,
+              "p95": 127,
+              "p99": 156,
+              "max": 156
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.355,
+            "meanMsPerBotUpdate": 0.1606,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.993,
+              "p95": 2.529,
+              "p99": 3.249,
+              "max": 7.704
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.569,
+              "p95": 3.713,
+              "p99": 6.26,
+              "max": 18.945
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 55,
+              "p50": 9,
+              "p95": 127,
+              "p99": 156,
+              "max": 156
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        }
+      ]
+    },
+    "floor5FreeForAllReverseOrder": {
+      "beforeSource": "44d95b246bfbcf0c6ba87ada79edd8ca85b34a28",
+      "afterSource": "bc8ed11424c03fc893d2e0a701a393c3e0e03cca",
+      "beforeTemperatureAtStartC": 45.75,
+      "afterTemperatureAtStartC": 47.4,
+      "beforeLoadAtStart": [
+        2.04,
+        2.58,
+        1.87
+      ],
+      "afterLoadAtStart": [
+        2.46,
+        2.69,
+        1.89
+      ],
+      "runs": [
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "authority",
+          "seed": 17,
+          "before": {
+            "cpuMsPerTick": 2.444,
+            "meanMsPerBotUpdate": 0.1562,
+            "botUpdates": 7621,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.274,
+              "p95": 2.997,
+              "p99": 4.285,
+              "max": 8.304
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.795,
+              "p95": 4.014,
+              "p99": 6.197,
+              "max": 20.173
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 78,
+              "p50": 7,
+              "p95": 91,
+              "p99": 166,
+              "max": 166
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.546,
+            "meanMsPerBotUpdate": 0.166,
+            "botUpdates": 7621,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.359,
+              "p95": 3.093,
+              "p99": 5.309,
+              "max": 10.805
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.953,
+              "p95": 3.917,
+              "p99": 6.464,
+              "max": 20.248
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 78,
+              "p50": 7,
+              "p95": 91,
+              "p99": 166,
+              "max": 166
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "authority",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 2.696,
+            "meanMsPerBotUpdate": 0.1765,
+            "botUpdates": 7839,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.447,
+              "p95": 3.04,
+              "p99": 4.068,
+              "max": 29.56
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.955,
+              "p95": 3.788,
+              "p99": 5.958,
+              "max": 31.225
+            },
+            "fullTicksOver16_667ms": 2,
+            "requestToUsefulPathTicks": {
+              "count": 79,
+              "p50": 8,
+              "p95": 91,
+              "p99": 159,
+              "max": 159
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.546,
+            "meanMsPerBotUpdate": 0.1764,
+            "botUpdates": 7858,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.506,
+              "p95": 2.995,
+              "p99": 3.87,
+              "max": 6.307
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 2.053,
+              "p95": 3.737,
+              "p99": 6.1,
+              "max": 14.856
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 82,
+              "p50": 8,
+              "p95": 81,
+              "p99": 159,
+              "max": 159
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "authority",
+          "seed": 93,
+          "before": {
+            "cpuMsPerTick": 2.105,
+            "meanMsPerBotUpdate": 0.1683,
+            "botUpdates": 7741,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.451,
+              "p95": 2.923,
+              "p99": 3.963,
+              "max": 8.458
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.922,
+              "p95": 3.671,
+              "p99": 6.174,
+              "max": 9.929
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 107,
+              "p50": 4,
+              "p95": 91,
+              "p99": 117,
+              "max": 170
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.358,
+            "meanMsPerBotUpdate": 0.1812,
+            "botUpdates": 7625,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.537,
+              "p95": 2.838,
+              "p99": 3.61,
+              "max": 26.866
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.991,
+              "p95": 3.45,
+              "p99": 5.578,
+              "max": 28.962
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 119,
+              "p50": 5,
+              "p95": 91,
+              "p99": 117,
+              "max": 170
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "solo",
+          "seed": 17,
+          "before": {
+            "cpuMsPerTick": 2.23,
+            "meanMsPerBotUpdate": 0.1766,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.075,
+              "p95": 2.774,
+              "p99": 4.117,
+              "max": 43.078
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.666,
+              "p95": 3.591,
+              "p99": 5.483,
+              "max": 44.535
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 54,
+              "p50": 14,
+              "p95": 147,
+              "p99": 155,
+              "max": 155
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 2.128,
+            "meanMsPerBotUpdate": 0.1669,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 1.081,
+              "p95": 2.473,
+              "p99": 3.039,
+              "max": 24.453
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.609,
+              "p95": 3.231,
+              "p99": 4.236,
+              "max": 27.359
+            },
+            "fullTicksOver16_667ms": 1,
+            "requestToUsefulPathTicks": {
+              "count": 53,
+              "p50": 13,
+              "p95": 147,
+              "p99": 155,
+              "max": 155
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "solo",
+          "seed": 42,
+          "before": {
+            "cpuMsPerTick": 1.615,
+            "meanMsPerBotUpdate": 0.1462,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.919,
+              "p95": 2.197,
+              "p99": 2.938,
+              "max": 4.99
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.406,
+              "p95": 2.897,
+              "p99": 4.397,
+              "max": 14.571
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 58,
+              "p50": 4,
+              "p95": 127,
+              "p99": 156,
+              "max": 156
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 1.566,
+            "meanMsPerBotUpdate": 0.1414,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.913,
+              "p95": 2.08,
+              "p99": 2.669,
+              "max": 4.486
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.361,
+              "p95": 2.679,
+              "p99": 3.984,
+              "max": 13.682
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 55,
+              "p50": 9,
+              "p95": 127,
+              "p99": 156,
+              "max": 156
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        },
+        {
+          "mapId": "floor5-prepared",
+          "mapSha256": "1dd0ec97a14f5a4cab6448e9a8f4b5da091b71a3caa63b575ef58ef1426b9ef0",
+          "mode": "ffa",
+          "profile": "solo",
+          "seed": 93,
+          "before": {
+            "cpuMsPerTick": 1.591,
+            "meanMsPerBotUpdate": 0.1399,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.922,
+              "p95": 2.128,
+              "p99": 2.965,
+              "max": 3.736
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.365,
+              "p95": 2.878,
+              "p99": 3.861,
+              "max": 14.465
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 67,
+              "p50": 5,
+              "p95": 127,
+              "p99": 153,
+              "max": 153
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          },
+          "after": {
+            "cpuMsPerTick": 1.744,
+            "meanMsPerBotUpdate": 0.1511,
+            "botUpdates": 6300,
+            "botTimePerTickMs": {
+              "count": 900,
+              "p50": 0.955,
+              "p95": 2.358,
+              "p99": 3.952,
+              "max": 9.348
+            },
+            "tickTimeMs": {
+              "count": 900,
+              "p50": 1.408,
+              "p95": 3.05,
+              "p99": 7.444,
+              "max": 13.835
+            },
+            "fullTicksOver16_667ms": 0,
+            "requestToUsefulPathTicks": {
+              "count": 67,
+              "p50": 5,
+              "p95": 127,
+              "p99": 153,
+              "max": 153
+            },
+            "maxBotRouteStartsPerTick": 1,
+            "shotsBeforeReaction": 0
+          }
+        }
+      ]
+    }
+  }
+}

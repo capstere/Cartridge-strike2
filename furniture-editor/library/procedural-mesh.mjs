@@ -3,7 +3,7 @@
  */
 import {createPrefab} from '../../src/fps/riposte-procedural-props.mjs';
 import * as T from '../../vendor/three/three.module.js';
-import {proceduralOf} from './procedural.mjs?v=5.8.0';
+import {proceduralOf,diningChairParts,deskParts} from './procedural.mjs?v=5.8.0';
 import {chairColors} from '../appearance.mjs?v=5.8.0';
 import {populateLabFurniture} from './lab-furniture-mesh.mjs?v=5.8.0';
 import {populateFpsFurniture} from './fps-mesh.mjs?v=5.8.0';
@@ -22,12 +22,8 @@ function addRound(group,x,y,z,diameter,h,material){
 }
 /** The authored blue Floor 5 dining-chair silhouette: seat, back and four legs. */
 export function populateDiningChair(item,put){
- const w=item.w,d=item.d,{body,legs}=chairColors(item);
- const cloth=chairMaterial(body),metal=chairMaterial(legs);
- put(0,.46,0,w,.075,d,cloth);
- put(0,.73,d*.31,w,.48,.06,cloth);
- for(const x of [-w*.32,w*.32])for(const z of [-d*.32,d*.32])
-  put(x,.225,z,.026,.45,.026,metal);
+ const {body,legs}=chairColors(item);
+ diningChairParts(item,put,chairMaterial(body),chairMaterial(legs));
 }
 export function populateProcedural(item,group,put){
  const entry=proceduralOf(item);if(!entry)return false;
@@ -41,14 +37,10 @@ export function populateProcedural(item,group,put){
   group.add(prefab.group);return true;
  }
  const box=(x,y,z,ww,hh,dd,mat)=>put(x,y,z,ww,hh,dd,mat);
- const legs=(top,legH=.045)=>{
-  for(const x of [-w*.44,w*.44])for(const z of[-d*.4,d*.4])
-   box(x,top/2,z,legH,top-.04,legH,metallic);
- };
  switch(entry.shape){
   case 'dining-chair':populateDiningChair(item,box);break;
   case 'desk':case 'table':
-   box(0,h-.035,0,w,.07,d,white);legs(h-.06);break;
+   deskParts(item,box,white,metallic);break;
   case 'round':
    addRound(group,0,h-.035,0,w,.07,white);
    addRound(group,0,(h-.08)/2,0,.08,h-.08,metallic);

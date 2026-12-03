@@ -12,7 +12,7 @@ export const NETWORK_CONFIG = Object.freeze({...CONFIG, networkSlice:true,
 export const CLASSIC_NETWORK_CONFIG = Object.freeze({...NETWORK_CONFIG,mode:'classic',
   startMoney:CONFIG.startMoney,maxMoney:CONFIG.maxMoney,killMoney:CONFIG.killMoney,hostageDamage:CONFIG.hostageDamage});
 export {DEFAULT_MAP_ID as NETWORK_MAP} from './maps.mjs';
-export const PROTOCOL_VERSION = 25;
+export const PROTOCOL_VERSION = 26;
 export const TEAM_CAPACITY = 5;
 export const ROOM_CAPACITY = TEAM_CAPACITY * 2;
 export const TDM_MINUTES = Object.freeze([3,5,10,15]);
@@ -55,13 +55,14 @@ export const ROOM_TYPE = 'private-fps';
 export const MOVEMENT_NUMBERS=['x','y','z','yaw','pitch','height','vy','moving','distanceWalked','lastStep','rushWeight','rushResumeAt'];
 export const MOVEMENT_BOOLEANS=['onGround','crouching','jumpHeld','rushing'];
 export const SLIDE_NUMBERS=['slideUntil','slideReadyAt','slideSpeed','travelDirX','travelDirZ','slideBuffer'];
-export const POSE_NUMBERS=[...MOVEMENT_NUMBERS,...SLIDE_NUMBERS];
+export const HANDLING_POSE_NUMBERS=[...SLIDE_NUMBERS,'jumpBufferUntil','edgeGraceUntil'];
+export const POSE_NUMBERS=[...MOVEMENT_NUMBERS,...HANDLING_POSE_NUMBERS];
 export const POSE_BOOLEANS=[...MOVEMENT_BOOLEANS,'crouchHeld'];
 export function copyPose(target,source){
   for(const key of MOVEMENT_NUMBERS)target[key]=source[key];
   for(const key of MOVEMENT_BOOLEANS)target[key]=source[key];
   const from=source.handling || source,to=target.handling || target;
-  for(const key of SLIDE_NUMBERS)to[key]=from[key] || 0;
+  for(const key of HANDLING_POSE_NUMBERS)to[key]=from[key] || 0;
   to.crouchHeld=!!from.crouchHeld;
 }
 export const configContract = () => ({arsenal:{attachments:ATTACHMENTS,camos:CAMOS,customLevels:CUSTOM_LEVELS,presets:PRESETS,attachmentCost},config:NETWORK_CONFIG,classic:CLASSIC_NETWORK_CONFIG, bonuses:{version:BONUS_VERSION,items:BONUSES}, weapons:Object.values(WEAPONS).filter(w=>['smg','ar47','cr4','sniper','shotgun','bazooka','p9','p12','knife','he','smoke','flash'].includes(w.id)),

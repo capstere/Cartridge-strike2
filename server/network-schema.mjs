@@ -1,13 +1,13 @@
 import {schema,t} from '@colyseus/schema';
-import {MOVEMENT_NUMBERS,MOVEMENT_BOOLEANS,SLIDE_NUMBERS} from '../shared/multiplayer/rules.mjs';
+import {MOVEMENT_NUMBERS,MOVEMENT_BOOLEANS,HANDLING_POSE_NUMBERS} from '../shared/multiplayer/rules.mjs';
 export const NetworkInput=schema({
   lifeId:t.uint32(),controlEpoch:t.uint32(),sampleTick:t.uint32(),fireId:t.uint32(),reloadId:t.uint32(),
   forward:t.float64(),strafe:t.float64(),yaw:t.float64(),pitch:t.float64(),
-  jump:t.boolean(),crouch:t.boolean(),crouchEdge:t.boolean(),holdThrow:t.boolean(),sneak:t.boolean(),sprint:t.boolean(),fireEdge:t.boolean(),shotYaw:t.float64(),shotPitch:t.float64(),aim:t.boolean(),fire:t.boolean(),interact:t.boolean(),
-},'FPSInputV16');
+  jump:t.boolean(),jumpEdge:t.boolean(),crouch:t.boolean(),crouchEdge:t.boolean(),holdThrow:t.boolean(),sneak:t.boolean(),sprint:t.boolean(),fireEdge:t.boolean(),shotYaw:t.float64(),shotPitch:t.float64(),aim:t.boolean(),fire:t.boolean(),interact:t.boolean(),
+},'FPSInputV26');
 // Keep the original actor fields inside the SDK's 63-field schema ceiling.
 export const HandlingState=schema({
-  ...Object.fromEntries(SLIDE_NUMBERS.map(k=>[k,t.float64()])),crouchHeld:t.boolean(),
+  ...Object.fromEntries(HANDLING_POSE_NUMBERS.map(k=>[k,t.float64()])),crouchHeld:t.boolean(),
   reloadStartedAt:t.float64(),reloadDuration:t.float64(),
   reloadPhase:t.string(),reloadPhaseAt:t.float64(),reloadPhaseDuration:t.float64(),reloadEmpty:t.boolean(),
   boltUntil:t.float64(),equipUntil:t.float64(),shotBloom:t.float64(),
@@ -15,7 +15,7 @@ export const HandlingState=schema({
   primaryKit:t.string(),pistolKit:t.string(),smoke:t.uint8(),flashCount:t.uint8(),
   flashStart:t.float64(),flashUntil:t.float64(),flashStrength:t.float64(),
   outfitId:t.string(),cartridgeStart:t.float64(),cartridgeRelease:t.float64(),cartridgeFuse:t.float64(),waitTriggerRelease:t.boolean()
-},'FPSHandlingV24');
+},'FPSHandlingV26');
 export const ActorState=schema({
   handling:HandlingState,
   ...Object.fromEntries(MOVEMENT_NUMBERS.map(k=>[k,t.float64()])),

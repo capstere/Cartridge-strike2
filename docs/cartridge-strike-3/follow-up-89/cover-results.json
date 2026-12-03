@@ -1,0 +1,1231 @@
+{
+  "baseline": "44d95b246bfbcf0c6ba87ada79edd8ca85b34a28",
+  "collisionSource": "3d4159968cd62d7246c1156915330f8c8b719e95",
+  "seeds": [
+    89
+  ],
+  "machine": "Raspberry Pi 5 Model B Rev 1.1, aarch64, 2.4 GHz maximum, ondemand, Node v26.13.0",
+  "chromium": "156, ANGLE Broadcom V3D 7.1.10.2 OpenGL ES 3.1",
+  "timing": {
+    "floor5-prepared": {
+      "before": [
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 33.4,
+              "max": 33.4
+            },
+            "frameWorkMs": {
+              "p50": 7.3,
+              "p95": 8.5,
+              "max": 11.3
+            },
+            "rayUs": {
+              "p50": 3.57143,
+              "p95": 4.46429,
+              "max": 6.25
+            },
+            "intervalsOverTwoFrames": 11,
+            "checksum": 5326.84839
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 1.08145,
+              "p95": 1.45747,
+              "max": 5.04588
+            },
+            "stepMs": {
+              "p50": 0.068,
+              "p95": 0.13743,
+              "max": 0.60572
+            },
+            "withShotsMs": {
+              "p50": 0.0822,
+              "p95": 0.16317,
+              "max": 0.62333
+            },
+            "stepsOverBudget": 0,
+            "checksum": 28537.33051
+          },
+          "order": "candidate first"
+        },
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 33.4,
+              "max": 33.4
+            },
+            "frameWorkMs": {
+              "p50": 7.1,
+              "p95": 8,
+              "max": 10.2
+            },
+            "rayUs": {
+              "p50": 3.57143,
+              "p95": 4.46429,
+              "max": 5.35714
+            },
+            "intervalsOverTwoFrames": 14,
+            "checksum": 5326.84839
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 1.09621,
+              "p95": 1.42883,
+              "max": 4.4867
+            },
+            "stepMs": {
+              "p50": 0.06724,
+              "p95": 0.13526,
+              "max": 0.58363
+            },
+            "withShotsMs": {
+              "p50": 0.08117,
+              "p95": 0.15756,
+              "max": 0.60183
+            },
+            "stepsOverBudget": 0,
+            "checksum": 28537.33051
+          },
+          "order": "baseline first"
+        }
+      ],
+      "after": [
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 33.4,
+              "max": 33.5
+            },
+            "frameWorkMs": {
+              "p50": 7.6,
+              "p95": 8.4,
+              "max": 8.7
+            },
+            "rayUs": {
+              "p50": 6.25,
+              "p95": 7.14286,
+              "max": 9.82143
+            },
+            "intervalsOverTwoFrames": 16,
+            "checksum": 9133.85274
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 1.8886,
+              "p95": 2.40857,
+              "max": 7.18159
+            },
+            "stepMs": {
+              "p50": 0.06822,
+              "p95": 0.13359,
+              "max": 0.25835
+            },
+            "withShotsMs": {
+              "p50": 0.08796,
+              "p95": 0.16332,
+              "max": 0.28704
+            },
+            "stepsOverBudget": 0,
+            "checksum": 48931.60011
+          },
+          "order": "candidate first"
+        },
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 33.4,
+              "max": 33.4
+            },
+            "frameWorkMs": {
+              "p50": 7.9,
+              "p95": 10.2,
+              "max": 12.9
+            },
+            "rayUs": {
+              "p50": 6.25,
+              "p95": 7.14286,
+              "max": 16.07143
+            },
+            "intervalsOverTwoFrames": 16,
+            "checksum": 9133.85274
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 1.90755,
+              "p95": 2.30859,
+              "max": 14.1366
+            },
+            "stepMs": {
+              "p50": 0.06715,
+              "p95": 0.12776,
+              "max": 2.61099
+            },
+            "withShotsMs": {
+              "p50": 0.08667,
+              "p95": 0.15828,
+              "max": 2.64112
+            },
+            "stepsOverBudget": 0,
+            "checksum": 48931.60011
+          },
+          "order": "baseline first"
+        }
+      ]
+    },
+    "meltem": {
+      "before": [
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "frameWorkMs": {
+              "p50": 5.6,
+              "p95": 6.8,
+              "max": 13.3
+            },
+            "rayUs": {
+              "p50": 7.14286,
+              "p95": 8.03572,
+              "max": 11.60714
+            },
+            "intervalsOverTwoFrames": 0,
+            "checksum": 29606.4
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 6.48728,
+              "p95": 7.27895,
+              "max": 24.57166
+            },
+            "stepMs": {
+              "p50": 0.02748,
+              "p95": 0.06763,
+              "max": 0.21467
+            },
+            "withShotsMs": {
+              "p50": 0.08133,
+              "p95": 0.13489,
+              "max": 0.42396
+            },
+            "stepsOverBudget": 0,
+            "checksum": 186605.43
+          },
+          "order": "baseline first"
+        },
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "frameWorkMs": {
+              "p50": 5.5,
+              "p95": 7.5,
+              "max": 12
+            },
+            "rayUs": {
+              "p50": 7.14286,
+              "p95": 8.92857,
+              "max": 18.75
+            },
+            "intervalsOverTwoFrames": 0,
+            "checksum": 29606.4
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 6.73815,
+              "p95": 7.63616,
+              "max": 9.48975
+            },
+            "stepMs": {
+              "p50": 0.03,
+              "p95": 0.07928,
+              "max": 0.32911
+            },
+            "withShotsMs": {
+              "p50": 0.08545,
+              "p95": 0.14493,
+              "max": 0.42422
+            },
+            "stepsOverBudget": 0,
+            "checksum": 186605.43
+          },
+          "order": "candidate first"
+        }
+      ],
+      "after": [
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "frameWorkMs": {
+              "p50": 6.1,
+              "p95": 7.3,
+              "max": 15.8
+            },
+            "rayUs": {
+              "p50": 8.92857,
+              "p95": 10.71429,
+              "max": 75.0
+            },
+            "intervalsOverTwoFrames": 0,
+            "checksum": 29433.6
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 6.57018,
+              "p95": 7.2613,
+              "max": 11.28098
+            },
+            "stepMs": {
+              "p50": 0.0277,
+              "p95": 0.06432,
+              "max": 0.19569
+            },
+            "withShotsMs": {
+              "p50": 0.08158,
+              "p95": 0.12578,
+              "max": 0.474
+            },
+            "stepsOverBudget": 0,
+            "checksum": 185679.75
+          },
+          "order": "baseline first"
+        },
+        {
+          "browser": {
+            "intervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 33.4
+            },
+            "frameWorkMs": {
+              "p50": 6.4,
+              "p95": 10.1,
+              "max": 21.3
+            },
+            "rayUs": {
+              "p50": 8.03572,
+              "p95": 12.5,
+              "max": 109.82143
+            },
+            "intervalsOverTwoFrames": 1,
+            "checksum": 29433.6
+          },
+          "authority": {
+            "rayUs": {
+              "p50": 6.61315,
+              "p95": 7.41046,
+              "max": 23.25684
+            },
+            "stepMs": {
+              "p50": 0.02952,
+              "p95": 0.07552,
+              "max": 0.18944
+            },
+            "withShotsMs": {
+              "p50": 0.08357,
+              "p95": 0.14259,
+              "max": 0.39835
+            },
+            "stepsOverBudget": 0,
+            "checksum": 185679.75
+          },
+          "order": "candidate first"
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "before": {
+      "floor5-prepared": {
+        "rays": [
+          {
+            "label": "wall end -0.15",
+            "origin": [
+              -17.804,
+              1.52,
+              -34.035
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.5,
+            "visible": {
+              "mesh": "room-static-batch",
+              "distance": 0.27
+            },
+            "world": {
+              "distance": 0.27,
+              "id": "WALL-001-1"
+            },
+            "decision": 0.27
+          },
+          {
+            "label": "wall end 0.12",
+            "origin": [
+              -17.534,
+              1.52,
+              -34.035
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.5,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "open passage -1",
+            "origin": [
+              23.9555,
+              1.58,
+              9.34855
+            ],
+            "direction": [
+              -0.0125,
+              0,
+              0.99992
+            ],
+            "range": 1.2,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "open passage 1",
+            "origin": [
+              23.9405,
+              1.58,
+              10.54845
+            ],
+            "direction": [
+              0.0125,
+              0,
+              -0.99992
+            ],
+            "range": 1.2,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "intact glass -1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -10.278
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 1.6,
+            "visible": {
+              "mesh": "glass-pane-batch",
+              "distance": 0.7825
+            },
+            "world": {
+              "distance": 0.7825,
+              "id": "WALL-035-1-pane-0"
+            },
+            "decision": 0.7825
+          },
+          {
+            "label": "intact glass 1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -11.878
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 1.6,
+            "visible": {
+              "mesh": "glass-pane-batch",
+              "distance": 0.7825
+            },
+            "world": {
+              "distance": 0.7825,
+              "id": "WALL-035-1-pane-0"
+            },
+            "decision": 0.7825
+          },
+          {
+            "label": "broken glass -1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -10.278
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 1.6,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "broken glass 1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -11.878
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 1.6,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "desk open space then wall",
+            "origin": [
+              -27.3,
+              0.4,
+              -10.15
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 0.95,
+            "visible": {
+              "mesh": "room-static-batch",
+              "distance": 0.88218
+            },
+            "world": {
+              "distance": 0.05,
+              "id": "NY-OBJ-0033"
+            },
+            "decision": 0.05
+          }
+        ],
+        "shot": {
+          "stance": "crouching",
+          "origin": [
+            -27.3,
+            0.96,
+            -9
+          ],
+          "direction": [
+            0,
+            -0.31457,
+            -0.94924
+          ],
+          "renderedSurface": [
+            -27.3,
+            0.28655,
+            -11.03218
+          ],
+          "impact": [
+            -27.3,
+            0.56233,
+            -10.2
+          ],
+          "collider": "NY-OBJ-0033",
+          "tracer": [
+            -27.3,
+            0.56233,
+            -10.2
+          ],
+          "decal": [
+            -27.3,
+            0.56233,
+            -10.191
+          ]
+        },
+        "furnitureRays": [
+          {
+            "name": "chair gap",
+            "visualMetres": null,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.16,
+            "impactMetres": 0.16
+          },
+          {
+            "name": "chair seat",
+            "visualMetres": 0.16,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.16,
+            "impactMetres": 0.16
+          },
+          {
+            "name": "chair back",
+            "visualMetres": 0.5188,
+            "clientHit": null,
+            "hitMetres": null,
+            "impactMetres": null
+          },
+          {
+            "name": "chair leg",
+            "visualMetres": 0.2334,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.16,
+            "impactMetres": 0.16
+          },
+          {
+            "name": "desk gap",
+            "visualMetres": null,
+            "clientHit": "NY-OBJ-0033",
+            "hitMetres": 0.05,
+            "impactMetres": 0.05
+          },
+          {
+            "name": "desk leg",
+            "visualMetres": 0.1075,
+            "clientHit": "NY-OBJ-0033",
+            "hitMetres": 0.05,
+            "impactMetres": 0.05
+          },
+          {
+            "name": "desk top",
+            "visualMetres": 0.05,
+            "clientHit": "NY-OBJ-0033",
+            "hitMetres": 0.05,
+            "impactMetres": 0.05
+          }
+        ]
+      },
+      "meltem": {
+        "rays": [
+          {
+            "label": "pier railing between pickets",
+            "origin": [
+              -35.47018,
+              0.63,
+              0.95
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.9,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "pier deck",
+            "origin": [
+              -35.41,
+              0.7,
+              0
+            ],
+            "direction": [
+              0,
+              -1,
+              0
+            ],
+            "range": 0.9,
+            "visible": {
+              "mesh": "",
+              "distance": 0.69996
+            },
+            "world": {
+              "distance": 0.7,
+              "id": "volume-5"
+            },
+            "decision": 0.7
+          },
+          {
+            "label": "chapel entrance",
+            "origin": [
+              -37,
+              1.55,
+              0
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "chapel jamb",
+            "origin": [
+              -37,
+              1.55,
+              1.25
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": {
+              "mesh": "",
+              "distance": 0.39991
+            },
+            "world": {
+              "distance": 0.4,
+              "id": "volume-10"
+            },
+            "decision": 0.4
+          },
+          {
+            "label": "chapel jamb inside edge",
+            "origin": [
+              -37,
+              1.55,
+              1.04
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": {
+              "mesh": "",
+              "distance": 0.36997
+            },
+            "world": {
+              "distance": 0.4,
+              "id": "volume-10"
+            },
+            "decision": 0.4
+          }
+        ],
+        "shot": {
+          "stance": "standing",
+          "origin": [
+            -37,
+            1.55,
+            1.04
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "renderedSurface": [
+            -37.36997,
+            1.55,
+            1.04
+          ],
+          "impact": [
+            -37.4,
+            1.55,
+            1.04
+          ],
+          "collider": "volume-10",
+          "tracer": [
+            -37.4,
+            1.55,
+            1.04
+          ],
+          "decal": null
+        },
+        "casingCentreShot": {
+          "stance": "standing",
+          "origin": [
+            -37,
+            1.55,
+            1.06
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "renderedSurface": [
+            -37.36997,
+            1.55,
+            1.06
+          ],
+          "impact": [
+            -37.4,
+            1.55,
+            1.06
+          ],
+          "collider": "volume-10",
+          "tracer": [
+            -37.4,
+            1.55,
+            1.06
+          ],
+          "decal": [
+            -37.391,
+            1.55,
+            1.06
+          ]
+        }
+      }
+    },
+    "after": {
+      "floor5-prepared": {
+        "rays": [
+          {
+            "label": "wall end -0.15",
+            "origin": [
+              -17.804,
+              1.52,
+              -34.035
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.5,
+            "visible": {
+              "mesh": "room-static-batch",
+              "distance": 0.27
+            },
+            "world": {
+              "distance": 0.27,
+              "id": "WALL-001-1"
+            },
+            "decision": 0.27
+          },
+          {
+            "label": "wall end 0.12",
+            "origin": [
+              -17.534,
+              1.52,
+              -34.035
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.5,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "open passage -1",
+            "origin": [
+              23.9555,
+              1.58,
+              9.34855
+            ],
+            "direction": [
+              -0.0125,
+              0,
+              0.99992
+            ],
+            "range": 1.2,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "open passage 1",
+            "origin": [
+              23.9405,
+              1.58,
+              10.54845
+            ],
+            "direction": [
+              0.0125,
+              0,
+              -0.99992
+            ],
+            "range": 1.2,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "intact glass -1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -10.278
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 1.6,
+            "visible": {
+              "mesh": "glass-pane-batch",
+              "distance": 0.7825
+            },
+            "world": {
+              "distance": 0.7825,
+              "id": "WALL-035-1-pane-0"
+            },
+            "decision": 0.7825
+          },
+          {
+            "label": "intact glass 1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -11.878
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 1.6,
+            "visible": {
+              "mesh": "glass-pane-batch",
+              "distance": 0.7825
+            },
+            "world": {
+              "distance": 0.7825,
+              "id": "WALL-035-1-pane-0"
+            },
+            "decision": 0.7825
+          },
+          {
+            "label": "broken glass -1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -10.278
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 1.6,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "broken glass 1",
+            "origin": [
+              -38.67437,
+              1.58,
+              -11.878
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 1.6,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "desk open space then wall",
+            "origin": [
+              -27.3,
+              0.4,
+              -10.15
+            ],
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "range": 0.95,
+            "visible": {
+              "mesh": "room-static-batch",
+              "distance": 0.88218
+            },
+            "world": {
+              "distance": 0.88218,
+              "id": "BYGG-V-0073-1"
+            },
+            "decision": 0.88218
+          }
+        ],
+        "shot": {
+          "stance": "crouching",
+          "origin": [
+            -27.3,
+            0.96,
+            -9
+          ],
+          "direction": [
+            0,
+            -0.31457,
+            -0.94924
+          ],
+          "renderedSurface": [
+            -27.3,
+            0.28655,
+            -11.03218
+          ],
+          "impact": [
+            -27.3,
+            0.28656,
+            -11.03218
+          ],
+          "collider": "BYGG-V-0073-1",
+          "tracer": [
+            -27.3,
+            0.28656,
+            -11.03218
+          ],
+          "decal": [
+            -27.29998,
+            0.28656,
+            -11.02318
+          ]
+        },
+        "furnitureRays": [
+          {
+            "name": "chair gap",
+            "visualMetres": null,
+            "clientHit": null,
+            "hitMetres": null,
+            "impactMetres": null
+          },
+          {
+            "name": "chair seat",
+            "visualMetres": 0.16,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.16,
+            "impactMetres": 0.16
+          },
+          {
+            "name": "chair back",
+            "visualMetres": 0.5188,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.5188,
+            "impactMetres": 0.5188
+          },
+          {
+            "name": "chair leg",
+            "visualMetres": 0.2334,
+            "clientHit": "V1-SEAT-1L1",
+            "hitMetres": 0.2334,
+            "impactMetres": 0.2334
+          },
+          {
+            "name": "desk gap",
+            "visualMetres": null,
+            "clientHit": "BYGG-V-0073-1",
+            "hitMetres": 0.88218,
+            "impactMetres": 0.88218
+          },
+          {
+            "name": "desk leg",
+            "visualMetres": 0.1075,
+            "clientHit": "NY-OBJ-0033",
+            "hitMetres": 0.1075,
+            "impactMetres": 0.1075
+          },
+          {
+            "name": "desk top",
+            "visualMetres": 0.05,
+            "clientHit": "NY-OBJ-0033",
+            "hitMetres": 0.05,
+            "impactMetres": 0.05
+          }
+        ]
+      },
+      "meltem": {
+        "rays": [
+          {
+            "label": "pier railing between pickets",
+            "origin": [
+              -35.47018,
+              0.63,
+              0.95
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "range": 0.9,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "pier deck",
+            "origin": [
+              -35.41,
+              0.7,
+              0
+            ],
+            "direction": [
+              0,
+              -1,
+              0
+            ],
+            "range": 0.9,
+            "visible": {
+              "mesh": "",
+              "distance": 0.69996
+            },
+            "world": {
+              "distance": 0.7,
+              "id": "volume-5"
+            },
+            "decision": 0.7
+          },
+          {
+            "label": "chapel entrance",
+            "origin": [
+              -37,
+              1.55,
+              0
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": null,
+            "world": null,
+            "decision": null
+          },
+          {
+            "label": "chapel jamb",
+            "origin": [
+              -37,
+              1.55,
+              1.25
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": {
+              "mesh": "",
+              "distance": 0.39991
+            },
+            "world": {
+              "distance": 0.4,
+              "id": "volume-10"
+            },
+            "decision": 0.4
+          },
+          {
+            "label": "chapel jamb inside edge",
+            "origin": [
+              -37,
+              1.55,
+              1.04
+            ],
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "range": 1.3,
+            "visible": {
+              "mesh": "",
+              "distance": 0.36997
+            },
+            "world": {
+              "distance": 0.37,
+              "id": "volume-792"
+            },
+            "decision": 0.37
+          }
+        ],
+        "shot": {
+          "stance": "standing",
+          "origin": [
+            -37,
+            1.55,
+            1.04
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "renderedSurface": [
+            -37.36997,
+            1.55,
+            1.04
+          ],
+          "impact": [
+            -37.37,
+            1.55,
+            1.04
+          ],
+          "collider": "volume-792",
+          "tracer": [
+            -37.37,
+            1.55,
+            1.04
+          ],
+          "decal": null
+        },
+        "casingCentreShot": {
+          "stance": "standing",
+          "origin": [
+            -37,
+            1.55,
+            1.06
+          ],
+          "direction": [
+            -1,
+            0,
+            0
+          ],
+          "renderedSurface": [
+            -37.36997,
+            1.55,
+            1.06
+          ],
+          "impact": [
+            -37.37,
+            1.55,
+            1.06
+          ],
+          "collider": "volume-792",
+          "tracer": [
+            -37.37,
+            1.55,
+            1.06
+          ],
+          "decal": [
+            -37.361,
+            1.55,
+            1.06
+          ]
+        }
+      }
+    }
+  }
+}

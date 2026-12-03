@@ -220,7 +220,9 @@
     "furniture-editor/build/level-project.mjs",
     "furniture-editor/build/project-scene.mjs",
     "furniture-editor/build/walkable-spaces.mjs",
-    "furniture-editor/core.mjs"
+    "furniture-editor/core.mjs",
+    "furniture-editor/library/procedural.mjs",
+    "furniture-editor/model-alignment.mjs"
   ],
   "src/fps/world.mjs": [
     "furniture-editor/build/surface-style.mjs",

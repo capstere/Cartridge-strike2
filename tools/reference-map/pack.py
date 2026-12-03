@@ -114,6 +114,11 @@ if '--mesh-only' in sys.argv[3:]:sys.exit(0)
 # numeric representation uses exact source float values for the physical model.
 spec={k:source[k] for k in ('bounds','solids','ramps','water','holes','nav','rayProps','zones','poi')}
 spec.update(version=1,sourceId=map_id)
+if map_id=='meltem':
+    # cyChapel/casing: 12 cm wide uprights project 3 cm beyond the east
+    # facade, up to the spring of the arch. These cover shots only.
+    for z0,z1 in ((-1.12,-1),(1,1.12)):
+        spec['solids'].append([-37.4,-37.37,0,2,z0,z1,'concrete',1,0,0,0])
 # Public callouts at the same named structures must match the English sign atlas.
 sector_labels={
     'embruns':{'Fish market':'Fish Auction','Fish packing':'Fish Dispatch','Ice factory':'Ice Works','Café de la Marine':'Harbor Café'},

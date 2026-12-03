@@ -135,3 +135,21 @@ test('coalesced reliable burst retains a short fire press and its aim without ex
   assert.equal(shooter.yaw,0,'the latest look survives while the shot uses its separately retained aim');
  }finally{r.fixedTick=original;}
 });
+
+test('live and rewound Floor 5 shots agree on open furniture and retained solid surfaces',{timeout:10000},async t=>{
+ const {r,shooter}=await setup(t),stamp=record(r);
+ const rays=[
+  [{x:1.66,y:.25,z:8.65},{x:-1,y:0,z:0},.8,null],
+  [{x:1.66,y:.82,z:8.65},{x:-1,y:0,z:0},.8,'V1-SEAT-1L1'],
+  [{x:-27.3,y:.4,z:-10.15},{x:0,y:0,z:-1},1,'BYGG-V-0073-1'],
+  [{x:-28.004,y:.4,z:-10.15},{x:0,y:0,z:-1},.8,'NY-OBJ-0033'],
+ ];
+ for(const [from,dir,range,id] of rays){
+  r.lag.useAdmittedShot(shooter.id,0);
+  const live=r.lag.query(shooter,from,dir,range);
+  r.lag.useAdmittedShot(shooter.id,stamp);
+  const history=r.lag.query(shooter,from,dir,range);
+  assert.equal(live.wall?.id??null,id);assert.equal(history.wall?.id??null,id);
+  assert.deepEqual(history.point,live.point);assert.equal(history.victim,null);
+ }
+});

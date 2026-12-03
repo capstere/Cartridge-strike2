@@ -4,7 +4,7 @@ import {fittedSize,wallFootprint} from '../model-alignment.mjs?v=5.8.0';
 import * as T from '../../vendor/three/three.module.js';
 import {addModelToGroup,getLocalFile,importLocalGLB} from '../library/models.mjs?v=5.8.0';
 import {assetHash} from '../library/glb-utils.mjs';
-import {proceduralOf} from '../library/procedural.mjs?v=5.8.0';
+import {proceduralOf,legacyTableParts} from '../library/procedural.mjs?v=5.8.0';
 import {populateProcedural,populateDiningChair} from '../library/procedural-mesh.mjs?v=5.8.0';
 import {locatePoster} from './posters.mjs?v=5.7.3';
 import {createPosterTexture} from './poster-art.mjs';
@@ -79,8 +79,7 @@ export async function buildProjectFurniture(items,root,{assets=[]}={}){
   if(proceduralOf(item))populateProcedural(item,holder,put);
   else if(item.assetId)pending.push(addModelToGroup(item,holder).then(ok=>{if(!ok)throw Error(`Modellen ${item.assetName||item.id} saknas: ${holder.userData.modelError}`);applyFurnitureAppearance(holder,item);}));
   else if(['table','desk','coffee-table'].includes(item.kind)){
-   put(0,item.height-.04,0,item.w,.08,item.d,0xd5d4c9);
-   for(const x of [-1,1])for(const z of [-1,1])put(x*(item.w/2-.06),item.height/2,z*(item.d/2-.06),.05,item.height,.05,0x68777c);
+   legacyTableParts(item,put,0xd5d4c9,0x68777c);
   }else if(item.kind==='chair')populateDiningChair(item,put);
   else put(0,item.height/2,0,item.w,item.height,item.d,0x668c90);
   applyFurnitureAppearance(holder,item);
