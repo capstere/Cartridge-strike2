@@ -10,13 +10,15 @@ The signed-in browser deployed in Solo and entered Family, Create and Join. Opti
 
 The earlier #85 release also verified registration and the one-time transfer of saves from the Pages origin. [#85 receipt](combat-readability/production.json) · [Unified app and save transfer guide](unified-app/README.md)
 
-## Issue #89 merged — Pi activation pending
+## Issue #89 merged and owner accepted — Pi activation authorized
 
 [PR #95](https://github.com/capstere/Cartridge-strike2/pull/95) merged at `fd9c254da32a5a70ddb41cd178783083ba8278c6` on 3 December 2026. Its four focused PRs #91–#94 are marked merged. The reviewed head `ec07d6b2bbd8fd4c1476374574a8caf675a3c7f2` passed all 17 applicable hosted jobs, as did each focused final head; three checks per head were conditionally skipped. The merged runtime and tests match that reviewed head. The additional merge differences are documentation and evidence already on main. [Merge review](follow-up-89/merge-review.json)
 
 The isolated preview uses build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. Source and evidence review accepted the final movement/prediction, visible-cover, bot-fairness and Video-diagnostics changes without a merge blocker. Public preview checks covered Solo, clipboard and fallback, family-room continuity and two-client play. [Preview receipt](follow-up-89/README.md)
 
-The Pi's latest verified gameplay release is still #88, protocol 25. Next: stage and verify the merged #89 release using the existing private-state backup, isolated restore and drained-room cutover procedure. After activation, verify #88 as the immediate rollback target, retain #85 as older recovery, check a natural health-timer run and update the production/recovery receipts. Physical devices, subjective play/audio feel and off-device recovery remain unverified.
+Jesper reported a good playtest on 3 December 2026 and explicitly authorized publishing the latest approved game to the server and GitHub. The device/browser and exact test cases were not supplied. The public client still served #88's build `5b4a5b97`, protocol 25, in the 16:07 UTC HTTP check. Current GitHub workflows verify the package and publish Pages; Pi activation uses the existing host-local manager. [Approved release assignment](follow-up-89/release-authorization.md)
+
+Execute that assignment with the existing private-state backup, isolated restore and drained-room cutover procedure. After activation, verify #88 as the immediate rollback target, retain #85 as older recovery, check a natural health-timer run and update the production/recovery receipts. The owner's playtest acceptance is recorded; device-specific input/installation/performance, dedicated listening and off-device recovery remain unverified. Activation itself is still pending.
 
 Long Floor 5 FFA route waits remain separate follow-up work. The highest recorded per-run p99 is 166 ticks (2.77 s) in both versions. The collision benchmark's 5,120 under-budget steps combine baseline and candidate in an isolated no-bot/no-transport scenario; the bot workloads separately contain occasional over-budget ticks. Future performance work should use published merged SHAs for fresh baselines.
 
