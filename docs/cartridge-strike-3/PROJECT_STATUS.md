@@ -8,7 +8,11 @@ At 2026-12-02 21:25 UTC, the running Pi and public Pages entry were verified at 
 
 The full game is at [cs2.capstere.com/play/fps/](https://cs2.capstere.com/play/fps/). Accounts, Family play, Create room and Join room use the mounted app. Options → Back preserves connection, seat, class and role; Leave returns to signed-in Main. The production receipt records registration, sign-in, Solo and all three room paths with zero extra tabs. The [unified app guide](unified-app/README.md) explains the player journey and the one-time save transfer from old Pages installations.
 
-## Mobile feel implementation for issue #87
+## Mobile feel implementation for issue #87 — merged in PR #88
+
+On 3 December 2026, [PR #88](https://github.com/capstere/Cartridge-strike2/pull/88) merged reviewed head `f89ae915beeaabcde07c3bc1a772de1f790526c8` into `main` at `42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca`; implementation issue #87 is closed as completed. All 17 applicable jobs passed on the reviewed head, with three conditional skips, no final review findings and both earlier threads resolved. [Final delivery receipt](https://github.com/capstere/Cartridge-strike2/pull/88#issuecomment-7361886399)
+
+This GitHub merge did not activate #88 on the Pi. The latest verified production release above is still #85. Start new work from current `main`; any #88 release must separately verify current private state, recovery and actual public activation. Physical-phone input and installation, physical controller feel and human headphone listening remain open.
 
 The isolated Raspberry Pi candidate uses gameplay revision `6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c`, build `5b4a5b97`, protocol 25. It adds direct touch throws, the compact map, Riposte movement sound and the final injury composite. The client and authority use the same Rush and slide rules while a grenade is prepared. The comparison starts at published #85. [Preview](https://cool-msg-identified-organizing.trycloudflare.com/play/fps/) · [Before and after, device coverage and listening evidence](mobile-feel/STATUS.md)
 
