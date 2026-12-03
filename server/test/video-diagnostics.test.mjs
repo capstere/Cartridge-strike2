@@ -24,7 +24,7 @@ test('report reads both live cameras and the real buffer using the existing boun
   const text = videoDiagnostics({renderer, canvas:{getBoundingClientRect:()=>({width:800,height:400})},
     settings, mapId:'meltem', mode:'dom', view:view(revision)});
   for (const required of [CONTRACT.buildHash,revision,'Meltem / Domination','Chrome 156 / Android',
-    '800 × 400','500 × 250','2 / 1.75','0.8','3 frames, mean 12 ms, p95 14 ms']) assert.ok(text.includes(required),required);
+    '800 × 400','500 × 250','2 / 1.75','Adaptive render scale  0.8','0.625 / 0.625','3 frames, mean 12 ms, p95 14 ms']) assert.ok(text.includes(required),required);
   assert.ok(!text.includes(privateUrl));
 });
 
