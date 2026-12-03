@@ -1,0 +1,61 @@
+{
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "protocol": 25,
+  "independentSDKClients": 2,
+  "rows": [
+    {
+      "type": "smoke",
+      "gesture": "tap before equip acknowledgement",
+      "projectiles": 1,
+      "stockSpent": 1,
+      "throwsPerObserver": [
+        1,
+        1
+      ],
+      "restoredWeapon": true
+    },
+    {
+      "type": "flash",
+      "gesture": "hold and release",
+      "projectiles": 1,
+      "stockSpent": 1,
+      "throwsPerObserver": [
+        1,
+        1
+      ],
+      "restoredWeapon": true
+    },
+    {
+      "type": "he",
+      "gesture": "tap before equip acknowledgement",
+      "projectiles": 1,
+      "stockSpent": 1,
+      "throwsPerObserver": [
+        1,
+        1
+      ],
+      "restoredWeapon": true
+    }
+  ],
+  "emptyThrowCount": 0,
+  "quickTapCancelledBeforeEquip": 0,
+  "staleEpochOrRoundThrows": 0,
+  "reconnectDuringEquipThrows": 0,
+  "originalSeatReconnected": true,
+  "armedCancelDrops": 1,
+  "preservedArmedExpiry": true,
+  "strayGunshots": 0,
+  "stockAndAmmoVerified": true,
+  "wireMovement": {
+    "metres": [
+      27.5,
+      28.5
+    ],
+    "listenerReceived": [
+      true,
+      false
+    ],
+    "ownerReceivedBoth": true
+  },
+  "consentedLeaves": 2
+}

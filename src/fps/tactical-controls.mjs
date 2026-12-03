@@ -6,8 +6,8 @@ import { advanceAim, canAim, aimFov, shotSpread, aimFriction, EmptyMagazineReloa
 
 /** Input/presentation adapter; Game still owns ammo, shots, damage and reloads. */
 export class TacticalControls {
-  constructor({ settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding }) {
-    Object.assign(this, { settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding });
+  constructor({ settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding,directGrenadeActive }) {
+    Object.assign(this, { settings, mobile, getGame, getModal, isInteracting, onAimChange,steadyBinding,directGrenadeActive });
     normalizeTouchProfile(settings);
     settings.autoReload = settings.autoReload !== false;
     settings.mobileAimAssist = settings.mobileAimAssist !== false;
@@ -138,9 +138,10 @@ export class TacticalControls {
     if (!p || !this.playing()) { this.reset(); return; }
     if (g !== this.game || p.weapon !== this.weapon || g.state.round !== this.round || p.lifeId !== this.lifeId || p.controlEpoch !== this.epoch) {
       const newRound = g !== this.game || g.state.round !== this.round;
+      const sameLife = !newRound && p.lifeId===this.lifeId && p.controlEpoch===this.epoch;
       this.reset(); this.game = g; this.weapon = p.weapon; this.round = g.state.round;this.lifeId=p.lifeId;this.epoch=p.controlEpoch;
       if (newRound) this.mobile.clear();
-      else this.mobile.clearActions();
+      else this.mobile.clearActions({preserveGrenade:sameLife});
     }
     if (!canAim(p.weapon) || p.reloadUntil || p.action) this.wanted = false;
     this.reload.tick(g, this.settings.autoReload, this.isInteracting());
@@ -167,7 +168,9 @@ export class TacticalControls {
     if (!trigger) return;
     const manual = w?.slot === 'grenade' || !!w?.projectile || (p?.weapon==='sniper' && this.settings.touchQuickShot);
     // Auto-fire must not make grenades/rocket launchers impossible to use.
-    trigger.hidden = !!this.settings.mobileAutoFire && !manual;
+    const direct = w?.slot === 'grenade' && this.directGrenadeActive?.();
+    const held = this.mobile.buttonPointers.size>0 && [...this.mobile.buttonPointers.values()].includes(trigger);
+    trigger.hidden = !held && (direct || (!!this.settings.mobileAutoFire && !manual));
     this.mobile.root.classList.toggle('manual-trigger-visible',!trigger.hidden);
     const label = w?.slot === 'grenade' ? 'THROW' : w?.projectile ? 'LAUNCH' : 'FIRE';
     if (trigger.textContent !== label) trigger.textContent = label;

@@ -1,5 +1,15 @@
 import {validateInput} from './input.mjs';
 import {REWIND_MS} from './rules.mjs';
+export const SPECTATOR_LISTENER_TYPE='spectator-listener';
+export const DIRECT_GRENADE_TYPE='direct-grenade';
+const ACTOR_SCOPE_FIELDS=['actorId','lifeId','controlEpoch','matchId','round','worldRevision'];
+export function actorCommandScope(state,actor) {
+  return {actorId:actor.id, lifeId:actor.lifeId ?? 0, controlEpoch:actor.controlEpoch ?? 0,
+    matchId:state.matchId, round:state.round, worldRevision:state.worldRevision};
+}
+export function sameActorCommandScope(a,b) {
+  return !!a && !!b && ACTOR_SCOPE_FIELDS.every(key=>a[key]===b[key]);
+}
 export const TEAM_COMMS_TYPE='team-comms';
 export const TEAM_COMMS_COMMANDS=Object.freeze(['together','backup','ping']);
 export const TEAM_COMMS_RATE_MS=2000;

@@ -4,6 +4,8 @@ import {normalizeTouchProfile, TOUCH_DEFAULTS} from './mobile-profile.mjs';
 const controls={
   fire:['Fire',.90,.56],aim:['Aim',.80,.56],jump:['Jump',.80,.76],crouch:['Crouch',.90,.76],
   interact:['Use',.69,.76],reload:['Reload',.80,.91],weapon:['Weapon',.91,.91],
+  grenade:['Grenade',.92,.34],grenadeType:['Grenade type',.84,.34],
+  sneak:['Sneak',.06,.40],drop:['Drop',.14,.40],inspect:['Inspect',.22,.40],
   run:['Run',.28,.62],stick:['Fixed stick',.22,.75],bonuses:['Bonuses',.49,.87]
 };
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));

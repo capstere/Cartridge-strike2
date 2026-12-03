@@ -446,20 +446,6 @@ html #pause #pause-options-back { min-height:44px; margin-bottom:10px }
 html #pause #pause-settings { max-height:none; padding:0; overflow:visible; border:0 }
 html #pause #pause-settings::before { content:none }
 
-html #damage-overlay { opacity:1; background:none; pointer-events:none }
-html #damage-overlay::before, html #damage-overlay::after {
-  content:''; position:absolute; inset:0; pointer-events:none;
-}
-html #damage-overlay::before {
-  opacity:var(--damage-hit,0);
-  background:radial-gradient(ellipse at center, transparent 39%, #b52227b0 82%, #ed3138 100%);
-}
-html #damage-overlay::after {
-  opacity:var(--damage-edge,0);
-  background:radial-gradient(ellipse at center, transparent 48%, #8e12203d 75%, #d80028d9 100%);
-}
-html :is(.replay-active,.replay-playing) #damage-overlay, html:has(#hud[hidden]) #damage-overlay { display:none }
-
 .options-categories { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px }
 .options-categories button {
   min-height:44px; padding:0 12px; border:1px solid #557b9e; background:#162940; color:#eef6ff; font:inherit
@@ -502,8 +488,26 @@ html:has(#pause:not([hidden])) #flash-overlay { display:none }
 #combat-rewards small{font-size:10px;color:#b9d1ee} #combat-rewards [data-kind=xp]{border-left-color:#cddced}
 @keyframes reward-life{0%{opacity:1;transform:translateY(2px)}8%,83%{opacity:1;transform:none}100%{opacity:0}}
 #damage-direction{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-#damage-direction i{position:absolute;left:50%;top:50%;width:clamp(94px,30vmin,240px);
-  aspect-ratio:1;border:clamp(3px,.6vmin,6px) solid transparent;border-top-color:#ff685c;border-radius:50%}
+#damage-direction i{position:absolute;left:50%;top:50%;width:clamp(272px,32vh,704px);
+  aspect-ratio:1;border:clamp(6.8px,.8vh,17.6px) solid transparent;border-top-color:rgb(239 85 67 / .92);border-radius:50%}
+#damage-direction[data-blood="off"] i{border-top-color:#eee1ae}
+@media (pointer:coarse){
+  #damage-direction i{width:min(80vw,clamp(184.8px,56vmin,313.6px));border-width:clamp(5.28px,1.6vmin,8.96px)}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  #control-card{anchor-name:--damage-control-card}
+  html[data-hud=clean]{--damage-card-bottom:114px}
+  html:has(#control-card:not([hidden])) #damage-direction{
+    top:var(--damage-card-bottom,154px);
+    top:anchor(--damage-control-card bottom,var(--damage-card-bottom,154px));
+    bottom:50%;container-type:size;overflow:visible;
+  }
+  /* The container ends at the reticle. Even a fresh 1.3x arc keeps four
+     pixels between its outer edge and the rendered objective card. */
+  html:has(#control-card:not([hidden])) #damage-direction i{
+    top:100%;max-width:max(0px,calc((100cqh - 4px) / .65));
+  }
+}
 html:has(#hud[hidden]) #damage-direction{display:none}
 #health-meter,#armor-meter{display:block;width:100%;height:2px;margin-top:2px;appearance:none;border:0;
   --fill:#e2ebf5;background:#425160;color:var(--fill)}

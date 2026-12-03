@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Game} from './game.mjs';
 import {respawnActor} from './action-rules.mjs';
-import {damageFeedback} from './damage-feedback.mjs';
+import {InjuryFeedback} from './damage-feedback.mjs';
+import {CombatHUD} from './combat-hud.mjs';
 import {simulationMode, soloSideSize} from './match-modes.mjs';
 import {createWorld} from './world.mjs';
 
@@ -149,25 +150,81 @@ test('offline pause freezes recovery, and Classic round and match resets clear s
   assert.equal(game.player.hurtTime, -Infinity);
 });
 
-test('damage presentation tracks current-life hit and HP, clears on death, and respects both reductions', () => {
-  const actor = {id: 'player', alive: true, hp: 25, hurtTime: 1.5, lifeId: 4, controlEpoch: 3};
-  const hit = {actorId: actor.id, lifeId: 4, controlEpoch: 3, time: 1.5, amount: 75, direction: {x: 1, z: 0}};
-  const cue = damageFeedback(actor, 1.5, {hit});
-  assert.ok(cue.hitOpacity > 0 && cue.edgeOpacity > 0);
-  assert.equal(cue.direction, hit.direction);
-  for (const stale of [{...hit, lifeId: 3}, {...hit, controlEpoch: 2}, {...hit, time: 1.45}]) {
-    assert.equal(damageFeedback(actor, 1.5, {hit: stale}).direction, null);
-  }
-  const lingering = damageFeedback(actor, 6);
-  assert.equal(lingering.hitOpacity, 0);
-  assert.ok(lingering.edgeOpacity > 0);
-  assert.ok(damageFeedback({...actor, hp: 75}, 6).edgeOpacity < lingering.edgeOpacity);
-  const clear = {hitOpacity: 0, edgeOpacity: 0, direction: null};
-  assert.deepEqual(damageFeedback({...actor, hp: 100, hurtTime: -Infinity}, 6, {hit}), clear);
-  assert.deepEqual(damageFeedback({...actor, alive: false}, 1.5, {hit}), clear);
-  assert.deepEqual(damageFeedback(null, 1.5, {hit}), clear);
-  assert.ok(damageFeedback(actor, 1.5, {hit, reducedFlash: true}).hitOpacity < cue.hitOpacity);
-  for (const option of [{reducedMotion: true}, {reducedFlash: true}]) {
-    assert.equal(damageFeedback(actor, 6, option).edgeOpacity, damageFeedback(actor, 6.4, option).edgeOpacity);
-  }
+test('confirmed injury stacks once and follows authoritative health into recovery', () => {
+  const injury = new InjuryFeedback(), p = {id:'player', alive:true, hp:100, lifeId:4, controlEpoch:3};
+  const game = {player:p, state:{phase:'active', time:1, round:2}, worldRevision:1};
+  const hit = (serial, amount) => ({type:'damage', actorId:p.id, lifeId:p.lifeId, controlEpoch:p.controlEpoch,
+    serial, time:game.state.time, amount});
+  assert.equal(injury.frame(game, p), false);
+  game.state.time += .1;
+  p.hp = 60;
+  const first = hit(11, 18), second = hit(12, 22);
+  injury.events([first, second], game);
+  injury.events([first, second], game);
+  assert(injury.frame(game, p));
+  within(injury.shock, 40/90);
+  within(injury.hurt, .4 * (1 - Math.exp(-1.4)));
+  game.state.time += .2;
+  injury.frame(game,p);
+  within(injury.shock, 40/90 - .18);
+  injury.events([hit(13,100)],game);
+  within(injury.shock,.8);
+  game.state.time += 2;
+  p.hp = 100;
+  const before = injury.hurt;
+  injury.frame(game,p);
+  assert.equal(injury.shock,0);
+  within(injury.hurt,before*Math.exp(-4.4));
+  game.state.time += 4;
+  assert.equal(injury.frame(game,p),false);
+});
+
+test('damage presentation clears across life, round, map, spectators and reconnect', () => {
+  const injury = new InjuryFeedback(), p = {id:'local', alive:true, hp:30, lifeId:3, controlEpoch:7};
+  const g = {player:p, state:{phase:'active', round:1, time:8}, worldRevision:1};
+  const hit = {type:'damage', eventId:77, time:8, amount:30, actorId:p.id, lifeId:3, controlEpoch:7};
+  assert(injury.frame(g,p)); within(injury.hurt,.7);
+  for (const stale of [{...hit, lifeId:2}, {...hit, actorId:'other'}, {...hit, controlEpoch:6},
+                        {...hit, eventId:70, time:7}, {...hit, eventId:71, time:9}]) injury.events([stale],g);
+  assert.equal(injury.shock,0);
+  injury.events([hit],g);
+  within(injury.shock,30/90);
+  injury.reset();
+  injury.events([hit,{...hit,eventId:78}],g);
+  assert.equal(injury.shock,0);
+  within(injury.hurt,.7);
+  g.state.time += .15;
+  injury.events([{...hit,eventId:79,time:g.state.time}],g);
+  assert(injury.shock>0);
+  g.worldRevision++;
+  assert(injury.frame(g,p));assert.equal(injury.shock,0);
+  assert.equal(injury.frame(g,{...p,id:'spectated'}),false);
+  p.alive=false;
+  assert.equal(injury.frame(g,p),false);
+  p.alive=true;p.lifeId++;p.controlEpoch++;p.hp=100;g.state.round++;
+  assert.equal(injury.frame(g,p),false);
+  injury.events([hit],g);
+  assert.equal(injury.shock,0);
+});
+
+
+test('a late same-life hit from inside a closed replay cannot restart the shock or direction arc', () => {
+  const injury=new InjuryFeedback(), p={id:'local',alive:true,hp:70,lifeId:1,controlEpoch:2};
+  const g={player:p,state:{round:1,time:5,phase:'active'},worldRevision:1};
+  const arc={node:{},at:-Infinity,x:0,z:0};
+  const hud=Object.assign(Object.create(CombatHUD.prototype),{
+    arcs:[arc],marker:{getAnimations:()=>[],dataset:{}},nodes:{'combat-hit-label':{},'combat-warning':{}},
+    feed:{replaceChildren(){}},rewards:{replaceChildren(){}},
+  });
+  const hit={type:'damage',eventId:21,actorId:'local',lifeId:1,controlEpoch:2,amount:30,time:5.95,direction:{x:1,z:0}};
+  injury.frame(g,p);hud.sync(g);
+  injury.reset();hud.reset();                  // enter replay
+  g.state.time=6;injury.reset();hud.reset();   // leave before any live render
+  g.state.time=6.05;hud.sync(g);
+  injury.events([hit],g);hud.damage(hit);
+  assert.equal(injury.shock,0);assert.equal(arc.at,-Infinity);
+  assert(injury.frame(g,p));within(injury.hurt,.3);
+  const fresh={...hit,eventId:22,time:6.05};
+  injury.events([fresh],g);hud.damage(fresh);
+  within(injury.shock,30/90);assert.equal(arc.at,6.05);
 });

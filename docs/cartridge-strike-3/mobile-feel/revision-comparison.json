@@ -1,0 +1,16 @@
+{
+  "beforeRevision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+  "beforeBuild": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+  "afterRevision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+  "afterBuild": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "projectFilesCompared": 862,
+  "changed": [
+    "build-info.json",
+    "fps/focus-hud.css",
+    "fps/index.html",
+    "shared/multiplayer/build.mjs",
+    "shared/multiplayer/map-build.mjs"
+  ],
+  "matching": 857,
+  "installedDependencies": "pinned by the identical server package-lock.json; generated node_modules excluded from this file count"
+}

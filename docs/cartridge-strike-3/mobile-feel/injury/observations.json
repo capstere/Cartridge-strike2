@@ -1,0 +1,5080 @@
+{
+  "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+  "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+  "capturedUTC": "2026-12-02T22:21:56.496426+00:00",
+  "baselineRevision": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+  "baselineCheckout": "0e748d0f0c5046354d0e102cc17021f7b7287df5",
+  "baseline": {
+    "browser": "156.0.8078.79",
+    "baseline": true,
+    "surfaces": [
+      {
+        "name": "desktop",
+        "viewport": {
+          "width": 1120,
+          "height": 630
+        },
+        "graphics": "standard",
+        "touch": false,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 235
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "66",
+            "drawCalls": 237
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "drawCalls": 237
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.391176",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "drawCalls": 237
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "62",
+            "drawCalls": 236
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 236
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 222
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 157
+          }
+        ],
+        "errors": [],
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "buffer": [
+          1120,
+          630
+        ]
+      },
+      {
+        "name": "landscape",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "graphics": "low",
+        "touch": true,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 243
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "66",
+            "drawCalls": 245
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "drawCalls": 245
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.391176",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "drawCalls": 245
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "62",
+            "drawCalls": 244
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 244
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 222
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "drawCalls": 160
+          }
+        ],
+        "errors": [],
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "buffer": [
+          658,
+          304
+        ]
+      },
+      {
+        "name": "portrait",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "graphics": "low",
+        "touch": true,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 136
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 138
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.95",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 138
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [
+              {
+                "opacity": "0.391176",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 138
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 48
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": null,
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 142
+          }
+        ],
+        "errors": [],
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "depthSupported": false,
+        "buffer": [
+          304,
+          658
+        ],
+        "continuedInPortrait": true
+      }
+    ]
+  },
+  "candidate": {
+    "browser": "156.0.8078.79",
+    "baseline": false,
+    "surfaces": [
+      {
+        "name": "landscape",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "graphics": "low",
+        "touch": true,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.2766328481465999,
+              "shock": 0.37777777777777777,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.37777777777777777
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 246,
+            "arcLayout": {
+              "center": [
+                422,
+                194.99999237060547
+              ],
+              "clearance": 4.008598327636719,
+              "cardBottom": 109,
+              "outerDiameter": 163.9827880859375,
+              "scale": 1.3,
+              "withoutCard": 218.391,
+              "donorDiameter": 218.40000000000003,
+              "freshReduced": {
+                "scale": 1,
+                "clearance": 22.9296875
+              }
+            }
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.819688527682638,
+              "shock": 0.7554444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.7554444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 246
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 246
+          },
+          {
+            "action": "reduced-blood",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "reduced",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0.55,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 246
+          },
+          {
+            "action": "off",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "off",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244
+          },
+          {
+            "action": "reduced-flash",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": true,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.12828666666666635
+            },
+            "arcs": [
+              {
+                "opacity": "0.65",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244
+          },
+          {
+            "action": "reduced-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": true,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244,
+            "arcLayout": {
+              "center": [
+                422,
+                195
+              ],
+              "clearance": 22.9296875,
+              "cardBottom": 109,
+              "outerDiameter": 126.140625,
+              "scale": 1,
+              "withoutCard": 218.391,
+              "donorDiameter": 218.40000000000003
+            }
+          },
+          {
+            "action": "os-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": true,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244,
+            "arcLayout": {
+              "center": [
+                422,
+                195
+              ],
+              "clearance": 22.9296875,
+              "cardBottom": 109,
+              "outerDiameter": 126.140625,
+              "scale": 1,
+              "withoutCard": 218.391,
+              "donorDiameter": 218.40000000000003
+            }
+          },
+          {
+            "action": "arc-fading",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244
+          },
+          {
+            "action": "flash",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 1,
+            "depthPasses": 0,
+            "drawCalls": 252
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.46968314675387707,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 244
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 222
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 160
+          }
+        ],
+        "errors": [],
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "depthSupported": false,
+        "buffer": [
+          658,
+          304
+        ],
+        "spectating": {
+          "spectating": true,
+          "hurt": 0,
+          "shock": 0,
+          "view": "analysts-1",
+          "local": "analysts-0"
+        }
+      },
+      {
+        "name": "short",
+        "viewport": {
+          "width": 667,
+          "height": 320
+        },
+        "graphics": "low",
+        "touch": true,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 242
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.2766328481465999,
+              "shock": 0.37777777777777777,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.37777777777777777
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 245,
+            "arcLayout": {
+              "center": [
+                333.5,
+                160
+              ],
+              "clearance": 4.0070343017578125,
+              "cardBottom": 109,
+              "outerDiameter": 93.9859619140625,
+              "scale": 1.3,
+              "withoutCard": 184.797,
+              "donorDiameter": 184.8,
+              "freshReduced": {
+                "scale": 1,
+                "clearance": 14.8515625
+              }
+            }
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.819688527682638,
+              "shock": 0.7554444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.7554444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 245
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 245
+          },
+          {
+            "action": "reduced-blood",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "reduced",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0.55,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 245
+          },
+          {
+            "action": "off",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "off",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "reduced-flash",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": true,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.12828666666666635
+            },
+            "arcs": [
+              {
+                "opacity": "0.65",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "reduced-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": true,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243,
+            "arcLayout": {
+              "center": [
+                333.5,
+                160
+              ],
+              "clearance": 14.8515625,
+              "cardBottom": 109,
+              "outerDiameter": 72.296875,
+              "scale": 1,
+              "withoutCard": 184.797,
+              "donorDiameter": 184.8
+            }
+          },
+          {
+            "action": "os-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": true,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243,
+            "arcLayout": {
+              "center": [
+                333.5,
+                160
+              ],
+              "clearance": 14.8515625,
+              "cardBottom": 109,
+              "outerDiameter": 72.296875,
+              "scale": 1,
+              "withoutCard": 184.797,
+              "donorDiameter": 184.8
+            }
+          },
+          {
+            "action": "arc-fading",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "flash",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 1,
+            "depthPasses": 0,
+            "drawCalls": 251
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.46968314675387707,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 243
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 242
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 222
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 160
+          }
+        ],
+        "errors": [],
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "depthSupported": false,
+        "buffer": [
+          520,
+          249
+        ],
+        "spectating": {
+          "spectating": true,
+          "hurt": 0,
+          "shock": 0,
+          "view": "analysts-1",
+          "local": "analysts-0"
+        }
+      },
+      {
+        "name": "portrait",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "graphics": "low",
+        "touch": true,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 136
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.2766328481465999,
+              "shock": 0.37777777777777777,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.37777777777777777
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 139
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.819688527682638,
+              "shock": 0.7554444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.7554444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 139
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 139
+          },
+          {
+            "action": "reduced-blood",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "reduced",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0.55,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 139
+          },
+          {
+            "action": "off",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "off",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "reduced-flash",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": true,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.12828666666666635
+            },
+            "arcs": [
+              {
+                "opacity": "0.65",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "reduced-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": true,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "os-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": true,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "arc-fading",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "flash",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 1,
+            "depthPasses": 0,
+            "drawCalls": 145
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.46968314675387707,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 137
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 136
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 48
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 142
+          }
+        ],
+        "errors": [],
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "depthSupported": false,
+        "buffer": [
+          304,
+          658
+        ],
+        "continuedInPortrait": true,
+        "spectating": {
+          "spectating": true,
+          "hurt": 0,
+          "shock": 0,
+          "view": "analysts-1",
+          "local": "analysts-0"
+        }
+      },
+      {
+        "name": "desktop",
+        "viewport": {
+          "width": 1120,
+          "height": 630
+        },
+        "graphics": "standard",
+        "touch": false,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 235
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.2766328481465999,
+              "shock": 0.37777777777777777,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.37777777777777777
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 238
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.819688527682638,
+              "shock": 0.7554444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.7554444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 238
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 238
+          },
+          {
+            "action": "reduced-blood",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "reduced",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0.55,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 238
+          },
+          {
+            "action": "off",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "off",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "reduced-flash",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": true,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.12828666666666635
+            },
+            "arcs": [
+              {
+                "opacity": "0.65",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "reduced-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": true,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "os-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": true,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "arc-fading",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "flash",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 1,
+            "depthPasses": 0,
+            "drawCalls": 244
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.46968314675387707,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 236
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 235
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 222
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 0,
+            "drawCalls": 157
+          }
+        ],
+        "errors": [],
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": 20,
+          "z": -5.4,
+          "yaw": -0.527404285405954,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Unit 05",
+        "neutralLighting": true,
+        "depthSupported": false,
+        "buffer": [
+          1120,
+          630
+        ],
+        "spectating": {
+          "spectating": true,
+          "hurt": 0,
+          "shock": 0,
+          "view": "analysts-1",
+          "local": "analysts-0"
+        }
+      },
+      {
+        "name": "classic",
+        "viewport": {
+          "width": 896,
+          "height": 504
+        },
+        "graphics": "standard",
+        "touch": false,
+        "frames": [
+          {
+            "action": "healthy",
+            "time": 10.1,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 2,
+            "drawCalls": 354
+          },
+          {
+            "action": "hit",
+            "time": 10.219999999999999,
+            "hp": 66,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.2766328481465999,
+              "shock": 0.37777777777777777,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.37777777777777777
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "66",
+            "flashOpacity": 0,
+            "depthPasses": 3,
+            "drawCalls": 357
+          },
+          {
+            "action": "critical",
+            "time": 10.43,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.819688527682638,
+              "shock": 0.7554444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.7554444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1.3)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 4,
+            "drawCalls": 357
+          },
+          {
+            "action": "settled",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 5,
+            "drawCalls": 357
+          },
+          {
+            "action": "reduced-blood",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "reduced",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0.55,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 6,
+            "drawCalls": 295
+          },
+          {
+            "action": "off",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "off",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 0,
+              "pulse": 1,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 7,
+            "drawCalls": 293
+          },
+          {
+            "action": "reduced-flash",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": true,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.12828666666666635
+            },
+            "arcs": [
+              {
+                "opacity": "0.65",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 8,
+            "drawCalls": 293
+          },
+          {
+            "action": "reduced-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": true,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 9,
+            "drawCalls": 293
+          },
+          {
+            "action": "os-motion",
+            "time": 10.93,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": true,
+            "injury": {
+              "hurt": 0.8499723595150444,
+              "shock": 0.3054444444444437,
+              "blood": 1,
+              "pulse": 0,
+              "transient": 0.3054444444444437
+            },
+            "arcs": [
+              {
+                "opacity": "1",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 10,
+            "drawCalls": 293
+          },
+          {
+            "action": "arc-fading",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 0,
+            "depthPasses": 11,
+            "drawCalls": 355
+          },
+          {
+            "action": "flash",
+            "time": 11.81,
+            "hp": 15,
+            "alive": true,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.8499999998766788,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [
+              {
+                "opacity": "0.286",
+                "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+              }
+            ],
+            "displayedHP": "15",
+            "flashOpacity": 1,
+            "depthPasses": 12,
+            "drawCalls": 301
+          },
+          {
+            "action": "recovering",
+            "time": 16.996666666666663,
+            "hp": 61.5,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0.46968314675387707,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "62",
+            "flashOpacity": 0,
+            "depthPasses": 13,
+            "drawCalls": 355
+          },
+          {
+            "action": "recovered",
+            "time": 23.49666666666652,
+            "hp": 100,
+            "alive": true,
+            "life": 1,
+            "targetInSight": true,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 14,
+            "drawCalls": 354
+          },
+          {
+            "action": "dead",
+            "time": 23.57666666666652,
+            "hp": 0,
+            "alive": false,
+            "life": 1,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 15,
+            "drawCalls": 365
+          },
+          {
+            "action": "respawn",
+            "time": 26.593333333333184,
+            "hp": 100,
+            "alive": true,
+            "life": 2,
+            "targetInSight": false,
+            "weapon": "smg",
+            "blood": "standard",
+            "reducedMotion": false,
+            "reducedFlash": false,
+            "systemMotion": false,
+            "injury": {
+              "hurt": 0,
+              "shock": 0,
+              "blood": 1,
+              "pulse": 1,
+              "transient": 0
+            },
+            "arcs": [],
+            "displayedHP": "100",
+            "flashOpacity": 0,
+            "depthPasses": 17,
+            "drawCalls": 227
+          }
+        ],
+        "errors": [],
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "sight": {
+          "x": -23.94,
+          "z": -9.1231,
+          "yaw": 2.35238898038469,
+          "pitch": -0.034,
+          "metres": 8
+        },
+        "map": "Classic facility",
+        "neutralLighting": false,
+        "depthSupported": true,
+        "buffer": [
+          896,
+          504
+        ],
+        "spectating": {
+          "spectating": true,
+          "hurt": 0,
+          "shock": 0,
+          "view": "analysts-1",
+          "local": "analysts-0"
+        }
+      }
+    ]
+  },
+  "publicHost": false,
+  "isolatedMeasurements": {
+    "revision": "05d7faa526fabf8129a68091f60e7dda6dfdea03",
+    "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+    "measuredUTC": {
+      "frames": "2026-12-02T22:05:21.444645+00:00",
+      "room": "2026-12-02T22:05:51.912773+00:00",
+      "readiness": "2026-12-02T22:06:36.952960+00:00"
+    },
+    "surfaces": {
+      "browser": "156.0.8078.79",
+      "baseline": false,
+      "surfaces": [
+        {
+          "name": "desktop",
+          "viewport": {
+            "width": 1120,
+            "height": 630
+          },
+          "graphics": "standard",
+          "touch": false,
+          "frames": [
+            {
+              "action": "healthy",
+              "time": 10.1,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 235
+            },
+            {
+              "action": "hit",
+              "time": 10.219999999999999,
+              "hp": 66,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.2766328481465999,
+                "shock": 0.37777777777777777,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.37777777777777777
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "66",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 238
+            },
+            {
+              "action": "critical",
+              "time": 10.43,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.819688527682638,
+                "shock": 0.7554444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.7554444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 238
+            },
+            {
+              "action": "settled",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 238
+            },
+            {
+              "action": "reduced-blood",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "reduced",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0.55,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 238
+            },
+            {
+              "action": "off",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "off",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "reduced-flash",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": true,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.12828666666666635
+              },
+              "arcs": [
+                {
+                  "opacity": "0.65",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "reduced-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": true,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "os-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": true,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "arc-fading",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "flash",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 1,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "recovering",
+              "time": 16.996666666666663,
+              "hp": 61.5,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.46968314675387707,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "62",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 236
+            },
+            {
+              "action": "recovered",
+              "time": 23.49666666666652,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 235
+            },
+            {
+              "action": "dead",
+              "time": 23.57666666666652,
+              "hp": 0,
+              "alive": false,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 222
+            },
+            {
+              "action": "respawn",
+              "time": 26.593333333333184,
+              "hp": 100,
+              "alive": true,
+              "life": 2,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 157
+            }
+          ],
+          "errors": [],
+          "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+          "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+          "sight": {
+            "x": 20,
+            "z": -5.4,
+            "yaw": -0.527404285405954,
+            "pitch": -0.034,
+            "metres": 8
+          },
+          "map": "Unit 05",
+          "neutralLighting": true,
+          "depthSupported": false,
+          "buffer": [
+            1120,
+            630
+          ],
+          "pixels": {
+            "neutralMax": 0,
+            "zones": {
+              "weapon": {
+                "n": 87692,
+                "changed": 81135,
+                "meanDelta": 21.561822439144194
+              },
+              "worldEdge": {
+                "n": 207141,
+                "changed": 207141,
+                "meanDelta": 124.79832095053193
+              },
+              "aim": {
+                "n": 16288,
+                "changed": 1066,
+                "meanDelta": 1.1203749181402403
+              }
+            }
+          },
+          "frameCost": {
+            "direct": [
+              46.799999952316284,
+              46.80000019073486,
+              46.90000009536743,
+              49.39999985694885,
+              46.700000047683716,
+              47.90000009536743,
+              48,
+              46.30000019073486
+            ],
+            "injured": [
+              51.40000009536743,
+              52.200000047683716,
+              52.39999985694885,
+              52.299999952316284,
+              51.5,
+              52,
+              51.59999990463257,
+              51.40000009536743
+            ],
+            "isolatedPassWallMs": 5,
+            "isolatedPassGpuMs": null
+          },
+          "spectating": {
+            "spectating": true,
+            "hurt": 0,
+            "shock": 0,
+            "view": "analysts-1",
+            "local": "analysts-0"
+          }
+        },
+        {
+          "name": "landscape",
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "graphics": "low",
+          "touch": true,
+          "frames": [
+            {
+              "action": "healthy",
+              "time": 10.1,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 243
+            },
+            {
+              "action": "hit",
+              "time": 10.219999999999999,
+              "hp": 66,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.2766328481465999,
+                "shock": 0.37777777777777777,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.37777777777777777
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "66",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 246
+            },
+            {
+              "action": "critical",
+              "time": 10.43,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.819688527682638,
+                "shock": 0.7554444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.7554444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 246
+            },
+            {
+              "action": "settled",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 246
+            },
+            {
+              "action": "reduced-blood",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "reduced",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0.55,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 246
+            },
+            {
+              "action": "off",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "off",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "reduced-flash",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": true,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.12828666666666635
+              },
+              "arcs": [
+                {
+                  "opacity": "0.65",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "reduced-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": true,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "os-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": true,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "arc-fading",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "flash",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 1,
+              "depthPasses": 0,
+              "drawCalls": 252
+            },
+            {
+              "action": "recovering",
+              "time": 16.996666666666663,
+              "hp": 61.5,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.46968314675387707,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "62",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 244
+            },
+            {
+              "action": "recovered",
+              "time": 23.49666666666652,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 243
+            },
+            {
+              "action": "dead",
+              "time": 23.57666666666652,
+              "hp": 0,
+              "alive": false,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 222
+            },
+            {
+              "action": "respawn",
+              "time": 26.593333333333184,
+              "hp": 100,
+              "alive": true,
+              "life": 2,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 160
+            }
+          ],
+          "errors": [],
+          "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+          "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+          "sight": {
+            "x": 20,
+            "z": -5.4,
+            "yaw": -0.527404285405954,
+            "pitch": -0.034,
+            "metres": 8
+          },
+          "map": "Unit 05",
+          "neutralLighting": true,
+          "depthSupported": false,
+          "buffer": [
+            658,
+            304
+          ],
+          "pixels": {
+            "neutralMax": 0,
+            "zones": {
+              "weapon": {
+                "n": 20330,
+                "changed": 18790,
+                "meanDelta": 21.0431218232498
+              },
+              "worldEdge": {
+                "n": 60226,
+                "changed": 60226,
+                "meanDelta": 128.2936992882396
+              },
+              "aim": {
+                "n": 4570,
+                "changed": 497,
+                "meanDelta": 1.4132020423049225
+              }
+            }
+          },
+          "frameCost": {
+            "direct": [
+              17.800000190734863,
+              17.600000143051147,
+              16.699999809265137,
+              17.5,
+              17.59999990463257,
+              20.09999990463257,
+              17.40000009536743,
+              16.700000047683716
+            ],
+            "injured": [
+              18.5,
+              19,
+              18.5,
+              18.799999952316284,
+              17.899999856948853,
+              18.799999952316284,
+              17.5,
+              17.700000047683716
+            ],
+            "isolatedPassWallMs": 1.0166666507720947,
+            "isolatedPassGpuMs": null
+          },
+          "spectating": {
+            "spectating": true,
+            "hurt": 0,
+            "shock": 0,
+            "view": "analysts-1",
+            "local": "analysts-0"
+          }
+        },
+        {
+          "name": "portrait",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "graphics": "low",
+          "touch": true,
+          "frames": [
+            {
+              "action": "healthy",
+              "time": 10.1,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 136
+            },
+            {
+              "action": "hit",
+              "time": 10.219999999999999,
+              "hp": 66,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.2766328481465999,
+                "shock": 0.37777777777777777,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.37777777777777777
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "66",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 139
+            },
+            {
+              "action": "critical",
+              "time": 10.43,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.819688527682638,
+                "shock": 0.7554444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.7554444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 139
+            },
+            {
+              "action": "settled",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 139
+            },
+            {
+              "action": "reduced-blood",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "reduced",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0.55,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 139
+            },
+            {
+              "action": "off",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "off",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "reduced-flash",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": true,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.12828666666666635
+              },
+              "arcs": [
+                {
+                  "opacity": "0.65",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "reduced-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": true,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "os-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": true,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "arc-fading",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "flash",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 1,
+              "depthPasses": 0,
+              "drawCalls": 145
+            },
+            {
+              "action": "recovering",
+              "time": 16.996666666666663,
+              "hp": 61.5,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.46968314675387707,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "62",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 137
+            },
+            {
+              "action": "recovered",
+              "time": 23.49666666666652,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 136
+            },
+            {
+              "action": "dead",
+              "time": 23.57666666666652,
+              "hp": 0,
+              "alive": false,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 48
+            },
+            {
+              "action": "respawn",
+              "time": 26.593333333333184,
+              "hp": 100,
+              "alive": true,
+              "life": 2,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 0,
+              "drawCalls": 142
+            }
+          ],
+          "errors": [],
+          "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+          "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+          "sight": {
+            "x": 20,
+            "z": -5.4,
+            "yaw": -0.527404285405954,
+            "pitch": -0.034,
+            "metres": 8
+          },
+          "map": "Unit 05",
+          "neutralLighting": true,
+          "depthSupported": false,
+          "buffer": [
+            304,
+            658
+          ],
+          "continuedInPortrait": true,
+          "pixels": {
+            "neutralMax": 0,
+            "zones": {
+              "weapon": {
+                "n": 34311,
+                "changed": 34311,
+                "meanDelta": 32.843130968687056
+              },
+              "worldEdge": {
+                "n": 52255,
+                "changed": 52255,
+                "meanDelta": 115.03167798934192
+              },
+              "aim": {
+                "n": 4641,
+                "changed": 2423,
+                "meanDelta": 3.118508942038182
+              }
+            }
+          },
+          "frameCost": {
+            "direct": [
+              16.5,
+              17.700000047683716,
+              17.100000143051147,
+              17.09999990463257,
+              16.200000047683716,
+              16.100000143051147,
+              16.100000143051147,
+              16.200000047683716
+            ],
+            "injured": [
+              18.09999990463257,
+              18.100000143051147,
+              17.699999809265137,
+              17.5,
+              17.799999952316284,
+              18.700000047683716,
+              17.299999952316284,
+              17.5
+            ],
+            "isolatedPassWallMs": 1.0166666706403096,
+            "isolatedPassGpuMs": null
+          },
+          "spectating": {
+            "spectating": true,
+            "hurt": 0,
+            "shock": 0,
+            "view": "analysts-1",
+            "local": "analysts-0"
+          }
+        },
+        {
+          "name": "classic",
+          "viewport": {
+            "width": 896,
+            "height": 504
+          },
+          "graphics": "standard",
+          "touch": false,
+          "frames": [
+            {
+              "action": "healthy",
+              "time": 10.1,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 2,
+              "drawCalls": 354
+            },
+            {
+              "action": "hit",
+              "time": 10.219999999999999,
+              "hp": 66,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.2766328481465999,
+                "shock": 0.37777777777777777,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.37777777777777777
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "66",
+              "flashOpacity": 0,
+              "depthPasses": 3,
+              "drawCalls": 357
+            },
+            {
+              "action": "critical",
+              "time": 10.43,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.819688527682638,
+                "shock": 0.7554444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.7554444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1.3)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 4,
+              "drawCalls": 357
+            },
+            {
+              "action": "settled",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 5,
+              "drawCalls": 357
+            },
+            {
+              "action": "reduced-blood",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "reduced",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0.55,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 28,
+              "drawCalls": 295
+            },
+            {
+              "action": "off",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "off",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 0,
+                "pulse": 1,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 29,
+              "drawCalls": 293
+            },
+            {
+              "action": "reduced-flash",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": true,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.12828666666666635
+              },
+              "arcs": [
+                {
+                  "opacity": "0.65",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 30,
+              "drawCalls": 293
+            },
+            {
+              "action": "reduced-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": true,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 31,
+              "drawCalls": 293
+            },
+            {
+              "action": "os-motion",
+              "time": 10.93,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": true,
+              "injury": {
+                "hurt": 0.8499723595150444,
+                "shock": 0.3054444444444437,
+                "blood": 1,
+                "pulse": 0,
+                "transient": 0.3054444444444437
+              },
+              "arcs": [
+                {
+                  "opacity": "1",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 32,
+              "drawCalls": 293
+            },
+            {
+              "action": "arc-fading",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 0,
+              "depthPasses": 33,
+              "drawCalls": 355
+            },
+            {
+              "action": "flash",
+              "time": 11.81,
+              "hp": 15,
+              "alive": true,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.8499999998766788,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [
+                {
+                  "opacity": "0.286",
+                  "transform": "translate(-50%, -50%) rotate(0rad) scale(1)"
+                }
+              ],
+              "displayedHP": "15",
+              "flashOpacity": 1,
+              "depthPasses": 34,
+              "drawCalls": 301
+            },
+            {
+              "action": "recovering",
+              "time": 16.996666666666663,
+              "hp": 61.5,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0.46968314675387707,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "62",
+              "flashOpacity": 0,
+              "depthPasses": 35,
+              "drawCalls": 355
+            },
+            {
+              "action": "recovered",
+              "time": 23.49666666666652,
+              "hp": 100,
+              "alive": true,
+              "life": 1,
+              "targetInSight": true,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 36,
+              "drawCalls": 354
+            },
+            {
+              "action": "dead",
+              "time": 23.57666666666652,
+              "hp": 0,
+              "alive": false,
+              "life": 1,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 37,
+              "drawCalls": 365
+            },
+            {
+              "action": "respawn",
+              "time": 26.593333333333184,
+              "hp": 100,
+              "alive": true,
+              "life": 2,
+              "targetInSight": false,
+              "weapon": "smg",
+              "blood": "standard",
+              "reducedMotion": false,
+              "reducedFlash": false,
+              "systemMotion": false,
+              "injury": {
+                "hurt": 0,
+                "shock": 0,
+                "blood": 1,
+                "pulse": 1,
+                "transient": 0
+              },
+              "arcs": [],
+              "displayedHP": "100",
+              "flashOpacity": 0,
+              "depthPasses": 39,
+              "drawCalls": 227
+            }
+          ],
+          "errors": [],
+          "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+          "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+          "sight": {
+            "x": -23.94,
+            "z": -9.1231,
+            "yaw": 2.35238898038469,
+            "pitch": -0.034,
+            "metres": 8
+          },
+          "map": "Classic facility",
+          "neutralLighting": false,
+          "depthSupported": true,
+          "buffer": [
+            896,
+            504
+          ],
+          "pixels": {
+            "neutralMax": 0,
+            "zones": {
+              "weapon": {
+                "n": 56420,
+                "changed": 52240,
+                "meanDelta": 21.772048918822513
+              },
+              "worldEdge": {
+                "n": 132868,
+                "changed": 132868,
+                "meanDelta": 111.82036808462131
+              },
+              "aim": {
+                "n": 10577,
+                "changed": 3371,
+                "meanDelta": 3.268444108285201
+              }
+            }
+          },
+          "frameCost": {
+            "direct": [
+              73.30000019073486,
+              77.40000009536743,
+              74.5,
+              74.40000009536743,
+              78.09999990463257,
+              76,
+              73.90000009536743,
+              75.70000004768372
+            ],
+            "injured": [
+              77.70000004768372,
+              76.70000004768372,
+              79.89999985694885,
+              77.39999985694885,
+              77.40000009536743,
+              77.20000004768372,
+              76.90000009536743,
+              77.40000009536743
+            ],
+            "isolatedPassWallMs": 3.2416666746139526,
+            "isolatedPassGpuMs": null
+          },
+          "spectating": {
+            "spectating": true,
+            "hurt": 0,
+            "shock": 0,
+            "view": "analysts-1",
+            "local": "analysts-0"
+          }
+        }
+      ]
+    },
+    "networkVictim": {
+      "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+      "browser": "156.0.8078.79",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "surface": "Raspberry Pi Chromium, emulated landscape touch",
+      "errors": [],
+      "phase": "complete",
+      "healthy": {
+        "hp": 100,
+        "life": 2,
+        "epoch": 1,
+        "hurt": 0,
+        "shock": 0,
+        "drawHurt": 0,
+        "blood": 1,
+        "visibleArcs": 0
+      },
+      "hit": {
+        "hp": 72,
+        "life": 2,
+        "epoch": 1,
+        "hurt": 0.22757118903344536,
+        "shock": 0.24841111098236401,
+        "drawHurt": 0.22757118903344536,
+        "blood": 1,
+        "visibleArcs": 1
+      },
+      "damageEvent": {
+        "eventId": 9,
+        "life": 2,
+        "controlEpoch": 1,
+        "amount": 28,
+        "time": 1.7833333333333319
+      },
+      "recovered": {
+        "hp": 100,
+        "life": 2,
+        "epoch": 1,
+        "hurt": 0,
+        "shock": 0,
+        "drawHurt": 0.001026799687913393,
+        "blood": 1,
+        "visibleArcs": 0
+      },
+      "status": "PASS"
+    },
+    "soloReadiness": {
+      "before": {
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "msToControl": 21642.200000047684,
+        "spawnPreparationMs": [
+          14226.700000047684
+        ],
+        "shaderCpuSubmitMs": [],
+        "injuredDrawsAtControl": 0,
+        "hpAtControl": 100,
+        "round": 1,
+        "map": "Unit 05",
+        "matchingPrograms": 0,
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "browser": "156.0.8078.79",
+        "viewport": {
+          "width": 1120,
+          "height": 630
+        },
+        "baseline": true,
+        "errors": []
+      },
+      "after": {
+        "build": "91b8906129f2242d0b699187f738c3bab5571f169187dd3a83a7d37997cc583c",
+        "msToControl": 21229.10000014305,
+        "spawnPreparationMs": [
+          13797.100000143051
+        ],
+        "shaderCpuSubmitMs": [
+          86.10000014305115
+        ],
+        "injuredDrawsAtControl": 0,
+        "hpAtControl": 100,
+        "round": 1,
+        "map": "Unit 05",
+        "matchingPrograms": 1,
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "browser": "156.0.8078.79",
+        "viewport": {
+          "width": 1120,
+          "height": 630
+        },
+        "baseline": false,
+        "errors": []
+      }
+    }
+  }
+}

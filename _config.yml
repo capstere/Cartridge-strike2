@@ -152,6 +152,7 @@ exclude:
   - "src/fps/level-adapter.test.mjs"
   - "src/fps/match-presentation.test.mjs"
   - "src/fps/menu-navigation.test.mjs"
+  - "src/fps/movement-foley.test.mjs"
   - "src/fps/operator-outfits.test.mjs"
   - "src/fps/player-names.test.mjs"
   - "src/fps/prepared-floor5.test.mjs"

@@ -1,0 +1,28 @@
+{
+  "verifiedUtc": "2026-12-02T23:27:21+00:00",
+  "gameplayRevision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "protocol": 25,
+  "entry": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/",
+  "familyEntryResolvesTo": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/?screen=family",
+  "publicFiles": 834,
+  "privateServerFiles": 27,
+  "publicManifestSha256": "6efda9ff1656e23f47f6582447f95ae169db7d3aa7d97d4edd7ac34c62b339ff",
+  "authorityHealth": "ok",
+  "testedBothNormalAndFreshRequests": true,
+  "publicContentSha256": {
+    "fps/index.html": "8f3bfa16286e4392e61b8a884f368c3fabbd7c7ff02cd87d4360c531f61a25b4",
+    "fps/focus-hud.css": "8b9d657c84655f3270dd9387ba1ae7ea4da7ad19f4bd19df12526271ab2fe51a",
+    "src/fps/direct-grenade.mjs": "3256027b81691cd0db37e2a3633d76bc65e662508373162e4027e71402c29c23",
+    "src/fps/damage-feedback.mjs": "d0b362514d7040633c4efcfd2cabbfcfc2eaaf85341de6c252b01c9bce217c5b",
+    "src/fps/injury-composite.mjs": "ccd38bf0df2544cfb39bb7c5cec77e6fad63154456fbad5c6b9843e0f0a9771f",
+    "src/fps/movement.mjs": "702fb9109e09b26b4bc25a0453a809584e4918f034d9954ac7458ce71884cd5b",
+    "src/fps/riposte-audio.mjs": "591d2e8599865846f95e79d53f48b8f55b4000507754a96778881effab504bc1",
+    "assets/fps/audio/riposte-s_dirt-5.mp3": "379c6fe22f4ac7967ef314d4d97c3ca54c945631da84dd0cbad96e7ceba5cc72",
+    "shared/multiplayer/build.mjs": "5dbeba576691a8579d0a89e2fb3adb28cb437e650afecfd76ecc7dcf9fee23c6",
+    "fps/hud.css": "75455ce41af478a61b80ca6e76d38eb40991772b6ecbdb15baa5d00d4b815bfc",
+    "src/fps/game.mjs": "1df166466de5dc859efe5e69c3c4c2fb92d891b0992a5e925395a545bf9803bb",
+    "src/fps/rush.mjs": "c84723d0bc9b6f76e8c628ec2e7b309b912cde56cd123c5edaf28ecddbea3d6d",
+    "src/fps/network/session.mjs": "405e84761b490ecf6b843f9745b64e331b1536fe54b7f481aa6915873b3dc5db"
+  }
+}

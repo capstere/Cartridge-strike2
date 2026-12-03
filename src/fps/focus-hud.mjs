@@ -1,7 +1,7 @@
 import { equippedDefinition } from './arsenal.mjs';
 
 const $ = id => document.getElementById(id);
-const SECONDARY = ['buy', 'grenade', 'sneak', 'drop'];
+const GRENADE_TYPES = {he:'HE', smoke:'SMOKE', flash:'FLASH'};
 export const normalizeHudMode = value => value === 'full' ? 'full' : 'clean';
 
 export function isLowAmmo(weapon,item) {
@@ -15,13 +15,12 @@ export function focusHudSettings(settings) {
 
 /** Presentation only. Reuses existing controls/listeners and never changes Game. */
 export class FocusHud {
-  constructor({ settings, mobile, getGame, getModal, onMap, onStats, onRadio, onInspect, networkMode = false }) {
-    Object.assign(this, { settings, mobile, getGame, getModal, onMap, onStats, onRadio, onInspect, networkMode });
+  constructor({ settings, mobile, getGame, getModal, onMap, onStats, onRadio, canRadio, getGrenadeType }) {
+    Object.assign(this, { settings, mobile, getGame, getModal, onMap, onStats, onRadio, canRadio, getGrenadeType });
     this.settings.hudMode = normalizeHudMode(settings.hudMode);
     this.mode = null; this.expanded = false; this.game = null; this.weapon = null;
-    this.inventoryUntil = 0; this.placements = [];
+    this.inventoryUntil = 0;
     this.spawnText = $('spawn-protection').textContent;
-    this.mapPanel = document.querySelector('#hud .map-panel');
     this.buttons = new Map();
     if (mobile.root) this.installDrawer();
     this.applyMode();
@@ -47,36 +46,28 @@ export class FocusHud {
     });
     // Keyboard/switch-control activation is separate from pointer activation.
     this.more.addEventListener('click', e => { if (e.detail === 0) this.setExpanded(!this.expanded); });
-    for (const action of SECONDARY) {
-      const button = this.buttons.get(action);
-      if (!button) continue;
-      const marker = document.createComment('original ' + action + ' placement');
-      button.before(marker); this.placements.push({ button, marker });
-      if (action !== 'sneak') button.addEventListener('pointerup', () => this.setExpanded(false));
-    }
-    const utilities = [['karta', 'MAP', 'Toggle tactical map', () => this.onMap()]];
-    utilities.push(['rush','RUSH','Sprint on the next forward stick movement',()=>{this.mobile.runButton=true;}]);
-    if(this.onInspect)utilities.push(['inspect','INSPECT','Inspect held item',this.onInspect]);
-    if (this.onRadio) utilities.push(['radio', 'RADIO', 'Open team radio', () => this.onRadio()]);
-    utilities.push(['resultat', 'STATS', 'Pause and view session stats', () => this.onStats()]);
-    for (const [id, label, name, action] of utilities) {
+    // BUY keeps its original listener and identity in both HUD layouts.
+    this.drawer.append(this.buttons.get('buy'));
+    this.buttons.get('buy').addEventListener('pointerup',()=>this.setExpanded(false));
+    const utilities = [
+      ['karta','MAP','Toggle tactical map',this.onMap],
+      ['resultat','STATS','Pause and view session stats',this.onStats],
+      ['radio','RADIO','Open team radio',this.onRadio]
+    ];
+    for (const [id,label,description,action] of utilities) {
+      if(!action)continue;
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'mobile-button utility-extra';
-      button.textContent = label; button.setAttribute('aria-label', name);
-      button.dataset.utility = id;
-      const run = () => { this.setExpanded(false); action(); };
-      if (label === 'RADIO') {
-        // Finish the tap before exposing interactive radio choices underneath it.
-        button.addEventListener('click', e => { e.stopPropagation(); run(); });
-      } else {
-        button.addEventListener('pointerdown', e => {
-          if (e.pointerType === 'mouse' && e.button !== 0) return;
-          e.preventDefault(); e.stopPropagation(); run();
-        });
-        button.addEventListener('click', e => { if (e.detail === 0) run(); });
-      }
+      button.type='button';button.className='mobile-button utility-extra';
+      button.dataset.utility=id;button.textContent=label;button.setAttribute('aria-label',description);
+      if (id==='radio') {this.radio=button;button.hidden=true;}
+      // Finish the tap before opening an interactive overlay underneath it.
+      button.addEventListener('click',event=>{event.stopPropagation();this.setExpanded(false);action();});
       this.drawer.append(button);
     }
+    const grenade=this.buttons.get('grenade');
+    this.grenadeStock=document.createElement('small');
+    this.grenadeStock.className='grenade-stock';
+    grenade.replaceChildren('GREN.',this.grenadeStock);
   }
 
   applyMode() {
@@ -87,12 +78,6 @@ export class FocusHud {
     document.documentElement.dataset.hud = mode;
     if (this.more) {
       this.more.hidden = false;
-      // Move actual controls, not clones, preserving multi-pointer capture and
-      // existing buy/throw/hold listeners. Full mode restores exact DOM positions.
-      for (const { button, marker } of this.placements) {
-        if (mode === 'clean') this.drawer.insertBefore(button, this.drawer.querySelector('.utility-extra'));
-        else marker.after(button);
-      }
       for (const b of this.buttons.values()) b.removeAttribute('data-focus-hidden');
     }
     const spawn = $('spawn-protection');
@@ -104,7 +89,7 @@ export class FocusHud {
     const g = this.getGame();
     const next = !!value && !!g?.player?.alive && !this.getModal();
     if (!this.drawer) return;
-    if (this.expanded !== next && !this.networkMode) this.mobile.clear();
+    if (this.expanded !== next) this.mobile.cancelGrenade();
     this.expanded = next; this.drawer.hidden = !next;
     this.more.setAttribute('aria-expanded', String(next));
     this.more.setAttribute('aria-label', next ? 'Close extra game controls' : 'Show more game controls');
@@ -120,6 +105,39 @@ export class FocusHud {
     // must still arrive at the original listener to release its action.
     const held = [...this.mobile.buttonPointers.values()].includes(button);
     button.toggleAttribute('data-focus-hidden', this.mode === 'clean' && !visible && !held);
+  }
+
+  updateTouchUtilities(game,player) {
+    const inventory=player.inventory;
+    const available=Object.keys(GRENADE_TYPES).filter(id=>inventory[id]>0);
+    const type=this.getGrenadeType?.() || available[0] || 'he';
+    const count=inventory[type]||0;
+    const label=GRENADE_TYPES[type]+' ×'+count;
+    if(this.grenadeStock.textContent!==label){
+      this.grenadeStock.textContent=label;
+      const button=this.buttons.get('grenade');
+      button.setAttribute('aria-label',count?'Prepare '+GRENADE_TYPES[type]+' grenade, '+count+' available':'Grenades empty');
+      button.setAttribute('aria-disabled',String(!count));
+    }
+    const carrier=game.state.bomb?.carrierId===player.id;
+    const drop=this.buttons.get('drop');
+    const dropLabel=carrier?'DROP BOMB':'DROP';
+    if(drop.textContent!==dropLabel){
+      drop.textContent=dropLabel;drop.setAttribute('aria-label',carrier?'Drop carried bomb':'Drop item');
+      drop.toggleAttribute('data-bomb-drop',carrier);
+    }
+    for(const [action,visible] of [['grenadeType',available.length>1],['sneak',this.settings.touchSneak],
+      ['drop',carrier||this.settings.touchDrop],['inspect',this.settings.touchInspect]]){
+      const button=this.buttons.get(action);
+      if(!button)continue;
+      const held=!visible && this.mobile.buttonPointers.size>0 && [...this.mobile.buttonPointers.values()].includes(button);
+      const hide=!visible&&!held;
+      if(button.hidden!==hide)button.hidden=hide;
+    }
+    if(this.radio){
+      const hide=!this.canRadio?.();
+      if(this.radio.hidden!==hide)this.radio.hidden=hide;
+    }
   }
 
   update() {
@@ -149,6 +167,7 @@ export class FocusHud {
     }
     if (!this.mobile.enabled) return;
     this.more.hidden = !p.alive;
+    this.updateTouchUtilities(g,p);
     const firearm = ['primary', 'pistol'].includes(w?.slot);
     this.contextButton('reload', firearm && (p.reloadUntil || (item && item.ammo < w.magazine)));
     let interact = !!p.action || this.mobile.state.interact;

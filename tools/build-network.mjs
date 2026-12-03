@@ -58,7 +58,7 @@ const rushPresentation=['src/fps/bonus-hud.mjs','src/fps/door-visuals.mjs','src/
   'src/fps/grenade-assist.mjs','src/fps/action-audio.mjs','src/fps/reload-foley.mjs','src/fps/effects.mjs','src/fps/focus-hud.mjs','fps/focus-hud.css'];
 const combatPresentation=[
   'fps/hud.css','fps/style.css','fps/match-loading.css','src/fps/match-flow.mjs','src/fps/match-readiness.mjs',
-  'src/fps/render-surface.mjs','src/fps/spawn-preparation.mjs','src/fps/combat-hud.mjs','src/fps/damage-feedback.mjs',
+  'src/fps/direct-grenade.mjs','src/fps/injury-composite.mjs','src/fps/render-surface.mjs','src/fps/spawn-preparation.mjs','src/fps/combat-hud.mjs','src/fps/damage-feedback.mjs',
   'src/fps/weapon-actions.mjs','src/fps/weapon-fittings.mjs','src/fps/riposte-models.mjs',
   'src/fps/riposte-model-geometry.mjs','src/fps/riposte-model-families.mjs','src/fps/riposte-model-fittings.mjs',
   'src/fps/riposte-action-tracks.mjs','src/fps/riposte-action-pose.mjs','src/fps/replay-render.mjs'

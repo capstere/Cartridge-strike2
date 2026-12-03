@@ -1,0 +1,32 @@
+{
+  "source": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+  "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+  "entry": "https://cool-msg-identified-organizing.trycloudflare.com/play/fps/",
+  "browser": "156.0.8078.79",
+  "status": "PASS",
+  "errors": [],
+  "surfaces": [
+    {
+      "surface": "landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "steps": [
+        "Create account and return to Main",
+        "Recover the account inside the app",
+        "Sign out and sign in to the existing account",
+        "Family play, invalid invitation and Back",
+        "Enter Family play and return from lobby Options",
+        "Create a private room and leave",
+        "Join by invitation and leave",
+        "Final signed-in Main"
+      ],
+      "extraPages": 0,
+      "topLevelDepartures": 0,
+      "status": "PASS",
+      "socketsClosed": 3,
+      "sameDocument": true
+    }
+  ]
+}

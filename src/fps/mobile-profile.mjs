@@ -1,7 +1,7 @@
 // Preferences shared by both real settings panels and the same gameplay input adapter.
 export const TOUCH_DEFAULTS = Object.freeze({
   touchMode:'auto', touchStick:'floating', touchRun:'stick', touchDoubleAim:true,
-  touchQuickShot:false, touchLookSensitivity:1, zoomSensitivity:1, invertLookY:false, fieldOfView:76
+  touchQuickShot:false, touchSneak:false, touchDrop:false, touchInspect:false, touchLookSensitivity:1, zoomSensitivity:1, invertLookY:false, fieldOfView:76
 });
 
 const choices = {touchMode:['auto','on','off'],touchStick:['floating','fixed'],touchRun:['stick','button']};
@@ -24,7 +24,7 @@ export function touchHelp(settings) {
   const fire=settings.mobileAutoFire?'Auto-fire follows a visible target.':'Hold Fire and drag to keep looking.';
   const double=settings.touchDoubleAim?' Double-tap the look area to toggle aim.':'';
   const scope=settings.touchQuickShot?' With the scout rifle, hold Fire to scope, drag to aim and release to shoot.':'';
-  return run+' Press Crouch while running to slide. '+fire+' Tap Aim to toggle, or hold it for temporary aim.'+double+scope+' Hold Throw to prepare a grenade and release to throw.';
+  return run+' Press Crouch while running to slide. '+fire+' Tap Aim to toggle, or hold it for temporary aim.'+double+scope+' Hold GREN. to prepare a grenade and release to throw. Tap TYPE to change grenades.';
 }
 
 export function touchSettingsMarkup(settings) {
@@ -34,6 +34,7 @@ export function touchSettingsMarkup(settings) {
   return select('touchMode','Touch controls',[['auto','Automatic'],['on','On'],['off','Off']])+
     select('touchStick','Movement stick',[['floating','Floating'],['fixed','Fixed']])+
     select('touchRun','Run control',[['stick','Push past the ring'],['button','Run button']])+
+    check('touchSneak','Show Sneak button')+check('touchDrop','Show Drop button')+check('touchInspect','Show Inspect button')+
     check('touchDoubleAim','Double-tap to aim')+check('touchQuickShot','Scout rifle fires on release')+
     range('touchLookSensitivity','Touch look sensitivity',.05)+range('zoomSensitivity','Zoom sensitivity',.05)+
     range('fieldOfView','Field of view (degrees)',1)+check('invertLookY','Invert vertical look')+

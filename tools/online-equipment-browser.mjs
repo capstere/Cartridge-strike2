@@ -3,6 +3,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 import '../server/register-shared.mjs';
 const {createLocalServer}=await import('../server/local-server.mjs');
+const {MAP_LOAD_MS}=await import('../server/room-world.mjs');
 import {verifyRoomAudio} from './network-audio-observer.mjs';
 import {glassCrossing} from './network-glass-fixture.mjs';
 import {resumeDesktop, waitForActiveHud} from './network-browser-resume.mjs';
@@ -43,7 +44,9 @@ try{
     saveArsenal({...defaultArsenal(),selected:'scout'});
   });
   await desktop.locator('[data-create=true]').click();
-  await desktop.waitForFunction(()=>document.querySelector('#room-kit')?.textContent?.includes('Scout ·'));
+  // Both the published build and this candidate take over 30 s on a cold Pi
+  // with two renderers. Admission still has the room's real map-load deadline.
+  await desktop.waitForFunction(()=>document.querySelector('#room-kit')?.textContent?.includes('Scout ·'),null,{timeout:MAP_LOAD_MS});
   assert.match(await desktop.locator('#room-kit').innerText(),/Scout · .+ · Knife · 1 Smoke Cartridge/);
   assert.equal(await desktop.locator('#room-primary').inputValue(),'sniper');
   await desktop.locator('#room-primary').selectOption('ar47');
@@ -56,6 +59,7 @@ try{
   const room=[...local.rooms][0],game=room.sim.game,host=[...room.seats.values()][0].actor;
   assert.equal(room.bots.size,9);assert.equal(host.weapon,'ar47');
   await mobile.locator('#network-room').fill(room.roomId);await mobile.locator('[data-create=false]').tap();
+  await mobile.locator('#resume').waitFor({state:'visible',timeout:MAP_LOAD_MS});
   await mobile.locator('#resume').tap();assert.equal(room.bots.size,8);
   await observe(desktop);await observe(mobile);
   const guest=[...room.seats.values()].find(s=>s.actor!==host).actor;
@@ -115,20 +119,28 @@ try{
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...stick,y:stick.y-36},finger]});
   try{await until(()=>guest.aiming&&guest.inventory.primary.ammo<ammo&&Math.hypot(guest.x-origin.x,guest.z-origin.z)>.08,'simultaneous touch movement, aim and fire');}
   finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
-  await mobile.locator('#mobile-more').tap();
-  await mobile.locator('[data-mobile-action=grenade]').tap();await until(()=>guest.weapon==='he','touch grenade selected');
-  await until(()=>game.state.time>guest.nextShot,'throw ready');await until(async()=>await fire.textContent()==='THROW','throw label');
-  // A single hold must begin after the matching client snapshot has made the
-  // selected grenade usable, including its predicted switch cooldown.
-  await mobile.waitForFunction(()=>{
-    const session=reviewSession,self=session.room.state.actors.get(session.localPlayerId);
-    return self.weapon==='he'&&self.he>0&&!session.trigger
-      &&session.prediction.world.game.state.time>=Math.max(session.nextCosmetic,self.nextShot);
+  const directGrenade=mobile.locator('[data-mobile-action=grenade]');
+  assert(await directGrenade.isVisible(),'Direct grenade is visible with MORE closed');
+  const heldAmmo=guest.inventory.primary.ammo;
+  const t=await directGrenade.boundingBox();
+  const grenadeTouch={id:3,x:t.x+t.width/2,y:t.y+t.height/2};
+  const look=await mobile.locator('[data-mobile-look]').evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    for(const y of [.35,.46,.55])for(const x of [.28,.38,.48]){
+      const px=rect.x+rect.width*x,py=rect.y+rect.height*y;
+      if(document.elementFromPoint(px,py)===el && document.elementFromPoint(px+20,py)===el)return {id:2,x:px,y:py};
+    }
+    throw Error('A free touch look area is required beside the grenade control');
   });
-  const t=await fire.boundingBox();
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:3,x:t.x+t.width/2,y:t.y+t.height/2}]});
+  const heldFrom={distance:guest.distanceWalked,yaw:guest.yaw};
+  const walking={...stick,y:stick.y-32},turning={...look,x:look.x+20};
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[stick,look,grenadeTouch]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[walking,turning,grenadeTouch]});
   try{
-    await until(()=>guest.cartridge?.deadline>0,'touch holds a live cartridge');
+    await until(()=>guest.cartridge?.deadline>0 && guest.distanceWalked>heldFrom.distance+.06 &&
+      Math.abs(Math.atan2(Math.sin(guest.yaw-heldFrom.yaw),Math.cos(guest.yaw-heldFrom.yaw)))>.005,
+      'direct touch equips and holds a live cartridge while moving and looking');
+    assert.equal(guest.weapon,'he');assert.equal(guest.inventory.primary.ammo,heldAmmo);
     assert.equal(guest.inventory.he,1);assert.equal(game.state.grenades.filter(g=>g.owner===guest).length,0);
   }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();}
   await until(()=>guest.inventory.he===0,'release casts one cartridge');
@@ -147,8 +159,9 @@ try{
   assert.deepEqual(errors,[]);
   console.log('PASS two rendered clients, eight BotControllers, desktop ADS/glass/equipment and simultaneous mobile movement/ADS/fire/HE.');
 }catch(error){
+  console.error(error.message);
   for(const page of pages)console.error(await page.evaluate(()=>({fatal:document.querySelector('#fatal pre')?.textContent,room:document.querySelector('#room-notice')?.textContent,phase:document.querySelector('#room-title')?.textContent,status:document.querySelector('#network-status')?.textContent})).catch(()=>null));
   for(const room of local.rooms)console.error('Authority',room.state.phase,room.metrics,[...room.seats.values()].map(({actor,enabled,lastFire,trigger})=>({
-    enabled,lastFire,trigger,life:actor.lifeId,alive:actor.alive,x:actor.x,z:actor.z,yaw:actor.yaw,pitch:actor.pitch,ammo:actor.inventory?.primary?.ammo,weapon:actor.weapon,aimAmount:actor.aimAmount})));
+    enabled,lastFire,trigger,life:actor?.lifeId,alive:actor?.alive,x:actor?.x,z:actor?.z,yaw:actor?.yaw,pitch:actor?.pitch,ammo:actor?.inventory?.primary?.ammo,weapon:actor?.weapon,aimAmount:actor?.aimAmount})));
   console.error(errors);throw error;
 }finally{for(const b of browsers)await b.close();await local.close();}

@@ -630,9 +630,49 @@
       "sha256": "f6c8db1d37194b850e12402ac8b85573a8627aa7fe2e47de7b31147a998f3acd"
     },
     {
+      "path": "assets/fps/audio/riposte-s_concrete-3.mp3",
+      "bytes": 3069,
+      "sha256": "f6409a0cd4d72f162123b3b0d0185aaf005979a858d936abf3d6908d21c9d030"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_concrete-4.mp3",
+      "bytes": 3405,
+      "sha256": "ad47f9f853d64caf1a797e0a353473c8a9fb8c59bc733c13ab4bf786be87bd1b"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_concrete-5.mp3",
+      "bytes": 2901,
+      "sha256": "493095cf69f08866c06433e0e4e08ac9b4288a70ea2d2be9fdd71d59a21e2123"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_concrete-6.mp3",
+      "bytes": 3117,
+      "sha256": "ca8cb757b713a163029e832caccd5f73578f6510f1d124b9120bfa39ed1a82ba"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_dirt-1.mp3",
       "bytes": 3357,
       "sha256": "332c57ce35a291ca77aa793c1bd4c06d8ae8b7cc3fa5e32f6f4b66cece23f941"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_dirt-2.mp3",
+      "bytes": 3309,
+      "sha256": "db9a63de547ee76ebefe06c19fb7e6b38cc49f066b7305f2351cca3c7d9d3c9e"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_dirt-3.mp3",
+      "bytes": 3453,
+      "sha256": "11a61d8475ef50310a12241ebf62937e2c782bacc4d3e332b695a8141ad06dfa"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_dirt-4.mp3",
+      "bytes": 3237,
+      "sha256": "8682e4d175e4f2ab5288901047c75d6e0de0feb57eb1149a170b430069c5f049"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_dirt-5.mp3",
+      "bytes": 3477,
+      "sha256": "379c6fe22f4ac7967ef314d4d97c3ca54c945631da84dd0cbad96e7ceba5cc72"
     },
     {
       "path": "assets/fps/audio/riposte-s_gear-1.mp3",
@@ -640,9 +680,44 @@
       "sha256": "2867ff0489c70560561f82eb50cc4f7e0a5f03d37506d4af63a9bd0c68887910"
     },
     {
+      "path": "assets/fps/audio/riposte-s_gear-2.mp3",
+      "bytes": 4461,
+      "sha256": "1e95ce213cfe1f40ab9c514cdd701136e9ce370b9431a334c290d0c090b78d4a"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_gear-3.mp3",
+      "bytes": 3669,
+      "sha256": "20efa2bb642dbbb9d1b74bc910fd584f6426a80a58e6e41ab477ef02440720e0"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_gear-4.mp3",
+      "bytes": 4125,
+      "sha256": "c61a6e2684095db11ef40db32ee6104703568beb5e374a8152bd03c08ea9cc5d"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_grass-1.mp3",
       "bytes": 3333,
       "sha256": "61ab5cc3f3fc334b689925ca89a1d148825b5c44c59cbc571086645bb33740f9"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_grass-2.mp3",
+      "bytes": 3333,
+      "sha256": "278d935bed2bcba2cb6f987fc98a379d890e4759988f52fe72a27e3acb71131e"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_grass-3.mp3",
+      "bytes": 3357,
+      "sha256": "01ba5293b87ba7305e712d93ffc30fe519b0a3ee7677fbeee56b8fcaaee7cd0c"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_grass-4.mp3",
+      "bytes": 3453,
+      "sha256": "b8f33628ed9215961bf6ceca2252d563a2165b1ff08dc56a27723487b0c24aae"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_grass-5.mp3",
+      "bytes": 3429,
+      "sha256": "26eeaf45b13a6200f5f824b43565f9cb1dacf359e07c0f74558cbef22ce4fa15"
     },
     {
       "path": "assets/fps/audio/riposte-s_gravel-1.mp3",
@@ -650,14 +725,44 @@
       "sha256": "8ba152865bee24ca3883000d022346a5ee0f1c4ff9a10fa4343f5d464ed626b4"
     },
     {
+      "path": "assets/fps/audio/riposte-s_gravel-2.mp3",
+      "bytes": 4485,
+      "sha256": "58bd174708d6c3bb70a54c2d804a130da9b005ea9fad861634f556e821808032"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_gravel-3.mp3",
+      "bytes": 4773,
+      "sha256": "f6822ea938de460e338f286073d2b25336d7158b373c0af26e225a00b9da0d00"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_gravel-4.mp3",
+      "bytes": 4653,
+      "sha256": "ec6a910250e4b7bfa0b0951ed57344004e727e36a27057f7b2d0520d1251169e"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_gravel-5.mp3",
+      "bytes": 4557,
+      "sha256": "3d08efa966b49edda84c1376e6562108db0065af79c60729e10c962f3b90aa3b"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_jump-1.mp3",
       "bytes": 4845,
       "sha256": "3d7a47b16eac1121479a266d63f4fef7f6abaa48523bef92197e406faa82c978"
     },
     {
+      "path": "assets/fps/audio/riposte-s_jump-2.mp3",
+      "bytes": 3765,
+      "sha256": "27a9f91e12f1502520452ae3ff8ff669a6faa4f774125b7e725edac0dad16b5b"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_land-1.mp3",
       "bytes": 4149,
       "sha256": "c9d8a53244954e690f4644a47df46195819916b8f10a0a7bdb3d539db02a6875"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_land-2.mp3",
+      "bytes": 4125,
+      "sha256": "a5adda5569c53102aa510018c30959af414bc3c0014e581c645abc471322de19"
     },
     {
       "path": "assets/fps/audio/riposte-s_land_soft.mp3",
@@ -670,6 +775,26 @@
       "sha256": "ef5576bbcf9d5e06f447435ff7cdfdf2baa26e23f2ccc6f850fee37d9edc7e68"
     },
     {
+      "path": "assets/fps/audio/riposte-s_metal-2.mp3",
+      "bytes": 3237,
+      "sha256": "376ebf769464b0eaf2aa669bc1dac52a0ff36de3e0a48471a0dce8c738050887"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_metal-3.mp3",
+      "bytes": 3141,
+      "sha256": "7bebde0e20f7dd3a176cf1116b7955d5cfe200635056afe4fbe9127d4d6a0f8e"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_metal-4.mp3",
+      "bytes": 3381,
+      "sha256": "d2015cd8d045be0dc5a665dd2f378d87d58455bfc3373c611865c13355b57682"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_metal-5.mp3",
+      "bytes": 3333,
+      "sha256": "65fda4e34f05e5157d36a800547e13c648e1a44f8477039d41a07a5e09bb5c8b"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_slide_soft.mp3",
       "bytes": 8709,
       "sha256": "d91fe4155c4fb7ec3f94d307867d16e9ed922abd1700f0f52bd041e965ea8ef5"
@@ -680,14 +805,69 @@
       "sha256": "dff354e7ffc86ec3e10a7fa638cbf002c9c121734f8ec4003cd9e440409581c0"
     },
     {
+      "path": "assets/fps/audio/riposte-s_snow-2.mp3",
+      "bytes": 3261,
+      "sha256": "354c2281be8d1b19f722d062f31753b73074a2d8ebb6c36a345db36522fb0b47"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_snow-3.mp3",
+      "bytes": 2781,
+      "sha256": "f273857bf8977a63755e1ad5708e7ccb90c9a22381e733717f8de76adf9aee1b"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_snow-4.mp3",
+      "bytes": 3693,
+      "sha256": "ea295722a495c927bc020debfa8abe8c39f05fce11431814c899672d527b8352"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_snow-5.mp3",
+      "bytes": 4029,
+      "sha256": "02afb47262726eb917151db2bb75a0d53bf9d8821d3f2ae32ea6baed330762e6"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_water-1.mp3",
       "bytes": 5181,
       "sha256": "ed643637919ff6c70b7add438f09bd8ac5724b2b1b3d44aac2a1b9e41e16ef42"
     },
     {
+      "path": "assets/fps/audio/riposte-s_water-2.mp3",
+      "bytes": 5469,
+      "sha256": "c95d3cf63ecac24874d9515f132774c2ecc3d8eca086a191e41f94850c7e8f79"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_water-3.mp3",
+      "bytes": 4893,
+      "sha256": "9ee86530924bf0bb7f9489d841b645555eb611573276e77012f10a18032e0279"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_water-4.mp3",
+      "bytes": 5565,
+      "sha256": "8805c847765d463db38291c22ef69450331a13eea34eeea20a177277b24f0bc0"
+    },
+    {
       "path": "assets/fps/audio/riposte-s_wood-1.mp3",
       "bytes": 2637,
       "sha256": "f025b7d72a751fc09f757470f886462961ac9b705a56aefe7aa54a74004d3b95"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_wood-2.mp3",
+      "bytes": 2901,
+      "sha256": "a550f938871b74551c812ee63650fad7413e9929fd89a19499e6564dec23ff50"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_wood-3.mp3",
+      "bytes": 2949,
+      "sha256": "3dada2e4ee11976b17b6f028070ab541ab11a8641c3ebf8f66816a1c06d775fd"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_wood-4.mp3",
+      "bytes": 2925,
+      "sha256": "1de12f648add6ae6cb745e488059cdcb2ae9a586deca3fed0cb9919dc117d99b"
+    },
+    {
+      "path": "assets/fps/audio/riposte-s_wood-5.mp3",
+      "bytes": 3045,
+      "sha256": "bfc36a1a9655b7f156594f111eb3637a16be1822e98851715598c4bff57e91ff"
     },
     {
       "path": "assets/fps/audio/riposte-st_capture.mp3",
@@ -1386,13 +1566,13 @@
     },
     {
       "path": "fps/focus-hud.css",
-      "bytes": 17527,
-      "sha256": "87189927f3f107959bbd76c0f81d3a801547f3e52fdfb03a6b923f3981c730c0"
+      "bytes": 21839,
+      "sha256": "8b9d657c84655f3270dd9387ba1ae7ea4da7ad19f4bd19df12526271ab2fe51a"
     },
     {
       "path": "fps/hud.css",
-      "bytes": 43874,
-      "sha256": "ae8f44581cec4c5adb8686f87f1df3dc991c5772a66e7ae2714e6cfb266b96b5"
+      "bytes": 44142,
+      "sha256": "75455ce41af478a61b80ca6e76d38eb40991772b6ecbdb15baa5d00d4b815bfc"
     },
     {
       "path": "fps/icon-192.png",
@@ -1406,8 +1586,8 @@
     },
     {
       "path": "fps/index.html",
-      "bytes": 57768,
-      "sha256": "30c7ec8c9f599afabd26b58a7be9eebfe9e3f30ac6a9175e9154d437624525c8"
+      "bytes": 58226,
+      "sha256": "8f3bfa16286e4392e61b8a884f368c3fabbd7c7ff02cd87d4360c531f61a25b4"
     },
     {
       "path": "fps/lobby.css",
@@ -1456,8 +1636,8 @@
     },
     {
       "path": "fps/style.css",
-      "bytes": 28708,
-      "sha256": "ffd3b7c6e2de9b0b3b5f28020ec4a8d61e714068386bd2167214e61420e98056"
+      "bytes": 28692,
+      "sha256": "c7eed91bc8274b03cb65f49e22dfbb27d43a23c1ef08cbad0e3a50138fcf5633"
     },
     {
       "path": "fps/sw.js",
@@ -2757,7 +2937,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "64fc5e433cf303a9524ecda5ac28679234d368c5e53b8228de91c2afab7b967e"
+      "sha256": "5dbeba576691a8579d0a89e2fb3adb28cb437e650afecfd76ecc7dcf9fee23c6"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2777,7 +2957,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "fd0b1a091784962354ed23e10a2cc10ff469be17e47854f92dd8e613f8f8a2cc"
+      "sha256": "dc29918133d27c386e754504afec8b210f0ed263857a81d3ff9d9f38222a2cd0"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2786,8 +2966,8 @@
     },
     {
       "path": "shared/multiplayer/protocol.mjs",
-      "bytes": 1940,
-      "sha256": "38835ea83f7f095ec5dfb55c2e72ba5d9299def124d8340d9b01a3c4cb8ae322"
+      "bytes": 2489,
+      "sha256": "0afa38c210edaad3fb4ce1a81dbb79d376178cac652fb1b9dda507240c38c210"
     },
     {
       "path": "shared/multiplayer/replay.mjs",
@@ -2797,7 +2977,7 @@
     {
       "path": "shared/multiplayer/rules.mjs",
       "bytes": 4990,
-      "sha256": "611c99e30604f36b7a9effe2ac0ce89eee54060c66fcb816909b91ecc4d17037"
+      "sha256": "66f48195bb58ea22b03c14c7c5d834ff7de026b2130977b5575fdafe764167b2"
     },
     {
       "path": "shared/multiplayer/world.mjs",
@@ -2831,8 +3011,8 @@
     },
     {
       "path": "src/fps/action-rules.mjs",
-      "bytes": 15210,
-      "sha256": "236535822c5e5153b23e08f2db6a3824b0221337e01f71d9814a545709951599"
+      "bytes": 15231,
+      "sha256": "d890021852f43059ef4102e437f45d140bfc8ef426e708b296b04472e0137f4a"
     },
     {
       "path": "src/fps/action-visuals.mjs",
@@ -2851,8 +3031,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 91551,
-      "sha256": "0d93d8c245a53ab879c674852ee1e8efdcb143f31e5ab229fc0bb5ea5c574801"
+      "bytes": 91983,
+      "sha256": "ef7494752699c6aa6c64e2b41d943f0541ab12808eae9b66c05e3835fcb4fad1"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -2986,8 +3166,8 @@
     },
     {
       "path": "src/fps/combat-hud.mjs",
-      "bytes": 11841,
-      "sha256": "151519c1f773393a3b85533dc2ff36b8aa40e0ea06346747803aa92e8b387072"
+      "bytes": 12707,
+      "sha256": "02ccc43c2926f2ed35e75898baf6f3dab7027b13652acdf02a0d415a1803ebc2"
     },
     {
       "path": "src/fps/combat-visuals.mjs",
@@ -3006,8 +3186,8 @@
     },
     {
       "path": "src/fps/damage-feedback.mjs",
-      "bytes": 1548,
-      "sha256": "f5ce3a599d8aca3e9b0863e4907170a9ccea116350c9524dc3b4ed087185a669"
+      "bytes": 3159,
+      "sha256": "d0b362514d7040633c4efcfd2cabbfcfc2eaaf85341de6c252b01c9bce217c5b"
     },
     {
       "path": "src/fps/decor.mjs",
@@ -3023,6 +3203,11 @@
       "path": "src/fps/destructible-glass.mjs",
       "bytes": 2462,
       "sha256": "6aec04483c8a6d68f38c717348fdc12d6086d5d5d115ea06adc896faec5ccec7"
+    },
+    {
+      "path": "src/fps/direct-grenade.mjs",
+      "bytes": 2437,
+      "sha256": "3256027b81691cd0db37e2a3633d76bc65e662508373162e4027e71402c29c23"
     },
     {
       "path": "src/fps/domination-flags.mjs",
@@ -3091,8 +3276,8 @@
     },
     {
       "path": "src/fps/focus-hud.mjs",
-      "bytes": 8496,
-      "sha256": "5c39b10829e7f7fcf9084972b9d4a28418c2d16c1e9c025d35877e67bacab96f"
+      "bytes": 9138,
+      "sha256": "76a1b3f8422906703a55031a9a2872e19e2dda8ac658c6acb6520d78909af03a"
     },
     {
       "path": "src/fps/frame-time-window.mjs",
@@ -3121,8 +3306,8 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 51949,
-      "sha256": "c68a2e5e718a2e61e3439577a428fa802e4f2881268f23790d4236332ba179f4"
+      "bytes": 53934,
+      "sha256": "1df166466de5dc859efe5e69c3c4c2fb92d891b0992a5e925395a545bf9803bb"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
@@ -3163,6 +3348,11 @@
       "path": "src/fps/hud-shell.mjs",
       "bytes": 6978,
       "sha256": "1995b7b423fa1a4df21b433a5ce17639182320d69cce32c9e62741df69f7d6f9"
+    },
+    {
+      "path": "src/fps/injury-composite.mjs",
+      "bytes": 4280,
+      "sha256": "ccd38bf0df2544cfb39bb7c5cec77e6fad63154456fbad5c6b9843e0f0a9771f"
     },
     {
       "path": "src/fps/keyboard-bindings.mjs",
@@ -3236,18 +3426,18 @@
     },
     {
       "path": "src/fps/mobile-controls.mjs",
-      "bytes": 14359,
-      "sha256": "853ed0a28a69bebfd74fb339270b3bac04c3bad449be93e2363c7303b02c1b60"
+      "bytes": 15990,
+      "sha256": "d835be6daae42c638562b40ef84ea2976360f70ed5a9b31d7525d2789afa4d3f"
     },
     {
       "path": "src/fps/mobile-layout.mjs",
-      "bytes": 7744,
-      "sha256": "bc567c02a0cb56976c0b6beb496a1ddc7695350b11b392a69dff3479cd77005a"
+      "bytes": 7889,
+      "sha256": "2ba627bbb971822db4ca38d2d853f3e48fb15250c0934915b8560e0543db0adb"
     },
     {
       "path": "src/fps/mobile-profile.mjs",
-      "bytes": 5275,
-      "sha256": "e3e9c2319968c63fdd856374786b1c09fa9e5aa2016ed4bfc9e57878090e7ddf"
+      "bytes": 5486,
+      "sha256": "7f9d83b62dcf0b76df52163b7188c58ccdeec091f9892dc1817526302114f4b2"
     },
     {
       "path": "src/fps/model-primitives.mjs",
@@ -3261,8 +3451,8 @@
     },
     {
       "path": "src/fps/movement.mjs",
-      "bytes": 8714,
-      "sha256": "d58c1d58054e1c0dfc2a02e6dd4dce65e01fa320077e3bd99fb58dd83e3d7f16"
+      "bytes": 9963,
+      "sha256": "702fb9109e09b26b4bc25a0453a809584e4918f034d9954ac7458ce71884cd5b"
     },
     {
       "path": "src/fps/navigation.mjs",
@@ -3296,8 +3486,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 53260,
-      "sha256": "fa3279ea75e892caabbd3dae5afcf8441f1fbb240d5a0feda8568fc9a895758e"
+      "bytes": 55509,
+      "sha256": "405e84761b490ecf6b843f9745b64e331b1536fe54b7f481aa6915873b3dc5db"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -3316,8 +3506,8 @@
     },
     {
       "path": "src/fps/options-menu.mjs",
-      "bytes": 7282,
-      "sha256": "5834803190804d0550b30ebef721d215efdec5a26c9b590de06ef28e0c3a7f5e"
+      "bytes": 7322,
+      "sha256": "38ad120e46e0f30bba79c1ca6d02ab1017ac3e81b287d3a9cd3e432bf12ed197"
     },
     {
       "path": "src/fps/physics.mjs",
@@ -3416,8 +3606,8 @@
     },
     {
       "path": "src/fps/reference-world.mjs",
-      "bytes": 7129,
-      "sha256": "8a9eaf793c284b9533b35ff3338b601453dc0c9fe033241e42365485ecf4e113"
+      "bytes": 7446,
+      "sha256": "250f5aa641993c38d186be385d97e151e336b3dc3afe239c39d4189d501225f8"
     },
     {
       "path": "src/fps/reload-foley.mjs",
@@ -3431,8 +3621,8 @@
     },
     {
       "path": "src/fps/render-engine.mjs",
-      "bytes": 35940,
-      "sha256": "298e25f4c235a7749a1be8d64cf610e254937e9f0660bc193821327779e1da7c"
+      "bytes": 35827,
+      "sha256": "92e4db38c83595cae9096752be932b946a4a9ad957bb79f257a3f81d7e0709c9"
     },
     {
       "path": "src/fps/render-surface.mjs",
@@ -3441,8 +3631,8 @@
     },
     {
       "path": "src/fps/render.mjs",
-      "bytes": 31371,
-      "sha256": "bf974151474c40782ed9b419c659d1754d627a6749ed278109338bb5f9e94e58"
+      "bytes": 32033,
+      "sha256": "cf126a55b574a930fb1484f07789ea59b46da2c52cedf174c199fe5d8845e30d"
     },
     {
       "path": "src/fps/replay-playback.mjs",
@@ -3466,13 +3656,13 @@
     },
     {
       "path": "src/fps/riposte-audio.mjs",
-      "bytes": 16506,
-      "sha256": "1be7b383206749f9279a8bc0dd72002a60277ef9ae0bf79c2201a8c8641f9bc9"
+      "bytes": 17119,
+      "sha256": "591d2e8599865846f95e79d53f48b8f55b4000507754a96778881effab504bc1"
     },
     {
       "path": "src/fps/riposte-cues.mjs",
-      "bytes": 3092,
-      "sha256": "85f4ef786cb73eb9c11167525c28d6d4b84c2412a1263dc6a56f7c177617bb69"
+      "bytes": 4966,
+      "sha256": "c951eb36f3af82b628f99ad1ebb7962383d58480f5b575ed23b0faf007ffeb4c"
     },
     {
       "path": "src/fps/riposte-fps-math.mjs",
@@ -3531,8 +3721,8 @@
     },
     {
       "path": "src/fps/rush.mjs",
-      "bytes": 4721,
-      "sha256": "0a471c414c3caf7370b392189673378a432de9f44cd34c4910fa391e39b71d41"
+      "bytes": 4767,
+      "sha256": "c84723d0bc9b6f76e8c628ec2e7b309b912cde56cd123c5edaf28ecddbea3d6d"
     },
     {
       "path": "src/fps/shot-audio.mjs",
@@ -3571,8 +3761,8 @@
     },
     {
       "path": "src/fps/spawn-preparation.mjs",
-      "bytes": 12578,
-      "sha256": "d6afb2a201d88e5b0fb97586654088d1575e7672b082365661ff55bc8b1f7cb4"
+      "bytes": 12639,
+      "sha256": "9732e52e12cb4960ef3f4271d5ccbabe528d5a6448c42f67a304c9a7f7cf9854"
     },
     {
       "path": "src/fps/start-elevators.mjs",
@@ -3611,8 +3801,8 @@
     },
     {
       "path": "src/fps/tactical-controls.mjs",
-      "bytes": 12512,
-      "sha256": "7be33de8b51d52c99883baa42bccbcf405c64599e32dfa1ccfbfc18f5d95875d"
+      "bytes": 12880,
+      "sha256": "505ed92d4023a50ac055e5a9f093f951ef52c2d5c1772442df1357919c970fdf"
     },
     {
       "path": "src/fps/tactical-map.mjs",
@@ -3990,7 +4180,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82600697,
+  "bytes": 82760651,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",
@@ -4387,8 +4577,8 @@
   },
   "contentCatalog": {
     "version": 1,
-    "digest": "9ce044aee7fbec70bad06447b17a8acb6d39087e9ffa6b2b104e3dfa7a13702d",
-    "entries": 201,
+    "digest": "9f9e7c33c1265bb1eece31de4efe41034dbaa2895926e425dafdb749d0cf142e",
+    "entries": 238,
     "managedFiles": [
       "assets/fps/audio/riposte-b_fall-1.mp3",
       "assets/fps/audio/riposte-g_sup_far-1.mp3",
@@ -4413,17 +4603,53 @@
       "assets/fps/audio/riposte-p_hurt-1.mp3",
       "assets/fps/audio/riposte-s_concrete-1.mp3",
       "assets/fps/audio/riposte-s_concrete-2.mp3",
+      "assets/fps/audio/riposte-s_concrete-3.mp3",
+      "assets/fps/audio/riposte-s_concrete-4.mp3",
+      "assets/fps/audio/riposte-s_concrete-5.mp3",
+      "assets/fps/audio/riposte-s_concrete-6.mp3",
       "assets/fps/audio/riposte-s_dirt-1.mp3",
+      "assets/fps/audio/riposte-s_dirt-2.mp3",
+      "assets/fps/audio/riposte-s_dirt-3.mp3",
+      "assets/fps/audio/riposte-s_dirt-4.mp3",
+      "assets/fps/audio/riposte-s_dirt-5.mp3",
       "assets/fps/audio/riposte-s_gear-1.mp3",
+      "assets/fps/audio/riposte-s_gear-2.mp3",
+      "assets/fps/audio/riposte-s_gear-3.mp3",
+      "assets/fps/audio/riposte-s_gear-4.mp3",
       "assets/fps/audio/riposte-s_grass-1.mp3",
+      "assets/fps/audio/riposte-s_grass-2.mp3",
+      "assets/fps/audio/riposte-s_grass-3.mp3",
+      "assets/fps/audio/riposte-s_grass-4.mp3",
+      "assets/fps/audio/riposte-s_grass-5.mp3",
       "assets/fps/audio/riposte-s_gravel-1.mp3",
+      "assets/fps/audio/riposte-s_gravel-2.mp3",
+      "assets/fps/audio/riposte-s_gravel-3.mp3",
+      "assets/fps/audio/riposte-s_gravel-4.mp3",
+      "assets/fps/audio/riposte-s_gravel-5.mp3",
       "assets/fps/audio/riposte-s_jump-1.mp3",
+      "assets/fps/audio/riposte-s_jump-2.mp3",
       "assets/fps/audio/riposte-s_land-1.mp3",
+      "assets/fps/audio/riposte-s_land-2.mp3",
       "assets/fps/audio/riposte-s_land_soft.mp3",
       "assets/fps/audio/riposte-s_metal-1.mp3",
+      "assets/fps/audio/riposte-s_metal-2.mp3",
+      "assets/fps/audio/riposte-s_metal-3.mp3",
+      "assets/fps/audio/riposte-s_metal-4.mp3",
+      "assets/fps/audio/riposte-s_metal-5.mp3",
       "assets/fps/audio/riposte-s_snow-1.mp3",
+      "assets/fps/audio/riposte-s_snow-2.mp3",
+      "assets/fps/audio/riposte-s_snow-3.mp3",
+      "assets/fps/audio/riposte-s_snow-4.mp3",
+      "assets/fps/audio/riposte-s_snow-5.mp3",
       "assets/fps/audio/riposte-s_water-1.mp3",
+      "assets/fps/audio/riposte-s_water-2.mp3",
+      "assets/fps/audio/riposte-s_water-3.mp3",
+      "assets/fps/audio/riposte-s_water-4.mp3",
       "assets/fps/audio/riposte-s_wood-1.mp3",
+      "assets/fps/audio/riposte-s_wood-2.mp3",
+      "assets/fps/audio/riposte-s_wood-3.mp3",
+      "assets/fps/audio/riposte-s_wood-4.mp3",
+      "assets/fps/audio/riposte-s_wood-5.mp3",
       "assets/fps/audio/riposte-st_capture.mp3",
       "assets/fps/audio/riposte-st_lost.mp3",
       "assets/fps/audio/riposte-st_ready.mp3",

@@ -1,0 +1,974 @@
+{
+  "before": {
+    "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+    "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+    "dateUTC": "2026-12-02T21:37:58.286Z",
+    "browser": "156.0.8078.79",
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "master": 0.55,
+    "movementTakes": 14,
+    "twoClientTransport": {
+      "nearRecording": "online-desktop-carpet-observer",
+      "farDistance": 51.11082320456558,
+      "localMovementPackets": 4,
+      "farMovementPackets": 4,
+      "playback": {
+        "repeatedId": 52,
+        "repeatVoices": 0
+      }
+    },
+    "recordings": {
+      "before-solo-desktop-carpet.ogg": {
+        "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "durationSeconds": 7.648,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -10.04,
+        "pcmRmsDbFS": -34.32,
+        "leftMinusRightRmsDbFS": -77.31,
+        "movementEventsPresented": 15,
+        "uniqueIdentities": 15,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 4,
+          "rush": 4,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 4,
+          "slide": 0,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.0,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.245,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 1.739,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 3.385
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 2.88,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -3.885
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 3.445,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -3.885
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 4.779,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -3.885
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 5.941,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 2.076
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 6.592,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 5.762
+          }
+        ],
+        "sha256": "d7053cb327006bcfd4705f365d73020b56791efb44e04c26d9fd8a6e7e294fd6"
+      },
+      "before-solo-touch-concrete.ogg": {
+        "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "durationSeconds": 10.768,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -10.24,
+        "pcmRmsDbFS": -34.33,
+        "leftMinusRightRmsDbFS": -82.66,
+        "movementEventsPresented": 22,
+        "uniqueIdentities": 22,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "slow stick": 7,
+          "walk": 4,
+          "rush": 4,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 3,
+          "slide": 1,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.021,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -47.5
+          },
+          {
+            "phase": "slow stick",
+            "startSeconds": 0.363,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -47.5
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 3.029,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -43.59
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 4.48,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -38.42
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 5.712,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.644
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 6.296,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.644
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 8.011,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.644
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 9.045,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -36.503
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 9.707,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -40.362
+          }
+        ],
+        "sha256": "a574463396502a1808a907a150831a82cf4018be183fd2a4367a614fec83ecdd"
+      },
+      "before-solo-touch-metal.ogg": {
+        "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "durationSeconds": 11.829,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -8.09,
+        "pcmRmsDbFS": -34.17,
+        "leftMinusRightRmsDbFS": -82.75,
+        "movementEventsPresented": 24,
+        "uniqueIdentities": 24,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "slow stick": 7,
+          "walk": 4,
+          "rush": 5,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 4,
+          "slide": 1,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.021,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 8.5
+          },
+          {
+            "phase": "slow stick",
+            "startSeconds": 0.32,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 8.5
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 2.869,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 4.59
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 4.373,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": -0.453
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 5.696,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.877
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 6.432,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.877
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 8.405,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.877
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 9.6,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 1.801
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 10.699,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": -3.73
+          }
+        ],
+        "sha256": "d9cf2cf66f79b1c21486474643504bd45bc55f327999225378f937ecbc352283"
+      },
+      "before-online-desktop-carpet.ogg": {
+        "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "durationSeconds": 8.885,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -10.35,
+        "pcmRmsDbFS": -34.7,
+        "leftMinusRightRmsDbFS": -83.18,
+        "movementEventsPresented": 18,
+        "uniqueIdentities": 18,
+        "movementMessagesReceived": 18,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 6,
+          "rush": 4,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 3,
+          "slide": 2,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.0,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.267,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 2.368,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 4.936
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 3.669,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 0.352
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 4.267,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 0.546
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 5.717,
+            "xMetres": 36.924,
+            "floorYMetres": 0.0,
+            "zMetres": 0.546
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 6.613,
+            "xMetres": 36.924,
+            "floorYMetres": 0.0,
+            "zMetres": 4.072
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 7.84,
+            "xMetres": 36.924,
+            "floorYMetres": 0.0,
+            "zMetres": 9.335
+          }
+        ],
+        "sha256": "6e7c9e64d40bf09a4ae4d3657b417caf798cfe124f5d5541fb4da0aa49b63a71"
+      },
+      "before-online-desktop-carpet-observer.ogg": {
+        "revision": "6cbd53c5c26e612b333ffeea3ca22fcb98386263",
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "durationSeconds": 10.165,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -25.6,
+        "pcmRmsDbFS": -51.6,
+        "leftMinusRightRmsDbFS": -51.74,
+        "movementEventsPresented": 18,
+        "uniqueIdentities": 18,
+        "movementMessagesReceived": 18,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 6,
+          "rush": 4,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 3,
+          "slide": 2,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.021,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.277,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 2.379,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 3.691,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 4.299,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 5.707,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 6.624,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 7.851,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          }
+        ],
+        "sha256": "b7925f5940eed85693919c652e4ba044d62acecd784722b8ea705d8658067a2c"
+      }
+    }
+  },
+  "after": {
+    "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+    "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+    "dateUTC": "2026-12-02T22:17:20.519Z",
+    "browser": "156.0.8078.79",
+    "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "master": 0.55,
+    "movementTakes": 50,
+    "twoClientTransport": {
+      "nearRecording": "online-desktop-carpet-observer",
+      "farDistance": 51.09454531991022,
+      "localMovementPackets": 1,
+      "farMovementPackets": 0,
+      "playback": {
+        "repeatedId": 62,
+        "repeatVoices": 0,
+        "oldLifeVoices": 0,
+        "oldEpochVoices": 0,
+        "delayedVoices": 0,
+        "delayedDiscarded": 1
+      }
+    },
+    "recordings": {
+      "after-solo-desktop-carpet.ogg": {
+        "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "durationSeconds": 7.563,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -10.05,
+        "pcmRmsDbFS": -34.96,
+        "leftMinusRightRmsDbFS": -88.21,
+        "movementEventsPresented": 11,
+        "uniqueIdentities": 11,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 3,
+          "rush": 2,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 3,
+          "slide": 0,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.0,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.245,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 1.739,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 3.245
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 2.901,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -4.273
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 3.477,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -4.273
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 4.864,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": -4.273
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 6.069,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 1.803
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 6.539,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 4.755
+          }
+        ],
+        "sha256": "f59dcecaaa226379bf071d99909c40a6e2371b6a037aa3f711f23500df8ecc0c"
+      },
+      "after-solo-touch-concrete.ogg": {
+        "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "durationSeconds": 10.773,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -8.92,
+        "pcmRmsDbFS": -36.37,
+        "leftMinusRightRmsDbFS": -83.21,
+        "movementEventsPresented": 12,
+        "uniqueIdentities": 12,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "slow stick": 2,
+          "walk": 2,
+          "rush": 3,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 2,
+          "slide": 0,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.043,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -47.5
+          },
+          {
+            "phase": "slow stick",
+            "startSeconds": 0.352,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -47.5
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 2.997,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -43.563
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 4.437,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -38.4
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 5.739,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.516
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 6.336,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.516
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 8.085,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -30.516
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 9.088,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -36.266
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 9.728,
+            "xMetres": -25.5,
+            "floorYMetres": 0,
+            "zMetres": -40.095
+          }
+        ],
+        "sha256": "d257d2002ed3212906f626e36d47c9ddcaf1223a2484b495677577c035aa7aaf"
+      },
+      "after-solo-touch-metal.ogg": {
+        "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "durationSeconds": 11.019,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -9.91,
+        "pcmRmsDbFS": -36.8,
+        "leftMinusRightRmsDbFS": -86.99,
+        "movementEventsPresented": 13,
+        "uniqueIdentities": 13,
+        "movementMessagesReceived": 0,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "slow stick": 2,
+          "walk": 3,
+          "rush": 2,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 3,
+          "slide": 0,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.021,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 8.5
+          },
+          {
+            "phase": "slow stick",
+            "startSeconds": 0.309,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 8.5
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 2.869,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 4.616
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 4.373,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": -0.513
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 5.611,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.323
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 6.24,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.323
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 7.979,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 7.323
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 9.056,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": 1.247
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 9.899,
+            "xMetres": -25.5,
+            "floorYMetres": 0.4,
+            "zMetres": -3.341
+          }
+        ],
+        "sha256": "23a70e20a8da8bb0e937cfe4b84aca7779278458d68567cb5ef0906f06630cae"
+      },
+      "after-online-desktop-carpet.ogg": {
+        "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "durationSeconds": 9.28,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -10.18,
+        "pcmRmsDbFS": -35.42,
+        "leftMinusRightRmsDbFS": -85.24,
+        "movementEventsPresented": 10,
+        "uniqueIdentities": 10,
+        "movementMessagesReceived": 10,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 2,
+          "rush": 2,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 1,
+          "slide": 2,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.053,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.309,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 9.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 2.229,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 5.057
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 3.723,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 0.515
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 4.32,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 0.515
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 5.685,
+            "xMetres": 36.924,
+            "floorYMetres": -0.0,
+            "zMetres": 0.515
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 6.837,
+            "xMetres": 36.924,
+            "floorYMetres": 0,
+            "zMetres": 3.987
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 8.203,
+            "xMetres": 36.924,
+            "floorYMetres": -0.0,
+            "zMetres": 10.183
+          }
+        ],
+        "sha256": "4c8d46d45e9cef2875390c6b559a592819f7051ca918b308e993fa3a717c7f4f"
+      },
+      "after-online-desktop-carpet-observer.ogg": {
+        "revision": "e591ac0ceafa96cff256f8fbfdbe6c8f462a545b",
+        "build": "e1909f603acc4b4aaf3facabe4def1ecfb6917685a2ea9ca68b36d9cc7154407",
+        "durationSeconds": 10.528,
+        "rateHz": 48000,
+        "channels": 2,
+        "codec": "opus",
+        "pcmPeakDbFS": -23.2,
+        "pcmRmsDbFS": -51.69,
+        "leftMinusRightRmsDbFS": -53.3,
+        "movementEventsPresented": 10,
+        "uniqueIdentities": 10,
+        "movementMessagesReceived": 10,
+        "fallbackCount": 0,
+        "footfallsDuringInputStages": {
+          "settled": 0,
+          "walk": 2,
+          "rush": 2,
+          "stop": 0,
+          "jump and land": 0,
+          "rush return": 1,
+          "slide": 2,
+          "settled after slide": 0
+        },
+        "route": [
+          {
+            "phase": "settled",
+            "startSeconds": 0.011,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "walk",
+            "startSeconds": 0.331,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "rush",
+            "startSeconds": 2.165,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "stop",
+            "startSeconds": 3.723,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "jump and land",
+            "startSeconds": 4.341,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "rush return",
+            "startSeconds": 5.675,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "slide",
+            "startSeconds": 6.944,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          },
+          {
+            "phase": "settled after slide",
+            "startSeconds": 8.181,
+            "xMetres": 35.324,
+            "floorYMetres": 0,
+            "zMetres": 4.125
+          }
+        ],
+        "sha256": "0d0a0a8e649dc68ae7b0dc802d1f1ab4b477dd11b5e9532324d1d5f9bb767a3a"
+      }
+    }
+  },
+  "identicalBaseAndFinalSimulation": {
+    "map": "Floor 5",
+    "seed": 331,
+    "FPS": 60,
+    "physicsTraceFields": [
+      "x",
+      "y",
+      "z",
+      "verticalSpeed",
+      "grounded",
+      "height",
+      "rushing",
+      "slideUntil",
+      "distanceWalked"
+    ],
+    "hearingTraceFields": [
+      "tick",
+      "type",
+      "movementModeForStepOrRustle",
+      "actorId",
+      "team",
+      "x",
+      "y",
+      "z",
+      "time"
+    ],
+    "actors": [
+      {
+        "type": "human",
+        "steps": 330,
+        "physicsSHA256": "5c68ea1d332e109366c13f5663acfde814d32ac2feed77b8859aad0ec0cc8321",
+        "hearingSHA256": "027b4256b210c47d37d3a25911ace7ea68e1ce39cbf9830024d5e0b586c46b3d",
+        "logicalEvents": {
+          "step": 11,
+          "jump": 1,
+          "land": 1
+        },
+        "nextGameplayRandom": 0.01254540542140603
+      },
+      {
+        "type": "bot",
+        "steps": 330,
+        "physicsSHA256": "4f613676c8999c9c5855d1f7d3c3845fcdb20d60d871cbc4e48c804805fcb235",
+        "hearingSHA256": "c11b589401e76aae8540f975f422188fc896bc3e61474848726f0c88d98dc5e3",
+        "logicalEvents": {
+          "step": 11,
+          "rustle": 5,
+          "jump": 1,
+          "land": 1
+        },
+        "nextGameplayRandom": 0.7925757651682943
+      }
+    ]
+  }
+}

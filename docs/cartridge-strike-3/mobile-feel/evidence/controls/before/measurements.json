@@ -1,0 +1,759 @@
+{
+  "browser": "156.0.8078.79",
+  "baseline": true,
+  "method": "Real Solo renderer, emulated touch and controlled Floor 5 inventory.",
+  "surfaces": [
+    {
+      "surface": "short-landscape",
+      "width": 844,
+      "height": 328,
+      "errors": [],
+      "views": {
+        "hud": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": false,
+            "panel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "canvas": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "expanded": false
+        },
+        "more": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "CLOSE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            },
+            "buy": {
+              "text": "BUY",
+              "box": [
+                21,
+                73,
+                72,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.",
+              "box": [
+                101,
+                73,
+                72,
+                48
+              ]
+            },
+            "sneak": {
+              "text": "SNEAK",
+              "box": [
+                21,
+                129,
+                72,
+                48
+              ]
+            },
+            "drop": {
+              "text": "DROP",
+              "box": [
+                101,
+                129,
+                72,
+                48
+              ]
+            },
+            "karta": {
+              "text": "MAP",
+              "box": [
+                21,
+                185,
+                72,
+                48
+              ]
+            },
+            "rush": {
+              "text": "RUSH",
+              "box": [
+                101,
+                185,
+                72,
+                48
+              ]
+            },
+            "inspect": {
+              "text": "INSPECT",
+              "box": [
+                21,
+                241,
+                72,
+                48
+              ]
+            },
+            "resultat": {
+              "text": "STATS",
+              "box": [
+                101,
+                241,
+                72,
+                48
+              ]
+            }
+          },
+          "drawer": [
+            "BUY",
+            "GREN.",
+            "SNEAK",
+            "DROP",
+            "MAP",
+            "RUSH",
+            "INSPECT",
+            "STATS"
+          ],
+          "map": {
+            "visible": false,
+            "panel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "canvas": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "expanded": false
+        },
+        "map": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                780,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                704,
+                270,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                704,
+                198,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                776,
+                198,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                640,
+                198,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                776,
+                134,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              12,
+              64,
+              260.2,
+              208
+            ],
+            "canvas": [
+              23,
+              94.6,
+              238.2,
+              168
+            ],
+            "size": [
+              448,
+              316
+            ],
+            "location": "Sector K"
+          },
+          "expanded": true
+        }
+      },
+      "game": {
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "weapon": "smg",
+        "inventory": [
+          [
+            "he",
+            1
+          ],
+          [
+            "flash",
+            1
+          ],
+          [
+            "smoke",
+            1
+          ]
+        ],
+        "hud": "clean"
+      }
+    },
+    {
+      "surface": "portrait",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "views": {
+        "hud": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": false,
+            "panel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "canvas": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "expanded": false
+        },
+        "more": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "CLOSE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            },
+            "buy": {
+              "text": "BUY",
+              "box": [
+                21,
+                73,
+                72,
+                48
+              ]
+            },
+            "grenade": {
+              "text": "GREN.",
+              "box": [
+                101,
+                73,
+                72,
+                48
+              ]
+            },
+            "sneak": {
+              "text": "SNEAK",
+              "box": [
+                21,
+                129,
+                72,
+                48
+              ]
+            },
+            "drop": {
+              "text": "DROP",
+              "box": [
+                101,
+                129,
+                72,
+                48
+              ]
+            },
+            "karta": {
+              "text": "MAP",
+              "box": [
+                21,
+                185,
+                72,
+                48
+              ]
+            },
+            "rush": {
+              "text": "RUSH",
+              "box": [
+                101,
+                185,
+                72,
+                48
+              ]
+            },
+            "inspect": {
+              "text": "INSPECT",
+              "box": [
+                21,
+                241,
+                72,
+                48
+              ]
+            },
+            "resultat": {
+              "text": "STATS",
+              "box": [
+                101,
+                241,
+                72,
+                48
+              ]
+            }
+          },
+          "drawer": [
+            "BUY",
+            "GREN.",
+            "SNEAK",
+            "DROP",
+            "MAP",
+            "RUSH",
+            "INSPECT",
+            "STATS"
+          ],
+          "map": {
+            "visible": false,
+            "panel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "canvas": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "size": [
+              224,
+              158
+            ],
+            "location": "Sector K"
+          },
+          "expanded": false
+        },
+        "map": {
+          "controls": {
+            "pause": {
+              "text": "PAUSE",
+              "box": [
+                326,
+                12,
+                52,
+                44
+              ]
+            },
+            "weapon": {
+              "text": "WEAPON",
+              "box": [
+                250,
+                786,
+                56,
+                48
+              ]
+            },
+            "jump": {
+              "text": "JUMP",
+              "box": [
+                250,
+                714,
+                56,
+                56
+              ]
+            },
+            "crouch": {
+              "text": "CROUCH",
+              "box": [
+                322,
+                714,
+                56,
+                56
+              ]
+            },
+            "interact": {
+              "text": "USE",
+              "box": [
+                186,
+                714,
+                56,
+                56
+              ]
+            },
+            "aim": {
+              "text": "AIM",
+              "box": [
+                322,
+                650,
+                56,
+                56
+              ]
+            },
+            "mobile-more": {
+              "text": "MORE",
+              "box": [
+                12,
+                12,
+                52,
+                44
+              ]
+            }
+          },
+          "drawer": [],
+          "map": {
+            "visible": true,
+            "panel": [
+              12,
+              68,
+              366,
+              284.2
+            ],
+            "canvas": [
+              23,
+              98.6,
+              344,
+              242.6
+            ],
+            "size": [
+              448,
+              316
+            ],
+            "location": "Sector K"
+          },
+          "expanded": true
+        }
+      },
+      "game": {
+        "build": "355e232001abe84010f9c115101e592852c37aae394bc9a764c047cf0ebc8f84",
+        "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+        "weapon": "smg",
+        "inventory": [
+          [
+            "he",
+            1
+          ],
+          [
+            "flash",
+            1
+          ],
+          [
+            "smoke",
+            1
+          ]
+        ],
+        "hud": "clean"
+      }
+    }
+  ]
+}

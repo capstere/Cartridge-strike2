@@ -19,7 +19,7 @@ export function beginBufferedSlide(actor,input,time,dt,runSpeed){
   actor.crouchHeld=!!input.crouch;
   if(actor.slideUntil && time>=actor.slideUntil)endSlide(actor,time);
   if(input.aim || input.fire || input.fireEdge || input.firePress || input.sneak || input.interact ||
-      input.reload || actor.pendingShot || actor.reloadUntil>time || actor.action || actor.cartridge || forward<0){
+      input.reload || actor.pendingShot || actor.reloadUntil>time || actor.action || actor.cartridge || actor.directGrenade || forward<0){
     actor.slideBuffer=0;
     return false;
   }
@@ -60,7 +60,7 @@ export function stickRush(wasRunning, distance, forward) {
 }
 
 export function wantsRush(actor,input,forward,time) {
-  if(input.fire || input.aim || actor.pendingShot) actor.rushResumeAt=time+RUSH.shoulderTime;
+  if(input.fire || input.aim || actor.pendingShot || actor.directGrenade) actor.rushResumeAt=time+RUSH.shoulderTime;
   return !!input.sprint && forward>.3 && actor.onGround && !actor.crouching && !input.sneak &&
     !input.jump && !actor.action && time >= (actor.rushResumeAt || 0);
 }

@@ -1,5 +1,6 @@
 import {RoomReplays} from './room-replays.mjs';
 import {receiveBonus,flushBonuses} from './bonus-channel.mjs';
+import {movementSoundRange} from '../src/fps/movement.mjs';
 import {queueShot,interruptRush} from '../src/fps/rush.mjs';
 import {Room,ServerError} from '@colyseus/core';
 import {createHash,timingSafeEqual,randomBytes} from 'node:crypto';
@@ -13,7 +14,7 @@ import {equipEndless,onlinePrimaries,respawnActor,respawnPoint} from '../src/fps
 import {zombiePosition} from '../src/fps/zombie-poses.mjs';
 import {projectClassic} from './classic-round.mjs';
 import {DEFAULT_NETWORK_BOT_DIFFICULTY,ROOM_CAPACITY,RECONNECT_SECONDS,copyPose,safeName} from '../shared/multiplayer/rules.mjs';
-import {checkContract,TEAM_COMMS_TYPE,validateNetworkInput,wireInput} from '../shared/multiplayer/protocol.mjs';
+import {SPECTATOR_LISTENER_TYPE,DIRECT_GRENADE_TYPE,actorCommandScope,sameActorCommandScope,checkContract,TEAM_COMMS_TYPE,validateNetworkInput,wireInput} from '../shared/multiplayer/protocol.mjs';
 import {CONTRACT,MAP_CONTRACTS} from '../shared/multiplayer/build.mjs';
 import {publicOutfitId} from '../src/fps/operator-outfits.mjs';
 import {NetworkInput,ActorState,ZoneState,HandlingState,RoomState,DropState,SmokeState,GrenadeState,ResidentState,RocketState} from './network-schema.mjs';
@@ -133,6 +134,15 @@ export class NetworkRoom extends Room {
       seat.actor.bonusRequest=null;this.sim.game.interruptCartridge(seat.actor);seat.holdThrow=false;seat.actor.waitTriggerRelease=false;interruptRush(seat.actor,this.sim.game.state.time);seat.enabled=message.enabled;seat.interactUntil=0;seat.actor.action=null;seat.aim=false;seat.trigger=false;seat.actor.aimAmount=0;this.inputs.get(client.sessionId).clear();
       if(!seat.enabled)this.teamComms.prune();
     });
+    this.onMessage(SPECTATOR_LISTENER_TYPE,(client,message)=>{
+      const seat=this.seats.get(client.sessionId), actor=seat?.actor;
+      if(!seat?.ready || !seat.connected || seat.client!==client || !actor || actor.alive ||
+          this.state.phase!=='active' || this.state.mode==='ffa' ||
+          !sameActorCommandScope(message,actorCommandScope(this.state,actor)))return;
+      const subject=this.sim.game.actors.find(a=>a.id===message.subject && a.alive && a.team===actor.team);
+      seat.audioSubject=subject ? {id:subject.id,scope:actorCommandScope(this.state,actor)} : null;
+    });
+    this.onMessage(DIRECT_GRENADE_TYPE,(client,message)=>this.directGrenade(client,message));
     this.onMessage('select',(client,m)=>{
       const s=this.seats.get(client.sessionId);
       if(!s?.enabled||!s.ready||!s.connected||s.client!==client||!s.actor.alive||this.state.phase!=='active'||
@@ -410,17 +420,72 @@ export class NetworkRoom extends Room {
         return {...e,round:this.state.round,matchId:this.state.matchId,worldRevision:this.state.worldRevision,eventId:e.serial,tick:this.sim.tickNumber,lifeId:e.lifeId??actor?.lifeId??0,sourceLifeId:e.sourceLifeId??source?.lifeId??0,controlEpoch:e.controlEpoch??actor?.controlEpoch??0,sourceControlEpoch:e.sourceControlEpoch??source?.controlEpoch??0,
           actionId:e.actionId||this.tickActions.get(e.sourceId||e.actorId)||''};
       });
-      this.metrics.events+=wire.length;this.broadcast('events',wire,{afterNextPatch:true});
+      this.metrics.events+=wire.length;this.sendGameEvents(wire);
     }
     if(this.metrics.ticks%60===0&&this.state.actors.size<ROOM_CAPACITY)this.fillVacancies();
     this.metrics.ticks++;
+  }
+  sendGameEvents(events) {
+    if (!events.some(event=>movementSoundRange(event.type))) {
+      this.broadcast('events',events,{afterNextPatch:true});
+      return;
+    }
+    for (const client of this.clients) {
+      const seat=this.seats.get(client.sessionId), actor=seat?.actor;
+      let listener=actor;
+      if (actor && !actor.alive && this.state.mode!=='ffa' && seat.audioSubject &&
+          sameActorCommandScope(seat.audioSubject.scope,actorCommandScope(this.state,actor))) {
+        listener=this.sim.game.actors.find(a=>a.id===seat.audioSubject.id && a.alive && a.team===actor.team) || actor;
+      }
+      const audible=events.filter(event=>{
+        const range=movementSoundRange(event.type);
+        if (!range) return true;
+        if (!seat?.ready || !seat.connected || !listener) return false;
+        if (event.actorId===listener.id) return true;
+        const dy=event.y-(listener.y+listener.height-.12);
+        return (event.x-listener.x)**2 + dy**2 + (event.z-listener.z)**2 <= range**2;
+      });
+      if(audible.length)client.send('events',audible,{afterNextPatch:true});
+    }
+  }
+  directGrenade(client, message) {
+    const seat=this.seats.get(client.sessionId), actor=seat?.actor;
+    if (!seat?.connected || seat.client!==client || !actor || !message ||
+        !Number.isSafeInteger(message.serial) || message.serial<1 || message.serial>0xffffffff ||
+        !['he','smoke','flash'].includes(message.type) ||
+        !sameActorCommandScope(message,actorCommandScope(this.state,actor))) return;
+    const {phase,type,serial}=message;
+    if (phase!=='press') {
+      if (phase==='release' || phase==='cancel') this.sim.game.directGrenadeCommand(phase,type,serial,actor);
+      return;
+    }
+    if (sameActorCommandScope(seat.lastGrenadeCommand,message) && serial<=seat.lastGrenadeCommand.serial) return;
+    const command={...actorCommandScope(this.state,actor),type,serial};
+    seat.lastGrenadeCommand=command;
+    const accepted=seat.ready && seat.enabled && !seat.pending && actor.alive &&
+      this.state.phase==='active' && (!this.classic || this.state.roundPhase==='active') &&
+      this.sim.game.directGrenadeCommand('press',type,serial,actor);
+    if (accepted) {
+      this.inputs.get(client.sessionId).clear();
+      seat.trigger=seat.holdThrow=seat.aim=false;
+      seat.directGrenadeReply=command;
+    }
+    client.send(DIRECT_GRENADE_TYPE,{...command,status:accepted?'selected':'rejected'});
   }
   broadcastPatch(){
     const patched=super.broadcastPatch();
     this.replays?.flush();
     // A private signal needs the recipient's latest schema and the original socket.
     this.teamComms?.flush();
-    if(this.seats)flushBonuses(this);
+    if(this.seats){
+      flushBonuses(this);
+      for(const seat of this.seats.values()){
+        const command=seat.directGrenadeReply;
+        if(!command || seat.actor?.directGrenade?.serial===command.serial)continue;
+        seat.directGrenadeReply=null;
+        if(seat.connected && seat.client)seat.client.send(DIRECT_GRENADE_TYPE,{...command,status:'finished'});
+      }
+    }
     return patched;
   }
   project() {

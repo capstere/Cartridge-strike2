@@ -36,19 +36,18 @@ export async function captureCartridges(page,out){
       Object.assign(p,{x:36.9236,y:0,z:14.27635,onGround:true,vy:0});
       f.step({yaw:Math.PI,pitch:.15},1/60);
     });
-    const fire=await page.locator('[data-mobile-action=fire]').boundingBox();assert(fire);
-    const finger={x:fire.x+fire.width/2,y:fire.y+fire.height/2,id:2},rows=[];
+    const button=await page.locator('[data-mobile-action=grenade]').boundingBox();assert(button);
+    const finger={x:button.x+button.width/2,y:button.y+button.height/2,id:2},rows=[];
     for(const type of ['smoke','flash','he']){
       await page.evaluate(type=>{
         const p=__fps.game.player,stock=p.inventory;
         stock.smoke=stock.flash=stock.he=0;stock[type]=1;
         handlingCartridges.events.length=handlingCartridges.audio.length=0;
       },type);
-      await page.locator('#mobile-more').tap();
-      await page.locator('[data-mobile-action=grenade]').tap();
+      await page.evaluate(()=>__fps.focusHud.update());
+      await send('touchStart',[finger]);
       const ready=await step(23);
       assert.equal(ready.weapon,type);assert(ready.path && ready.endpoint);
-      await send('touchStart',[finger]);
       const held=await step(40);
       assert.equal(held.cartridge.type,type);assert.equal(held.projectile,undefined);
       assert.equal(held.events.filter(e=>e.type==='cartridge-latch').length,1);

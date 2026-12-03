@@ -67,10 +67,15 @@ export class CombatHUD {
     $('hud').append(this.root);
     this.nodes=Object.fromEntries(Array.from(this.root.querySelectorAll('[id]'), n=>[n.id,n]));
     this.marker=$('hitmarker'); this.feed=$('killfeed'); this.rewards=$('combat-rewards');
-    this.arcs=Array.from($('damage-direction').children, node=>({node,at:-Infinity,x:0,z:0}));
+    this.directionsRoot=$('damage-direction');
+    this.motion=matchMedia('(prefers-reduced-motion: reduce)');
+    this.arcs=Array.from(this.directionsRoot.children, node=>({node,at:-Infinity,x:0,z:0}));
     this.reset();
   }
   reset() {
+    if(this.game){this.directionCutoff={game:this.game,scope:this.scope};}
+    // Replay exit can reset twice without a live world frame in between.
+    if(this.directionCutoff)this.directionCutoff.time=this.directionCutoff.game.state.time;
     this.scope=null; this.game=null; this.lastSerial=0; this.lastReward=0;
     this.hitUntil=this.warnUntil=this.recoveryUntil=0; this.lastHp=null;
     this.marker.getAnimations().forEach(a=>a.cancel());
@@ -83,7 +88,10 @@ export class CombatHUD {
     const p=g.player;
     const scope=[g.state.round,p.id,p.lifeId,p.controlEpoch].join('/');
     if (this.game===g && this.scope===scope) return;
-    this.reset(); this.game=g; this.scope=scope;
+    if(this.game)this.reset();
+    this.game=g; this.scope=scope;
+    if(this.directionCutoff?.game!==g || this.directionCutoff.scope!==scope ||
+       g.state.time<this.directionCutoff.time) this.directionCutoff=null;
   }
   hit(e) {
     const kind=e.lethal?'kill':e.head?'head':'body',duration=hitDurations[kind];
@@ -122,23 +130,28 @@ export class CombatHUD {
     appendEntry(this.feed,row,e.time+6.2,5);
   }
   damage(e) {
+    if(this.directionCutoff && e.time<=this.directionCutoff.time)return;
     const {x,z}=e.direction||{};
     const length=Math.hypot(x,z);
     if (!(length>.001) || !Number.isFinite(length) || e.sourceId===e.actorId) return;
     // Direction is the public incoming vector on this hit. Never read a hidden actor position.
-    let arc=this.arcs.find(a=>e.time-a.at<.85 && (a.x*x+a.z*z)/length>.94);
+    let arc=this.arcs.find(a=>e.time-a.at<1.6 && (a.x*x+a.z*z)/length>.94);
     arc??=this.arcs.reduce((oldest,next)=>next.at<oldest.at?next:oldest);
     Object.assign(arc,{at:e.time,x:x/length,z:z/length});
   }
   directions(actor,time,yaw) {
-    const reduced=this.settings.reducedFlash||this.settings.reducedMotion;
+    const steady=this.settings.reducedMotion||this.motion.matches;
+    const blood=this.settings.blood||'standard';
+    if(this.directionsRoot.dataset.blood!==blood)this.directionsRoot.dataset.blood=blood;
     for(const arc of this.arcs){
       const age=time-arc.at;
-      const visible=!!actor?.alive && age>=0 && age<.85;
+      const remaining=1.6-age;
+      const visible=!!actor?.alive && age>=0 && remaining>0;
       arc.node.hidden=!visible;
       if(!visible)continue;
-      arc.node.style.opacity=String((1-age/.85)*(reduced?.65:.95));
-      arc.node.style.transform=`translate(-50%, -50%) rotate(${yaw-Math.atan2(arc.x,arc.z)}rad)`;
+      arc.node.style.opacity=String(Math.min(1,remaining*1.3)*(this.settings.reducedFlash?.65:1));
+      const scale=steady?1:1+Math.max(0,remaining-1.4)*1.5;
+      arc.node.style.transform=`translate(-50%, -50%) rotate(${yaw-Math.atan2(arc.x,arc.z)}rad) scale(${scale})`;
     }
   }
   events(events,g) {

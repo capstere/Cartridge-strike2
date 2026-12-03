@@ -11,7 +11,7 @@ import {seededRandom} from '../config.mjs';
 import {moveActor} from '../movement.mjs';
 import {flashImpairment} from '../flash.mjs';
 import {multiplayerMapAnchors} from '../minimap-cache.mjs';
-import {TEAM_COMMS_TYPE,TEAM_COMMS_COMMANDS,TEAM_COMMS_RATE_MS,TEAM_COMMS_LIFETIME} from '../../../shared/multiplayer/protocol.mjs';
+import {SPECTATOR_LISTENER_TYPE,DIRECT_GRENADE_TYPE,actorCommandScope,sameActorCommandScope,TEAM_COMMS_TYPE,TEAM_COMMS_COMMANDS,TEAM_COMMS_RATE_MS,TEAM_COMMS_LIFETIME} from '../../../shared/multiplayer/protocol.mjs';
 import {CLASSIC_NETWORK_CONFIG,NETWORK_CONFIG,ROOM_TYPE,ROOM_CAPACITY,RECONNECT_SECONDS,reliableRoomInput,INTERPOLATION_MS,copyPose,wrapYaw} from '../../../shared/multiplayer/rules.mjs';
 import {CONTRACT,MAP_CONTRACTS} from '../../../shared/multiplayer/build.mjs';
 import {FAMILY_ROOM_ALIAS} from '../../../shared/multiplayer/family-room.mjs';
@@ -115,6 +115,21 @@ export class NetworkSession {
       this.room.send('select',{slot,serial:++this.selectId,lifeId:a.lifeId,controlEpoch:a.controlEpoch});
       return true;
     };
+    this.view.directGrenadePending=serial=>this.directGrenadeIntent?.serial===serial;
+    this.view.directGrenadeCommand=(phase,type,serial)=>{
+      if(phase==='press'){
+        const self=this.teamCommsActor();
+        if(!this.enabled || !self || this.directGrenadeIntent || !cartridgeCount(self,type))return false;
+        this.directGrenadeIntent={...actorCommandScope(this.room.state,self),type,serial};
+        this.firePress=null;
+        this.pendingCosmetic=null;
+      }
+      const intent=this.directGrenadeIntent;
+      if(!intent || intent.serial!==serial || intent.type!==type || this.closed || this.connectionState!=='connected')return false;
+      this.room.send(DIRECT_GRENADE_TYPE,{...intent,phase});
+      if(phase==='cancel')this.directGrenadeIntent=null;
+      return true;
+    };
     this.view.radio=this.view.setDifficulty=()=>false;
     this.classicSerial=0;this.purchase=null;
     this.view.drop=()=>this.classicCommand('drop');
@@ -180,6 +195,16 @@ export class NetworkSession {
        !['matchId','round','lifeId','controlEpoch','serial','item'].every(key=>reply[key]===pending[key]))return;
     if(reply.outcome!=='accepted' && !(reply.outcome==='denied' && Object.hasOwn(purchaseReasons,reply.reasonId)))return;
     this.purchase={...pending,outcome:reply.outcome,reasonId:reply.reasonId};
+  }
+  followSpectatorAudio(view) {
+    const state=this.room?.state, self=state?.actors.get(this.localPlayerId);
+    if (!self || self.alive || this.closed || this.connectionState!=='connected' ||
+        state.phase!=='active' || state.mode==='ffa') {this.audioSubject=null;return;}
+    const subject=view?.id || self.id;
+    const scope=actorCommandScope(state,self);
+    if (subject===this.audioSubject?.subject && sameActorCommandScope(scope,this.audioSubject)) return;
+    this.audioSubject={...scope,subject};
+    this.room.send(SPECTATOR_LISTENER_TYPE,this.audioSubject);
   }
   teamCommsActor(){
     const state=this.room?.state;
@@ -271,6 +296,11 @@ export class NetworkSession {
     if(this.closed){await room.leave();throw Error('Join cancelled.');}
     this.joiningRoom=null;this.room=room;this.familyAlias=room.name===FAMILY_ROOM_ALIAS?FAMILY_ROOM_ALIAS:'';
     Object.assign(room.reconnection,{enabled:true,minUptime:0,minDelay:150,maxDelay:1000,maxRetries:30,maxEnqueuedMessages:0});
+    this.unsub.push(room.onMessage(DIRECT_GRENADE_TYPE,reply=>{
+      const intent=this.directGrenadeIntent;
+      if(sameActorCommandScope(intent,reply) && intent.serial===reply.serial && intent.type===reply.type &&
+          (reply.status==='finished' || reply.status==='rejected'))this.directGrenadeIntent=null;
+    }));
     this.unsub.push(room.onMessage('problem',message=>{this.problem=String(message);}));
     this.unsub.push(room.onMessage('replay',m=>this.replay.receive(m,this.replayScope())));
     this.unsub.push(room.onMessage('reward',m=>this.receiveReward(m)));
@@ -561,6 +591,8 @@ export class NetworkSession {
         step:(ctx,w,f)=>{
           if(ctx.isReplay)this.metrics.replays++;
           if(this.room.state.phase!=='active'||this.room.state.mode==='classic'&&this.room.state.roundPhase!=='active'||!w.actor.alive||f.lifeId!==w.actor.lifeId||f.controlEpoch!==this.controlEpoch)return;
+          // The gesture travels separately from firearm input. Reuse its original state on each replayed step.
+          w.actor.directGrenade=ctx.memo('directGrenade',()=>this.directGrenadeIntent || undefined);
           w.game.state.time+=ctx.dt;
           w.dynamics.step(w.game.state.time,ctx.dt,[...w.game.actors,...w.game.hostages,...w.game.state.zombies],()=>moveActor(w.game,w.actor,f,ctx.dt,false));
         },
@@ -572,6 +604,7 @@ export class NetworkSession {
     if(this.cosmeticWeapon!==self.weapon){this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.nextCosmetic=0;this.cosmeticWeapon=self.weapon;}
     const newLife=self.lifeId!==this.lifeId;
     if(newLife||self.alive!==this.alive||self.controlEpoch!==this.controlEpoch){
+      this.directGrenadeIntent=null;
       const newConnection=self.controlEpoch!==this.controlEpoch;this.controlEpoch=self.controlEpoch;
       this.lifeId=self.lifeId;this.alive=self.alive;this.metrics.resets++;
       // Reset the replay controller, NOT InputHandle's reliable wire counters.
@@ -640,7 +673,7 @@ export class NetworkSession {
         // Schedule fresh confirmed gunfire and slide starts on receipt. Rendering may resume after
         // the audio freshness window. Muzzle and rocket visuals keep their event.
         const rocketSound=event.type==='rocket-launch'||event.type==='rocket-explosion';
-        if(event.type==='shot'||event.type==='slide'||rocketSound){
+        if(['shot','slide','step','jump','land'].includes(event.type)||rocketSound){
           const present=this.onCombatAudio??(rocketSound?this.onRocketAudio:undefined);
           if(present?.(event,this.room.state.time))event={...event,audioPresented:true};
         }
@@ -653,6 +686,7 @@ export class NetworkSession {
     if(this.closed||this.connectionState==='reconnecting'||!this.predict||!this.prediction)return;
     const steps=Math.min(6,this.predict.tick(now)),state=this.room.state,self=state.actors.get(this.localPlayerId);
     if(!self)return;
+    if(this.directGrenadeIntent && !sameActorCommandScope(this.directGrenadeIntent,actorCommandScope(state,self)))this.directGrenadeIntent=null;
     const weapon=Object.hasOwn(WEAPONS,self.weapon)?equippedDefinition(this.view.player,self.weapon):null;
     const throwing=weapon?.slot==='grenade';
     const stocked=throwing?cartridgeCount(self,self.weapon)>0:self.ammo>0 || self.weapon==='knife';
@@ -750,6 +784,7 @@ export class NetworkSession {
     const generation=[this.localPlayerId,this.matchId,this.matchPhase,this.lifeId,this.controlEpoch].join('/');
     if(this.enabled===enabled && this.lastControlGeneration===generation)return;
     this.lastControlGeneration=generation;
+    if(!enabled)this.directGrenadeIntent=null;
     this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
     this.trigger=false;this.enabled=enabled;this.view.state.paused=!enabled;
     this.keepRocketEffects();

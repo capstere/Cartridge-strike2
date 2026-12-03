@@ -76,6 +76,12 @@ export function createReferenceWorld(project){
     furnishings:{instances:[],boxes:[]},tactical:{...createFloorTactics(navigation,anchors),
       patrolPoints:spec.poi.map(([x,y,z])=>({x,y,z}))},navigation,findPath:navigation.findPath,roomAt,
     materialAt(x,z,y=0){
+      // Riposte's surfaceAt checks the actual supporting deck before its ground map.
+      if(y>.1){
+        const top=terrain.index.at(x,z).find(box=>!box.rayOnly && !box.invisible &&
+          Math.abs(box.y1-y)<.05 && x>=box.x0 && x<=box.x1 && z>=box.z0 && z<=box.z1);
+        if(top)return top.material;
+      }
       if(spec.sourceId==='embruns')return y>.2&&x< -20?'metal':x< -30?'wood':'concrete';
       if(spec.sourceId==='tephra'){
         if(y>2.5)return 'metal';

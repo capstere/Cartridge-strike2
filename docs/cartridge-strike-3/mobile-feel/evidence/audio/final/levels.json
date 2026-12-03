@@ -1,0 +1,67 @@
+{
+  "candidateRevision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "candidateBuild": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "targetLUFS": -28,
+  "passages": [
+    {
+      "label": "#85",
+      "startSeconds": 0.0,
+      "sourceLUFS": -29.7,
+      "gainDb": 1.7,
+      "sourceSHA256": "d7053cb327006bcfd4705f365d73020b56791efb44e04c26d9fd8a6e7e294fd6"
+    },
+    {
+      "label": "#87",
+      "startSeconds": 8.301,
+      "sourceLUFS": -29.3,
+      "gainDb": 1.3,
+      "sourceSHA256": "e9e241196ca5f16a79beb85eaf3ad7fda67994bf9851b77f8f483d2dfdfa004b"
+    },
+    {
+      "label": "Riposte 5.6.0",
+      "startSeconds": 16.656,
+      "sourceLUFS": -28.2,
+      "gainDb": 0.2,
+      "sourceSHA256": "97fafb327fb2147ea8e0c326096790283f9f13ab4e7dac91a4922fd556e1c5fb"
+    }
+  ],
+  "comparisonSHA256": "e34e550b18e6f4908c3262ef37d0c613ccd236df303973e319da67800b994518",
+  "mp3": {
+    "codec_name": "mp3",
+    "sample_rate": "48000",
+    "channels": 2,
+    "sha256": "5525db82d725b174d1cc43860833675e804762df96b921988adae3169147636b"
+  },
+  "referenceTiming": "Riposte donor functions rendered on the event times and impact speeds of this final native desktop route",
+  "nativeCapture": {
+    "scenario": "desktop",
+    "rootRevision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+    "browser": "156.0.8078.79",
+    "utc": "2026-12-02T23:26:29.850Z",
+    "errors": [],
+    "takes": [
+      {
+        "label": "solo-desktop-carpet",
+        "events": 11,
+        "file": "solo-desktop-carpet.ogg",
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "rms": 0.01843375092291661,
+        "stereoDifference": 6.953623904506154e-05,
+        "peak": 0.3091059923171997
+      }
+    ],
+    "identity": {
+      "renderer": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+      "bank": 107,
+      "movementTakes": 50,
+      "errors": [],
+      "master": 0.550000011920929,
+      "id": "analysts-0"
+    },
+    "pass": true
+  }
+}

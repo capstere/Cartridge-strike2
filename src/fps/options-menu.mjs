@@ -112,7 +112,7 @@ export function layoutOptions(panel, {touch = false, controller = false, mountKe
       if (reset) reset.dataset.optionsFocus = 'keyboard-reset';
     } else if (device === 'touch') {
       const touchAssistNote = control('mobileAimAssist')?.nextElementSibling;
-      addControls(group, ['touchMode','touchStick','touchRun','touchLookSensitivity','touchDoubleAim','touchQuickShot','mobileAimAssist','mobileAutoFire']);
+      addControls(group, ['touchMode','touchStick','touchRun','touchSneak','touchDrop','touchInspect','touchLookSensitivity','touchDoubleAim','touchQuickShot','mobileAimAssist','mobileAutoFire']);
       if (touchAssistNote?.matches('.setting-note')) {
         touchAssistNote.textContent = 'Touch aim slows near visible opponents.';
         group.append(touchAssistNote);

@@ -236,7 +236,10 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     do{
       owner.surface?.measure('deployment');
       drawnProfile=spawnProfile(owner,game);
-      withDrawState(gpu,()=>owner.render(game,player,0));
+      withDrawState(gpu,()=>{
+        owner.render(game,player,0);
+        owner.injuryComposite?.prepare();
+      });
       // Complete actual uploads/targets before the readiness acknowledgement.
       let fence;
       try{fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);}catch{check();}

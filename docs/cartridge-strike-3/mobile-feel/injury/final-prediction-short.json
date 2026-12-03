@@ -1,0 +1,139 @@
+{
+  "revision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "capturedUTC": "2026-12-02T23:27:53.897929+00:00",
+  "capturedStockholm": "2026-12-03T00:27:53.897929+01:00",
+  "imageSha256": "dc57133a5e331f1437681756d2df3a714b7bdd3b0a8d3ea1a3005b8bc8c0d4ae",
+  "browser": "156.0.8078.79",
+  "surface": {
+    "name": "short",
+    "viewport": {
+      "width": 667,
+      "height": 320
+    },
+    "graphics": "low",
+    "touch": true,
+    "frames": [
+      {
+        "action": "healthy",
+        "time": 10.1,
+        "hp": 100,
+        "alive": true,
+        "life": 1,
+        "targetInSight": true,
+        "weapon": "smg",
+        "blood": "standard",
+        "reducedMotion": false,
+        "reducedFlash": false,
+        "systemMotion": false,
+        "injury": {
+          "hurt": 0,
+          "shock": 0,
+          "blood": 1,
+          "pulse": 0,
+          "transient": 0
+        },
+        "arcs": [],
+        "displayedHP": "100",
+        "flashOpacity": 0,
+        "depthPasses": 0,
+        "drawCalls": 242
+      },
+      {
+        "action": "hit",
+        "time": 10.219999999999999,
+        "hp": 66,
+        "alive": true,
+        "life": 1,
+        "targetInSight": true,
+        "weapon": "smg",
+        "blood": "standard",
+        "reducedMotion": false,
+        "reducedFlash": false,
+        "systemMotion": false,
+        "injury": {
+          "hurt": 0.2766328481465999,
+          "shock": 0.37777777777777777,
+          "blood": 1,
+          "pulse": 1,
+          "transient": 0.37777777777777777
+        },
+        "arcs": [
+          {
+            "opacity": "1",
+            "transform": "translate(-50%, -50%) rotate(1.11022e-16rad) scale(1.3)"
+          }
+        ],
+        "displayedHP": "66",
+        "flashOpacity": 0,
+        "depthPasses": 0,
+        "drawCalls": 245,
+        "arcLayout": {
+          "center": [
+            333.5,
+            160
+          ],
+          "clearance": 4.0070343017578125,
+          "cardBottom": 109,
+          "outerDiameter": 93.9859619140625,
+          "scale": 1.3,
+          "withoutCard": 184.797,
+          "donorDiameter": 184.8,
+          "freshReduced": {
+            "scale": 1,
+            "clearance": 14.8515625
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "sight": {
+      "x": 20,
+      "z": -5.4,
+      "yaw": -0.527404285405954,
+      "pitch": -0.034,
+      "metres": 8
+    },
+    "map": "Unit 05",
+    "neutralLighting": true,
+    "depthSupported": false,
+    "buffer": [
+      520,
+      249
+    ],
+    "zoneType": {
+      "type": {
+        "left": 531,
+        "top": 70,
+        "right": 579,
+        "bottom": 114
+      },
+      "card": {
+        "left": 163.5,
+        "top": 64,
+        "right": 503.5,
+        "bottom": 109
+      },
+      "score": {
+        "left": 434.5,
+        "top": 89,
+        "right": 494.5,
+        "bottom": 103
+      },
+      "scoreText": "A 0 · CA 0",
+      "cardClearance": 27.5,
+      "scoreClearance": 36.5,
+      "hittable": true
+    }
+  },
+  "comparisonWithPreviousImage": {
+    "revision": "6c1b0f9d2f3fdbfd7abe386c36b4e1953d46104f",
+    "build": "b352d7cae73412847dfee90d46212b4abf0908398935812f784b5c641d25b664",
+    "sameShotHitAndControlRectangles": true,
+    "decodedRgbChangedPixels": 0,
+    "decodedRgbPixels": 213440,
+    "meanAbsoluteChannelDifference0To255": 0.0
+  }
+}

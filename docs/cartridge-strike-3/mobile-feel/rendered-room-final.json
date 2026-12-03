@@ -1,0 +1,42 @@
+{
+  "gameplayRevision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "status": "PASS",
+  "runner": "Raspberry Pi 5, Chromium 156.0.8078.79, native Broadcom V3D",
+  "command": "CHROMIUM_PATH=/path/to/native-chromium FPS_NETWORK_ANGLE=gl-egl node tools/online-equipment-browser.mjs",
+  "actors": {
+    "renderedHumanSeats": 2,
+    "activeServerBots": 8
+  },
+  "covered": [
+    "Scout class and smoke stock admitted, alternate kit acknowledged",
+    "Desktop ADS, glass break visible on both seats, reload, switch and next-life equipment",
+    "Touch ADS, simultaneous movement and gunfire, direct HE while moving and looking",
+    "Stock unchanged and no live projectile while held, one stock spent and one projectile on release, visible to the other seat",
+    "Post-throw weapon restored, ammunition unchanged through the grenade gesture",
+    "First-person and spatial firearm voices, one per shot per listener"
+  ],
+  "simultaneousTouchAssertion": {
+    "requiredTravelMetres": 0.06,
+    "requiredHeadingChangeRadians": 0.005,
+    "heldFuse": true
+  },
+  "pistolAudio": [
+    {
+      "observer": "near",
+      "ammoSpent": 1,
+      "ownTake": "armes/g_pistol_pov-1.mp3",
+      "remoteTake": "armes/g_pistol_near-1.mp3",
+      "distanceMetres": 8.14868490252415,
+      "propagationSeconds": 0.02375709884118038
+    },
+    {
+      "observer": "far",
+      "ammoSpent": 1,
+      "ownTake": "armes/g_pistol_pov-2.mp3",
+      "remoteTake": "armes/g_far_pistol-1.mp3",
+      "distanceMetres": 48.05411809242392,
+      "propagationSeconds": 0.14009946965721554
+    }
+  ]
+}

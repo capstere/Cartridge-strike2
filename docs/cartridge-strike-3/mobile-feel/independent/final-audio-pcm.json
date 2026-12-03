@@ -1,0 +1,34 @@
+{
+  "revision": "6d6bf761c4bb9febfe4fdd3d0f8bec275df80d2c",
+  "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+  "targetLUFS": -28,
+  "method": "The delivered Opus and MP3 were decoded to float32 PCM on Raspberry Pi. Channels, levels, peaks and interchannel RMS were measured without subjective listening.",
+  "files": {
+    "final/final-floor5.ogg": {
+      "sha256": "e9e241196ca5f16a79beb85eaf3ad7fda67994bf9851b77f8f483d2dfdfa004b",
+      "format": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 7.62,
+      "rms": 0.0185843,
+      "channelDifferenceRms": 8.59e-05,
+      "peak": 0.3140684
+    },
+    "final/floor5-comparison.mp3": {
+      "sha256": "5525db82d725b174d1cc43860833675e804762df96b921988adae3169147636b",
+      "format": {
+        "codec_name": "mp3",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo"
+      },
+      "lengthSeconds": 25.174,
+      "rms": 0.0215357,
+      "channelDifferenceRms": 0.0007341,
+      "peak": 0.4048173
+    }
+  }
+}
