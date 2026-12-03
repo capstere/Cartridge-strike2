@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "installedAt": "2026-12-03T11:42:58.275376+00:00",
+  "verifiedAt": "2026-12-03T11:46:24.424479+00:00",
+  "pullRequest": 90,
+  "reviewedHead": "b9083f69640b4a53b63e81e72519c53b9ae69658",
+  "mergeCommit": "1b2539db6e2de760e324c9c6f50be2e31d5e97d7",
+  "baseline": {
+    "exitCode": 2,
+    "reason": "The previous oneshot referenced current/deploy/pilot/check-pilot.sh. The staged game packages that serve #88 and retained #85 omit the deployment tools."
+  },
+  "installed": {
+    "unit": "/etc/systemd/system/cartridge-strike2-pilot-check.service",
+    "unitOwnerMode": "root:root 0644",
+    "unitSha256": "a51496c6dc32ac6e739c7703b5dd8b1ec7285008511468dc02b930611cd283a2",
+    "probe": "/opt/cartridge-strike2-pilot/bin/check-pilot.sh",
+    "probeOwnerMode": "root:root 0755",
+    "probeSha256": "aa7edd5a608e5d063a67c00dbd1dfec15d9082f09bf814c95431155ae62d25ec",
+    "timer": "cartridge-strike2-pilot-check.timer",
+    "schedule": "OnActiveSec=90s, OnUnitActiveSec=2min",
+    "manager": "daemon-reload; manual start of the monitor oneshot",
+    "routes": [
+      "http://127.0.0.1:2568/health",
+      "http://127.0.0.1:20246/ready"
+    ]
+  },
+  "manual": {
+    "invocation": "232c535b190b4e1d8659e41a16c590a5",
+    "startMonotonicUS": 1366480076381,
+    "endMonotonicUS": 1366480118475,
+    "exitCode": 0,
+    "journal": [
+      "Authority /health HTTP 200",
+      "Tunnel /ready HTTP 200"
+    ],
+    "utc": "2026-12-03T11:42:58.275376+00:00",
+    "timerLastTriggerMonotonicUS": 1366376050316
+  },
+  "scheduled": {
+    "invocation": "ffbd332049b54b70a7bd2ee1c734790f",
+    "startMonotonicUS": 1366600148112,
+    "endMonotonicUS": 1366600174181,
+    "exitCode": 0,
+    "journal": [
+      "Authority /health HTTP 200",
+      "Tunnel /ready HTTP 200"
+    ],
+    "utc": "2026-12-03T11:44:58.331338+00:00",
+    "timerLastTriggerMonotonicUS": 1366600114110
+  },
+  "isolated": {
+    "isolation": "private mount and network namespaces on the Pi, two instrumented loopback HTTP listeners",
+    "cases": [
+      {
+        "authority": 200,
+        "tunnel": 200,
+        "requests": 2,
+        "exit": 0
+      },
+      {
+        "authority": 503,
+        "tunnel": 200,
+        "requests": 2,
+        "exit": 1
+      },
+      {
+        "authority": 200,
+        "tunnel": 503,
+        "requests": 2,
+        "exit": 1
+      },
+      {
+        "pilot": "expired temporary pilot",
+        "requests": 0,
+        "exit": 0
+      }
+    ]
+  },
+  "production": {
+    "active": "42ecc1b5f0dbf115366f6eb9699c69a4163dc1ca",
+    "previous": "65596ae1f38c38c414d46aae42d735334f8bdbbe",
+    "build": "5b4a5b97f35476dc078ee1ff69adc5fed311133dddc44d92ba1fdb12925f77e3",
+    "protocol": 25,
+    "rooms": 0,
+    "players": 0,
+    "timer": "active",
+    "sameAuthorityAndConnectorInvocations": true,
+    "originalAccountLoadoutAndProgressRowsUnchanged": true,
+    "configurationAndFamilySettingsUnchanged": true
+  },
+  "rollback": {
+    "directory": "/var/lib/cartridge-strike2-online/backups/health-check-20261203T114241Z",
+    "previousStableHelperPresent": false,
+    "procedure": "Restore the saved monitor service unit, restore the prior helper if present and reload systemd. The previous unit has the original missing-script error. Game rollback remains the existing previous release link."
+  },
+  "checks": {
+    "independentReview": "Independent operations review plus second review of the final unit, probe and isolated tests. Both accepted the final version.",
+    "regression": "https://github.com/capstere/Cartridge-strike2/actions/runs/47094157352",
+    "distribution": "https://github.com/capstere/Cartridge-strike2/actions/runs/47094157277"
+  }
+}
