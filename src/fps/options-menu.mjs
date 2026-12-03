@@ -1,3 +1,5 @@
+import {addVideoDiagnostics} from './video-diagnostics.mjs';
+
 const CATEGORIES = [
   ['game','Game'], ['controls','Controls'], ['video','Video'],
   ['audio','Audio'], ['accessibility','Accessibility']
@@ -22,7 +24,7 @@ export function captureOptionsFocus(panel) {
 
 // Move the existing setting controls into each page so inputs, values and their
 // listeners keep the same owners in Main, Pause and the multiplayer lobby.
-export function layoutOptions(panel, {touch = false, controller = false, mountKeyboard, fullscreen, music, focus} = {}) {
+export function layoutOptions(panel, {touch = false, controller = false, mountKeyboard, fullscreen, music, diagnostics, focus} = {}) {
   const doc = panel.ownerDocument;
   const media = doc.defaultView.matchMedia(COMPACT);
   function element(tag, className, label) {
@@ -130,6 +132,7 @@ export function layoutOptions(panel, {touch = false, controller = false, mountKe
   addControls(video, ['graphics','fieldOfView','powerSaving','ambientOcclusion','dynamicResolution']);
   move(video, ['[data-quality-help]']);
   if (fullscreen) video.append(fullscreen);
+  addVideoDiagnostics(video, diagnostics);
   const audio = sections.get('audio');
   addControls(audio, ['volume','menuMusicVolume','announcementVolume','combatSounds','radioVoice']);
   if (music) audio.append(music);

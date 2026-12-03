@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {basename,dirname} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
@@ -55,6 +56,9 @@ export async function createLocalServer(options={}) {
   const family=openFamilyRoom(config);
   let familyInstance, familyCreation, shuttingDown=false;
   const active=new Set(),root=fileURLToPath(new URL('../',import.meta.url));
+  // A staged release has an immutable releases/<git SHA> directory. Expose only its SHA.
+  const releaseSha = basename(root);
+  const stagedRelease = basename(dirname(root)) === 'releases' && /^[a-f0-9]{40}$/.test(releaseSha);
   const accounts=config.accountDb?(await import('./account-access.mjs')).accountAccess(config,active):null;
   const manifest=JSON.parse(await readFile(new URL('../build-info.json',import.meta.url)));
   const publicFiles=new Set(manifest.files.map(f=>'/'+f.path));
@@ -245,6 +249,9 @@ export async function createLocalServer(options={}) {
     if(pilot)res.setHeader('Cache-Control','private, no-store');
     try{
       const path=req.url.split('?')[0];
+      if(stagedRelease && ['/play/fps/', '/play/fps/index.html', '/fps/', '/fps/index.html'].includes(path)){
+        res.setHeader('Server-Timing','cs3-release;desc="'+releaseSha+'"');
+      }
       const admission=path.startsWith('/matchmake/');
       const playPath=accounts&&path.startsWith('/play/')?path.slice('/play'.length):null;
       const localHealth=pilot&&localMonitor(req,httpServer.address().port);

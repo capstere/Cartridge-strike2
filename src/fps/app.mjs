@@ -7,6 +7,7 @@ import {SoloReplays,presentReplayAudio} from './replay-playback.mjs';
 import {drawReplay,disposeReplayRender} from './replay-render.mjs';
 import {MODE_NAMES,MODE_GUIDES,matchWinnerName,rankPlayers,leadingPlayer,zoneCaption} from './match-presentation.mjs';
 import {canOfferInstall} from '../../ui/cs-install.mjs';
+import {videoDiagnostics} from './video-diagnostics.mjs';
 import {layoutOptions,captureOptionsFocus} from './options-menu.mjs';
 import {normalizeTouchProfile,TOUCH_DEFAULTS,touchHelp,touchSettingsMarkup,displaySettingsMarkup,describeGraphics,PresentationPacer} from './mobile-profile.mjs';
 import {applyTouchLayout,editTouchLayout} from './mobile-layout.mjs';
@@ -110,6 +111,7 @@ async function preparePrivateCharacter(){
 // Character and weapon caches are shared within a renderer. Finish tearing down
 // the previous world before preparing another one on this page.
 let presentationQueue=Promise.resolve(),displayMapId=null;
+let soloMapId=null;
 function releaseWorldPresentation(){
  preparingContext?.abort();preparingContext=null;
  grenadeAssist?.dispose();grenadeAssist=null;
@@ -172,6 +174,7 @@ async function selectedLevel(){
  // Local previews and the original built-in level keep working offline.
  const manifest=id==='preview'||id==='classic-floor5'?{levels:[]}:await loadSoloManifest();
  const selection=resolveSoloSelection(manifest,query,settings.mode);
+ soloMapId=selection.id;
  let project=null;
  if(selection.id==='preview'){
    const saved=localStorage.getItem('cartridge-level-preview');
@@ -382,6 +385,9 @@ function settingsPanel(target){
    touch:mobile.enabled || mobile.touchCapable && settings.touchMode==='auto',controller:gamepad.active,
    fullscreen:target==='menu-settings'?menuFullscreen:null,focus,
    music:target==='menu-settings'?menuMusicControls:null,
+   diagnostics:()=>videoDiagnostics({renderer,canvas:$('game'),settings,view:window,
+     mapId:networkMode?networkSession?.room?.state.mapId:soloMapId,
+     mode:networkMode?networkSession?.room?.state.mode:game?.phase==='menu'?$('game-mode').value:game?.state.mode}),
    mountKeyboard:group=>mountKeyboardBindings(group,keyboard,()=>{clearInput();saveSettings();syncKeyboardHelp();})
  });
 }
