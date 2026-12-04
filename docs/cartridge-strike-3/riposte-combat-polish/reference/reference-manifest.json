@@ -1,0 +1,154 @@
+{
+  "prepared_date": "2026-12-04",
+  "purpose": "Owner-supplied Riposte visual references for Codex, not evidence that Cartridge-Strike already implements the requested behavior.",
+  "frame_rate": "30 captured frames/s; approximately 33 ms temporal resolution; not a game FPS measurement",
+  "clips": [
+    {
+      "reference": "grenade",
+      "original": {
+        "name": "ScreenRecording_12-04-2026 20-10-54_1.mp4",
+        "bytes": 5664569,
+        "sha256": "f5e4d44ac145dfea50493eda3d2fb31b521f84e67b6c194c02e08a035ffe9b5c"
+      },
+      "published": {
+        "name": "owner-grenade-reference.mp4",
+        "bytes": 1225075,
+        "sha256": "680603383dead8de7c940b6c28579d5c60ebeee9e01df5894281bd2a87e04052",
+        "git_blob_sha": "6e0ccf87160b645f00fea7380fe85c98e9f29a64",
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1112,
+              "height": 512,
+              "avg_frame_rate": "30/1",
+              "duration": "7.300000",
+              "nb_frames": "219"
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "7.300998",
+              "nb_frames": "317"
+            }
+          ],
+          "format": {
+            "duration": "7.300998",
+            "size": "1225075"
+          }
+        }
+      },
+      "trim": {
+        "start_seconds": 0,
+        "end_exclusive_video_seconds": 7.3,
+        "purpose": "Remove final phone Control Center section; preserve gameplay reference."
+      },
+      "transform": {
+        "video": "libx264, preset medium, CRF 20, yuv420p; full original frame and original speed",
+        "audio": "AAC stream copy; final packet may extend fractionally beyond video trim",
+        "container": "MP4, faststart"
+      },
+      "source_game_build": "unknown",
+      "subjective_audio_review_completed": false
+    },
+    {
+      "reference": "knife",
+      "original": {
+        "name": "ScreenRecording_12-04-2026 20-11-33_1.mp4",
+        "bytes": 5174253,
+        "sha256": "ae0597aba6f43dfd809c97cc88fcd8b1a90d932da4b96389a408a78fd421bd5f"
+      },
+      "published": {
+        "name": "owner-knife-reference.mp4",
+        "bytes": 2240645,
+        "sha256": "72c2b84b643b5c60a9e064c2d751ef6ccde6e57398c9cb9d17af71096cd89c7b",
+        "git_blob_sha": "db46ed63a382583dd280cdb7d9857f2c88a0c982",
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1112,
+              "height": 512,
+              "avg_frame_rate": "30/1",
+              "duration": "6.200000",
+              "nb_frames": "186"
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "6.220000",
+              "nb_frames": "270"
+            }
+          ],
+          "format": {
+            "duration": "6.220000",
+            "size": "2240645"
+          }
+        }
+      },
+      "trim": {
+        "start_seconds": 0,
+        "end_exclusive_video_seconds": 6.2,
+        "purpose": "Remove final phone Control Center section; preserve gameplay reference."
+      },
+      "transform": {
+        "video": "libx264, preset medium, CRF 20, yuv420p; full original frame and original speed",
+        "audio": "AAC stream copy; final packet may extend fractionally beyond video trim",
+        "container": "MP4, faststart"
+      },
+      "source_game_build": "unknown",
+      "subjective_audio_review_completed": false
+    }
+  ],
+  "images": [
+    {
+      "name": "grenade-hot-lobes.jpg",
+      "bytes": 22911,
+      "sha256": "cb6ef79240e157c153735b5686ae8602d30a5a72d2e6050f742373e9e357f514",
+      "git_blob_sha": "2c62af1dcd140f939d3c3ee54dc53902b15462a7"
+    },
+    {
+      "name": "grenade-reference-contact.jpg",
+      "bytes": 510199,
+      "sha256": "0f573c2939715718091378ed998db071b43d54f1f494aa53a45af4741728e645",
+      "git_blob_sha": "b869837bb5f9936446dc52d57b7742f5b8fedebe"
+    },
+    {
+      "name": "grenade-smoke.jpg",
+      "bytes": 22882,
+      "sha256": "297d470e956fcd24ff0ad609480d04085bac1dc8bfbd0d0a14bdf22c0dd1f6bf",
+      "git_blob_sha": "0ba48dac6520c02ebdc6d13a29692ac938ce5d3f"
+    },
+    {
+      "name": "knife-cross-body.jpg",
+      "bytes": 22676,
+      "sha256": "2512ead24641c04c8b39e8b27057989b4d982655b8e77a704c8deb252abfc560",
+      "git_blob_sha": "2e82c4ff662f6e49f86c1784a6e6c5a1ff42b87f"
+    },
+    {
+      "name": "knife-raised.jpg",
+      "bytes": 22306,
+      "sha256": "d5c27fde0b96faf3cf1fb60123a8ddab167bea8b46ad2ce97e862f9a45207403",
+      "git_blob_sha": "54c3a08860a815b7695da7f7d0e00b375a8fad0e"
+    },
+    {
+      "name": "knife-reference-contact.jpg",
+      "bytes": 519563,
+      "sha256": "4bd7657ed1eecb5a67186e188b7a91b7cd50518e6a0d82da689f4e1e0b6f97a5",
+      "git_blob_sha": "ffa7cc9497b4f610ff58c4cfeb914c953971872d"
+    }
+  ],
+  "analysis": [
+    "media-analysis.md",
+    "media-observations.json"
+  ],
+  "privacy_review": "Only gameplay before the phone overlay is included in published video/images. Full originals and Control Center frames are not committed."
+}

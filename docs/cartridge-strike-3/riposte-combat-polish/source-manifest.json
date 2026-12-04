@@ -1,0 +1,117 @@
+{
+  "prepared_date": "2026-12-04",
+  "scope": "Source provenance for a planning assignment. No runtime implementation or production activation.",
+  "cs3_reviewed_main": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+  "official_public_source": {
+    "repository": "BenDBSS/Riposte-Frontline-Source",
+    "revision": "31ca050d8ce59f4885c01a3237f68cdf186c9b60",
+    "version": "5.6.0",
+    "readme_caveat": "Public source snapshots are updated occasionally, not with every live game release."
+  },
+  "live_site_observation": {
+    "url": "https://www.playriposte.com/",
+    "retrieved_with": "Firecrawl",
+    "http_status": 200,
+    "observed_cod_build": "a2a0c704aafc",
+    "observation_date": "2026-12-04",
+    "not_proven_equal_to_recording_or_public_source_build": true
+  },
+  "uploaded_source_archive": {
+    "name": "Riposte-Frontline-Source-main.zip",
+    "bytes": 59113310,
+    "sha256": "c33a6ceec1bf5baf89b4f6bb80b54ba42d898fd612aa4922abf80a359271fd34",
+    "duplicated_in_repository": false
+  },
+  "verified_selected_files": [
+    {
+      "upstream_path": "src/04-fx.js",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/src/04-fx.js",
+      "current_vendored_path": "frontline/source/src/04-fx.js",
+      "git_blob_sha": "05610c98e255c25b9d8dc701a272b59ddb7eeeeb",
+      "sha256": "d2a2a846c8d4f0de4c78cec23f1a7dd35eaaa54d4cde3af81465d86127654aa6",
+      "bytes": 29689,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "src/06c-models.js",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/src/06c-models.js",
+      "current_vendored_path": "frontline/source/src/06c-models.js",
+      "git_blob_sha": "7288a8a0ae14bb43b1593e9016badca37e4d6517",
+      "sha256": "3e2269908c1e8172d87048d0f827ba591147f1c8f25d6009decd872e0584cb60",
+      "bytes": 58203,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "src/06f-hands.js",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/src/06f-hands.js",
+      "current_vendored_path": "frontline/source/src/06f-hands.js",
+      "git_blob_sha": "5f9222ebeb74055d0b69de187a4b0f2f668ea672",
+      "sha256": "5c09266da000b7cb5468b1bb7e989a86d6d83e5e79657b01fb4eb77dcc280a54",
+      "bytes": 64441,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "src/08-player.js",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/src/08-player.js",
+      "current_vendored_path": "frontline/source/src/08-player.js",
+      "git_blob_sha": "60857584ff4a2d3f664c70d09fa54c852a5b07d0",
+      "sha256": "18e3bd232e21af14c886b53985cdc1144e5535236e0814777c04ab5176a887d7",
+      "bytes": 42599,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "src/05a-sfx.js",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/src/05a-sfx.js",
+      "current_vendored_path": "frontline/source/src/05a-sfx.js",
+      "git_blob_sha": "f081b91e470bef4c9baf9e0a66d9547ea99b9524",
+      "sha256": "d7c41fb06c78b11168819d29391c2984c8f0109e21df77bbaa1dec3a7e0716bd",
+      "bytes": 12959,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "NOTICE.md",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/NOTICE.md",
+      "current_vendored_path": "frontline/source/NOTICE.md",
+      "git_blob_sha": "4fb4edb86edacc2a2670503c9425d51937b596e4",
+      "sha256": "620679a042ed3df2acd4cc5e42cf678c70d5bb1cc2513e0ad4876414f9381891",
+      "bytes": 3978,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    },
+    {
+      "upstream_path": "LICENSE",
+      "upstream_url": "https://github.com/BenDBSS/Riposte-Frontline-Source/blob/31ca050d8ce59f4885c01a3237f68cdf186c9b60/LICENSE",
+      "current_vendored_path": "frontline/source/LICENSE",
+      "git_blob_sha": "8bcc7e1d37024616c2ab6c50f69fbba448a225f7",
+      "sha256": "31116c5cebfdadacd80f9c236c72b623b5d9cdc696786814717f2221a8081a5a",
+      "bytes": 1641,
+      "official_public_source_and_uploaded_archive_match": true,
+      "vendored_file_checked_at": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+      "vendored_git_blob_matches": true
+    }
+  ],
+  "reuse_policy": {
+    "code": "MIT; retain copyright 2026 BenDBSS and license notice for adapted code.",
+    "source_of_truth": "Existing frontline/source snapshot, through current CS3 adapters.",
+    "full_vendor_refresh_required": false,
+    "excluded": [
+      "Riposte branding/logo",
+      "Suno music",
+      "packed Mixamo clips",
+      "embedded HIT_SAMPLE",
+      "donor gameplay authority and balance"
+    ],
+    "audio": "Reuse current attributed explosion and knife paths. Check every source attribution if adding a sample variation."
+  }
+}

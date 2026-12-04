@@ -1,0 +1,57 @@
+{
+  "scope": "Visual analysis of owner-supplied reference recordings only; not a Cartridge-Strike test or production verification.",
+  "video_rate_fps": 30,
+  "time_resolution_seconds": 0.03333333333333333,
+  "audio": {
+    "present": true,
+    "channels": 2,
+    "sample_rate_hz": 44100,
+    "subjectively_listened": false
+  },
+  "grenade": {
+    "source": "ScreenRecording_12-04-2026 20-10-54_1.mp4",
+    "safe_trim_start_seconds": 0,
+    "safe_trim_end_exclusive_seconds": 7.3,
+    "last_clear_frame_before_flash": 154,
+    "first_visible_flash_frame": 155,
+    "first_visible_flash_seconds": 5.166666666666667,
+    "first_phone_overlay_transition_frame": 223,
+    "first_phone_overlay_transition_seconds": 7.433333333333334
+  },
+  "knife": {
+    "source": "ScreenRecording_12-04-2026 20-11-33_1.mp4",
+    "safe_trim_start_seconds": 0,
+    "safe_trim_end_exclusive_seconds": 6.2,
+    "first_phone_overlay_transition_frame": 189,
+    "first_phone_overlay_transition_seconds": 6.3,
+    "first_action_observed_frames": {
+      "gun_lowering": 46,
+      "blade_up_right": 49,
+      "sweep_cross_body": 51,
+      "follow_through_low_left": 53,
+      "gun_returns": 62
+    }
+  },
+  "frame_files": {
+    "grenade-hot-lobes.jpg": {
+      "source": "grenade",
+      "frame": 166,
+      "seconds": 5.533333333333333
+    },
+    "grenade-smoke.jpg": {
+      "source": "grenade",
+      "frame": 184,
+      "seconds": 6.133333333333334
+    },
+    "knife-raised.jpg": {
+      "source": "knife",
+      "frame": 50,
+      "seconds": 1.6666666666666667
+    },
+    "knife-cross-body.jpg": {
+      "source": "knife",
+      "frame": 52,
+      "seconds": 1.7333333333333334
+    }
+  }
+}

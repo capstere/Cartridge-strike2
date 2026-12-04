@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "issue": 98,
+  "scope": "Independent review of implementation instructions and reference material; not implementation or production verification.",
+  "reviewed_cs3_baseline": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
+  "result": "ready_for_bounded_implementation",
+  "open_blockers": 0,
+  "open_findings": 0,
+  "reviewer": "Independent media/preparation reviewer; root integrated and verified corrections.",
+  "resolved_findings": [
+    {
+      "finding": "Acceptance contradicted the prompt's manual weapon-selection cancellation policy.",
+      "resolution": "Manual selection cancels unperformed contact and transient presentation, follows normal selection rules and retains the attack deadline. The old gun is not forced back.",
+      "rechecked": true
+    },
+    {
+      "finding": "Sparks were phrased as a recorded visual requirement.",
+      "resolution": "Sparks are optional source-inspired details; the observed requirement is bright onset, irregular fire lobes and darker smoke.",
+      "rechecked": true
+    },
+    {
+      "finding": "Media acceptance could imply a contact and original-weapon return after cancellation.",
+      "resolution": "Contact attempt and ordinary return are required for an uninterrupted accepted action; cancellation follows the explicit action contract.",
+      "rechecked": true
+    }
+  ],
+  "preparation_checks": {
+    "selected_official_uploaded_and_vendored_file_hashes_match": 7,
+    "new_document_source_and_reference_links_checked": 47,
+    "reference_sha256_and_sizes_verified": true,
+    "json_parsing": "pass",
+    "contact_sheets_visually_reviewed": true,
+    "actual_last_decoded_frames_of_both_published_videos_reviewed": true,
+    "published_media_excludes_phone_control_center": true,
+    "changed_paths_limited_to_documentation_and_reference_media": true
+  },
+  "not_claimed": [
+    "implemented grenade or knife improvements",
+    "passing implementation or gameplay tests",
+    "measured performance improvement",
+    "physical iPhone, Android or controller verification",
+    "subjective audio approval",
+    "new production activation"
+  ],
+  "next_step": "Implement issue 98 from current main, run the focused verification and independent review, and deliver a combined playable preview for owner assessment."
+}
