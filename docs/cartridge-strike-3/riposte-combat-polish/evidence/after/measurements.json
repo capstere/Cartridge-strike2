@@ -1,0 +1,1675 @@
+{
+  "revision": "5469828b46036f45b99bb929ab2bc29bb0f8b1e1",
+  "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+  "utc": "2026-12-05T01:25:10.620Z",
+  "hardware": "Raspberry Pi 5",
+  "seed": 42,
+  "mode": "Solo Endless",
+  "stepSeconds": 0.03333333333333333,
+  "profiles": [
+    {
+      "profile": {
+        "name": "touch-low",
+        "touch": true,
+        "quality": "low",
+        "width": 844,
+        "height": 390
+      },
+      "loadMs": 15309.099999904633,
+      "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+      "protocol": 26,
+      "graphics": "low",
+      "mobile": true,
+      "autoFire": false,
+      "reducedFlash": false,
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "pixelRatio": 0.78,
+      "fov": 76,
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "player": [
+        42,
+        0,
+        6.3,
+        -1.5707963267948966,
+        0
+      ],
+      "grenade": {
+        "x": 46.6325,
+        "y": 1.52,
+        "z": 6.3
+      },
+      "wallDistance": 5.4825,
+      "actors": 10,
+      "preparationMs": 11985.8,
+      "stages": [
+        [
+          "characters",
+          7.7
+        ],
+        [
+          "weapons",
+          65.6
+        ],
+        [
+          "visuals",
+          151.9
+        ]
+      ],
+      "prepared": true,
+      "resources": {
+        "draws": 301,
+        "triangles": 57070,
+        "programs": 139,
+        "geometries": 1304,
+        "textures": 158,
+        "linkedPrograms": 0,
+        "createdBuffers": 0,
+        "createdTextures": 0,
+        "voices": 0,
+        "legacy": 0,
+        "combat": 0,
+        "heBursts": 0,
+        "heInstances": 0
+      },
+      "timing": {
+        "warmup-idle": {
+          "frames": {
+            "n": 24,
+            "p50": 16.7,
+            "p95": 66.6,
+            "p99": 116.6,
+            "max": 116.6,
+            "over50": 2
+          },
+          "cpuSubmit": {
+            "n": 24,
+            "p50": 16,
+            "p95": 48.9,
+            "p99": 67.8,
+            "max": 67.8,
+            "over50": 1
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57070,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            66.6
+          ]
+        },
+        "first-he": {
+          "frames": {
+            "n": 52,
+            "p50": 16.7,
+            "p95": 33.4,
+            "p99": 66.7,
+            "max": 66.7,
+            "over50": 1
+          },
+          "cpuSubmit": {
+            "n": 52,
+            "p50": 15,
+            "p95": 21.5,
+            "p99": 27.6,
+            "max": 27.6,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 5,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            33.4
+          ]
+        },
+        "warm-idle": {
+          "frames": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 50,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 13.2,
+            "p95": 15.7,
+            "p99": 16.9,
+            "max": 42.9,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 8,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 4,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            33.4,
+            16.8,
+            33.4,
+            16.8
+          ]
+        },
+        "warm-he": {
+          "frames": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 13.1,
+            "p95": 15.6,
+            "p99": 18.6,
+            "max": 25.4,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 7,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            33.2,
+            16.8,
+            16.8,
+            33.3
+          ]
+        },
+        "warm-four": {
+          "frames": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 13.1,
+            "p95": 16,
+            "p99": 18.2,
+            "max": 18.7,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57182,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 14,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 57
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 8,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            33.3,
+            33.3,
+            33.2,
+            33.3
+          ]
+        },
+        "stress-saturate": {
+          "frames": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 66.6,
+            "over50": 2
+          },
+          "cpuSubmit": {
+            "n": 128,
+            "p50": 14.4,
+            "p95": 21.2,
+            "p99": 33,
+            "max": 40.2,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57182,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 48,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 57
+          },
+          "idleAfter": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 12,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            33.5,
+            50
+          ]
+        },
+        "after-selection-idle": {
+          "frames": {
+            "n": 24,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 33.2,
+            "max": 33.2,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 24,
+            "p50": 12.6,
+            "p95": 14.8,
+            "p99": 15.6,
+            "max": 15.6,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 14,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 295,
+            "triangles": 52854,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 14,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            16.8
+          ]
+        },
+        "first-knife": {
+          "frames": {
+            "n": 32,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.7,
+            "max": 16.7,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 32,
+            "p50": 12.3,
+            "p95": 14.4,
+            "p99": 15.7,
+            "max": 15.7,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 295,
+            "triangles": 52854,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 15,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 295,
+            "triangles": 52854,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            16.7
+          ]
+        },
+        "warm-knife": {
+          "frames": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 33.3,
+            "max": 33.3,
+            "over50": 0
+          },
+          "cpuSubmit": {
+            "n": 128,
+            "p50": 12.2,
+            "p95": 14.9,
+            "p99": 16.3,
+            "max": 18.1,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 295,
+            "triangles": 52854,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 1,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 295,
+            "triangles": 52854,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            16.8,
+            16.7,
+            16.7,
+            33.3
+          ]
+        }
+      },
+      "reset": {
+        "draws": 293,
+        "triangles": 52470,
+        "programs": 139,
+        "geometries": 1304,
+        "textures": 158,
+        "linkedPrograms": 0,
+        "createdBuffers": 0,
+        "createdTextures": 0,
+        "voices": 0,
+        "legacy": 0,
+        "combat": 0,
+        "heBursts": 0,
+        "heInstances": 0
+      },
+      "clip": {
+        "filename": "touch-low.mp4",
+        "simulationFrames": 110,
+        "captureFps": 20,
+        "selection": [
+          [
+            0,
+            "smg"
+          ],
+          [
+            55,
+            "p9"
+          ],
+          [
+            66,
+            "knife"
+          ],
+          [
+            79,
+            "knife"
+          ],
+          [
+            81,
+            "knife"
+          ],
+          [
+            89,
+            "knife"
+          ],
+          [
+            109,
+            "knife"
+          ]
+        ],
+        "heLandmarks": [
+          {
+            "frame": 9,
+            "seconds": 0,
+            "weapon": "smg",
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 3,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          {
+            "frame": 13,
+            "seconds": 0.2,
+            "weapon": "smg",
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 3,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          {
+            "frame": 21,
+            "seconds": 0.6,
+            "weapon": "smg",
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          {
+            "frame": 39,
+            "seconds": 1.5,
+            "weapon": "smg",
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          },
+          {
+            "frame": 51,
+            "seconds": 2.1,
+            "weapon": "smg",
+            "draws": 301,
+            "triangles": 57086,
+            "programs": 139,
+            "geometries": 1304,
+            "textures": 158,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 9
+          }
+        ]
+      },
+      "roundRecovery": [
+        {
+          "before": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57182,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 57
+          },
+          "reset": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        },
+        {
+          "before": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57182,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 57
+          },
+          "reset": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        },
+        {
+          "before": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 301,
+            "triangles": 57182,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 57
+          },
+          "reset": {
+            "draws": 300,
+            "triangles": 57068,
+            "programs": 140,
+            "geometries": 1309,
+            "textures": 158,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "desktop-standard",
+        "touch": false,
+        "quality": "standard",
+        "width": 960,
+        "height": 540
+      },
+      "loadMs": 15353.299999952316,
+      "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+      "protocol": 26,
+      "graphics": "standard",
+      "mobile": false,
+      "autoFire": false,
+      "reducedFlash": false,
+      "viewport": [
+        960,
+        540
+      ],
+      "buffer": [
+        960,
+        540
+      ],
+      "pixelRatio": 1,
+      "fov": 76,
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "player": [
+        42,
+        0,
+        6.3,
+        -1.5707963267948966,
+        0
+      ],
+      "grenade": {
+        "x": 46.6325,
+        "y": 1.52,
+        "z": 6.3
+      },
+      "wallDistance": 5.4825,
+      "actors": 10,
+      "preparationMs": 12353.5,
+      "stages": [
+        [
+          "characters",
+          8.5
+        ],
+        [
+          "weapons",
+          19.8
+        ],
+        [
+          "visuals",
+          73.9
+        ]
+      ],
+      "prepared": true,
+      "resources": {
+        "draws": 268,
+        "triangles": 69353,
+        "programs": 162,
+        "geometries": 1281,
+        "textures": 160,
+        "linkedPrograms": 0,
+        "createdBuffers": 0,
+        "createdTextures": 0,
+        "voices": 0,
+        "legacy": 0,
+        "combat": 0,
+        "heBursts": 0,
+        "heInstances": 0
+      },
+      "timing": {
+        "warmup-idle": {
+          "frames": {
+            "n": 24,
+            "p50": 33.4,
+            "p95": 66.7,
+            "p99": 100,
+            "max": 100,
+            "over50": 5
+          },
+          "cpuSubmit": {
+            "n": 24,
+            "p50": 14.7,
+            "p95": 23.6,
+            "p99": 44.9,
+            "max": 44.9,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69353,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            66.7
+          ]
+        },
+        "first-he": {
+          "frames": {
+            "n": 52,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 6
+          },
+          "cpuSubmit": {
+            "n": 52,
+            "p50": 12.9,
+            "p95": 17.1,
+            "p99": 22.2,
+            "max": 22.2,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 5,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1
+          ]
+        },
+        "warm-idle": {
+          "frames": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 66.7,
+            "over50": 19
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 12.1,
+            "p95": 16.9,
+            "p99": 18.9,
+            "max": 19.5,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1,
+            50,
+            50.1,
+            50.1
+          ]
+        },
+        "warm-he": {
+          "frames": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 83.4,
+            "over50": 22
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 12.2,
+            "p95": 17.1,
+            "p99": 22.8,
+            "max": 27.6,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 3,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1,
+            50.1,
+            50.1,
+            50.1
+          ]
+        },
+        "warm-four": {
+          "frames": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 14
+          },
+          "cpuSubmit": {
+            "n": 208,
+            "p50": 12.4,
+            "p95": 19.2,
+            "p99": 21.3,
+            "max": 22.4,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69479,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 12,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 64
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1,
+            50.1,
+            50.1,
+            50
+          ]
+        },
+        "stress-saturate": {
+          "frames": {
+            "n": 128,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 11
+          },
+          "cpuSubmit": {
+            "n": 128,
+            "p50": 12.1,
+            "p95": 15.4,
+            "p99": 23.9,
+            "max": 26.4,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69479,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 36,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 64
+          },
+          "idleAfter": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1,
+            50.1
+          ]
+        },
+        "after-selection-idle": {
+          "frames": {
+            "n": 24,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 2
+          },
+          "cpuSubmit": {
+            "n": 24,
+            "p50": 11.7,
+            "p95": 14.5,
+            "p99": 15.4,
+            "max": 15.4,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 262,
+            "triangles": 65137,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1
+          ]
+        },
+        "first-knife": {
+          "frames": {
+            "n": 32,
+            "p50": 33.4,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 1
+          },
+          "cpuSubmit": {
+            "n": 32,
+            "p50": 11.7,
+            "p95": 14.2,
+            "p99": 14.6,
+            "max": 14.6,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 262,
+            "triangles": 65137,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 1,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 262,
+            "triangles": 65137,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50
+          ]
+        },
+        "warm-knife": {
+          "frames": {
+            "n": 128,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 83.3,
+            "over50": 10
+          },
+          "cpuSubmit": {
+            "n": 128,
+            "p50": 11.5,
+            "p95": 13.9,
+            "p99": 17.9,
+            "max": 20.1,
+            "over50": 0
+          },
+          "peak": {
+            "draws": 262,
+            "triangles": 65137,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 1,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "idleAfter": {
+            "draws": 262,
+            "triangles": 65137,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "individualP95": [
+            50.1,
+            50.1,
+            50.1,
+            50.1
+          ]
+        }
+      },
+      "reset": {
+        "draws": 260,
+        "triangles": 64753,
+        "programs": 162,
+        "geometries": 1281,
+        "textures": 160,
+        "linkedPrograms": 0,
+        "createdBuffers": 0,
+        "createdTextures": 0,
+        "voices": 0,
+        "legacy": 0,
+        "combat": 0,
+        "heBursts": 0,
+        "heInstances": 0
+      },
+      "clip": {
+        "filename": "desktop-standard.mp4",
+        "simulationFrames": 110,
+        "captureFps": 20,
+        "selection": [
+          [
+            0,
+            "smg"
+          ],
+          [
+            55,
+            "p9"
+          ],
+          [
+            66,
+            "knife"
+          ],
+          [
+            79,
+            "knife"
+          ],
+          [
+            81,
+            "knife"
+          ],
+          [
+            89,
+            "knife"
+          ],
+          [
+            109,
+            "knife"
+          ]
+        ],
+        "heLandmarks": [
+          {
+            "frame": 9,
+            "seconds": 0,
+            "weapon": "smg",
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 3,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          {
+            "frame": 13,
+            "seconds": 0.2,
+            "weapon": "smg",
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 3,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          {
+            "frame": 21,
+            "seconds": 0.6,
+            "weapon": "smg",
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          {
+            "frame": 39,
+            "seconds": 1.5,
+            "weapon": "smg",
+            "draws": 268,
+            "triangles": 69383,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 1,
+            "heInstances": 16
+          },
+          {
+            "frame": 51,
+            "seconds": 2.1,
+            "weapon": "smg",
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 162,
+            "geometries": 1281,
+            "textures": 160,
+            "linkedPrograms": 0,
+            "createdBuffers": 0,
+            "createdTextures": 0,
+            "voices": 0,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        ]
+      },
+      "roundRecovery": [
+        {
+          "before": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69479,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 64
+          },
+          "reset": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        },
+        {
+          "before": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69479,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 64
+          },
+          "reset": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        },
+        {
+          "before": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          },
+          "peak": {
+            "draws": 268,
+            "triangles": 69479,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 38,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 4,
+            "heInstances": 64
+          },
+          "reset": {
+            "draws": 267,
+            "triangles": 69351,
+            "programs": 163,
+            "geometries": 1286,
+            "textures": 160,
+            "linkedPrograms": 1,
+            "createdBuffers": 20,
+            "createdTextures": 0,
+            "voices": 2,
+            "legacy": 0,
+            "combat": 0,
+            "heBursts": 0,
+            "heInstances": 0
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "156.0.8078.79"
+}

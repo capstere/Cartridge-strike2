@@ -1,0 +1,735 @@
+{
+  "method": "Same-time paired world framebuffer readback, changing only HE mesh layer masks. Coverage counts visible changed pixels and does not count occluded fragment work.",
+  "profiles": [
+    {
+      "map": "floor5-prepared",
+      "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+      "protocol": 26,
+      "buffer": [
+        658,
+        304
+      ],
+      "quality": "low",
+      "level": "Unit 05",
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "scenes": [
+        {
+          "name": "office",
+          "acceptedSerial": 12,
+          "admittedInstances": 15,
+          "camera": [
+            42,
+            0,
+            6.3,
+            -1.5707963267948966,
+            0
+          ],
+          "source": {
+            "x": 46.2,
+            "y": 1.49,
+            "z": 6.3
+          },
+          "wall": {
+            "id": "BYGG-V-0123-1-glass-pane-0",
+            "distance": 5.4825,
+            "material": "glass"
+          },
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 917,
+              "changedOver32": 716,
+              "brighter": 852,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.336,
+              "visibleFraction": 0.00458
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 2067,
+              "changedOver32": 725,
+              "brighter": 1377,
+              "darker": 36,
+              "meanAbsLumaDelta": 0.228,
+              "visibleFraction": 0.01033
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 7,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 83,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.035,
+              "visibleFraction": 0.00041
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        },
+        {
+          "name": "near",
+          "acceptedSerial": 13,
+          "admittedInstances": 15,
+          "camera": [
+            42,
+            0,
+            6.3,
+            -1.5707963267948966,
+            0
+          ],
+          "source": {
+            "x": 43.55,
+            "y": 1.49,
+            "z": 6.3
+          },
+          "wall": {
+            "id": "BYGG-V-0123-1-glass-pane-0",
+            "distance": 5.4825,
+            "material": "glass"
+          },
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 6231,
+              "changedOver32": 4709,
+              "brighter": 5742,
+              "darker": 0,
+              "meanAbsLumaDelta": 2.448,
+              "visibleFraction": 0.03115
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 17512,
+              "changedOver32": 5963,
+              "brighter": 8272,
+              "darker": 2877,
+              "meanAbsLumaDelta": 2.049,
+              "visibleFraction": 0.08755
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 9,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 10,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.044,
+              "visibleFraction": 0.00005
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        },
+        {
+          "name": "cargo-lift",
+          "acceptedSerial": 14,
+          "admittedInstances": 15,
+          "camera": [
+            -20.541,
+            0,
+            -30.03999,
+            3.141592653589793,
+            -0.1
+          ],
+          "source": {
+            "x": -20.541,
+            "y": 1.49,
+            "z": -25.639989999999997
+          },
+          "wall": {
+            "id": "WALL-016-1",
+            "distance": 9.479989999999997,
+            "material": "wall"
+          },
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 774,
+              "changedOver32": 566,
+              "brighter": 660,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.163,
+              "visibleFraction": 0.00387
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 1955,
+              "changedOver32": 655,
+              "brighter": 711,
+              "darker": 251,
+              "meanAbsLumaDelta": 0.179,
+              "visibleFraction": 0.00977
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 8,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 93,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.023,
+              "visibleFraction": 0.00046
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        },
+        {
+          "name": "reduced-flash-motion",
+          "acceptedSerial": 15,
+          "admittedInstances": 14,
+          "camera": [
+            42,
+            0,
+            6.3,
+            -1.5707963267948966,
+            0
+          ],
+          "source": {
+            "x": 46.2,
+            "y": 1.49,
+            "z": 6.3
+          },
+          "wall": {
+            "id": "BYGG-V-0123-1-glass-pane-0",
+            "distance": 5.4825,
+            "material": "glass"
+          },
+          "reducedFlash": true,
+          "reducedMotion": true,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 686,
+              "changedOver32": 556,
+              "brighter": 600,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.269,
+              "visibleFraction": 0.00343
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 2232,
+              "changedOver32": 905,
+              "brighter": 1634,
+              "darker": 2,
+              "meanAbsLumaDelta": 0.27,
+              "visibleFraction": 0.01116
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 5,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 201,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.057,
+              "visibleFraction": 0.001
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        },
+        {
+          "name": "behind-cover",
+          "acceptedSerial": 16,
+          "admittedInstances": 15,
+          "camera": [
+            -20.541,
+            0,
+            -30.03999,
+            1.5707963267948966,
+            0
+          ],
+          "source": {
+            "x": -24.591,
+            "y": 1.49,
+            "z": -30.03999
+          },
+          "wall": {
+            "id": "BYGG-V-41000-1",
+            "distance": 1.6499999999999992,
+            "material": "wall"
+          },
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 6,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 2,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "meltem",
+      "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+      "protocol": 26,
+      "buffer": [
+        658,
+        304
+      ],
+      "quality": "low",
+      "level": "Meltem",
+      "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+      "scenes": [
+        {
+          "name": "tavern-roof",
+          "acceptedSerial": 12,
+          "admittedInstances": 15,
+          "camera": [
+            -19.5,
+            3.4,
+            18.5,
+            0,
+            -0.16
+          ],
+          "source": {
+            "x": -19.5,
+            "y": 3.78,
+            "z": 14.5
+          },
+          "wall": null,
+          "groundedAt": 3.4,
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 851,
+              "changedOver32": 535,
+              "brighter": 730,
+              "darker": 0,
+              "meanAbsLumaDelta": 0.222,
+              "visibleFraction": 0.00425
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 10,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 1086,
+              "changedOver32": 380,
+              "brighter": 628,
+              "darker": 39,
+              "meanAbsLumaDelta": 0.132,
+              "visibleFraction": 0.00543
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 7,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 519,
+              "changedOver32": 0,
+              "brighter": 6,
+              "darker": 83,
+              "meanAbsLumaDelta": 0.1,
+              "visibleFraction": 0.00259
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 1,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        },
+        {
+          "name": "below-tavern-roof",
+          "acceptedSerial": 13,
+          "admittedInstances": 15,
+          "camera": [
+            -19.5,
+            0,
+            18.5,
+            0,
+            0.62
+          ],
+          "source": {
+            "x": -19.5,
+            "y": 3.72,
+            "z": 17.65
+          },
+          "wall": null,
+          "groundedAt": 0,
+          "reducedFlash": false,
+          "reducedMotion": false,
+          "phases": [
+            {
+              "age": 0,
+              "activeInstances": 15,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 0.2,
+              "activeInstances": 14,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 0.6,
+              "activeInstances": 11,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 1.5,
+              "activeInstances": 3,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            },
+            {
+              "age": 2.4,
+              "activeInstances": 0,
+              "hiddenControlDifferentPixels": 0,
+              "buffer": [
+                658,
+                304
+              ],
+              "changedOver8": 0,
+              "changedOver32": 0,
+              "brighter": 0,
+              "darker": 0,
+              "meanAbsLumaDelta": 0,
+              "visibleFraction": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

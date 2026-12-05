@@ -258,6 +258,72 @@ async function measure(page, row) {
   });
   await writeFile(join(output, row.profile.name + '-samples.json'), JSON.stringify(samples) + '\n');
 }
+// Match a late smoke frame to the same world draw with only its HE mesh masked.
+// This diagnostic runs separately from first-use and warm action measurements.
+async function lateSmokeControl() {
+  const {f, g, p, r, pos, resources} = combatProbe;
+  const gl = r.renderer.getContext(),
+    ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+  const he = r.combatVisuals.he.mesh,
+    mask = he.layers.mask;
+  g.state.time += 1;
+  g.detonateGrenade({type: 'he', id: 'late-smoke-control', ownerId: p.id, ...pos});
+  r.events(g.drainEvents(), g);
+  g.state.time += 38 / 30;
+  f.render();
+  if (!r.combatVisuals.he.activeCount) throw Error('Expected live smoke for masked-draw control');
+  const next = () => new Promise(requestAnimationFrame),
+    runs = [];
+  try {
+    for (let pair = 0; pair < 4; pair++)
+      for (const visible of pair % 2 ? [false, true] : [true, false]) {
+        he.layers.mask = visible ? mask : 0;
+        for (let warm = 0; warm < 3; warm++) {
+          await next();
+          f.render();
+        }
+        let previous = await next();
+        const times = [],
+          cpu = [],
+          queries = [];
+        for (let i = 0; i < 16; i++) {
+          const query = ext && gl.createQuery();
+          if (query) {
+            gl.beginQuery(ext.TIME_ELAPSED_EXT, query);
+            queries.push(query);
+          }
+          const began = performance.now();
+          f.render();
+          cpu.push(+(performance.now() - began).toFixed(2));
+          if (query) gl.endQuery(ext.TIME_ELAPSED_EXT);
+          const stamp = await next();
+          times.push(+(stamp - previous).toFixed(2));
+          previous = stamp;
+        }
+        const gpu = [];
+        if (ext) {
+          for (const query of queries) {
+            for (
+              let waits = 0;
+              waits < 60 && !gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE);
+              waits++
+            )
+              await next();
+            if (
+              gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE) &&
+              !gl.getParameter(ext.GPU_DISJOINT_EXT)
+            )
+              gpu.push(+(gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6).toFixed(3));
+            gl.deleteQuery(query);
+          }
+        }
+        runs.push({pair, visible, frames: times, cpu, gpu, resources: resources()});
+      }
+  } finally {
+    he.layers.mask = mask;
+  }
+  return {simulationAgeSeconds: 38 / 30, hardwareGpuTimer: !!ext, runs};
+}
 // Exercise the real Solo restart path after recordings so artifacts are unaffected.
 function roundRecovery() {
   const {f, r, pos, resources} = combatProbe;
@@ -416,6 +482,12 @@ for (const profile of profiles.filter(
     await page.evaluate(async () => {
       await __fps.audio.unlock();
     });
+    if (process.argv.includes('--late-smoke')) {
+      row.counterfactual = await page.evaluate(lateSmokeControl);
+      await save();
+      await ctx.close();
+      continue;
+    }
     if (!process.argv.includes('--media-only')) {
       await measure(page, row);
       await save();

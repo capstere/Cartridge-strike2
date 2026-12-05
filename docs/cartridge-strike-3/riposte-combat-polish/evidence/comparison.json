@@ -1,0 +1,693 @@
+{
+  "before": "3a512f123073408af24e5068d7860b3245424197",
+  "after": "5469828b46036f45b99bb929ab2bc29bb0f8b1e1",
+  "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+  "hardware": "Raspberry Pi 5",
+  "browser": "156.0.8078.79",
+  "profiles": [
+    {
+      "profile": "touch-low",
+      "cssViewport": [
+        844,
+        390
+      ],
+      "drawBuffer": [
+        658,
+        304
+      ],
+      "windows": {
+        "first-he": {
+          "before": {
+            "n": 52,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 66.7,
+            "max": 66.7,
+            "over50": 1
+          },
+          "after": {
+            "n": 52,
+            "p50": 16.7,
+            "p95": 33.4,
+            "p99": 66.7,
+            "max": 66.7,
+            "over50": 1
+          },
+          "beforeDrawCalls": 325,
+          "afterDrawCalls": 301,
+          "beforeVoices": 5,
+          "afterVoices": 5
+        },
+        "first-knife": {
+          "before": {
+            "n": 32,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "after": {
+            "n": 32,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.7,
+            "max": 16.7,
+            "over50": 0
+          },
+          "beforeDrawCalls": 295,
+          "afterDrawCalls": 295,
+          "beforeVoices": 1,
+          "afterVoices": 15
+        },
+        "warm-idle": {
+          "before": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 66.6,
+            "max": 83.4,
+            "over50": 3
+          },
+          "after": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 50,
+            "over50": 0
+          },
+          "beforeDrawCalls": 300,
+          "afterDrawCalls": 300,
+          "beforeVoices": 8,
+          "afterVoices": 8
+        },
+        "warm-he": {
+          "before": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "after": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 16.8,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "beforeDrawCalls": 325,
+          "afterDrawCalls": 301,
+          "beforeVoices": 7,
+          "afterVoices": 7
+        },
+        "warm-four": {
+          "before": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 49.9,
+            "max": 50,
+            "over50": 0
+          },
+          "after": {
+            "n": 208,
+            "p50": 16.7,
+            "p95": 33.3,
+            "p99": 33.4,
+            "max": 33.4,
+            "over50": 0
+          },
+          "beforeDrawCalls": 397,
+          "afterDrawCalls": 301,
+          "beforeVoices": 14,
+          "afterVoices": 14
+        },
+        "warm-knife": {
+          "before": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "max": 33.4,
+            "over50": 0
+          },
+          "after": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 33.3,
+            "max": 33.3,
+            "over50": 0
+          },
+          "beforeDrawCalls": 295,
+          "afterDrawCalls": 295,
+          "beforeVoices": 1,
+          "afterVoices": 1
+        },
+        "stress-saturate": {
+          "before": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 33.4,
+            "p99": 50,
+            "max": 66.7,
+            "over50": 1
+          },
+          "after": {
+            "n": 128,
+            "p50": 16.7,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 66.6,
+            "over50": 2
+          },
+          "beforeDrawCalls": 589,
+          "afterDrawCalls": 301,
+          "beforeVoices": 48,
+          "afterVoices": 48
+        }
+      },
+      "gates": {
+        "warm-he": {
+          "beforeP95Ms": 33.3,
+          "afterP95Ms": 16.8,
+          "differenceMs": -16.5,
+          "maximumIncreaseMs": 2,
+          "pass": true
+        },
+        "warm-four": {
+          "beforeP95Ms": 33.3,
+          "afterP95Ms": 33.3,
+          "differenceMs": 0.0,
+          "maximumIncreaseMs": 4,
+          "pass": true
+        },
+        "warm-knife": {
+          "beforeP95Ms": 16.7,
+          "afterP95Ms": 16.7,
+          "differenceMs": 0.0,
+          "maximumIncreaseMs": 2,
+          "pass": true
+        }
+      },
+      "over50Attribution": {
+        "before": {
+          "first-he": {
+            "samples": 1,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 1,
+            "largest": [
+              0,
+              42,
+              66.7,
+              29.5
+            ]
+          },
+          "warm-idle": {
+            "samples": 3,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 3,
+            "largest": [
+              2,
+              29,
+              83.4,
+              57
+            ]
+          },
+          "warm-he": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "warm-four": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "first-knife": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "warm-knife": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "stress-saturate": {
+            "samples": 1,
+            "inActionOnsetFrames0to2": 1,
+            "over51ms": 1,
+            "largest": [
+              0,
+              0,
+              66.7,
+              74.3
+            ]
+          }
+        },
+        "after": {
+          "first-he": {
+            "samples": 1,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 1,
+            "largest": [
+              0,
+              32,
+              66.7,
+              20.2
+            ]
+          },
+          "warm-idle": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "warm-he": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "warm-four": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "first-knife": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "warm-knife": {
+            "samples": 0,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": null
+          },
+          "stress-saturate": {
+            "samples": 2,
+            "inActionOnsetFrames0to2": 1,
+            "over51ms": 1,
+            "largest": [
+              0,
+              16,
+              66.6,
+              18.3
+            ]
+          }
+        }
+      },
+      "firstHePrograms": [
+        134,
+        135,
+        139,
+        139
+      ],
+      "coldStartMs": [
+        14491.200000047684,
+        15309.099999904633
+      ],
+      "prepareMs": [
+        11274.1,
+        11985.8
+      ]
+    },
+    {
+      "profile": "desktop-standard",
+      "cssViewport": [
+        960,
+        540
+      ],
+      "drawBuffer": [
+        960,
+        540
+      ],
+      "windows": {
+        "first-he": {
+          "before": {
+            "n": 52,
+            "p50": 33.4,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 2
+          },
+          "after": {
+            "n": 52,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 6
+          },
+          "beforeDrawCalls": 292,
+          "afterDrawCalls": 268,
+          "beforeVoices": 5,
+          "afterVoices": 5
+        },
+        "first-knife": {
+          "before": {
+            "n": 32,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 2
+          },
+          "after": {
+            "n": 32,
+            "p50": 33.4,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 1
+          },
+          "beforeDrawCalls": 262,
+          "afterDrawCalls": 262,
+          "beforeVoices": 1,
+          "afterVoices": 1
+        },
+        "warm-idle": {
+          "before": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 66.7,
+            "over50": 16
+          },
+          "after": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 66.7,
+            "over50": 19
+          },
+          "beforeDrawCalls": 267,
+          "afterDrawCalls": 267,
+          "beforeVoices": 0,
+          "afterVoices": 0
+        },
+        "warm-he": {
+          "before": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 66.7,
+            "over50": 9
+          },
+          "after": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 83.4,
+            "over50": 22
+          },
+          "beforeDrawCalls": 292,
+          "afterDrawCalls": 268,
+          "beforeVoices": 3,
+          "afterVoices": 3
+        },
+        "warm-four": {
+          "before": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 66.7,
+            "max": 66.7,
+            "over50": 17
+          },
+          "after": {
+            "n": 208,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 14
+          },
+          "beforeDrawCalls": 364,
+          "afterDrawCalls": 268,
+          "beforeVoices": 12,
+          "afterVoices": 12
+        },
+        "warm-knife": {
+          "before": {
+            "n": 128,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 10
+          },
+          "after": {
+            "n": 128,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 83.3,
+            "over50": 10
+          },
+          "beforeDrawCalls": 262,
+          "afterDrawCalls": 262,
+          "beforeVoices": 1,
+          "afterVoices": 1
+        },
+        "stress-saturate": {
+          "before": {
+            "n": 128,
+            "p50": 33.5,
+            "p95": 50.1,
+            "p99": 83.4,
+            "max": 99.9,
+            "over50": 15
+          },
+          "after": {
+            "n": 128,
+            "p50": 33.4,
+            "p95": 50.1,
+            "p99": 50.1,
+            "max": 50.1,
+            "over50": 11
+          },
+          "beforeDrawCalls": 556,
+          "afterDrawCalls": 268,
+          "beforeVoices": 36,
+          "afterVoices": 36
+        }
+      },
+      "gates": {
+        "warm-he": {
+          "beforeP95Ms": 50,
+          "afterP95Ms": 50.1,
+          "differenceMs": 0.1,
+          "maximumIncreaseMs": 2,
+          "pass": true
+        },
+        "warm-four": {
+          "beforeP95Ms": 50.1,
+          "afterP95Ms": 50.1,
+          "differenceMs": 0.0,
+          "maximumIncreaseMs": 4,
+          "pass": true
+        },
+        "warm-knife": {
+          "beforeP95Ms": 50.1,
+          "afterP95Ms": 50.1,
+          "differenceMs": 0.0,
+          "maximumIncreaseMs": 2,
+          "pass": true
+        }
+      },
+      "over50Attribution": {
+        "before": {
+          "first-he": {
+            "samples": 2,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              8,
+              50.1,
+              15.4
+            ]
+          },
+          "warm-idle": {
+            "samples": 16,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 2,
+            "largest": [
+              1,
+              8,
+              66.7,
+              35.5
+            ]
+          },
+          "warm-he": {
+            "samples": 9,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 1,
+            "largest": [
+              0,
+              7,
+              66.7,
+              13.2
+            ]
+          },
+          "warm-four": {
+            "samples": 17,
+            "inActionOnsetFrames0to2": 4,
+            "over51ms": 5,
+            "largest": [
+              0,
+              0,
+              66.7,
+              59.4
+            ]
+          },
+          "first-knife": {
+            "samples": 2,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              14,
+              50.1,
+              11.3
+            ]
+          },
+          "warm-knife": {
+            "samples": 10,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              5,
+              50.1,
+              13
+            ]
+          },
+          "stress-saturate": {
+            "samples": 15,
+            "inActionOnsetFrames0to2": 2,
+            "over51ms": 3,
+            "largest": [
+              1,
+              0,
+              99.9,
+              96.7
+            ]
+          }
+        },
+        "after": {
+          "first-he": {
+            "samples": 6,
+            "inActionOnsetFrames0to2": 1,
+            "over51ms": 0,
+            "largest": [
+              0,
+              1,
+              50.1,
+              17.1
+            ]
+          },
+          "warm-idle": {
+            "samples": 19,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 1,
+            "largest": [
+              3,
+              21,
+              66.7,
+              10.5
+            ]
+          },
+          "warm-he": {
+            "samples": 22,
+            "inActionOnsetFrames0to2": 1,
+            "over51ms": 1,
+            "largest": [
+              1,
+              38,
+              83.4,
+              11.5
+            ]
+          },
+          "warm-four": {
+            "samples": 14,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              5,
+              50.1,
+              12.5
+            ]
+          },
+          "first-knife": {
+            "samples": 1,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              6,
+              50.1,
+              12.3
+            ]
+          },
+          "warm-knife": {
+            "samples": 10,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 1,
+            "largest": [
+              0,
+              23,
+              83.3,
+              12.9
+            ]
+          },
+          "stress-saturate": {
+            "samples": 11,
+            "inActionOnsetFrames0to2": 0,
+            "over51ms": 0,
+            "largest": [
+              0,
+              9,
+              50.1,
+              11.8
+            ]
+          }
+        }
+      },
+      "firstHePrograms": [
+        156,
+        157,
+        162,
+        162
+      ],
+      "coldStartMs": [
+        15154.5,
+        15353.299999952316
+      ],
+      "prepareMs": [
+        11353.8,
+        12353.5
+      ]
+    }
+  ],
+  "gpuResourcesPlateau": true
+}
