@@ -404,7 +404,9 @@ for(const control of document.querySelectorAll('[data-solo-rule]')){
 document.querySelector('[data-difficulty-note]').textContent=DIFFICULTIES[settings.difficulty].description;
 $('menu').addEventListener('cs-menu-screen',event=>{if(event.detail.screen==='options')settingsPanel('menu-settings');});
 settingsPanel('menu-settings');settingsPanel('pause-settings');syncKeyboardHelp();
-function clearInput(){grenadeButton.handle('cancel');bonusHud.root.hidden=true;keyboard.clear();gamepad.clear();fire=false;firePress=null;mobile.clear();tactical?.reset();grenadeAssist?.reset();focusHud?.reset();resetAutoAim();radioOpen=false;teamRadioOpen=false;teamRadioMenu.hidden=true;if($('radio-menu'))$('radio-menu').hidden=true;if(game?.player){game.player.fireHeld=false;game.player.interactHeld=false;game.player.action=null;}}
+function clearInput(){
+ if(renderer){renderer.knifeSwing=null;renderer.knifeResetAt=game?.state.time??-Infinity;}
+ grenadeButton.handle('cancel');bonusHud.root.hidden=true;keyboard.clear();gamepad.clear();fire=false;firePress=null;mobile.clear();tactical?.reset();grenadeAssist?.reset();focusHud?.reset();resetAutoAim();radioOpen=false;teamRadioOpen=false;teamRadioMenu.hidden=true;if($('radio-menu'))$('radio-menu').hidden=true;if(game?.player){game.player.fireHeld=false;game.player.interactHeld=false;game.player.action=null;}}
 function unlockMouse(){
  // Pause and shop can open between paints. Their buttons immediately take
  // ownership of the gesture that can reacquire the mouse.
@@ -964,9 +966,10 @@ function consumeEvents(){audio.game=game;const raw=game.drainEvents();
    }
  }
 if(game.phase!==lastPhase){if(['result','match'].includes(game.phase)){audio.reset();}lastPhase=game.phase;}if(game.state.round!==lastRound){lastRound=game.state.round;audio.reset();renderer.resetTransient();recoil.reset();yaw=game.player.yaw;pitch=game.player.pitch;clearInput();}for(const event of events){if(event.type==='respawn'&&event.actorId===game.player.id){clearInput();recoil.reset();yaw=game.player.yaw;pitch=0;renderer.lastWeapon='';}if(event.type==='radio'&&!event.teamPrivate){setText('radio-caption',`RADIO · ${event.text}`);radioUntil=game.state.time+3.4;radioOpen=false;$('radio-menu').hidden=true;}if(event.type==='kill'){if(event.actorId===game.player.id){keyboard.clear();fire=false;radioOpen=false;$('radio-menu').hidden=true;if(game.state.mode==='classic')unlockMouse();}}if(event.type==='planted')notify('Bomb planted in '+missionRoomName(world)+'.',4);if(event.type==='rescued')notify('A hostage reached the rescue zone.',3);}
- const effectEvents=['result','match'].includes(game.phase)?events.filter(e=>['result','match','kill','combat-hit','combat-medal','he','rocket-launch','rocket-explosion'].includes(e.type)):events;
+ const liveView=!wasReplaying&&!replayFrame&&!document.hidden;
+ const presented=renderer.events(events,game,{presentInjury:liveView,presentHE:liveView&&!game.state.paused,authority:networkSession?.room?.state??game.state});
+ const effectEvents=['result','match'].includes(game.phase)?presented.filter(e=>['result','match','kill','combat-hit','combat-medal','he','rocket-launch','rocket-explosion'].includes(e.type)):presented;
  const fresh=networkSession?effectEvents.filter(e=>!e.audioPresented):effectEvents;
- renderer.events(events,game,{presentInjury:!wasReplaying&&!replayFrame&&!document.hidden});
  const view=viewActor();
  if(view){
    const listener={...view,y:view.y+view.height-.12,ambient:['buy','active'].includes(game.phase)&&!game.state.paused,floorAudioReady:!modal&&$('cs-loading').hidden};

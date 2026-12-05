@@ -113,7 +113,8 @@ export function animateWeapon(model,actor,time,dt,options={}) {
     refitViewArms(model);
     model.updateMatrixWorld(true);
     // Muzzle effect follows the final pose. Bullet/hitscan origin stays owned by Game.
-    pose.muzzle=model.localToWorld(model.userData.muzzle.clone());
+    const muzzleFrame = model.userData.id === 'knife' ? model.userData.weapon : model;
+    pose.muzzle=muzzleFrame.localToWorld(model.userData.muzzle.clone());
   }
   return pose;
 }

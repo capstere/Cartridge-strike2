@@ -221,14 +221,39 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     const prepare=software?prepareSoftwareWorld:prepareWorldMaterials;
     const materials=variants===owner.preparedMaterialProfile?owner.spawnPreparation:await prepare(owner,check,yieldWork);
     check();
+    // Submit the real HE instance buffers, texture and program before play.
+    // An empty slot clips in the vertex shader. No blast event is synthesized.
+    const he = owner.combatVisuals?.he.mesh;
+    if (he) {
+      const count = he.geometry.instanceCount;
+      try {
+        he.geometry.instanceCount = Math.max(1, count);
+        withDrawState(gpu, () => {
+          for (const target of [null, ...(owner.visualDepth?.target ? [owner.visualDepth.target] : [])]) {
+            gpu.setRenderTarget(target);
+            drawRepresentatives(owner, [he], []);
+          }
+        });
+      } finally { he.geometry.instanceCount = count; }
+    }
     // The view scene, equipped attachments and sidearm use the actual texture
     // upload and draw paths. Keep the flash program ready without firing a shot.
     const muzzle=owner.muzzle;
-    for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.weapon].filter(Boolean))){
+    for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.inventory?.knife?.id,player.weapon].filter(Boolean))){
       pose({...player,weapon});
-      const old=muzzle.visible;
-      try{muzzle.visible=true;withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));}
-      finally{muzzle.visible=old;}
+      const old=muzzle.visible, restoreCulling=[];
+      try{
+        // Equip starts below the screen. Submit the real handle and grip rings
+        // now so raising the knife cannot introduce buffers or a polymer shader.
+        if(weapon==='knife')owner.weaponModel.userData.weapon.traverseVisible(node=>{
+          if(node.isMesh&&node.frustumCulled){restoreCulling.push(node);node.frustumCulled=false;}
+        });
+        muzzle.visible=true;
+        withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));
+      }finally{
+        for(const node of restoreCulling)node.frustumCulled=true;
+        muzzle.visible=old;
+      }
       await yieldWork();
     }
     if(owner.replayHitMarker)withDrawState(gpu,()=>owner.nativeRender(owner.replayHitMarker.scene,owner.replayHitMarker.camera));

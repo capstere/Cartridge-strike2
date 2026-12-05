@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "source": "Game.stepActors, fixed seed 98, 60 Hz Classic, synthetic-demo level",
+  "defaults": {
+    "damage": 45,
+    "range": 1.65,
+    "cadence": 0.6
+  },
+  "scenarios": {
+    "near": {
+      "selection": [
+        "cr4",
+        "p9",
+        "knife"
+      ],
+      "accepted": [
+        [
+          14,
+          0.23333,
+          "knife"
+        ],
+        [
+          50,
+          0.83333,
+          "knife"
+        ]
+      ],
+      "hits": [
+        [
+          14,
+          0.23333,
+          "body",
+          45
+        ],
+        [
+          50,
+          0.83333,
+          "body",
+          45
+        ]
+      ],
+      "surfaces": [],
+      "firstTargetable": true,
+      "remainingHP": 10,
+      "remainingArmor": 0,
+      "primary": 30,
+      "pistol": 15,
+      "knifeAmmoUnlimited": true
+    },
+    "armor": {
+      "selection": [
+        "cr4",
+        "p9",
+        "knife"
+      ],
+      "accepted": [
+        [
+          14,
+          0.23333,
+          "knife"
+        ],
+        [
+          50,
+          0.83333,
+          "knife"
+        ]
+      ],
+      "hits": [
+        [
+          14,
+          0.23333,
+          "body",
+          30.6
+        ],
+        [
+          50,
+          0.83333,
+          "body",
+          30.6
+        ]
+      ],
+      "surfaces": [],
+      "firstTargetable": true,
+      "remainingHP": 38.8,
+      "remainingArmor": 31.2,
+      "primary": 30,
+      "pistol": 15,
+      "knifeAmmoUnlimited": true
+    },
+    "out-of-range": {
+      "selection": [
+        "cr4",
+        "p9",
+        "knife"
+      ],
+      "accepted": [
+        [
+          14,
+          0.23333,
+          "knife"
+        ],
+        [
+          50,
+          0.83333,
+          "knife"
+        ]
+      ],
+      "hits": [],
+      "surfaces": [],
+      "firstTargetable": false,
+      "remainingHP": 100,
+      "remainingArmor": 0,
+      "primary": 30,
+      "pistol": 15,
+      "knifeAmmoUnlimited": true
+    },
+    "wall": {
+      "selection": [
+        "cr4",
+        "p9",
+        "knife"
+      ],
+      "accepted": [
+        [
+          14,
+          0.23333,
+          "knife"
+        ],
+        [
+          50,
+          0.83333,
+          "knife"
+        ]
+      ],
+      "hits": [],
+      "surfaces": [
+        [
+          14,
+          "BYGG-V-0004-1"
+        ],
+        [
+          50,
+          "BYGG-V-0004-1"
+        ]
+      ],
+      "firstTargetable": false,
+      "remainingHP": 100,
+      "remainingArmor": 0,
+      "primary": 30,
+      "pistol": 15,
+      "knifeAmmoUnlimited": true
+    },
+    "body": {
+      "selection": [
+        "cr4",
+        "p9",
+        "knife"
+      ],
+      "accepted": [
+        [
+          14,
+          0.23333,
+          "knife"
+        ],
+        [
+          50,
+          0.83333,
+          "knife"
+        ]
+      ],
+      "hits": [],
+      "surfaces": [],
+      "firstTargetable": false,
+      "remainingHP": 100,
+      "remainingArmor": 0,
+      "primary": 30,
+      "pistol": 15,
+      "knifeAmmoUnlimited": true
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "knife": [
+    {
+      "distance": 1.2,
+      "blocked": false,
+      "baseDamage": 45,
+      "range": 1.65,
+      "cadence": 0.6000000000000001,
+      "acceptedTime": 1,
+      "hp": 69.4,
+      "armor": 45.6,
+      "ammo": 15,
+      "events": [
+        [
+          "shot",
+          1
+        ],
+        [
+          "tracer",
+          1
+        ],
+        [
+          "damage",
+          1
+        ],
+        [
+          "combat-hit",
+          1
+        ],
+        [
+          "hit",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 2.4,
+      "blocked": false,
+      "baseDamage": 45,
+      "range": 1.65,
+      "cadence": 0.6000000000000001,
+      "acceptedTime": 1,
+      "hp": 100,
+      "armor": 60,
+      "ammo": 15,
+      "events": [
+        [
+          "shot",
+          1
+        ],
+        [
+          "tracer",
+          1
+        ]
+      ]
+    },
+    {
+      "distance": 1.2,
+      "blocked": true,
+      "baseDamage": 45,
+      "range": 1.65,
+      "cadence": 0.6000000000000001,
+      "acceptedTime": 1,
+      "hp": 100,
+      "armor": 60,
+      "ammo": 15,
+      "events": [
+        [
+          "shot",
+          1
+        ],
+        [
+          "impact",
+          1
+        ],
+        [
+          "tracer",
+          1
+        ]
+      ]
+    }
+  ],
+  "he": [
+    {
+      "inHand": false,
+      "blocked": false,
+      "launch": [
+        0,
+        3.144943192262393,
+        -8.89893970142438
+      ],
+      "fuse": 1.7999999999999998,
+      "radius": 0.1,
+      "damageRadius": 6,
+      "trajectory": [
+        [
+          0,
+          1.818988638452479,
+          -1.7797879402848755
+        ],
+        [
+          0,
+          1.3379772769049576,
+          -3.55957588056975
+        ],
+        [
+          0,
+          0.13696591535743685,
+          -5.339363820854629
+        ],
+        [
+          0,
+          0.2804494784964963,
+          -6.8254867509925
+        ],
+        [
+          0,
+          0.10129212842101194,
+          -8.175455903698577
+        ],
+        [
+          0,
+          0.1,
+          -8.74882925037177
+        ],
+        [
+          0,
+          0.1,
+          -8.8055026779774
+        ],
+        [
+          0,
+          0.1,
+          -8.81074043934574
+        ],
+        [
+          0,
+          0.1,
+          -8.811224513546131
+        ]
+      ],
+      "damage": [
+        [
+          "counterAnalysts-0",
+          74.38759997693629
+        ]
+      ],
+      "detonation": {
+        "type": "he",
+        "time": 2.8,
+        "serial": 3,
+        "x": 0,
+        "y": 0.1,
+        "z": -8.811224513546131,
+        "grenade": "he",
+        "ownerId": "analysts-0"
+      },
+      "botHearing": [
+        "throw",
+        "he"
+      ],
+      "remaining": 0,
+      "cosmeticSmokeVolumes": 0
+    },
+    {
+      "inHand": true,
+      "blocked": false,
+      "launch": [
+        0,
+        0,
+        0
+      ],
+      "fuse": 1.7999999999999998,
+      "radius": 0.1,
+      "damageRadius": 6,
+      "trajectory": [
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ]
+      ],
+      "damage": [
+        [
+          "analysts-0",
+          95.11250000000001
+        ],
+        [
+          "counterAnalysts-0",
+          78.58007085077631
+        ]
+      ],
+      "detonation": {
+        "type": "he",
+        "time": 2.8,
+        "serial": 3,
+        "x": 0,
+        "y": 0.935,
+        "z": 0,
+        "grenade": "he",
+        "ownerId": "analysts-0"
+      },
+      "botHearing": [
+        "throw",
+        "he"
+      ],
+      "remaining": 0,
+      "cosmeticSmokeVolumes": 0
+    },
+    {
+      "inHand": true,
+      "blocked": true,
+      "launch": [
+        0,
+        0,
+        0
+      ],
+      "fuse": 1.7999999999999998,
+      "radius": 0.1,
+      "damageRadius": 6,
+      "trajectory": [
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ],
+        [
+          0,
+          0.935,
+          0
+        ]
+      ],
+      "damage": [
+        [
+          "analysts-0",
+          95.11250000000001
+        ]
+      ],
+      "detonation": {
+        "type": "he",
+        "time": 2.8,
+        "serial": 3,
+        "x": 0,
+        "y": 0.935,
+        "z": 0,
+        "grenade": "he",
+        "ownerId": "analysts-0"
+      },
+      "botHearing": [
+        "throw",
+        "he"
+      ],
+      "remaining": 0,
+      "cosmeticSmokeVolumes": 0
+    }
+  ]
+}

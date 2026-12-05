@@ -3,6 +3,7 @@
  * The rig, materials and reach solver are shared by both families of viewmodels.
  */
 import * as T from '../../vendor/three/three.module.js';
+import {sampleKnifeSweep} from './knife-presentation.mjs';
 import {createHandMaterials} from './hand-materials.mjs';
 import {createKitHand, createKitSleeve, fitKitSleeve, poseKitFingers} from './strike-kit-hands.mjs?v=6.1.2';
 
@@ -32,7 +33,7 @@ const rocketPalm = palm([.70,.66,.26], [-.72,.58,-.28]);
 const shellPalm = palm([.72,.55,-.42], [-.23,-.34,-.91]);
 const slidePalm = palm([.38,.61,-.70], [-.81,.48,-.16]);
 const leverPalm = palm([-.08,.12,-.99], [.86,.40,.06]);
-const knifePalm = palm([-.63,.54,-.56], [-.60,-.79,-.10]);
+const knifePalm = palm([.48,.06,-.88], [.64,.35,.68]);
 const loosePalm = palm([.30,.77,-.56], [-.90,.24,-.26]);
 const cartridgePalm = palm([-.55,.50,-.67], [.85,.19,-.42]);
 const cartridgeSupport = palm([.26,.67,-.70], [-.91,.05,-.34]);
@@ -57,7 +58,7 @@ const grips = {
   bazooka: [grip(.046,-.083,-.027,triggerPalm,.90), grip(-.034,-.036,-.267,tubeSupport,.77)],
   p9:      [grip(.031,-.073,.051,pistolPalm), grip(-.040,-.092,.051,pistolSupport,.84)],
   p12:     [grip(.032,-.076,.049,pistolPalm), grip(-.043,-.096,.054,pistolSupport,.88)],
-  knife:   [grip(-.012,-.034,.041,knifePalm,1.04), looseLeft],
+  knife:   [grip(.015,-.035,.035,knifePalm,1.05), grip(-.31,-.092,-.005,loosePalm,.44)],
   he: cartridge, flash: cartridge, smoke: cartridge,
   bomb:    [grip(.133,-.032,.045,cradleRight,.83), grip(-.149,-.029,.041,cradleLeft,.83)]
 };
@@ -143,6 +144,24 @@ export function poseViewHands(model, magazineAmount = 0, action = 0, shot = 0, r
   fingers(rightHand, right.curl - (pistolAction ? 0 : action * .28), state.hasTrigger, shot);
 }
 
+// The hand is the parent frame of the grip. The finger bases run diagonally
+// from index to pinky on this CC0 rig, across the shaft of the handle.
+const handleAxis = new T.Vector3(.94, -.34, 0).normalize();
+const bladeBack = new T.Vector3(-handleAxis.y, handleAxis.x, 0);
+const knifeToPalm = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(
+  new T.Vector3().crossVectors(bladeBack, handleAxis), bladeBack, handleAxis));
+const handleInPalm = new T.Vector3(.003, .014, -.030);
+const knifeTwist = new T.Euler();
+export function poseEquippedKnife(model, age, reducedMotion) {
+  const {rightHand, weapon, grip, handPose: state} = model.userData;
+  sampleKnifeSweep(age, state.position, knifeTwist, reducedMotion ? .6 : 1);
+  rightHand.position.add(state.position);
+  rightHand.quaternion.premultiply(state.rotation.setFromEuler(knifeTwist));
+  weapon.quaternion.copy(rightHand.quaternion).multiply(knifeToPalm);
+  weapon.position.copy(handleInPalm).applyQuaternion(rightHand.quaternion).add(rightHand.position)
+    .sub(state.position.copy(grip).applyQuaternion(weapon.quaternion));
+}
+
 // Both shoulders live in first-person camera space. An inspection, swap or reload
 // rotates the gun and hands around the camera; the arm roots belong to the actor.
 const rightShoulder = new T.Vector3(.235,-.355,-.115);
@@ -197,6 +216,7 @@ export function fitPresentationHands(model) {
   };
   refreshDonorGrips(model);
   poseViewHands(model);
+  if (d.id === 'knife') poseEquippedKnife(model, Infinity, false);
   refitViewArms(model);
 }
 export function disposePresentationHands() {

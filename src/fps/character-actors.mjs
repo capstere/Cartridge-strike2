@@ -4,6 +4,7 @@ import {createAuthoredAvatar,animateAuthored,posedBounds,privateCharacterApplies
 import {restoreDirectionalPose} from './operator-locomotion.mjs';
 import {WEAPONS} from './config.mjs';
 import {poseHeadshot} from './headshot-pose.mjs';
+import {sampleKnifeSweep} from './knife-presentation.mjs';
 const V=()=>new T.Vector3(),Q=()=>new T.Quaternion();
 export function upgradeActor(model,team,id,isHostage){
  const d=model.userData,keep=new Set();for(const root of[d.bag,d.marker])root?.traverse(o=>keep.add(o));
@@ -31,30 +32,56 @@ function alignBone(bone,child,target){
  correction.setFromUnitVectors(from,to);bone.getWorldQuaternion(worldRotation).premultiply(correction);bone.parent.getWorldQuaternion(parentRotation);
  bone.quaternion.copy(parentRotation.invert().multiply(worldRotation));bone.updateWorldMatrix(false,true);
 }
-function supportHand(state,target){
- const upper=state.bones.get('upperarm_l'),lower=state.bones.get('lowerarm_l'),hand=state.bones.get('hand_l');
+function reachHand(state,target,side){
+ const upper=state.bones.get('upperarm_'+side),lower=state.bones.get('lowerarm_'+side),hand=state.bones.get('hand_'+side);
  upper.getWorldPosition(shoulder);lower.getWorldPosition(elbowNow);hand.getWorldPosition(wristNow);
  const l1=shoulder.distanceTo(elbowNow),l2=elbowNow.distanceTo(wristNow);
  direction.copy(target).sub(shoulder);const distance=Math.max(.01,Math.min(l1+l2-.005,direction.length()));direction.normalize();
  bend.copy(elbowNow).sub(shoulder);bend.addScaledVector(direction,-bend.dot(direction));
- if(bend.lengthSq()<.000001){bend.set(-1,-1,0);bend.addScaledVector(direction,-direction.dot(bend));}bend.normalize();
+ if(bend.lengthSq()<.000001){bend.set(side==='l'?-1:1,-1,0);bend.addScaledVector(direction,-direction.dot(bend));}bend.normalize();
  const along=(l1*l1-l2*l2+distance*distance)/(2*distance),height=Math.sqrt(Math.max(0,l1*l1-along*along));
  elbowTarget.copy(shoulder).addScaledVector(direction,along).addScaledVector(bend,height);
  handTarget.copy(shoulder).addScaledVector(direction,distance);
  alignBone(upper,lower,elbowTarget);alignBone(lower,hand,handTarget);
 }
+const knifeOffset = V(), knifeTwist = new T.Euler();
+function restoreKnifeArm(state) {
+ const arm = state.knifeArm;
+ if (!arm?.applied) return;
+ arm.upper.quaternion.copy(arm.upperBase);
+ arm.lower.quaternion.copy(arm.lowerBase);
+ arm.applied = false;
+}
+function poseKnifeArm(model, age) {
+ const state = model.userData.avatar;
+ const arm = state.knifeArm ??= {upper:state.bones.get('upperarm_r'), lower:state.bones.get('lowerarm_r'), upperBase:Q(), lowerBase:Q()};
+ arm.upperBase.copy(arm.upper.quaternion);
+ arm.lowerBase.copy(arm.lower.quaternion);
+ arm.applied = true;
+ sampleKnifeSweep(age, knifeOffset, knifeTwist);
+ const target = targetScratch.set(.025, -.17, -.28).add(knifeOffset).add(bonePoint(arm.upper,model));
+ reachHand(state,model.localToWorld(target),'r');
+ for (const skeleton of state.skeletons) skeleton.update();
+}
 export function syncAuthoredActor(model,actor,time,options={}){
- const d=model.userData,s=d.avatar;animateAuthored(s,actor,time,options);
+ const d=model.userData,s=d.avatar;
+ restoreKnifeArm(s);
+ animateAuthored(s,actor,time,options);
  model.updateMatrixWorld(true);
  if(d.bag){const hip=bonePoint(s.bones.get('pelvis'),model);d.bag.position.set(hip.x+.26,hip.y-.10,hip.z+.025);d.bag.rotation.set(Math.sin(time*3+s.seed)*Math.min(.035,(actor.moving||0)*.01),0,.04);}
  if(!d.isHostage&&d.weaponModel){
-  const wrist=bonePoint(s.bones.get('hand_r'),model),gun=d.weaponModel,grip=gun.userData.grip,pitch=Math.max(-.65,Math.min(.65,actor.pitch||0));
+  const gun=d.weaponModel,grip=gun.userData.grip,pitch=Math.max(-.65,Math.min(.65,actor.pitch||0));
   const rush=actor.reloadUntil>time?0:(actor.rushWeight || 0);
-  d.weaponSocket.rotation.set(pitch-.30*rush,.12*rush,-.16*rush);const held=heldScratch.copy(grip||heldScratch.set(0,0,0)).multiplyScalar(.85).applyEuler(d.weaponSocket.rotation);
+  if (actor.weapon === 'knife') {
+   poseKnifeArm(model, time - (options.swingAt ?? -Infinity));
+   d.weaponSocket.rotation.set(.95 + pitch + knifeTwist.x, .27 + knifeTwist.y, .15 + knifeTwist.z);
+  } else d.weaponSocket.rotation.set(pitch-.30*rush,.12*rush,-.16*rush);
+  const wrist=bonePoint(s.bones.get('hand_r'),model);
+  const held=heldScratch.copy(grip||heldScratch.set(0,0,0)).multiplyScalar(.85).applyEuler(d.weaponSocket.rotation);
   d.weaponSocket.position.copy(wrist).sub(held);d.weaponSocket.position.y-=.012;d.weaponSocket.position.z-=.043;d.weaponSocket.updateWorldMatrix(true,true);
   s.gunHandLocal??=new T.Matrix4();s.gunHandLocal.copy(s.bones.get('hand_r').matrixWorld).invert().multiply(d.weaponSocket.matrixWorld);
   if(!(actor.reloadUntil>time)&&WEAPONS[actor.weapon]?.slot==='primary'){
-   const target=gun.localToWorld(targetScratch.copy(gun.userData.support));target.y+=.006;target.z+=.024;supportHand(s,target);
+   const target=gun.localToWorld(targetScratch.copy(gun.userData.support));target.y+=.006;target.z+=.024;reachHand(s,target,'l');
    for(const skeleton of s.skeletons)skeleton.update();
   }
  }
@@ -63,6 +90,7 @@ export function syncAuthoredActor(model,actor,time,options={}){
 export function authoredCorpse(model,actor,time,space={}){
  const age=time-actor.deathAt;if(!Number.isFinite(age)||age<0||age>18)return false;
  const d=model.userData,s=d.avatar,progress=Math.min(1,age/.85);
+ restoreKnifeArm(s);
  restoreDirectionalPose(s.directional);
  if(actor.deathVariant==='headshot'&&s.knockdown)return poseHeadshot(model,actor,age,space);
  const {angle=actor.yaw||0,free=1.7}=space;
