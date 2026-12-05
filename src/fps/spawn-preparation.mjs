@@ -241,9 +241,19 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     const muzzle=owner.muzzle;
     for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.inventory?.knife?.id,player.weapon].filter(Boolean))){
       pose({...player,weapon});
-      const old=muzzle.visible;
-      try{muzzle.visible=true;withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));}
-      finally{muzzle.visible=old;}
+      const old=muzzle.visible, restoreCulling=[];
+      try{
+        // Equip starts below the screen. Submit the real handle and grip rings
+        // now so raising the knife cannot introduce buffers or a polymer shader.
+        if(weapon==='knife')owner.weaponModel.userData.weapon.traverseVisible(node=>{
+          if(node.isMesh&&node.frustumCulled){restoreCulling.push(node);node.frustumCulled=false;}
+        });
+        muzzle.visible=true;
+        withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));
+      }finally{
+        for(const node of restoreCulling)node.frustumCulled=true;
+        muzzle.visible=old;
+      }
       await yieldWork();
     }
     if(owner.replayHitMarker)withDrawState(gpu,()=>owner.nativeRender(owner.replayHitMarker.scene,owner.replayHitMarker.camera));
