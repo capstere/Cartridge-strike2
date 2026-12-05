@@ -1,6 +1,6 @@
 # Mobile HUD revision — simple two-thumb controls
 
-**Design proposal, revised 5 December 2026. No runtime implementation or production activation is made by this update.**
+**Owner direction confirmed on 5 December 2026 (1A, 2A). [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99) is the staged HUD follow-up, separate from #98. No runtime implementation or production activation is made by this update.**
 
 Jesper corrected the previous knife plan: mobile already has WEAPON cycling, so Knife must not be added to MORE or become another dedicated mobile control. He prefers the supplied icon mockup and wants attractive, efficient finger controls that remain easy to learn. USE should be available only when an action can actually be performed. This correction takes precedence over the 4 December quick-melee input proposal in issue #98.
 
@@ -24,7 +24,10 @@ All three received files are 1536 × 706. The quoted feedback mentions a 2622 ×
 - Prefer icons and a clearer control hierarchy over the current text grid.
 - Keep interaction availability meaningful. Being near a door is insufficient by itself.
 - Optimize for ordinary two-thumb play and a clear game view. Advanced controls must not be required to play.
-- Review the design carefully before implementation. This is planning, not permission to deploy a broad redesign.
+- Manual FIRE is the main mobile control; auto-fire remains an optional setting. FIRE remains visible and usable in both modes during ordinary active play, with a knife icon on the same attack control when equipped. Preserve existing explicit saved firing preferences; new/unset preferences default to manual.
+- No default left FIRE; a separate advanced option may be considered later, not implemented in this slice.
+- Owner confirmed passive ammo, compact health/armour, real bonus progression or active-duration rings, sharp gameplay references and unchanged FOV/aim rules.
+- Review the playable design on physical iPhone before finalizing layout. This is planning, not permission to deploy a broad redesign.
 
 The recommended knife scope is now **improved blade/grip/hand motion for the existing equipped knife**. WEAPON selects it, and the existing attack action uses it. Withdraw the proposed new quickMelee command, T/R3 mappings, delayed contact contract and automatic firearm return from issue #98. The Riposte film remains a motion/style reference; its control scheme is not an implicit requirement. Existing knife damage, range, cadence and accepted-fire timing remain intact.
 
@@ -33,7 +36,7 @@ The recommended knife scope is now **improved blade/grip/hand motion for the exi
 | Area | Proposal | Reason |
 | --- | --- | --- |
 | Left thumb | Retain the existing floating joystick and saved fixed-stick option. | Movement should not compete with another default left-thumb action. |
-| Right thumb's resting area | One prominent FIRE/attack control, with the existing hold-and-drag look behavior. The same slot can use a blade icon while a knife is equipped. | One learned attack location; no separate knife control. Final behavior with auto-fire is an owner choice below. |
+| Right thumb's resting area | One prominent FIRE/attack control, with the existing hold-and-drag look behavior. The same slot can use a blade icon while a knife is equipped. | One learned attack location; no separate knife control. FIRE remains available with optional auto-fire enabled; manual firing takes precedence. |
 | Around attack | AIM, JUMP and CROUCH within a short thumb movement; RELOAD and GRENADE farther out, with clear spacing. | A curved cluster is worth testing; exact coordinates must follow actual phone reach and free camera-drag area. |
 | Weapon switch | Keep a distinct, reachable WEAPON control, restyled with a recognizable weapon/switch icon. | It preserves the user's familiar route to firearms and knife. |
 | Ammunition | Compact, passive ammo/weapon information just above the right cluster. | Frees the low-right resting position without putting a new gesture beside the crosshair. |
@@ -67,7 +70,7 @@ Distinguish tap actions (such as pickup or escort) from hold actions (plant/defu
 
 When a valid action appears under an existing look finger, it must require a **new press**. Preserve ongoing pointer ownership; disappearance or invalidation must release the interaction safely. Hidden/ineligible controls must not retain an invisible hitbox. Other controls must not reflow when USE appears. Client prompts and authoritative action validation must agree.
 
-The root asked whether the reported symptom is an incorrectly visible/enabled button, an action without a press, or both. Until clarified, record these as distinct cases; do not claim that proximity synthesizes input.
+**Owner confirmed 2A:** incorrect visibility/availability only. Ordinary automatic door opening is intentional and must remain unchanged. The source finding matches the report; a fresh before/after runtime reproduction remains required.
 
 ## 4. Visual style and information hierarchy
 
@@ -93,19 +96,20 @@ Prefer lightweight SVG/CSS, cached elements and restrained opacity/transforms. D
 
 The [source audit](CODE_AUDIT.md) establishes existing fire-and-look, floating joystick, weapon cycling, configurable aim/look, delayed empty-magazine reload, HUD position/size/opacity editing and mild aim friction. These are not new development tasks. Keep current aim friction; magnetic aim pull would change gameplay. Gyroscope aiming, peeking, new ranked restrictions and a new aim/weapon balance system are outside this revision.
 
-## 7. Decisions still to confirm
+## 7. Confirmed firing and USE decisions
 
-1. **USE symptom:** wrong visibility/enabled state, an actual action without input, or both? Code already supports a false-positive visibility explanation; automatic door opening is separate.
-2. **Main mobile firing style:** manual FIRE as the main control with auto-fire optional, or auto-fire as the main control with FIRE available for deliberate shots/swings? Keep existing saved preferences in either case. Do not change first-run defaults or combine manual/auto trigger rules until this choice is recorded and checked for duplicate fire edges.
+**1A — Manual FIRE as the main control.** The one right attack button stays visible in both firing modes during normal active play. Auto-fire is an optional setting; preserve explicit saved preferences and use manual for new/unset preferences across Solo and online. While equipped with a knife, the same control displays a blade icon and permits a deliberate swing even with no target. Preserve existing accepted-fire cadence, automatic/semi-automatic rules, ADS/sniper quick-shot and grenade handling. The normal input path must arbitrate manual and automatic sources so one press cannot create a duplicate attack, and release/cancel/weapon switch cannot leave stale input. Test auto-to-manual handoff and return to auto-fire under ordinary weapon timing. Do not duplicate the direct grenade gesture with a second active throw control; retain existing exclusive action and nonplaying-state gates.
 
-No additional question is needed about Knife in MORE: that proposal is rejected. WEAPON remains available. The proposed same attack slot may show a knife icon while equipped; that is the existing attack, not a quick-melee command.
+**2A — USE visibility only.** Fix the false-positive availability in Endless and both HUD modes without changing automatic door behavior. No report of a synthesized USE press was made. Keep actual executable-action checks and fresh-press ownership.
+
+WEAPON stays, no Knife in MORE, no extra knife action and no default left FIRE. The owner accepted the remaining recommendations above, including the compact health strip, passive ammunition, real bonus states and sharp-gameplay comparison. Exact coordinates, contrast and thumb comfort still need physical preview approval.
 
 ## 8. Bounded delivery sequence
 
-1. **This preparation:** correct issue #98 and handover, preserve source/video evidence, and publish this design review with the owner images. No runtime changes.
+1. **Preparation complete:** #98 correction and supplied references remain intact. Record the owner's decisions in #99; no runtime changes.
 2. **First implementation slice, once requested:** reproduce and correct USE availability with focused tests. Keep automatic door behavior and genuine interaction tap/hold semantics.
-3. **Layout preview:** after the firing choice, create one icon layout on sharp gameplay and compare actual thumb reach, camera space and mis-taps with the current layout. Include normal/manual and auto-fire states, equipped knife, zero grenades, bonus ready/unready and contextual USE. Let Jesper assess the physical iPhone preview before locking positions.
-4. **Focused HUD implementation:** adapt existing controls and editor; preserve saved layouts with an explicit reset-to-new-layout route. Verify movement + look + fire, multi-touch cancellation, semi-auto, grenade interaction, pause/blur/rotation, bonus readiness and same-app room navigation. Keep this separately reviewable from HE/knife presentation.
+3. **Layout preview:** create one playable icon layout on sharp gameplay using the confirmed manual-first, always-available attack policy. Compare actual thumb reach, camera space and mis-taps with the current layout. Include normal/manual and auto-fire states, equipped knife, zero grenades, bonus ready/unready and contextual USE. Let Jesper assess the physical iPhone preview before locking positions.
+4. **Focused HUD implementation after owner physical-preview feedback:** adapt existing controls and editor; preserve saved layouts with an explicit reset-to-new-layout route. Verify movement + look + fire, multi-touch cancellation, semi-auto, grenade interaction, pause/blur/rotation, bonus readiness and same-app room navigation. Keep this separately reviewable from HE/knife presentation.
 
 For all stages, distinguish source findings, emulated tests, rendered measurements and physical-owner preference. No green test suite proves thumb comfort. Keep production and rollback unchanged until a later authorized release.
 
