@@ -133,6 +133,8 @@ export class HeBlastBatch {
       this.clear();
       this.seen.clear();
       this.cutoff = -Infinity;
+      this.lastSerial = this.cutoffSerial = -Infinity;
+      this.game = game;
       this.state = game.state;
       this.viewRound = game.state.round;
       this.match = match;
@@ -144,12 +146,13 @@ export class HeBlastBatch {
         (event.matchId != null && match != null && event.matchId !== match) ||
         (event.worldRevision != null && revision != null && event.worldRevision !== revision) ||
         (event.round != null && event.round !== scope.round) || this.seen.has(id)) return false;
+    this.lastSerial = Math.max(this.lastSerial, id);
     this.seen.add(id);
     if (this.seen.size > 128) this.seen.delete(this.seen.values().next().value);
     const age = game.state.time - event.time;
     // The audio owner consumes old / muted events without queuing a later take.
     // Use its freshness window here too. Both consumers get this same event.
-    if (!visible || !Number.isFinite(age) || age < -.1 || age > .4 || event.time <= this.cutoff ||
+    if (!visible || !Number.isFinite(age) || age < -.1 || age > .4 || event.time < this.cutoff || id <= this.cutoffSerial ||
         !Number.isFinite(event.x) || !Number.isFinite(event.y) || !Number.isFinite(event.z)) return false;
     this.spawn(event, id);
     return true;
@@ -236,7 +239,14 @@ export class HeBlastBatch {
     const life = this.mesh.geometry.attributes.life;
     life.array.fill(0);
     life.needsUpdate = true;
-    if (this.state) this.cutoff = this.state.time;
+    if (this.state) {
+      this.cutoff = this.state.time;
+      // Fixed simulation ticks can produce more than one detonation. Retire
+      // only serials already issued at reset. Solo owns its full event counter;
+      // the network receiver independently rejects replayed wire serials.
+      const issued = this.game.network ? this.lastSerial : this.game.eventSerial;
+      this.cutoffSerial = Number.isSafeInteger(issued) ? Math.max(this.lastSerial, issued) : this.lastSerial;
+    }
   }
 
   dispose() {

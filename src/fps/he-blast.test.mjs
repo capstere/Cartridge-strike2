@@ -44,6 +44,34 @@ test('one confirmed blast per scoped ID reaches the HE batch and the existing sp
   visuals.dispose();
 });
 
+test('a reset accepts new confirmed detonations on the same tick and retires earlier serials', () => {
+  for (const network of [false,true]) {
+    const {game,visuals,he} = fixture();
+    const audio = new AudioSystem(null,{}), heard = [];
+    audio.context = {state:'running'};
+    audio.listener = {x:0,y:0,z:0};
+    audio.explosion = e => heard.push(e.eventId ?? e.serial);
+    game.network = network;
+    game.state.time = 6;
+    const detonation = serial => event(serial,{eventId:network ? serial : undefined,time:6});
+    const play = events => {
+      const accepted = visuals.events(events,game);
+      for (const e of accepted) audio.handleEvent(e,game.state.time);
+      visuals.update(game);
+    };
+    play([detonation(40)]);
+    assert.equal(he.activeCount,1);
+    game.eventSerial = 41; // Solo already issued #41 before reset, ahead of the renderer.
+    visuals.clear();
+    const firstNew = network ? 41 : 42;
+    play([detonation(40),detonation(39),...(network ? [] : [detonation(41)]),
+      detonation(firstNew),detonation(firstNew+1),detonation(firstNew),{...detonation(75),time:5.99}]);
+    assert.deepEqual(heard,[40,firstNew,firstNew+1]);
+    assert.equal(he.activeCount,2);
+    visuals.dispose();
+  }
+});
+
 test('Low and standard retain fire and rising smoke, limit travel at cover, and keep four preallocated slots', () => {
   for (const graphics of ['low','standard']) {
     const {game, visuals, he, world} = fixture({graphics,reducedFlash:true});
