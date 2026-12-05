@@ -1,8 +1,6 @@
 # Codex handover — start with the current release
 
-Updated 3 December 2026. Read the root [HANDOVER.md](../../HANDOVER.md), [project status](PROJECT_STATUS.md), [unified app guide](unified-app/README.md) and [PR #88 Pi production receipt](mobile-feel/production.json) for current work.
-
-PR #88 is running on the Pi with #85 retained for rollback. The original thirteen CS3 packages and all seven Experience packages are completed. Start new implementation from current `main` and Jesper's current feedback. The development branches named below are historical.
+Updated 5 December 2026. Begin with the root [handover](../../HANDOVER.md), [project status](PROJECT_STATUS.md) and [recovery instructions](BACKUP_AND_ROLLBACK.md). The Pi serves #99, protocol 27, with #98, protocol 26, installed for immediate rollback. The original thirteen CS3 packages and seven Experience packages are complete. [Production receipt](mobile-hud-controls/production.json)
 
 The retained [Experience plan](experience-upgrade/PLAN.md) explains earlier owner decisions. Its old separate-document/origin allowance is superseded by the full game's same-app navigation. Keep the coordination, saved-content and recovery requirements in [AGENTS.md](../../AGENTS.md).
 

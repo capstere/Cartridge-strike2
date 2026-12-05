@@ -1,6 +1,8 @@
 # Mobile HUD revision — simple two-thumb controls
 
-**Owner direction confirmed on 5 December 2026 (1A, 2A). [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99) is the staged HUD follow-up, separate from #98. No runtime implementation or production activation is made by this update.**
+**Stage 4 completed on 5 December 2026.** Jesper accepted the playable preview and requested its immediate release with the approved design. PR #101 shipped on the Pi as `39a0e8adb3668491cb3af064f152fca1174a8e1b`, protocol 27. The sections below preserve the original stages and acceptance criteria. [Owner decision](https://github.com/capstere/Cartridge-strike2/pull/101#issuecomment-7433976782) · [Production and recovery receipt](production.json)
+
+**Original plan, 5 December 2026.** Jesper confirmed choices 1A and 2A for the staged HUD work in [issue #99](https://github.com/capstere/Cartridge-strike2/issues/99).
 
 Jesper corrected the previous knife plan: mobile already has WEAPON cycling, so Knife must not be added to MORE or become another dedicated mobile control. He prefers the supplied icon mockup and wants attractive, efficient finger controls that remain easy to learn. USE should be available only when an action can actually be performed. This correction takes precedence over the 4 December quick-melee input proposal in issue #98.
 

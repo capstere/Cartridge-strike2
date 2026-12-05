@@ -1,12 +1,28 @@
 # Backup and rollback
 
-## Current production and immediate rollback — issue #98
+## Current production and immediate rollback — issue #99
 
-Production is `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. The installed `previous` link points to #96 at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. Both releases use account schema 5. [Production and recovery evidence](riposte-combat-polish/production.json)
+The Pi serves `39a0e8adb3668491cb3af064f152fca1174a8e1b`, build `aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f`, protocol 27. Its installed `previous` link selects #98 at `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. Both read account schema 5. [Production and recovery receipt](mobile-hud-controls/production.json)
+
+The fresh backup `20261205T071829048061Z` and the manager’s activation backup `20261205T072204001056Z` are root-private under `/var/lib/cartridge-strike2-online/backups/`. The rehearsal started #98 twice from restored data on an isolated loopback network. Two clients moved, fired and reloaded. Two family clients received all 12 settings across restart. The restored SQLite database matched all 16 original tables in both directions. The source bundle for #98 and #96 was verified from an empty repository. These backups and the rehearsal are on the same Pi.
+
+For an ordinary rollback, keep the current database, family file and access configuration. Confirm the installed links above and wait for zero connected players and zero rooms, including rooms held for reconnection. Run the pinned manager. It switches client and authority together, verifies public gameplay and preserves schema-5 records. A pending cutover uses the operator guide’s resume procedure. [Operator guide](../../deploy/online/README.md)
+
+```sh
+manager=/opt/cartridge-strike2-pilot/operations/39a0e8adb3668491cb3af064f152fca1174a8e1b/deploy/online/manage.py
+sudo /usr/bin/python3 -I "$manager" status
+readlink -f /opt/cartridge-strike2-pilot/current /opt/cartridge-strike2-pilot/previous
+sudo /usr/bin/python3 -I "$manager" rollback
+sudo /usr/bin/python3 -I "$manager" verify
+```
+
+## Previous verified recovery point — issue #98
+
+At the #98 cutover, production was `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. The installed `previous` link pointed to #96 at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. Both releases use account schema 5. [Production and recovery evidence](riposte-combat-polish/production.json)
 
 The fresh backup `20261205T013805754486Z` and the manager's activation backup `20261205T014659137473Z` reside under the Pi's root-private backup directory. The isolated predecessor served two clients from restored state. All 16 account tables matched their backup in both directions. The original family data matched byte for byte. The procedure also verified the retained source bundle. Off-device recovery is still untested.
 
-For an ordinary rollback, check both installed links, preserve the current account database and family file, and wait for zero connected players, rooms and reconnect reservations. The installed manager verifies public gameplay after switching both client and authority. An interrupted cutover uses the operator guide's resume procedure. [Operator guide](../../deploy/online/README.md)
+For the historical #98-to-#96 rollback, check both installed links, preserve the current account database and family file, and wait for zero connected players, rooms and reconnect reservations. The installed manager verifies public gameplay after switching both client and authority. An interrupted cutover uses the operator guide's resume procedure. [Operator guide](../../deploy/online/README.md)
 
 ```sh
 manager=/opt/cartridge-strike2-pilot/operations/a6bbb9e221e081625929794ac116c6c9d4ad71a4/deploy/online/manage.py
