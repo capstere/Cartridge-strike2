@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "Solo",
+    "door": "D04",
+    "controls": {
+      "clean": {
+        "visible": false,
+        "label": null
+      },
+      "full": {
+        "visible": false,
+        "label": null
+      }
+    },
+    "prompt": "",
+    "manualPressRequestedDoor": false,
+    "automaticDoorOpened": true
+  },
+  {
+    "mode": "online simulation",
+    "door": "D04",
+    "controls": {
+      "clean": {
+        "visible": false,
+        "label": null
+      },
+      "full": {
+        "visible": false,
+        "label": null
+      }
+    },
+    "prompt": "",
+    "manualPressRequestedDoor": false,
+    "automaticDoorOpened": true
+  }
+]

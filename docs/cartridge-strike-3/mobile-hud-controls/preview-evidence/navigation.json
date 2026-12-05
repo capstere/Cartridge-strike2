@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-05T02:34:33.399Z",
+  "entry": "https://cables-glory-criterion-circus.trycloudflare.com/play/fps/",
+  "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27,
+  "checks": [
+    "Canonical HTTPS game and build",
+    "Fresh sign-in in the game",
+    "Family play → Options → Back → Leave → signed-in Main",
+    "Create → Options → Back → Leave → signed-in Main",
+    "Join via issued invitation → Options → Back → Leave → signed-in Main",
+    "Solo deployed and game clock advanced"
+  ],
+  "lobbies": [
+    {
+      "route": "Family",
+      "rosterAndClassPreserved": true,
+      "host": true,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    },
+    {
+      "route": "Create",
+      "rosterAndClassPreserved": true,
+      "host": true,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    },
+    {
+      "route": "Join",
+      "rosterAndClassPreserved": true,
+      "host": false,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    }
+  ],
+  "extraTabs": 0,
+  "departures": 0,
+  "errors": [],
+  "releaseHeaderVerified": true,
+  "browser": "156.0.8078.79",
+  "loginStatus": 200,
+  "returningAccount": true,
+  "signedInLeaves": 3,
+  "helperPeerLeft": true,
+  "privateInvitationRedeemed": true,
+  "cleanlyClosedSockets": 3,
+  "soloClock": [
+    "0:15",
+    "0:14"
+  ],
+  "soloUnderOriginalLogin": true,
+  "sameLoginThroughAllLeaves": true,
+  "sameDocument": true,
+  "status": "PASS",
+  "cleanup": {
+    "testDeviceRoomGrantsCleared": true,
+    "testSessionSignedOut": true
+  },
+  "finished": "2026-12-05T02:37:27.329Z"
+}

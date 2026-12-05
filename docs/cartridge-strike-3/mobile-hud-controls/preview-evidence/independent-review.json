@@ -1,0 +1,55 @@
+{
+  "issue": 99,
+  "reviewer": "Independent project reviewer",
+  "disposition": "PASS for the isolated stage-2 iPhone preview. Keep the issue and preview PR open for Jesper’s phone feedback and final adjustments.",
+  "pull_request": "https://github.com/capstere/Cartridge-strike2/pull/101",
+  "preview": "https://cables-glory-criterion-circus.trycloudflare.com/play/fps/",
+  "identity": {
+    "github_revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+    "git_tree": "eb30b5956cb5adb2abe3befa51d07bd0bc6005c1",
+    "identical_local_tree_at": "0d8058c9ea0dd05a2422855710fe285a8ad58223",
+    "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+    "protocol": 27,
+    "production_baseline": {
+      "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+      "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+      "protocol": 26
+    }
+  },
+  "scope": "Reviewed choices 1A/2A against the plan, acceptance card and owner references. Traced pointer capture, mobile profile/editor, explicit FIRE and optional auto-fire, equipped knife, sniper quick-shot, exclusive direct grenade, contextual tap/hold, bonus progress and transfer of touch input to the authority. Reviewed desktop keyboard/gamepad compatibility and lifecycle resets.",
+  "independently_run": {
+    "build": "Resolved both Git trees locally and checked the runtime contract. Retrieved the live preview HTML, contract module and SVG over HTTPS. All three returned 200 and matched the candidate byte for byte. The sprite was served as image/svg+xml.",
+    "door": "Ran the same real Floor 5 Game, D04 door and FocusHud presenter before and after, using in-memory DOM nodes. D04 showed USE in Clean and Full before, in Solo and the TDM configuration. The candidate kept USE hidden in all four cases. The door continued to open on proximity without a requested interaction.",
+    "focused_tests": "36 focused ownership, game interaction, v1/v2 profile, bonus, network protocol and SDK prediction tests passed on integrated source c52e98d8. Its diff to the reviewed candidate consists of generated build information, the HTML build stamp and build modules.",
+    "fixed_step_and_authority": "Reproduced three intermediate failures. The 120 Hz render lost a brief tap, a 30 Hz catch-up used one touch to pick up a bomb and start planting, and a competing pickup after client transmission changed the object acquired. Replayed all three on the exact candidate. The shotgun was acquired at 60/120 Hz, bomb pickup left plant idle, and a real NetworkSession with 0→2 predicted ticks transmitted the original target. The validated authoritative tick preserved both the SMG in hand and the alternative CR4 drop if the shotgun disappeared. A keyboard frame without this target still acquired the CR4.",
+    "profile": "Replayed a v1 custom FIRE and v2 opacity-only AIM through normalization, export, import and the live layout presenter. V1 preserved the 83% anchor. V2 stored only opacity, preserved explicit auto and cleared the override on reset.",
+    "viewport": "Ran the final distribution in native Pi Chromium 156.0.8078.79 and Linux Playwright WebKit 26.6. Both passed six viewport states without overlap, out-of-bounds hit targets or incorrect enabled centers. Chromium applied simulated side insets up to 44 px, top 14 px and bottom 21 px. A captured FIRE finger cleared on portrait and landscape play resumed. Linux WebKit saw zero hardware insets and exercised layout/rotation. Actual Safari chrome and hardware insets await the phone.",
+    "hit_targets": "Ran the final Chromium hit-target harness on 844×390, 667×320 and a saved 932×430 layout, six Clean/Full and bonus/firing combinations per profile. All enabled controls owned their sampled hitboxes without overlapping. Locked status passed through in Clean. A real scoped quick-shot consumed one round (5→4). The direct grenade produced one HE, restored the SMG and kept firearm ammo at 30. Fresh bonus, aim drag/toggle, selecting a weapon, reload, crouch/jump and interruption all passed.",
+    "room_authority": "Reran the two actual SDK/room test files with the contextual observer on the exact candidate. Three tests passed. The human authority admitted three weapon pickups, started three plants and completed two, and started four defuses and completed one. Four ineligible inputs across Endless and Classic produced no mismatched action. This suite also exercised seats, reconnect, gear and existing bot/hostage behavior.",
+    "game_rules": "Confirmed the unchanged 3/5/8 bonus thresholds and 15/15/8 second active durations, progress/remaining-time ring semantics, English state labels and distinctive locked/ready/active/spent cues. The single attack button stays visible in manual and optional auto in normal play and changes to a blade for the equipped knife. WEAPON retains its normal cycle, MORE contains no Knife action, and ammo remains passive. Existing armor/damage, ADS/FOV and weapon cadence remain tied to their existing gameplay owners."
+  },
+  "operator_evidence_reviewed": {
+    "fire": "On the exact candidate’s two-finger Chromium drag, movement reached 1 and FIRE kept sole button ownership outside its box. Yaw changed from −1.504 to −1.011 radians outside. Release stopped ammunition consumption and cleared all button owners. The optional knife auto/manual handoff retained 0.6 s spacing, and the same slot produced one deliberate empty-space swing.",
+    "fresh_press": "Clean and Full each kept an already-owned look finger when USE, bonus or grenade became available. Move/lift did not activate them. A fresh tap picked up the weapon or spent the bonus. An intentionally started grenade press/aim-drag/release spent one grenade and no firearm ammo. Jump stayed in place as USE appeared.",
+    "rendered_comparison": "Independently checked the six original/candidate scene records for equal CSS viewport 844×390, 658×304 render buffer, camera, weapon, time, health and armor. Read the actual sharp white-wall and Cargo Lift captures. The latter overlays controls on dark foreground characters in a lit office. White-wall/dark sample P90 ink-to-surround ratios were 8.03/9.48 for the attack glyph and 11.17/6.33 for the crosshair. Each film contains 48 indexed frames at 20 fps. These measurements describe the sampled pixels.",
+    "saved_layout": "The earlier opacity-only AIM edit created an explicit anchor and could overlap FIRE. The corrected editor kept AIM/FIRE boxes and their 8 CSS px horizontal separation through an 80% opacity change, export, import and reload at 844×390 and 667×320. A legacy v1 profile retained its custom FIRE, WEAPON and RELOAD hitboxes, opacity, implicit controls and saved preferences. Cancel kept v1. Saving an explicit reset produced v2.",
+    "public_play": "Two distinct public HTTPS/WSS clients moved, fired, reloaded from 28 to 30 and observed both shots. Signed-in Family/Create/Join each returned from Options to the same seat and from Leave to signed-in Main. Normal public Guest Solo ran in one tab and exercised both map views, pause/resume, WEAPON → knife, one manual swing and one HE. Post-probe preview authority reported 0 rooms and 0 players. Production remained on #98.",
+    "saved_repeat": "One extra browser run stopped during startup before geometry was sampled because its test API was unavailable. The original complete PASS and the independently repeated run on the unchanged distribution both produced the same complete receipt (SHA-256 6c49c9b601642d4a562b5991653d9dfcb4562ba9a84d1eaadf13221b0ca09c30). The repeat exited zero."
+  },
+  "remaining": {
+    "physical_iphone": "NOT RUN — Jesper’s H99-1 through H99-5. Record model and iOS/Safari, available viewport details, orientation, toolbar state and layout. Two-thumb comfort, physical visual legibility, real Safari chrome, notch/Home indicator and the owner’s own saved profile await that test.",
+    "physical_android": "NOT RUN",
+    "next_gate": "Owner phone feedback and subsequent stage-4 adjustments precede any final HUD publication.",
+    "hosted_ci_at_review": "The lead reported 16 hosted jobs passed. A separate two-Chromium test lost emulated touch and is being retried. The published preview’s local and public runtime checks are independently accounted for above."
+  },
+  "receipts": [
+    "final-door.json and the before/after D04 probe",
+    "final/measurement.json and paired-final.json",
+    "final/fresh-press.json",
+    "final/saved-layout.json and saved-final-independent/saved-layout.json",
+    "final/chromium-viewport.json and final/webkit-viewport.json",
+    "final/hit-targets.json, final-authority.log and final-authority/observed-*.json",
+    "public-proof.json, public-navigation.log, public-peers.log and public-solo.json"
+  ],
+  "reviewed_at_utc": "2026-12-05T02:48:32Z"
+}

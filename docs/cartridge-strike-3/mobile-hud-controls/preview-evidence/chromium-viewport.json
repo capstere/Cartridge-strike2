@@ -1,0 +1,626 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.79",
+  "physicalPhone": false,
+  "frames": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "visual": [
+        844,
+        390,
+        0
+      ],
+      "insets": [
+        44,
+        0,
+        44,
+        21
+      ],
+      "targets": {
+        "UAV": {
+          "x": 662,
+          "y": 195.90625,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Rage": {
+          "x": 709,
+          "y": 195.90625,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Immortal": {
+          "x": 756,
+          "y": 195.90625,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "pause": {
+          "x": 752,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "reload": {
+          "x": 624.3125,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "weapon": {
+          "x": 569.703125,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "grenade": {
+          "x": 624.3125,
+          "y": 267.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "grenadeType": {
+          "x": 569.703125,
+          "y": 267.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "fire": {
+          "x": 733.703125,
+          "y": 302.703125,
+          "w": 66.296875,
+          "h": 66.296875,
+          "disabled": false,
+          "hit": true
+        },
+        "jump": {
+          "x": 753.203125,
+          "y": 247.90625,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "crouch": {
+          "x": 678.90625,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "aim": {
+          "x": 678.90625,
+          "y": 259.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "mobile-more": {
+          "x": 168,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        }
+      },
+      "stuck": false,
+      "width": 844,
+      "height": 390
+    },
+    {
+      "viewport": [
+        844,
+        320
+      ],
+      "visual": [
+        844,
+        320,
+        0
+      ],
+      "insets": [
+        44,
+        0,
+        44,
+        21
+      ],
+      "targets": {
+        "UAV": {
+          "x": 662,
+          "y": 137,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Rage": {
+          "x": 709,
+          "y": 137,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Immortal": {
+          "x": 756,
+          "y": 137,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "pause": {
+          "x": 752,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "reload": {
+          "x": 641,
+          "y": 255,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "weapon": {
+          "x": 592,
+          "y": 255,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenade": {
+          "x": 641,
+          "y": 206,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenadeType": {
+          "x": 592,
+          "y": 206,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "fire": {
+          "x": 742,
+          "y": 241,
+          "w": 58,
+          "h": 58,
+          "disabled": false,
+          "hit": true
+        },
+        "jump": {
+          "x": 756,
+          "y": 189,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "crouch": {
+          "x": 690,
+          "y": 255,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "aim": {
+          "x": 690,
+          "y": 198,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "mobile-more": {
+          "x": 168,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        }
+      },
+      "stuck": false,
+      "width": 844,
+      "height": 320
+    },
+    {
+      "viewport": [
+        667,
+        320
+      ],
+      "visual": [
+        667,
+        320,
+        0
+      ],
+      "insets": [
+        24,
+        14,
+        24,
+        15
+      ],
+      "targets": {
+        "UAV": {
+          "x": 505,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Rage": {
+          "x": 552,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Immortal": {
+          "x": 599,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "pause": {
+          "x": 595,
+          "y": 14,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "reload": {
+          "x": 484,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "weapon": {
+          "x": 435,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenade": {
+          "x": 484,
+          "y": 212,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenadeType": {
+          "x": 435,
+          "y": 212,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "fire": {
+          "x": 585,
+          "y": 247,
+          "w": 58,
+          "h": 58,
+          "disabled": false,
+          "hit": true
+        },
+        "jump": {
+          "x": 599,
+          "y": 195,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "crouch": {
+          "x": 533,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "aim": {
+          "x": 533,
+          "y": 204,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "mobile-more": {
+          "x": 125.375,
+          "y": 14,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        }
+      },
+      "stuck": false,
+      "width": 667,
+      "height": 320
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "visual": [
+        568,
+        320,
+        0
+      ],
+      "insets": [
+        26,
+        10,
+        26,
+        15
+      ],
+      "targets": {
+        "UAV": {
+          "x": 404,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Rage": {
+          "x": 451,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "Immortal": {
+          "x": 498,
+          "y": 143,
+          "w": 44,
+          "h": 44,
+          "disabled": true,
+          "hit": false
+        },
+        "pause": {
+          "x": 494,
+          "y": 10,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "reload": {
+          "x": 383,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "weapon": {
+          "x": 334,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenade": {
+          "x": 383,
+          "y": 212,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "grenadeType": {
+          "x": 334,
+          "y": 212,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "fire": {
+          "x": 484,
+          "y": 247,
+          "w": 58,
+          "h": 58,
+          "disabled": false,
+          "hit": true
+        },
+        "jump": {
+          "x": 498,
+          "y": 195,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "crouch": {
+          "x": 432,
+          "y": 261,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "aim": {
+          "x": 432,
+          "y": 204,
+          "w": 44,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "mobile-more": {
+          "x": 113.515625,
+          "y": 10,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        }
+      },
+      "stuck": false,
+      "width": 568,
+      "height": 320
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "portrait": true,
+      "paused": true,
+      "stuck": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "visual": [
+        844,
+        390,
+        0
+      ],
+      "insets": [
+        44,
+        0,
+        44,
+        21
+      ],
+      "targets": {
+        "pause": {
+          "x": 752,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        },
+        "reload": {
+          "x": 624.3125,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "weapon": {
+          "x": 569.703125,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "grenade": {
+          "x": 624.3125,
+          "y": 267.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "grenadeType": {
+          "x": 569.703125,
+          "y": 267.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "fire": {
+          "x": 733.703125,
+          "y": 302.703125,
+          "w": 66.296875,
+          "h": 66.296875,
+          "disabled": false,
+          "hit": true
+        },
+        "jump": {
+          "x": 753.203125,
+          "y": 247.90625,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "crouch": {
+          "x": 678.90625,
+          "y": 322.203125,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "aim": {
+          "x": 678.90625,
+          "y": 259.609375,
+          "w": 46.796875,
+          "h": 46.796875,
+          "disabled": false,
+          "hit": true
+        },
+        "mobile-more": {
+          "x": 168,
+          "y": 8,
+          "w": 48,
+          "h": 44,
+          "disabled": false,
+          "hit": true
+        }
+      },
+      "stuck": false,
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "errors": [],
+  "violations": [],
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "ownedFingerBeforeRotation": true,
+  "resumedAfterRotation": true,
+  "status": "PASS"
+}

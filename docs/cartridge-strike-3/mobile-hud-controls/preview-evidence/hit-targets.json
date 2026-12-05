@@ -1,0 +1,4298 @@
+{
+  "status": "PASS",
+  "browser": "156.0.8078.79",
+  "source": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "profiles": [
+    {
+      "name": "landscape",
+      "width": 844,
+      "height": 390,
+      "cases": [
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "9874be28400e946b71cd336d9083c81cc985768cee21a544dbf88d5816b274e6",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "2a9021126b27a2f25c442bc0c8671dd4d758968ebb69144469a1f2941bb0e02d",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "9874be28400e946b71cd336d9083c81cc985768cee21a544dbf88d5816b274e6",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "9874be28400e946b71cd336d9083c81cc985768cee21a544dbf88d5816b274e6",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "2a9021126b27a2f25c442bc0c8671dd4d758968ebb69144469a1f2941bb0e02d",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 5194
+          },
+          "routingHash": "9874be28400e946b71cd336d9083c81cc985768cee21a544dbf88d5816b274e6",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                694,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                741,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                788,
+                206.90625,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                784,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                656.3125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                601.703125,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                656.3125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                601.703125,
+                278.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                765.703125,
+                313.703125,
+                66.296875,
+                66.296875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                785.203125,
+                258.90625,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                710.90625,
+                333.203125,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                710.90625,
+                270.609375,
+                46.796875,
+                46.796875
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                132,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        }
+      ],
+      "bonusGesture": {
+        "cancelRetainedCharge": true,
+        "stationaryAndMovingRelease": true,
+        "dragYaw": 0.07568000000000019,
+        "chargeOnRelease": 1,
+        "freshTap": "uav",
+        "keyboardEnter": true
+      },
+      "combatGestures": {
+        "scopeAutoFireRelease": [
+          5,
+          4
+        ],
+        "aimDragHoldAndToggle": true,
+        "grenadeDragAndThrow": {
+          "weapon": "smg",
+          "ammo": 30,
+          "stock": 0,
+          "projectiles": 1
+        },
+        "crouchJump": {
+          "takeoffs": 1,
+          "rise": 0.765000000000001,
+          "landed": true,
+          "crouched": true
+        },
+        "afterPause": {
+          "jump": false,
+          "edge": false,
+          "fire": false,
+          "ground": true
+        },
+        "reload": [
+          29,
+          30
+        ],
+        "weapon": [
+          "smg",
+          "p9"
+        ]
+      }
+    },
+    {
+      "name": "short",
+      "width": 667,
+      "height": 320,
+      "insets": {
+        "top": 14,
+        "left": 26,
+        "bottom": 15,
+        "right": 24
+      },
+      "cases": [
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "cace5cd77142b31ff0234cc2b524da4c5198e6814761e7cb3c2acdd9079ccc42",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "70185e159f7dee03d9921965a895fdd23e5a470d9d46f92db6cd6547eaf69ceb",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "cace5cd77142b31ff0234cc2b524da4c5198e6814761e7cb3c2acdd9079ccc42",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "cace5cd77142b31ff0234cc2b524da4c5198e6814761e7cb3c2acdd9079ccc42",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "70185e159f7dee03d9921965a895fdd23e5a470d9d46f92db6cd6547eaf69ceb",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 3360
+          },
+          "routingHash": "cace5cd77142b31ff0234cc2b524da4c5198e6814761e7cb3c2acdd9079ccc42",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                505,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                552,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                599,
+                143,
+                44,
+                44
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                595,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                484,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                435,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                484,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                435,
+                212,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                585,
+                247,
+                58,
+                58
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                599,
+                195,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                533,
+                261,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                533,
+                204,
+                44,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                127.375,
+                14,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "saved",
+      "width": 932,
+      "height": 430,
+      "insets": {
+        "top": 8,
+        "left": 44,
+        "bottom": 21,
+        "right": 44
+      },
+      "touchLayout": {
+        "grenade": {
+          "x": 0.65,
+          "y": 0.45,
+          "size": 62,
+          "opacity": 0.8
+        },
+        "reload": {
+          "x": 0.72,
+          "y": 0.9,
+          "size": 46,
+          "opacity": 0.7
+        },
+        "bonuses": {
+          "x": 0.49,
+          "y": 0.9,
+          "size": 48,
+          "opacity": 0.75
+        }
+      },
+      "cases": [
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "bf4890f647ffc097c5c7fb647add0df12892fb80dd8ba51ef8b0750c061160b1",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                760,
+                225,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "7d10a2af141e886b79fbc1de4a4cde114da765c32dfdd121413f34873333301b",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                760,
+                225,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "clean",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "bf4890f647ffc097c5c7fb647add0df12892fb80dd8ba51ef8b0750c061160b1",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                760,
+                225,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "locked",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "98147ff4af28339e041a0a51742f29f9637f93795259e970ba68f7ca37526580",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                856.046875,
+                89.609375,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": false,
+          "bonus": "ready",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "7d10a2af141e886b79fbc1de4a4cde114da765c32dfdd121413f34873333301b",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                760,
+                225,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        },
+        {
+          "mode": "full",
+          "auto": true,
+          "bonus": "active",
+          "counts": {
+            "passive": 0,
+            "total": 6318
+          },
+          "routingHash": "98147ff4af28339e041a0a51742f29f9637f93795259e970ba68f7ca37526580",
+          "targets": {
+            "bonus-UAV": {
+              "rect": [
+                381.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Rage": {
+              "rect": [
+                432.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "bonus-Immortal": {
+              "rect": [
+                483.671875,
+                361,
+                48,
+                48
+              ],
+              "disabled": true,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 0
+            },
+            "pause": {
+              "rect": [
+                840,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            },
+            "reload": {
+              "rect": [
+                648.03125,
+                363,
+                46,
+                46
+              ],
+              "disabled": false,
+              "opacity": "0.7",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "weapon": {
+              "rect": [
+                760,
+                361,
+                56,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenade": {
+              "rect": [
+                574.796875,
+                162.5,
+                62,
+                62
+              ],
+              "disabled": false,
+              "opacity": "0.8",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "grenadeType": {
+              "rect": [
+                688,
+                177,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "fire": {
+              "rect": [
+                824,
+                217,
+                64,
+                64
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "jump": {
+              "rect": [
+                760,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "crouch": {
+              "rect": [
+                832,
+                289,
+                56,
+                56
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "aim": {
+              "rect": [
+                856.046875,
+                89.609375,
+                48,
+                48
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "hits": 9
+            },
+            "mobile-more": {
+              "rect": [
+                168,
+                8,
+                48,
+                44
+              ],
+              "disabled": false,
+              "opacity": "1",
+              "corners": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "hits": 9
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27
+}

@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-05T02:38:25.081466+00:00",
+  "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27,
+  "entry": "https://cables-glory-criterion-circus.trycloudflare.com/play/fps/",
+  "client": {
+    "entry": {
+      "status": 200,
+      "type": "text/html",
+      "sha256": "6ecf53fa63943a9f7d389a8c7565d77891d87ff9e65ec027e983ffa1ad39bea0",
+      "bytes": 58501
+    },
+    "contract": {
+      "status": 200,
+      "type": "text/javascript",
+      "sha256": "c8ecd57992b3035dafa6ac7adeb21f2e6660202447b8bd43fc3ed6d3493ba2d3",
+      "bytes": 660
+    },
+    "icons": {
+      "status": 200,
+      "type": "image/svg+xml",
+      "sha256": "941937f71f1b910f5d73ccd5eeb5ce553ee287dd72063d7b438ca6c8bba00111",
+      "bytes": 3227
+    },
+    "hud": {
+      "status": 200,
+      "type": "text/css",
+      "sha256": "46caca845e3e76ea2bd629e5c73f1785133734fb1fca22c3349d6104e26d5a44",
+      "bytes": 68105
+    }
+  },
+  "authority": {
+    "status": "ok",
+    "bind": "127.0.0.1",
+    "roomsAfterTests": 0,
+    "playersAfterTests": 0
+  },
+  "productionRelease": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+  "productionRollback": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+  "enabledServices": [
+    "cs3-night99-authority.service",
+    "cs3-night99-connector.service"
+  ],
+  "isolatedAccountAndFamilyStore": true,
+  "status": "PASS"
+}

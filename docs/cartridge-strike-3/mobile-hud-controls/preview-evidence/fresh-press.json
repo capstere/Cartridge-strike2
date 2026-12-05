@@ -1,0 +1,56 @@
+{
+  "browser": "156.0.8078.79",
+  "modes": {
+    "clean": {
+      "use": {
+        "newDropNeededFreshPress": true,
+        "jumpKeptItsPosition": true,
+        "label": "Tap · Pick up Pulse SMG · 18/180"
+      },
+      "grenade": {
+        "newStockNeededFreshPress": true,
+        "validDragReleasedOnce": true,
+        "firearmAmmoPreserved": true
+      },
+      "bonus": {
+        "newChargeNeededFreshPress": true,
+        "validFreshTapActivated": true
+      }
+    },
+    "full": {
+      "use": {
+        "newDropNeededFreshPress": true,
+        "jumpKeptItsPosition": true,
+        "label": "Tap · Pick up Pulse SMG · 18/180"
+      },
+      "grenade": {
+        "newStockNeededFreshPress": true,
+        "validDragReleasedOnce": true,
+        "firearmAmmoPreserved": true
+      },
+      "bonus": {
+        "newChargeNeededFreshPress": true,
+        "validFreshTapActivated": true
+      }
+    }
+  },
+  "errors": [],
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "fireHandoff": {
+    "weapon": "knife",
+    "optionalAuto": true,
+    "interval": 0.6,
+    "autoBeforePress": 1,
+    "swingsAtRelease": 1,
+    "swingsAfterAutoResumed": 4,
+    "oneEmptyManualSwing": true,
+    "acceptedTimes": [
+      10.233333333333345,
+      11.450000000000072,
+      12.050000000000102,
+      12.650000000000132,
+      13.783333333333522
+    ]
+  },
+  "status": "PASS"
+}

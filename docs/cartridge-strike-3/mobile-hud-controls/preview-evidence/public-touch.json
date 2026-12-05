@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-12-05T02:38:24.794Z",
+  "entry": "https://cables-glory-criterion-circus.trycloudflare.com/play/fps/",
+  "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27,
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "device": "Chromium emulated touch on the Pi",
+  "testQuery": false,
+  "mainToGuestSolo": true,
+  "match": "ENDLESS ACTION ∞",
+  "clock": "0:02",
+  "hp": "100",
+  "armour": "60 armor",
+  "ammo": "30 / 180",
+  "weapon": "Pulse SMG",
+  "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "clean": "clean",
+  "jump": {
+    "width": 46.796875,
+    "height": 46.796875
+  },
+  "mapVisible": true,
+  "knifeIcon": {
+    "existingAttackSlot": true,
+    "loadedSprite": true
+  },
+  "combat": {
+    "selectionThroughWeapon": [
+      "Sidearm A",
+      "Knife"
+    ],
+    "oneManualSwing": 1,
+    "recoveryToKnife": true,
+    "actualSwingFrames": 11,
+    "acceptedHE": 1,
+    "worldBurstRendered": true,
+    "stockBefore": 1,
+    "stockAfter": 0
+  },
+  "laterClock": "0:03",
+  "expandedAndCompactMap": true,
+  "pausedAndResumed": true,
+  "tabs": 1,
+  "uncaughtErrors": []
+}
