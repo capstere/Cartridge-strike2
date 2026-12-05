@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "purpose": "Unmodified owner-provided design references, not implemented HUD acceptance evidence.",
+  "images": [
+    {
+      "source_name": "IMG_8772(1).webp",
+      "published_name": "current-game.webp",
+      "role": "Owner game screenshot",
+      "dimensions": [
+        1536,
+        706
+      ],
+      "bytes": 44434,
+      "sha256": "5c774316349e357c34a091f505e92ad57fb18052543059f90bd47ad084f85788",
+      "modified": false
+    },
+    {
+      "source_name": "IMG_8811.webp",
+      "published_name": "claude-text-mockup.webp",
+      "role": "Owner-supplied Claude text mockup",
+      "dimensions": [
+        1536,
+        706
+      ],
+      "bytes": 38020,
+      "sha256": "8becbb69de5fbc8ddc26c917e342ac3a45ef9bbdac208ddc12ff1d946d667286",
+      "modified": false
+    },
+    {
+      "source_name": "IMG_8810.webp",
+      "published_name": "claude-icon-mockup.webp",
+      "role": "Owner-supplied Claude icon mockup; preferred visual direction",
+      "dimensions": [
+        1536,
+        706
+      ],
+      "bytes": 38872,
+      "sha256": "4bbcb6e56b885140e79c1292bf662ab51d3fe1b85f16a4c5587be9b2cb39cafe",
+      "modified": false
+    }
+  ],
+  "note": "The quoted source feedback mentions 2622 x 1206; received files are 1536 x 706. Mockup backgrounds are already blurred; final candidate must be checked on sharp gameplay."
+}

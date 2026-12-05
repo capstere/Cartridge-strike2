@@ -1,6 +1,6 @@
 # Cartridge-Strike 3 — current handover
 
-Updated **4 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
+Updated **5 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
 ## Current production — issue #96 lighter mobile HUD
 
@@ -20,11 +20,13 @@ Guest Solo checks exercised Clean and Full, both minimap views, conditional FIRE
 
 The pinned manager waited for zero players and rooms, including reconnect reservations. A fresh private backup restored #89 for a two-client rehearsal. Public checks preserved account data, progression, loadouts and family settings. A scheduled health check returned HTTP 200 from both the authority and tunnel. Off-device recovery remains untested. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md) · [#89 production history](docs/cartridge-strike-3/follow-up-89/production.json)
 
-## Next assignment — issue #98: Riposte explosion and quick knife
+## Next assignment — issue #98, corrected knife scope and HUD review
 
-On 4 December 2026 Jesper selected the HE explosion and quick knife action shown in his two Riposte iPhone recordings. He requested reusable source research and concrete Codex instructions, with no restart or extensive replacement of CS3. The [bounded assignment](docs/cartridge-strike-3/riposte-combat-polish/README.md), [Codex prompt](docs/cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md), [source map](docs/cartridge-strike-3/riposte-combat-polish/SOURCE_MAP.md) and [acceptance criteria](docs/cartridge-strike-3/riposte-combat-polish/ACCEPTANCE.md) are ready. Reference clips and phase contact sheets are committed beside the plan.
+On 5 December Jesper rejected adding Knife to MORE or another dedicated mobile knife control: WEAPON already cycles to the equipped knife. He wants simple two-thumb controls and prefers the supplied icon HUD reference. The [revised HUD plan](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) and [current-code audit](docs/cartridge-strike-3/mobile-hud-controls/CODE_AUDIT.md) distinguish existing features, recommendations and two requested clarifications (USE symptom and main firing style).
 
-The next implementation is a presentation-only HE replacement plus one shared, authoritative quick-melee action with automatic firearm return. Reuse the already vendored Riposte 5.6.0 code and current CS3 hands/audio. Preserve existing knife balance, equipped-knife behavior, account/room flows and default light HUD. The new action needs explicit sequencing/contact and may require a protocol bump; it is not just a mesh swap. This is a prepared assignment, not implemented gameplay or a new Pi release. Deliver a reviewed combined preview for owner assessment; a later production activation needs release authorization for this candidate.
+[Issue #98](https://github.com/capstere/Cartridge-strike2/issues/98) now keeps the HE presentation replacement and improves the existing equipped knife's blade/grip/hand motion. The [corrected Codex prompt](docs/cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md) withdraws the proposed new quickMelee action, T/R3 mappings, delayed contact and automatic firearm return. Existing knife balance, accepted-fire timing, WEAPON and attack controls remain. The original source/video evidence is retained; the 4 December preparation review is marked superseded for execution.
+
+USE has a source-level availability mismatch: nearby-door detection can show the control even when the current interaction cannot execute. Ordinary doors also auto-open separately. Clarify the reported symptom and use the existing executable-action semantics for a bounded fix. The broader icon layout is a design proposal awaiting the firing choice and a sharp-gameplay/physical-phone preview, not extra scope silently attached to combat work. This update changes planning/reference material only. No runtime, production or rollback change is claimed. No open PR was returned at inspection, but unpublished Pi work is unknown; preserve ongoing work and do not interrupt an active Codex task.
 
 ## Issue #89 implementation and owner acceptance
 
@@ -46,7 +48,7 @@ The merge has the exact tree of reviewed head `f89ae915beeaabcde07c3bc1a772de1f7
 
 1. Read this section, [current project status](docs/cartridge-strike-3/PROJECT_STATUS.md), the [#96 production receipt](docs/cartridge-strike-3/mobile-hud-light/production.json) and the [unified app guide](docs/cartridge-strike-3/unified-app/README.md).
 2. Check current `main`, open PRs and any later production receipt. Distinguish a merged change, a Pages deployment and a Pi activation.
-3. The #96 publication is complete. The selected next work is [issue #98: Riposte explosion and quick knife](docs/cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md). Use its supplied recordings, source map and bounded acceptance criteria. Physical-phone evidence remains separate from emulation.
+3. The #96 publication is complete. Read the [5 December HUD correction](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) and [corrected #98 prompt](docs/cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md). Keep WEAPON/equipped knife, remove the old extra quick-action requirement, and keep the broader HUD design separate pending owner choices. Physical-phone evidence remains separate from emulation.
 4. For new implementation, create a focused branch/worktree from current `main`, preserving unrelated work. Original CS3-00–CS3-12 and Experience CS3X-00–CS3X-06 are completed programs; do not restart their checklists or resume old integration branches by default.
 5. Run checks appropriate to the change and the applicable repository gates. Report code inspection, automated tests, rendered browser evidence, physical-device testing and owner preference separately. Green CI does not establish that Jesper is satisfied with the experience.
 
@@ -72,7 +74,8 @@ The [Experience plan's owner decisions](docs/cartridge-strike-3/experience-upgra
 
 | Item | Current evidence and next step |
 | --- | --- |
-| Riposte explosion and quick knife (#98) | Prepared next assignment; no implementation or new activation yet. [Prompt and references](docs/cartridge-strike-3/riposte-combat-polish/README.md) |
+| Riposte explosion and equipped knife (#98) | Scope corrected on 5 December: existing controls/knife rules, improved presentation. [Prompt and references](docs/cartridge-strike-3/riposte-combat-polish/README.md) |
+| Mobile HUD and USE | Icon direction, simple two-thumb layout and real interaction availability. Design review; owner firing choice and USE clarification requested. [Plan and source audit](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) |
 | Lighter mobile HUD (#96) | Published and verified on the Pi. Physical phone assessment remains open. [Production receipt](docs/cartridge-strike-3/mobile-hud-light/production.json) |
 | Menu, lobby and Options quality | Owner still wants a smoother, more polished experience. Inspect the current production UI and new feedback before choosing a bounded change; old screenshots are historical references. |
 | Selected combat/loading upgrade | Implementation and evidence are in [PR #85](https://github.com/capstere/Cartridge-strike2/pull/85). The [Pi and Pages receipt](docs/cartridge-strike-3/combat-readability/production.json) records the approved activation. |

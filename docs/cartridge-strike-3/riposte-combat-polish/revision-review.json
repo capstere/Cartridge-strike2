@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "issue": 98,
+  "reviewed_main": "4e5d36c34f21ebf426489841639309dfa187d1d4",
+  "scope": "Independent review of the revised planning and owner-reference package, not runtime acceptance.",
+  "result": "ready_for_owner_design_review_with_explicit_pending_choices",
+  "open_review_findings": 0,
+  "resolved_findings": [
+    {
+      "finding": "The source-map held-knife row still prioritized the withdrawn quick-action animation.",
+      "resolution": "The held pose/grip/recovery is now the primary reference for the existing equipped knife; motion character may be borrowed without adding the donor action.",
+      "independently_rechecked": true
+    }
+  ],
+  "confirmed_scope": [
+    "Keep mobile WEAPON and the existing equipped-knife attack.",
+    "Withdraw Knife in MORE, extra knife button, new quickMelee command, T/R3 mapping, delayed contact and automatic firearm return.",
+    "Keep HE and equipped-knife presentation separately reviewable from broader HUD design.",
+    "Retain existing saved controls, game balance, appearance, accounts and same-app behavior."
+  ],
+  "owner_clarifications_pending": [
+    "Whether USE incorrectly appears/enables, an action occurs without a press, or both.",
+    "Manual FIRE as the main mobile control versus auto-fire with a manual attack control available."
+  ],
+  "verification": {
+    "current_code_read_only_audits": 2,
+    "visual_reference_review": true,
+    "source_findings_distinguished_from_runtime_reproduction": true,
+    "original_reference_images_retained_unmodified": 3,
+    "new_runtime_tests_run": false,
+    "physical_device_tests_run": false,
+    "runtime_changes": false,
+    "production_activation": false,
+    "links_checked": 99,
+    "reference_hashes_verified": true
+  },
+  "previous_review": "preparation-review.json is retained as a historical 4 December review and marked superseded for execution.",
+  "next_step": "Record owner choices, then request the next bounded implementation or sharp-gameplay layout preview. Preserve any unpublished Pi work; no active Codex task was interrupted."
+}

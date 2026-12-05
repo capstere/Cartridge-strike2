@@ -8,11 +8,11 @@ Production checks covered a normal upgrade of a previously used browser with sav
 
 The immediate rollback is #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. Its two-client recovery rehearsal used a fresh schema-5 backup on the Pi. The final state comparison covered accounts, progression, loadouts, family settings and service configuration. #88 remains installed as older recovery. [Rollback procedure](BACKUP_AND_ROLLBACK.md)
 
-## Selected next work — issue #98
+## Selected work — issue #98 corrected on 5 December
 
-Jesper selected the explosion and quick knife action in his supplied Riposte recordings on 4 December 2026. A [bounded implementation assignment](riposte-combat-polish/README.md), [Codex prompt](riposte-combat-polish/CODEX_PROMPT.md), source map, trimmed gameplay references and acceptance criteria are prepared. The implementation is not started: no runtime, protocol, production or rollback change is claimed by this documentation update.
+Jesper rejected additional mobile knife controls and asked for a careful HUD revision. WEAPON already selects the knife. The [corrected combat assignment](riposte-combat-polish/README.md) retains the HE visual replacement and improves the existing equipped knife presentation; the proposed quickMelee command, T/R3 mappings, delayed contact and automatic firearm return are withdrawn. Existing damage, cadence, hit timing, selection and attack controls remain.
 
-The HE part replaces/consolidates current visual emitters while preserving simulation and audio ownership. The knife part adds one shared quick-melee action, using existing knife balance and current appearance/audio with a fitted donor quick-sweep pose. The current light HUD and same-app behavior remain requirements. Finish with independent review and a combined preview for owner assessment. The full CS3/Experience programs remain completed archives.
+The [mobile HUD proposal](mobile-hud-controls/PLAN.md) contains the owner screenshot and preferred icon mockup, a [source audit](mobile-hud-controls/CODE_AUDIT.md), contextual USE correction and proposed two-thumb layout. Fire-and-look, floating joystick, HUD editing, mild aim friction and several feedback features already exist. The reported USE symptom and preferred main firing arrangement were asked as simple choices. Broader layout implementation follows design/physical-preview review, separately from #98. This update is documentation/reference preparation only; it claims no runtime or Pi activation. Unpublished Codex work is not inferred from the absence of an open PR.
 
 ## Previous Pi release — issue #89
 

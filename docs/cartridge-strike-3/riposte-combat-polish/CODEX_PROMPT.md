@@ -1,14 +1,14 @@
-# Codex assignment — issue #98
+# Codex assignment — issue #98, corrected 5 December
 
-## Goal and authority
+## Current goal and owner correction
 
-Implement the two improvements selected by Jesper: **a Riposte-like HE explosion and a quick knife sweep that returns to the held firearm**. Use the supplied recordings as visual references and the licensed source already in the repository as implementation material. Keep the existing game architecture and release process.
+Implement **the Riposte-like HE explosion and improved presentation of CS3's existing equipped knife**. Jesper rejected the added mobile Knife entry/control and emphasized the existing WEAPON cycle and simple finger controls. This correction supersedes the 4 December quick-melee action/input plan.
 
-Read `AGENTS.md`, `HANDOVER.md`, this directory's `README.md`, `SOURCE_MAP.md`, `ACCEPTANCE.md` and `reference/media-analysis.md`. Inspect current remote refs and newer evidence before creating an isolated implementation branch from current `main`. The preparation baseline is `9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88`; it is not a required future branch base if main has advanced.
+Read `AGENTS.md`, `HANDOVER.md`, this directory's `README.md`, `SOURCE_MAP.md`, `ACCEPTANCE.md`, the owner recordings and `../mobile-hud-controls/PLAN.md`. Current remote main at preparation is `4e5d36c34f21ebf426489841639309dfa187d1d4`; check newer refs before starting. Source-only inspection found no open PR at that time, but this does not establish whether unpublished Pi work exists. Preserve any ongoing work and identify the scope delta; do not reset another worktree or discard reusable changes.
 
-Deliver reviewed implementation and a playable combined preview. Keep runtime feature changes off main until the applicable gates pass. This assignment prepares a release candidate; it does not by itself authorize a new production activation. Preserve the recorded #97 production and #89 rollback until a separately authorized release. Follow later owner instructions if they extend that scope.
+Use a focused implementation branch from current main. Keep the two presentation changes separately reviewable, preserve source attribution and deliver one playable preview with evidence and independent review. This planning revision neither implements a feature nor activates production. Current production/rollback remain recorded in HANDOVER. Follow later owner authorization for merge/release.
 
-Use the named gameplay and performance specialists where useful and an independent reviewer. Assign one writer for overlapping modules, and run at most one heavy build/test job at a time on the Pi. Keep the two changes separately reviewable. Do not restart the archived CS3/Experience programs.
+The mobile HUD review is separate design work. Do not silently include a broad layout rewrite, auto-fire default changes, USE gameplay redesign or new input mappings in #98. Its owner-confirmed correction applies now: no Knife in MORE, no extra knife button, no new quickMelee command, T/R3 mapping, delayed contact rule or forced firearm return.
 
 ## 1. HE: replace the current effect with a coherent fire-to-smoke sequence
 
@@ -31,45 +31,26 @@ Spawn from accepted, scoped detonation events, not touch input, predicted throw 
 
 Reuse `riposte-audio.mjs`'s current near/far/debris explosion path. Align one sound sequence with one accepted event; do not layer a second sound stack. Preserve the shared HE fuse, cooking, throw trajectory, inventory, damage/cover rules, bot hearing and server decisions. This HE part alone should require no protocol change.
 
-## 2. Knife: introduce a small shared quick-melee action
+## 2. Knife: improve the existing equipped weapon
 
-The reference shows a quick strike from a firearm, not merely selection of slot 3. CS3 currently has an equipped knife and a coarse whole-model swing; there is no equivalent quick action. Implement this explicitly in the shared Solo/server action model. Do not fake it with a client `select → fire → select` macro, temporarily mutate `actor.weapon` to call gun fire, or overload the existing objective/world `actor.action` flag without auditing its consumers.
+WEAPON already cycles primary → pistol → knife. The normal attack already uses the selected knife, in Solo and multiplayer. Keep this route and improve its visible blade, grip, wrist/forearm sweep and recovery.
 
-### Action contract
+Use `knifeBladeGeometry()`/`buildKnifeModel()` and fitted grip/held-pose data from `frontline/source/src/06c-models.js`. The source has both quick `KNIFE_ANIM` and equipped `KNIFE_STAB`/`KNIFE_HELD` branches. The recording depicts the former, but the selected CS3 scope is equipped presentation. Reuse useful motion/shape ideas deliberately; do not import the donor's weapon-state machine, quick action, target magnetism, lunge, speed boost, damage or input scheme.
 
-- Keep the firearm inventory-selected. Accept one edge-triggered quick-melee command only while the actor is alive, in a valid playing phase, and the normal attack/equip cadence permits it. Use the established player/life/control-epoch/action identity, sequence and confirmation handling.
-- Initial donor references: visual gesture **0.42 s**, whoosh around **0.084 s**, contact **0.1428 s** (`0.42 × 0.34`). Contact executes on the first eligible simulation tick at or after the scheduled time. These are starting constants from source, not a promise of sub-tick precision or a measurement of the phone clip.
-- Resolve at most one authoritative strike using CS3's knife rules: **45 base damage, 1.65 m reach, 0.6 s attack cadence**, including existing armour, hit zones, cover, body blocking, teams, bonuses and modes. Preserve the attack lock across gun/knife and weapon switches. Visual recovery at 0.42 s must not permit an early gunshot before the 0.6 s attack lock expires.
-- Use the actor's valid current eye/aim at contact. No selected target, magnetism, automatic forward lunge, speed boost, copied donor 200 damage or 2.2 m range. Do not add the entire wind-up to the existing lag-compensation allowance.
-- Reject input during reload, bolt/pump, equip, active grenade/cooking, objective interaction, another melee action or an invalid phase. Do not queue a surprising delayed strike, cancel ammunition handling silently, spend a bullet or refund ammunition.
-- While quick melee is active, gun fire, reload and grenade initiation cannot interrupt it or bypass its lock. An explicit weapon-selection command cancels any not-yet-executed contact and the transient presentation, applies normal selection rules, and retains the attack lock. Never force the old firearm back after the player deliberately selected another weapon. Record any necessary refinement of this first-slice policy in the review.
-- Death, respawn, round/world change, leave and relevant control-epoch invalidation cancel an unperformed contact. Pause/blur clears pending local intent and follows the established Solo/online control-reset semantics. Do not pretend a local pause can undo an already accepted server hit. Late acknowledgements must not resurrect the animation, hit, sound or old aim state.
-- Use the same action timing and hit logic in Solo and multiplayer. Extend typed input/state/event contracts only as necessary. Bump and validate the protocol if the wire contract changes; do not retain protocol 26 merely to match the old release table.
-- Keep the equipped knife's existing immediate accepted-fire hit rule. It may share the improved model and fitted held pose, but its timing must not change accidentally through a shared quick-animation constant.
+Retain CS3's current skinned CC0 hands, sleeves and appearance materials, including compatible saved/private outfits. The rigs use different axes and finger representations; map the pose rather than copying donor arm meshes or raw finger arrays. Preserve appearance synchronization, sleeve fitting, cached geometry/material ownership and renderer lifecycle cleanup. Avoid floating gloves, reversed wrists, handle gaps and blade/arm clipping.
 
-### Presentation and sound
+Keep **45 base damage, 1.65 m range, 0.6 s cadence and the existing immediate accepted-fire hit rule**, including current armour, hit-zone, cover/body/team rules. Do not introduce the previously proposed 142.8 ms authoritative contact delay or retime hits to match a visual frame. Do not grant early attacks through animation recovery or selection. Existing normal weapon-switch and busy-state semantics govern the equipped knife.
 
-Adapt `knifeBladeGeometry()`/`buildKnifeModel()`, the **quick `KNIFE_ANIM`** wrist/forearm path, grip transform and recovery from `06c-models.js`. `KNIFE_STAB` is the different held-knife sequence; it alone does not meet the recording. Lower the firearm and ADS presentation, raise the recognizable blade at the right, sweep across toward the low left, withdraw the hand, and restore the same gun with unchanged ammunition, attachments and identity.
+Drive the cosmetic swing from the existing accepted/predicted attack identity and simulation-aware age, and reconcile confirmations without duplicate swings. Keep existing whoosh and confirmed impact audio through their current owner. One accepted attack cannot produce duplicate hits, sounds or stale replay after death, pause/control reset, leave or reconnect. Do not import embedded HIT_SAMPLE or packed Mixamo content.
 
-Retain CS3's skinned CC0 hands, sleeves and current appearance pipeline, including earned/private compatible clothing. Donor and CS3 hand axes and finger arrays differ. Map the motion and grip into the existing rig; do not copy donor arm meshes or raw finger arrays. Apply appearance synchronization and sleeve fitting to the temporary knife rig too. Cache owned meshes/materials and clear them on the normal lifecycle boundaries.
-
-Drive the action from scoped action age, not accumulated frame counts. The local view may predict motion/whoosh, while the server owns contact and damage. Confirmations reconcile rather than replay the action. Give observers a compatible lightweight action cue through the existing presentation path; do not replace their animation framework. Restore ADS only from the player's current valid held/toggled intent, never a stale saved pre-strike boolean.
-
-Reuse existing knife whoosh and confirmed impact audio. A miss can whoosh; a hit sound requires an authoritative accepted hit. Preserve event deduplication and audio readiness behavior. Do not import the donor's embedded `HIT_SAMPLE`, Mixamo clips or full audio engine.
-
-### Input without making the default HUD crowded
-
-- Add editable **Quick knife** with default **T** through existing keyboard bindings. F=Aim, V=Inspect, G=Drop and 3=equipped Knife keep their roles. Saved custom bindings win; use the existing conflict resolution instead of reserving T unconditionally.
-- Add rising-edge **R3 / standard gamepad button 11**, with existing neutral-required behavior on connect/reset. Preserve other controller mappings.
-- Add **Knife** to the existing MORE sheet. Provide an optional movable quick-knife touch button, **disabled by default**, through the saved layout system for players wanting immediate access. Preserve the nine ordinary default button footprints and their gestures. Do not repurpose WEAPON or add long-press semantics.
-- Verify movement/look while using the opt-in button, pointer ownership and cancellation. MORE already cancels an active grenade gesture; test MORE → Knife with a pending grenade acknowledgement and let server busy-state rules decide acceptance. No ghost throw, gunshot or melee after release/reset.
+Use the existing controls for preview: select knife through WEAPON and attack through the ordinary trigger. Auto-fire currently hides FIRE, and knife can auto-attack a valid close reticle target; to record deliberate empty-space swings, use the existing manual-fire setting. Do not invent a new menu control to make the recording. The future HUD plan can decide how the same attack slot remains visible, without adding a knife action.
 
 ## 3. Verify and deliver
 
-Use the focused checks in [ACCEPTANCE.md](ACCEPTANCE.md), existing repository gates and independent source review on the final candidate. Extend tests for actual new state/network risks; do not create a new test framework or assert copied implementation constants as the only evidence.
+Use the focused checks in `ACCEPTANCE.md` and applicable existing repository gates. No new testing framework is needed. Compare HE authoritative outcomes with effects before/after; compare existing equipped-knife accepted hits, ammo, cadence, range/cover and controls before/after. Both changes should remain within presentation and existing event contracts.
 
-Provide matched old/new clips at identical framing, render size and quality, including normal-speed knife action and HE fire/smoke stages. Measure cold preparation, first live burst, warm single burst and concurrent bursts on the client with fixed recorded settings. Report actual frame-time distributions and resource bounds; server tick timing and a 30 fps recording do not establish phone GPU performance.
+Capture matched old/new clips on sharp gameplay with identical framing, render size and quality. Include HE onset/fire/smoke/fade and knife selection, visible sweep and held-knife recovery. Do not claim automatic firearm return or exact video timing. Check normal and Low quality, outfit consistency and the existing light HUD.
 
-Publish one combined preview with separate test data, exact head/build/protocol and simple instructions for Solo, HE and Quick knife on desktop and iPhone. State how to enable the optional touch button. Include a two-client session, input/lifecycle evidence, before/after media, provenance/attribution, meaningful performance measurements and the independent review outcome. Keep physical iPhone/Android/controller tests and subjective listening explicitly separate from emulation; request owner playtest after the preview is concrete.
+Measure cold preparation, first live effect, warm actions and concurrent HEs on the client with fixed recorded settings. Report frame-time distributions and bounded resources; server tick timing and a 30 fps video do not prove phone GPU performance. Use the existing loading and lifecycle owners.
 
-Update this task's status, issue and HANDOVER with what is implemented, what is verified and any remaining limits. A green check is not visual acceptance. Stop at a reviewable preview unless later owner instructions authorize merge and production release. Do not spend this assignment on unrelated backlog items, a map redesign, global HUD redesign, new bots, weapon rebalance or a replacement engine.
+Publish one combined preview with separate test data, exact head/build/protocol and simple Solo/iPhone instructions. Include two-client behavior, before/after media, provenance, relevant checks and independent final review. Distinguish emulation from physical iPhone/Android/controller tests and subjective listening. Ask for owner visual assessment after a concrete preview is available. Update issue/status/handover with actual progress; do not claim production activation from a documentation or preview commit.

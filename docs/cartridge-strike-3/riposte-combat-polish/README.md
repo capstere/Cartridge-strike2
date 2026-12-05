@@ -1,17 +1,19 @@
-# Riposte combat polish — HE explosion and quick knife
+# Riposte combat polish — HE explosion and equipped knife
 
-**Next bounded assignment: issue #98. Prepared 4 December 2026. Implementation has not started.**
+**Issue #98 — scope corrected 5 December 2026. This is planning; no runtime implementation or production activation is made by this update.**
 
-Jesper selected two concrete improvements after sharing iPhone recordings of [Riposte: Frontline](https://www.playriposte.com/): the grenade's fire-to-smoke explosion and the quick knife sweep followed by the held firearm's return. He asked for relevant reusable code and a clear Codex assignment, with no restart or extensive replacement of Cartridge-Strike 3.
+Jesper selected Riposte's grenade explosion and knife presentation as visual references. On 5 December he corrected the mobile approach: WEAPON already selects the knife, and Knife must not be added to MORE or become an additional dedicated mobile control. Improve the existing equipped knife's blade, grip and hand-led motion. The prior new quick-melee action, T/R3 mappings, delayed contact and automatic firearm return are withdrawn from this assignment.
 
-Read the [implementation prompt](CODEX_PROMPT.md), [source map](SOURCE_MAP.md), [acceptance criteria](ACCEPTANCE.md) and [frame analysis](reference/media-analysis.md). The source and media manifests record exact provenance; the [preparation review](preparation-review.json) concerns this plan, not implemented gameplay.
+The [revised mobile HUD plan](../mobile-hud-controls/PLAN.md) explains the preferred icon direction, USE availability problem and remaining firing-layout choice. It is a separately reviewable design proposal, not extra implementation scope silently added to this combat task.
+
+Read the [implementation prompt](CODEX_PROMPT.md), [source map](SOURCE_MAP.md), [acceptance criteria](ACCEPTANCE.md) and [frame analysis](reference/media-analysis.md). The source and media manifests record exact provenance; the [original preparation review](preparation-review.json) is historical and superseded for execution by the owner correction. The [revision review](revision-review.json) covers the corrected planning package, not implemented gameplay.
 
 ## The two visible outcomes
 
 | Part | Player-visible result | Implementation boundary |
 | --- | --- | --- |
 | HE explosion | A brief bright onset, irregular warm fire lobes, then separated darker smoke that rises, spreads and fades. Recognizable on Low too. | Replace/consolidate the two existing HE visual emitters. Reuse the current spatial blast audio and authoritative detonation events. Preserve grenade physics and damage. |
-| Quick knife | The firearm lowers, a properly held blade rises at the right, the hand sweeps across the body and withdraws, then the same firearm returns. | Add one shared, sequenced quick-melee action and adapt the existing donor geometry/pose through CS3's current hands. This is a small new action, not merely an equipped-knife reskin. |
+| Equipped knife presentation | A better blade, convincing grip and hand-led sweep, with a clean recovery to the equipped knife. | Adapt the selected donor geometry/pose through current CS3 hands and the existing knife attack. WEAPON remains the route to selection; gameplay and input semantics stay unchanged. |
 
 ### Owner's grenade reference
 
@@ -37,9 +39,9 @@ The website reported build `a2a0c704aafc` when inspected. The public README says
 
 Retain the current engine, maps, collision world, server authority, account and room flows, progression, compatible private content and lighter mobile HUD. No new movement system, automatic knife lunge, aim magnetism, throwing knife, smoke gameplay, gore system, global postprocessing overhaul or asset-framework migration.
 
-The new quick action keeps the firearm selected and uses the existing knife's **45 base damage, 1.65 m range and 0.6 s attack cadence**. Its initial contact reference is **142.8 ms** into a **420 ms** visual gesture, taken from donor constants and resolved on simulation ticks. These are implementation starting points, not timings measured from the recording. Existing equipped-knife hit timing stays unchanged. Details and cancellation rules are in the prompt.
+Keep the equipped knife's **45 base damage, 1.65 m range, 0.6 s attack cadence and immediate accepted-fire hit rule**. The donor's quick-action contact offset is source documentation, not an instruction to retime CS3. Keep the existing desktop, controller and mobile selection/attack bindings. No new quick-melee network command or protocol change is required by this corrected scope.
 
-Default keyboard action: editable **T**; controller: **R3**. Touch: **Knife** in MORE, with an optional movable quick button disabled by default. Preserve saved bindings and the nine ordinary default touch control footprints.
+The knife recording still documents a temporary quick strike in Riposte; its firearm return is not the selected CS3 interaction. Use its blade/grip/sweep character as inspiration for the existing equipped knife. The HUD proposal considers one stable existing attack control whose icon can change with the equipped weapon; it does not add a separate knife action.
 
 Implement the two parts in separately reviewable commits or focused PRs under this one issue. Finish with one combined preview, matched before/after evidence and independent review. This preparation does not activate a new production release.
 

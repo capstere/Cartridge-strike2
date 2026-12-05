@@ -1,0 +1,118 @@
+# Mobile HUD revision — simple two-thumb controls
+
+**Design proposal, revised 5 December 2026. No runtime implementation or production activation is made by this update.**
+
+Jesper corrected the previous knife plan: mobile already has WEAPON cycling, so Knife must not be added to MORE or become another dedicated mobile control. He prefers the supplied icon mockup and wants attractive, efficient finger controls that remain easy to learn. USE should be available only when an action can actually be performed. This correction takes precedence over the 4 December quick-melee input proposal in issue #98.
+
+Read the [source audit](CODE_AUDIT.md) before treating a mockup suggestion as a missing feature. Current main was inspected at `4e5d36c34f21ebf426489841639309dfa187d1d4`; no open PR existed at that check. Unpublished work on the Pi is not observable from this fact. Do not interrupt an active Codex task, reset its worktree, or infer deployment permission from this plan.
+
+## Reference images and their limits
+
+| Reference | Meaning |
+| --- | --- |
+| [Current game](reference/current-game.webp) | Owner screenshot of the current HUD in Endless; source for existing layout and the reported USE symptom. |
+| [Text mockup](reference/claude-text-mockup.webp) | Owner-supplied design feedback with explanatory labels. |
+| [Preferred icon mockup](reference/claude-icon-mockup.webp) | Preferred visual direction; individual placements and added mechanics are proposals, not blanket owner approval. |
+
+![Preferred icon direction supplied by the owner](reference/claude-icon-mockup.webp)
+
+All three received files are 1536 × 706. The quoted feedback mentions a 2622 × 1206 original, which is not the uploaded file size. The mockups blur the gameplay background: this makes them appear calmer and increases apparent contrast. Compare any candidate on the same **sharp, moving gameplay**, including light walls and dark rooms. Do not blur the game to match the mockup or infer touch sizes from screenshot pixels.
+
+## 1. Decisions already made by the owner
+
+- Keep weapon cycling available on mobile. **No Knife in MORE and no additional dedicated knife button.**
+- Prefer icons and a clearer control hierarchy over the current text grid.
+- Keep interaction availability meaningful. Being near a door is insufficient by itself.
+- Optimize for ordinary two-thumb play and a clear game view. Advanced controls must not be required to play.
+- Review the design carefully before implementation. This is planning, not permission to deploy a broad redesign.
+
+The recommended knife scope is now **improved blade/grip/hand motion for the existing equipped knife**. WEAPON selects it, and the existing attack action uses it. Withdraw the proposed new quickMelee command, T/R3 mappings, delayed contact contract and automatic firearm return from issue #98. The Riposte film remains a motion/style reference; its control scheme is not an implicit requirement. Existing knife damage, range, cadence and accepted-fire timing remain intact.
+
+## 2. Recommended layout
+
+| Area | Proposal | Reason |
+| --- | --- | --- |
+| Left thumb | Retain the existing floating joystick and saved fixed-stick option. | Movement should not compete with another default left-thumb action. |
+| Right thumb's resting area | One prominent FIRE/attack control, with the existing hold-and-drag look behavior. The same slot can use a blade icon while a knife is equipped. | One learned attack location; no separate knife control. Final behavior with auto-fire is an owner choice below. |
+| Around attack | AIM, JUMP and CROUCH within a short thumb movement; RELOAD and GRENADE farther out, with clear spacing. | A curved cluster is worth testing; exact coordinates must follow actual phone reach and free camera-drag area. |
+| Weapon switch | Keep a distinct, reachable WEAPON control, restyled with a recognizable weapon/switch icon. | It preserves the user's familiar route to firearms and knife. |
+| Ammunition | Compact, passive ammo/weapon information just above the right cluster. | Frees the low-right resting position without putting a new gesture beside the crosshair. |
+| USE | A reserved, fixed reachable slot that appears only for an executable action. Optional passive target/progress text near the crosshair. | Context can change without moving the other controls or stealing camera input. |
+| Bonuses | Test a compact row above the right cluster, retaining UAV → Rage → Immortal order. | Improves reach from the current bottom-center location while avoiding accidental FIRE/grenade presses. |
+| Health/armour | Test a compact strip directly below the minimap, or a nearby unobstructed placement. | Keeps it out of the usual left-thumb area without building a tall opaque top-left panel. |
+| Top HUD | Retain the existing readable minimap, score/timer and pause structure initially. Shorten objective text only if its meaning survives. | The owner and supplied feedback identify the right control area as the main problem. |
+
+### Keep the important gestures simple
+
+FIRE already supports aiming while held. Preserve captured-pointer ownership even after the thumb slides outside the circle, and stop on release/cancel. Sliding across another button must not trigger it. Automatic weapons repeat through the existing weapon rules; semi-automatic weapons retain their existing press-edge behavior.
+
+Keep one right attack control in the ordinary layout. A second left FIRE is an advanced layout option, not a new default requirement. A left thumb firing instead of moving does not solve ordinary two-thumb simultaneous movement; a three-/four-finger grip is a different usage pattern.
+
+Do not make small ammo text near the crosshair the sole weapon selector. Aiming drags and tap/swipe weapon changes in the same central area invite accidental selection, and require a longer thumb reach. Keep ammunition passive and the weapon switch explicit. Do not add long-press or swipe-to-knife gestures.
+
+AIM already supports tap/hold behavior and per-weapon ADS. Explain the existing controls clearly; do not silently substitute generic zoom times, FOV numbers or new jump/reload/sprint cancellation rules from the feedback.
+
+## 3. USE: fix the availability contract first
+
+Source inspection found a mismatch, not a newly reproduced runtime test:
+
+- Clean HUD can show USE whenever `doors.nearest(player)` returns a door. That query is only horizontal proximity.
+- The actual `Game.interact()` path can reject interaction in Endless when no weapon drop is available. The screenshot is in Endless.
+- Ordinary doors already open on proximity through a separate door system. Their opening is not proof of a synthesized USE press.
+- Full HUD currently retains USE; the owner's new contextual requirement should be handled consistently in both playable layouts.
+
+The correction should derive availability and action label from the same existing executable-action semantics used by gameplay. Respect mode, phase, actor state, reach, relevant line of sight and target availability. Do not introduce pixel-precise crosshair targeting as an unannounced mobile difficulty change.
+
+Distinguish tap actions (such as pickup or escort) from hold actions (plant/defuse). A generic HOLD prompt for every nearby object would be incorrect. Keep automatic door behavior unless the owner explicitly requests a separate change to it.
+
+When a valid action appears under an existing look finger, it must require a **new press**. Preserve ongoing pointer ownership; disappearance or invalidation must release the interaction safely. Hidden/ineligible controls must not retain an invisible hitbox. Other controls must not reflow when USE appears. Client prompts and authoritative action validation must agree.
+
+The root asked whether the reported symptom is an incorrectly visible/enabled button, an action without a press, or both. Until clarified, record these as distinct cases; do not claim that proximity synthesizes input.
+
+## 4. Visual style and information hierarchy
+
+Use a coherent set of legible SVG icons, dark translucent fills and a thin contrasting edge. Keep visible pressed/active/disabled states and accessible English action names. An icon does not remove the need for an understandable label in settings/help. Use original icons or retain the license/provenance of any external set.
+
+The preferred reference supports a game-like icon style. Its gloss, large bright rings and multiple accent colours need restraint over real gameplay. FIRE can be more prominent than adjacent controls, while the other controls stay quieter. Preserve Cartridge-blue navigation and team colours; use state and shape as well as colour to communicate readiness.
+
+Improve crosshair contrast with a restrained dark outline/shadow around its light strokes. Preserve existing spread, hit/head/kill and damage-direction feedback. Do not replace those systems during a layout task.
+
+Bonus rings must display the game's **real earned progress/readiness**, not a fabricated time cooldown. The mockup's Rage “8 s” is illustrative. A locked/unavailable bonus should continue passing camera drags through; becoming ready under a finger still requires a new press. Keep the existing bonus identifiers, effects and rules.
+
+The short objective line must still identify the relevant objective, who controls it, direction/distance and what any timer means. Do not turn every mode into “H · HELD” or replace alive counts with fixed five-bar graphics without mode-aware meaning. Existing kill-feed fading can remain.
+
+## 5. Physical size, browser limits and performance
+
+Specify interactive sizes in the actual **CSS viewport**, separately from screenshot pixels or Android dp. Use roughly 44 CSS px as a lower design floor for secondary touch targets, with larger primary targets; this borrows W3C's enhanced target-size guidance, not a claim that a minimum alone proves FPS usability. Initial prototype ranges might be 72–88 CSS px for attack, 52–64 for frequent actions and 44–52 for secondary controls, adjusted to fit measured devices without overlap. These are starting ranges, not an accepted final layout. Preserve accessible hit areas even when the visible icon is smaller.
+
+Account for iPhone safe areas, browser chrome, the Home indicator, orientation and saved layouts. Gaps and thumb travel matter alongside diameter. Do not promise that “90 dp” from another platform will fit every landscape phone. Respect existing settings rather than overwriting a player's layout on upgrade.
+
+Prefer lightweight SVG/CSS, cached elements and restrained opacity/transforms. Do not add a full-screen blur, expensive filters or per-frame layout churn. Verify hit regions as well as opaque screen coverage. Haptics are optional, capability-dependent feedback; standard web vibration is not a dependable Safari/iPhone feature. Essential feedback must work visually and through the existing audio path.
+
+## 6. Reuse what already works
+
+The [source audit](CODE_AUDIT.md) establishes existing fire-and-look, floating joystick, weapon cycling, configurable aim/look, delayed empty-magazine reload, HUD position/size/opacity editing and mild aim friction. These are not new development tasks. Keep current aim friction; magnetic aim pull would change gameplay. Gyroscope aiming, peeking, new ranked restrictions and a new aim/weapon balance system are outside this revision.
+
+## 7. Decisions still to confirm
+
+1. **USE symptom:** wrong visibility/enabled state, an actual action without input, or both? Code already supports a false-positive visibility explanation; automatic door opening is separate.
+2. **Main mobile firing style:** manual FIRE as the main control with auto-fire optional, or auto-fire as the main control with FIRE available for deliberate shots/swings? Keep existing saved preferences in either case. Do not change first-run defaults or combine manual/auto trigger rules until this choice is recorded and checked for duplicate fire edges.
+
+No additional question is needed about Knife in MORE: that proposal is rejected. WEAPON remains available. The proposed same attack slot may show a knife icon while equipped; that is the existing attack, not a quick-melee command.
+
+## 8. Bounded delivery sequence
+
+1. **This preparation:** correct issue #98 and handover, preserve source/video evidence, and publish this design review with the owner images. No runtime changes.
+2. **First implementation slice, once requested:** reproduce and correct USE availability with focused tests. Keep automatic door behavior and genuine interaction tap/hold semantics.
+3. **Layout preview:** after the firing choice, create one icon layout on sharp gameplay and compare actual thumb reach, camera space and mis-taps with the current layout. Include normal/manual and auto-fire states, equipped knife, zero grenades, bonus ready/unready and contextual USE. Let Jesper assess the physical iPhone preview before locking positions.
+4. **Focused HUD implementation:** adapt existing controls and editor; preserve saved layouts with an explicit reset-to-new-layout route. Verify movement + look + fire, multi-touch cancellation, semi-auto, grenade interaction, pause/blur/rotation, bonus readiness and same-app room navigation. Keep this separately reviewable from HE/knife presentation.
+
+For all stages, distinguish source findings, emulated tests, rendered measurements and physical-owner preference. No green test suite proves thumb comfort. Keep production and rollback unchanged until a later authorized release.
+
+## Primary reference material
+
+- [W3C: enhanced target size in CSS pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced).
+- [MDN: pointer capture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture).
+- [WebKit: safe areas and margins](https://webkit.org/blog/7929/designing-websites-for-iphone-x/).
+- [Activision's controls guide](https://blog.activision.com/call-of-duty/2019-10/Getting-a-Grip-on-the-Call-of-Duty-Mobile-Controls) documents configurable layouts and different fire modes. It is an example, not evidence that every mobile FPS has one universal solution.
+- [MDN: Vibration API limitations](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API).

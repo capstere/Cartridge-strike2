@@ -4,7 +4,9 @@ The Raspberry Pi serves the lighter mobile HUD from PR #97 at `b010ddd6`, build 
 
 The four matched image pairs show the Clean HUD changes. Readability and touch feel on a physical handset remain open. [Task and images](cartridge-strike-3/mobile-hud-light/README.md) · [Unified app and save transfer guide](cartridge-strike-3/unified-app/README.md) · [Recovery guidance](cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
 
-**Selected next assignment — issue #98.** [Riposte HE explosion and quick knife](cartridge-strike-3/riposte-combat-polish/README.md): [Codex prompt](cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md), [source map](cartridge-strike-3/riposte-combat-polish/SOURCE_MAP.md), [acceptance criteria](cartridge-strike-3/riposte-combat-polish/ACCEPTANCE.md) and owner gameplay recordings. This is preparation for a focused implementation and preview; the Pi release above is unchanged.
+**5 December owner correction.** [Mobile HUD plan](cartridge-strike-3/mobile-hud-controls/PLAN.md), [current control/USE audit](cartridge-strike-3/mobile-hud-controls/CODE_AUDIT.md) and supplied icon/text references. Keep WEAPON and the existing equipped knife; no Knife in MORE or extra knife control. The broader HUD remains a reviewed design proposal pending the firing choice and preview.
+
+**Issue #98, revised scope.** [HE explosion and equipped-knife presentation](cartridge-strike-3/riposte-combat-polish/README.md), [corrected Codex prompt](cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md), [source map](cartridge-strike-3/riposte-combat-polish/SOURCE_MAP.md) and [acceptance criteria](cartridge-strike-3/riposte-combat-polish/ACCEPTANCE.md). The former new quick-action contract is withdrawn. Planning changes do not activate a new Pi release.
 
 The [original CS3 program](cartridge-strike-3/README.md) and [Experience upgrade](cartridge-strike-3/experience-upgrade/README.md) are completed release archives. New work follows Jesper's current feedback and starts from current main.
 

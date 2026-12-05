@@ -3,7 +3,7 @@
   "issue": 98,
   "scope": "Independent review of implementation instructions and reference material; not implementation or production verification.",
   "reviewed_cs3_baseline": "9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88",
-  "result": "ready_for_bounded_implementation",
+  "result": "historical_review_superseded_by_owner_correction",
   "open_blockers": 0,
   "open_findings": 0,
   "reviewer": "Independent media/preparation reviewer; root integrated and verified corrections.",
@@ -42,5 +42,8 @@
     "subjective audio approval",
     "new production activation"
   ],
-  "next_step": "Implement issue 98 from current main, run the focused verification and independent review, and deliver a combined playable preview for owner assessment."
+  "next_step": "Use the corrected CODEX_PROMPT.md and revision-review.json; original review conclusions do not approve the withdrawn quick-action scope.",
+  "superseded_for_execution_on": "2026-12-05",
+  "superseded_by": "../mobile-hud-controls/PLAN.md",
+  "supersession_reason": "Owner rejected added mobile knife controls; corrected task improves existing equipped knife and retains WEAPON, withdrawing the new quick action and delayed contact contract."
 }

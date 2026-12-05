@@ -1,6 +1,6 @@
 # Acceptance: Riposte combat polish
 
-Baseline: CS3 `9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88`. This assignment combines HE presentation with a new shared `quickMelee` action. Use the supplied recordings and selected, already-vendored Riposte symbols. Preserve attribution; no engine replacement, vendor refresh or unrelated gameplay work. Acceptance requires observable behavior and evidence, not implementation-shaped tests.
+Baseline: CS3 `9cfe3ace57aef5009b3dc8dc7f3c7b32dbe6cb88`. Corrected on 5 December 2026: this assignment combines HE presentation with improved existing equipped-knife presentation; the proposed new quickMelee action is withdrawn. Use the supplied recordings and selected, already-vendored Riposte symbols. Preserve attribution; no engine replacement, vendor refresh or unrelated gameplay work. Acceptance requires observable behavior and evidence, not implementation-shaped tests.
 
 ## 1. HE gameplay and event ownership
 
@@ -16,31 +16,25 @@ Match the reference's bright onset, irregular warm fire lobes, then darker risin
 
 Check bright office, dark room, doorway/cover, upper floor, mid-air and near-camera views. Smoke must not bleed conspicuously through adjacent rooms/floors or become a prolonged opaque screen while AI still sees through it. Surface effects use the actual floor. Ring size never defines damage radius. Reduced flashes preserves readable fire/smoke without bright accents; reduced motion disables added shake. No camera effect changes aim rays. Keep the HUD and its default touch footprints intact.
 
-## 3. Quick melee timing and authority
+## 3. Existing knife gameplay and improved presentation
 
-Implement one shared Solo/server action, not a client select/fire/select macro. Keep the firearm inventory-selected. Initial source-derived references are **142.8 ms contact offset** and **0.42 s visual gesture**; preserve the **0.6 s attack lock** across gun and knife. The first two values are implementation starting points, not video measurements; document any justified tuning. Contact resolves on the first eligible simulation tick at or after the offset; do not claim sub-tick precision.
+Preserve the current equipped-knife accepted-fire hit rule, base damage **45**, reach **1.65 m**, **0.6 s** cadence, range/cover/body blocking, armour, hit zones, bonuses and team rules. No new delayed-contact action, target magnetism, lunge, speed boost, automatic firearm return or network command. The donor's 142.8 ms quick-contact value is not a CS3 requirement.
 
-One accepted action produces at most one authoritative strike, never damage before contact. Reuse knife base damage **45**, range **1.65 m**, collision/body blocking, armour, hit-zone, bonus and friendly-fire rules. Actual HP loss follows those rules. Use valid actor eye/aim at contact; no lunge, target magnetism or stored-target following. Do not add wind-up duration to the existing rewind allowance.
+Show a recognizable blade, fitted grip and smooth hand/forearm sweep with recovery to the equipped knife. Preserve current glove/sleeve appearance, including compatible private outfits. Check mobile landscape and desktop phase landmarks for reversed wrists, floating gloves, handle gaps and clipping. Compare accepted hits/misses, damage and repeat cadence before/after; visual changes cannot alter simulation outcomes.
 
-The existing equipped knife retains its immediate accepted-fire hit rule and 0.6 s cadence. Sharing its improved mesh/pose must not silently delay its hit. Predicted motion/whoosh cannot establish a hit: impact sound, damage and kill feedback require confirmation.
+## 4. Controls, lifecycle and multiplayer
 
-## 4. Action conflicts, recovery and lifecycle
+Keep WEAPON's primary → pistol → knife cycle and normal attack controls. No Knife in MORE, extra knife button, T/R3 quick-action binding or client select/fire/select macro. Existing auto-fire/manual settings retain their behavior. Demonstrate deliberate knife swings using the existing manual mode, and valid-target attacks using auto mode. The same normal attack can receive a different icon in a later HUD revision; that is separate from this presentation task.
 
-Reject quick melee during reload, bolt/pump, equip, active grenade/cooking, objective interaction, another melee, death or invalid phase. Do not queue it for later, silently cancel reload, or spend/refund ammunition.
+Preserve ordinary selection, reload/equip/busy semantics and the authoritative attack cadence. Existing lifecycle/reset behavior governs pause, death/respawn, phase/map change, leave and reconnect. Late confirmations must not duplicate swings, damage or audio. Do not resurrect a stale action after control reset.
 
-During the action, reject conflicting fire/reload/grenade initiation without deferred surprises. Explicit weapon selection cancels any unperformed contact and the transient presentation, follows normal selection rules and retains the attack deadline; never restore the old gun against the player's deliberate selection. After visual recovery, the original 0.6 s attack deadline still applies. Cancellation or switching cannot shorten it. Movement and look remain governed by existing rules.
+Use two clients to verify owner prediction, observer presentation, accepted/duplicate delivery and reset behavior through the existing attack path. Keep confirmed contact audio distinct from swing whoosh. No ammunition loss or extra gunshot may accompany selecting or using the knife. Check movement/look plus existing knife/grenade controls and retained same-app navigation.
 
-Lower the gun, release ADS presentation, perform the hand-led swipe, then restore the same gun, ammunition, attachments and appearance. Restore ADS only when current valid held/toggled intent requests it. Test holding/releasing aim during the swing.
+## 5. HUD scope and visual evidence
 
-Death, respawn, world/phase change, leave and invalid control scope cancel unperformed contact; already-applied damage is never undone. Solo pause freezes simulation/action age. Network pause does not stop the server: an already-valid accepted strike may complete there. Resume must reflect current authoritative state without replaying contact, sound or a stale animation. Late acknowledgements cannot resurrect a cancelled action.
+Preserve the current HUD while implementing #98. The separately reviewable [HUD revision](../mobile-hud-controls/PLAN.md) records the owner's icon preference and USE availability problem; it does not silently expand this combat task into a layout or balance rewrite. Its rejection of additional knife controls applies immediately.
 
-## 5. Controls, rig and multiplayer
-
-Add editable keyboard **T**, preserving saved conflicting assignments through existing binding repair. Keep F/V/G/3 meanings. **R3/button 11** uses a rising edge and neutral-on-connect/reset. Touch gets a Knife entry in MORE and an optional movable quick button, disabled by default; preserve WEAPON cycling and the nine ordinary default control areas. Check MORE during pending grenade acknowledgement and movement/look with touch.
-
-The reference quick path is `KNIFE_ANIM`, distinct from held `KNIFE_STAB`. Capture gun lowering, upright blade, right-to-left swipe, withdrawal and gun return. Preserve CS3 gloves/sleeves and selected appearance. Check phase landmarks for reversed wrists, floating gloves, handle gaps, clipping and detached sleeves in mobile landscape and desktop framing.
-
-Use two clients to verify owner prediction, observer phases, confirmation before/after presentation, held/repeated inputs, delayed/duplicated delivery and frame stalls. Life/control-epoch resets and reconnects cannot produce duplicate hits or historical effects. Update the necessary quick-melee protocol contract deliberately; incompatible clients fail clearly. HE needs no new authority.
+Before/after clips should show the existing weapon selection, knife sweep and recovery, not promise the donor video's quick firearm-return control scheme. Keep source facts, video observations and owner decisions distinct. Do not change knife hit timing to match a captured video frame.
 
 ## 6. Resource and performance gates
 
@@ -52,7 +46,7 @@ Choose and record numerical gates **before tuning**. Proposed starting gates are
 
 ## 7. Evidence and release boundary
 
-Extend focused existing tests and harnesses; no new framework or exhaustive mirrored matrix. Cover range/cover/contact timing, cooldown bypass, busy rejection, event deduplication and lifecycle failures.
+Extend focused existing tests and harnesses; no new framework or exhaustive mirrored matrix. Cover unchanged range/cover/hit timing, cadence, event deduplication and relevant lifecycle failures.
 
 Provide a playable preview, exact head/build/protocol, matched before/after clips, settings/hardware, concise receipts and independent review of the final head. Smoke-test login, Solo, Create/Join room, Options → Back preserving seat/connection, and Leave → Main preserving login in the same app/tab.
 
