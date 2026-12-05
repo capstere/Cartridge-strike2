@@ -4,7 +4,7 @@
 
 Jesper selected Riposte's grenade explosion and knife presentation as visual references. On 5 December he corrected the mobile approach: WEAPON already selects the knife, and Knife must not be added to MORE or become an additional dedicated mobile control. Improve the existing equipped knife's blade, grip and hand-led motion. The prior new quick-melee action, T/R3 mappings, delayed contact and automatic firearm return are withdrawn from this assignment.
 
-The [revised mobile HUD plan](../mobile-hud-controls/PLAN.md) explains the preferred icon direction, USE availability problem and remaining firing-layout choice. It is a separately reviewable design proposal, not extra implementation scope silently added to this combat task.
+The [revised mobile HUD plan](../mobile-hud-controls/PLAN.md) explains the preferred icon direction, USE availability problem and owner-confirmed firing choices (1A, 2A). It is a separately reviewable design proposal, not extra implementation scope silently added to this combat task.
 
 Read the [implementation prompt](CODEX_PROMPT.md), [source map](SOURCE_MAP.md), [acceptance criteria](ACCEPTANCE.md) and [frame analysis](reference/media-analysis.md). The source and media manifests record exact provenance; the [original preparation review](preparation-review.json) is historical and superseded for execution by the owner correction. The [revision review](revision-review.json) covers the corrected planning package, not implemented gameplay.
 
@@ -43,7 +43,7 @@ Keep the equipped knife's **45 base damage, 1.65 m range, 0.6 s attack cadence a
 
 The knife recording still documents a temporary quick strike in Riposte; its firearm return is not the selected CS3 interaction. Use its blade/grip/sweep character as inspiration for the existing equipped knife. The HUD proposal considers one stable existing attack control whose icon can change with the equipped weapon; it does not add a separate knife action.
 
-Implement the two parts in separately reviewable commits or focused PRs under this one issue. Finish with one combined preview, matched before/after evidence and independent review. This preparation does not activate a new production release.
+Implement the two parts in separately reviewable commits or focused PRs under this one issue, with a combined preview, matched before/after evidence and independent review. The later [5 December night assignment](../NIGHT_RUN_2026-12-05.md) authorizes reviewed #98 merge and Pi publication after the existing release gates, followed by a separate #99 preview. These preparation documents do not themselves start a task or activate production.
 
 ## Baseline and handover
 

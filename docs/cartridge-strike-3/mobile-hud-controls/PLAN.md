@@ -47,7 +47,7 @@ The recommended knife scope is now **improved blade/grip/hand motion for the exi
 
 ### Keep the important gestures simple
 
-FIRE already supports aiming while held. Preserve captured-pointer ownership even after the thumb slides outside the circle, and stop on release/cancel. Sliding across another button must not trigger it. Automatic weapons repeat through the existing weapon rules; semi-automatic weapons retain their existing press-edge behavior.
+FIRE already supports aiming while held. Preserve captured-pointer ownership even after the thumb slides outside the circle, and clear the manual trigger on release/cancel. Optional auto-fire remains governed by its existing eligibility rules during active play. Sliding across another button must not trigger it. Automatic weapons repeat through the existing weapon rules; semi-automatic weapons retain their existing press-edge behavior.
 
 Keep one right attack control in the ordinary layout. A second left FIRE is an advanced layout option, not a new default requirement. A left thumb firing instead of moving does not solve ordinary two-thumb simultaneous movement; a three-/four-finger grip is a different usage pattern.
 
@@ -106,12 +106,16 @@ WEAPON stays, no Knife in MORE, no extra knife action and no default left FIRE. 
 
 ## 8. Bounded delivery sequence
 
-1. **Preparation complete:** #98 correction and supplied references remain intact. Record the owner's decisions in #99; no runtime changes.
-2. **First implementation slice, once requested:** reproduce and correct USE availability with focused tests. Keep automatic door behavior and genuine interaction tap/hold semantics.
-3. **Layout preview:** create one playable icon layout on sharp gameplay using the confirmed manual-first, always-available attack policy. Compare actual thumb reach, camera space and mis-taps with the current layout. Include normal/manual and auto-fire states, equipped knife, zero grenades, bonus ready/unready and contextual USE. Let Jesper assess the physical iPhone preview before locking positions.
-4. **Focused HUD implementation after owner physical-preview feedback:** adapt existing controls and editor; preserve saved layouts with an explicit reset-to-new-layout route. Verify movement + look + fire, multi-touch cancellation, semi-auto, grenade interaction, pause/blur/rotation, bonus readiness and same-app room navigation. Keep this separately reviewable from HE/knife presentation.
+Preparation and owner choices 1A/2A are recorded. The [5 December night assignment](../NIGHT_RUN_2026-12-05.md) authorizes stages 1–2 after #98 is published and verified; it does not activate this plan by itself.
 
-For all stages, distinguish source findings, emulated tests, rendered measurements and physical-owner preference. No green test suite proves thumb comfort. Keep production and rollback unchanged until a later authorized release.
+1. **Stage 1 — USE implementation:** reproduce and correct availability with focused tests. Keep automatic doors and genuine interaction tap/hold semantics.
+2. **Stage 2 — coded, playable layout preview:** adapt the existing controls/editor to one icon layout on sharp gameplay and the confirmed manual-first, visible attack policy. Include manual/auto-fire, knife, zero grenades, real bonus states and contextual USE. Preserve old saved layouts and provide an explicit reset-to-new-default route. Run the automatable parts of the [acceptance checks](ACCEPTANCE.md) and deliver a separate playable preview/PR.
+3. **Stage 3 — physical iPhone acceptance:** Jesper checks reach, simultaneous movement/look/fire, mis-taps and H99-1…H99-5 on the exact preview. Record the device/browser and viewport states. Physical acceptance cannot be supplied by emulation.
+4. **Stage 4 — adjust and finalize after phone feedback:** refine the preview, verify the final candidate and resolve independent review. This is final adjustment, not the first code implementation. Keep the work separately reviewable from HE/knife presentation; merge/release only with the applicable later authorization.
+
+The five mandatory checks are FIRE drag outside the button, fresh press for newly available USE/bonus/grenade actions, contrast over sharp light/dark scenes, landscape Safari with visible/hidden browser chrome and Home indicator, and compatible pre-existing HUD layouts. [Test steps, passing results and evidence requirements](ACCEPTANCE.md). A valid grenade gesture keeps its press → aim-drag → release contract; the fresh-press rule blocks gestures that never owned that action.
+
+For all stages, distinguish source findings, emulated tests, rendered measurements and physical-owner preference. No green test suite proves thumb comfort. Keep production and rollback unchanged by #99 until a later authorized release.
 
 ## Primary reference material
 

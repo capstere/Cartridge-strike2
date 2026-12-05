@@ -50,5 +50,5 @@ Extend focused existing tests and harnesses; no new framework or exhaustive mirr
 
 Provide a playable preview, exact head/build/protocol, matched before/after clips, settings/hardware, concise receipts and independent review of the final head. Smoke-test login, Solo, Create/Join room, Options → Back preserving seat/connection, and Leave → Main preserving login in the same app/tab.
 
-Separate automated/emulated results from owner review on physical iPhone, Android/controller and subjective sound/feel. Missing physical evidence remains explicitly pending. This assignment supplies preview and review evidence; it does not grant new production, merge or deployment authorization.
+Separate automated/emulated results from owner review on physical iPhone, Android/controller and subjective sound/feel. Missing physical evidence remains explicitly pending. These acceptance criteria define evidence rather than granting release authority. The later [5 December night assignment](../NIGHT_RUN_2026-12-05.md) explicitly authorizes #98 merge and Pi publication once its review, CI and recovery/release gates pass. That authorization does not claim unperformed owner playtests and does not extend to #99 production.
 
