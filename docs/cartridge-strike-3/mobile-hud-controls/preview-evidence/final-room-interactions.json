@@ -1,0 +1,23 @@
+{
+  "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27,
+  "nodeTestSuites": "PASS",
+  "workerCounts": [
+    {
+      "endless": {
+        "ineligibleInputs": 1,
+        "pickupWeapon-completed": 3
+      }
+    },
+    {
+      "classic": {
+        "plant-started": 3,
+        "plant-completed": 2,
+        "ineligibleInputs": 3,
+        "defuse-started": 4,
+        "defuse-completed": 1
+      }
+    }
+  ]
+}

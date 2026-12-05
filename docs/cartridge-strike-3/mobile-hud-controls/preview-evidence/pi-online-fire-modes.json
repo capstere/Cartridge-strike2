@@ -1,0 +1,11 @@
+{
+  "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+  "runtimeBuild": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "protocol": 27,
+  "environment": "Two independent rendered Chromium connections to a Pi authority. The isolated test driver retained five emulated touch points, focused each browser for lobby input and allowed the cold-join interval. The shipped code is the same preview build.",
+  "output": [
+    "PASS tdm: normal mobile setting, actual reticle input, repeated server shots, target loss, pause and manual control.",
+    "PASS classic: normal mobile setting, actual reticle input, repeated server shots, target loss, pause and manual control.",
+    "PASS mobile preference survives reload; desktop remains manual. Physical phones NOT RUN."
+  ]
+}
