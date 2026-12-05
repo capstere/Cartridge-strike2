@@ -1,7 +1,8 @@
 // Capture identical game states and exercise real pointer ownership on the rendered touch HUD.
 // Run against a static game checkout. Use --baseline to record the old availability behavior.
 import assert from 'node:assert/strict';
-import {mkdir, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {chromium} from '../frontline/source/tools/dev/node_modules/playwright-core/index.mjs';
 
@@ -65,9 +66,10 @@ try {
           disabled:el.disabled||el.getAttribute('aria-disabled')==='true',label:el.getAttribute('aria-label')||el.textContent.trim(),
           state:el.dataset.state||el.dataset.bonusState||null,hit:el.contains(document.elementFromPoint(r[0]+r[2]/2,r[1]+r[3]/2))};
       }
-      const fields={};for(const sel of ['#health','#armor','#ammo','#weapon-name','#crosshair','.vitals','#bonus-controls','#aim-reticle']){
+      const fields={};for(const sel of ['#health','#armor','#ammo','#ammo span','#weapon-name','#crosshair','.vitals','#bonus-controls','#aim-reticle']){
         const el=document.querySelector(sel);if(el)fields[sel]=box(el);
       }
+      fields.crosshairLines=[...document.querySelectorAll('#crosshair i')].map(box);
       return {viewport:[innerWidth,innerHeight],buffer:[f.renderer.renderer.domElement.width,f.renderer.renderer.domElement.height],
         position:[p.x,p.y,p.z,p.yaw,p.pitch],weapon:p.weapon,buttons,fields,mode:document.documentElement.dataset.hud,
         armor:p.armor,hp:p.hp,time:f.game.state.time,root:h.id,filter:getComputedStyle(document.querySelector('#game')).filter};
@@ -75,8 +77,8 @@ try {
     report.photos[label]=stats;
     await page.screenshot({path:join(out,label+'.png')});
     // A matched composited frame with just glyph ink removed supports image-space contrast measurement.
-    const rule='html.touch-fps #mobile-controls button::before,html.touch-fps #bonus-controls button::before{visibility:hidden!important}'+
-      'html.touch-fps #mobile-controls button,html.touch-fps #mobile-controls button *,html.touch-fps #bonus-controls button *,html.touch-fps #health,html.touch-fps #armor,html.touch-fps #ammo,html.touch-fps #weapon-name{color:transparent!important;text-shadow:none!important}';
+    const rule='#hud #crosshair i{visibility:hidden!important}html.touch-fps #mobile-controls button::before,html.touch-fps #bonus-controls button::before{visibility:hidden!important}'+
+      'html.touch-fps #mobile-controls button,html.touch-fps #mobile-controls button *,html.touch-fps #bonus-controls button *,html.touch-fps #health,html.touch-fps #armor,html.touch-fps #ammo,html.touch-fps #ammo *,html.touch-fps #weapon-name{-webkit-text-fill-color:transparent!important}';
     const style=await page.addStyleTag({content:rule});await page.screenshot({path:join(out,label+'-surround.png')});await style.evaluate(e=>e.remove());
   };
   await onScreen('bright');
@@ -88,13 +90,21 @@ try {
   await touch('touchMove',[{...stick,y:205},{...gun,x:initial.x-15,y:initial.y-7}]);
   await advance(6);
   await onScreen('pressed');
-  await touch('touchMove',[{...stick,y:205},{id:2,x:Math.floor(size.width*.54),y:Math.floor(size.height*.54)}]);
+  const beforeOutside=await page.evaluate(()=>{window.outsideFireMoves=[];const fire=document.querySelector('[data-mobile-action=fire]');fire.addEventListener('pointermove',e=>outsideFireMoves.push([e.clientX,e.clientY]));return __fps.input(1/60).yaw;});
+  const overOther=await center(action('grenade'));
+  await touch('touchMove',[{...stick,y:205},{...overOther,id:2}]);
+  await page.waitForFunction(point=>outsideFireMoves.some(([x,y])=>Math.abs(x-point.x)<2 && Math.abs(y-point.y)<2),overOther,{timeout:5000});
   report.fireDrag=await page.evaluate(()=>{
     const f=__fps,input=f.input(1/60),p=f.game.player;
     return {fire:f.mobile.state.fire,move:Math.hypot(input.forward,input.strafe),yaw:input.yaw,
-      ammo:p.inventory.primary.ammo,selected:p.weapon};
+      ammo:p.inventory.primary.ammo,selected:p.weapon,throwInProgress:!!p.cartridge,grenadePointer:f.mobile.grenadePointer,fireOwners:[...f.mobile.buttonPointers.values()].map(el=>el.dataset.mobileAction)};
   });
-  await advance(12);await touch('touchEnd',[]);await advance(12);
+  report.fireDrag.yawBeforeOutside=beforeOutside;
+  assert(Math.abs(report.fireDrag.yaw-beforeOutside)>.005);
+  assert.deepEqual(report.fireDrag.fireOwners,['fire']);assert.equal(report.fireDrag.grenadePointer,null);
+  await advance(12);await touch('touchEnd',[]);await advance(2);
+  const stoppedAmmo=await page.evaluate(()=>__fps.game.player.inventory.primary.ammo);await advance(12);
+  assert.equal(await page.evaluate(()=>__fps.game.player.inventory.primary.ammo),stoppedAmmo);
   report.release=await page.evaluate(()=>({fire:__fps.mobile.state.fire,owners:__fps.mobile.buttonPointers.size,move:__fps.mobile.state.forward}));
   assert(report.fireDrag.fire&&report.fireDrag.move>.1&&!report.release.fire&&!report.release.owners);
   await page.evaluate(async ()=>{
@@ -112,6 +122,30 @@ try {
   await onScreen('knife-active');
   await page.evaluate(()=>{__fps.settings.hudMode='full';__fps.focusHud.update();__fps.render();});
   await onScreen('full');
+  await page.evaluate(()=>{
+    const f=__fps,g=f.game,p=g.player;f.settings.hudMode='clean';f.focusHud.update();
+    p.hp=100;p.armor=42;g.select(p.inventory.primary.id,p);
+    Object.assign(p,{x:36.9236,z:14.27635,y:0,yaw:1.25,pitch:0,onGround:true});
+    f.renderer.injury?.reset();
+    for(let i=0;i<36;i++)f.step({yaw:p.yaw,pitch:0},1/60);
+  });
+  await onScreen('white-wall');
+  if(process.argv.includes('--film')){
+    const folder=await mkdtemp(join(out,'frames-'));
+    try{
+      for(let index=0;index<48;index++){
+        await page.evaluate(i=>{
+          const f=__fps,p=f.game.player,bright=i<24;
+          if(i===0||i===24)Object.assign(p,bright?{x:42,z:6.3,y:0}:{x:-20.541,z:-30.03999,y:0});
+          const yaw=(bright?-Math.PI/2:Math.PI)+Math.sin(i*Math.PI/28)*.16;
+          for(let sub=0;sub<3;sub++)f.step({yaw,pitch:bright?0:-.14,strafe:bright?.18:0},1/60);
+        },index);
+        await page.screenshot({path:join(folder,String(index).padStart(3,'0')+'.jpg'),quality:96});
+      }
+      execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-threads','2','-framerate','20','-i',join(folder,'%03d.jpg'),'-c:v','libx264','-threads','2','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',join(out,'moving.mp4')]);
+      report.film={frames:48,playbackFps:20,simulatedSeconds:2.4,source:'Clocked rendered gameplay, Pi Chromium'};
+    }finally{await rm(folder,{recursive:true,force:true});}
+  }
   assert.deepEqual(report.errors,[]);report.status='PASS';
 } finally {
   await writeFile(join(out,'measurement.json'),JSON.stringify(report,null,2)+'\n');

@@ -3,8 +3,8 @@ import {MOVEMENT_NUMBERS,MOVEMENT_BOOLEANS,HANDLING_POSE_NUMBERS} from '../share
 export const NetworkInput=schema({
   lifeId:t.uint32(),controlEpoch:t.uint32(),sampleTick:t.uint32(),fireId:t.uint32(),reloadId:t.uint32(),
   forward:t.float64(),strafe:t.float64(),yaw:t.float64(),pitch:t.float64(),
-  jump:t.boolean(),jumpEdge:t.boolean(),crouch:t.boolean(),crouchEdge:t.boolean(),holdThrow:t.boolean(),sneak:t.boolean(),sprint:t.boolean(),fireEdge:t.boolean(),shotYaw:t.float64(),shotPitch:t.float64(),aim:t.boolean(),fire:t.boolean(),interact:t.boolean(),
-},'FPSInputV26');
+  jump:t.boolean(),jumpEdge:t.boolean(),crouch:t.boolean(),crouchEdge:t.boolean(),holdThrow:t.boolean(),sneak:t.boolean(),sprint:t.boolean(),fireEdge:t.boolean(),shotYaw:t.float64(),shotPitch:t.float64(),aim:t.boolean(),fire:t.boolean(),interact:t.boolean(),touchUseTarget:t.string(),
+},'FPSInputV27');
 // Keep the original actor fields inside the SDK's 63-field schema ceiling.
 export const HandlingState=schema({
   ...Object.fromEntries(HANDLING_POSE_NUMBERS.map(k=>[k,t.float64()])),crouchHeld:t.boolean(),

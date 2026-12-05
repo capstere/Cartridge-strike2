@@ -10,9 +10,9 @@ const controls={
 };
 // Marker centers for the icon layout in the landscape editor's reference viewport.
 const iconDefaults={
-  fire:[.947,.889,66],aim:[.889,.744,47],jump:[.959,.726,47],crouch:[.871,.915,47],
-  interact:[.675,.785,47],reload:[.806,.915,47],weapon:[.741,.915,47],
-  grenade:[.806,.774,47],grenadeType:[.741,.774,47],bonuses:[.899,.582,44]
+  fire:[.947,.889,66],aim:[.870,.754,47],jump:[.959,.726,47],crouch:[.871,.915,47],
+  interact:[.676,.774,47],reload:[.806,.915,47],weapon:[.741,.915,47],
+  grenade:[.806,.774,47],grenadeType:[.741,.774,47],bonuses:[.904,.587,44]
 };
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function defaultRow(key,version){
@@ -24,6 +24,7 @@ function defaultRow(key,version){
 }
 const numeric=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
 const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const bounds={x:[0,1],y:[0,1],size:[44,112],opacity:[.35,1]};
 
 // Older partial maps need the original defaults for every omitted control.
 function layoutVersion(layout,version){
@@ -31,13 +32,21 @@ function layoutVersion(layout,version){
   return isObject(layout)?1:2;
 }
 
-export function validateLayout(layout) {
+export function validateLayout(layout,version=1) {
   if (!isObject(layout)) throw Error('Choose a valid touch layout.');
   const result={};
   for (const [key,row] of Object.entries(layout)) {
-    if (!Object.hasOwn(controls,key) || !isObject(row) || !numeric(row.x,0,1) || !numeric(row.y,0,1)
-        || !numeric(row.size,44,112) || !numeric(row.opacity,.35,1)) throw Error('A control has an invalid position, size or opacity.');
-    result[key]={x:row.x,y:row.y,size:row.size,opacity:row.opacity};
+    if (!Object.hasOwn(controls,key) || !isObject(row)) throw Error('A touch control is invalid.');
+    // V1 stores a complete rectangle. V2 can inherit each unedited layout
+    // setting from the responsive HUD; x and y always describe one anchor.
+    const values={};
+    for (const [field,[min,max]] of Object.entries(bounds)) {
+      if (version===2 && !Object.hasOwn(row,field)) continue;
+      if (!numeric(row[field],min,max)) throw Error('A control has an invalid position, size or opacity.');
+      values[field]=row[field];
+    }
+    if (!Object.keys(values).length || Object.hasOwn(values,'x')!==Object.hasOwn(values,'y')) throw Error('A control needs a complete position or appearance setting.');
+    result[key]=values;
   }
   return result;
 }
@@ -45,7 +54,8 @@ export function validateLayout(layout) {
 export function exportTouchProfile(settings,layout) {
   const fields={};
   for(const key of [...Object.keys(TOUCH_DEFAULTS),'mobileAutoFire','mobileAimAssist']) if (Object.hasOwn(settings,key)) fields[key]=settings[key];
-  return JSON.stringify({version:layoutVersion(layout,settings.touchLayoutVersion),settings:fields,layout:validateLayout(layout)});
+  const version=layoutVersion(layout,settings.touchLayoutVersion);
+  return JSON.stringify({version,settings:fields,layout:validateLayout(layout,version)});
 }
 
 export function importTouchProfile(text) {
@@ -62,30 +72,29 @@ export function importTouchProfile(text) {
     settings[key]=value;
   }
   settings.touchLayoutVersion=profile.version;
-  return {settings,layout:validateLayout(profile.layout)};
+  return {settings,layout:validateLayout(profile.layout,profile.version)};
 }
 
 export function applyTouchLayout(root,saved,version) {
   if (!root) return;
   let layout={};
-  let base=2;
-  try {layout=validateLayout(saved);base=layoutVersion(saved,version);} catch { /* Use the shipped layout. */ }
+  let base=layoutVersion(saved,version);
+  try {layout=validateLayout(saved,base);} catch {base=2;} // Invalid data falls back to the shipped layout.
   root.ownerDocument.documentElement.dataset.touchLayout=base===1?'legacy':'icons';
   for (const key of Object.keys(controls)) {
     const selector=key==='aim'?'[data-tactical-aim]':key==='stick'?'[data-mobile-stick]':`[data-mobile-action="${key}"]`;
     const button=key==='bonuses'?root.ownerDocument.getElementById('bonus-controls'):root.querySelector(selector);
     if (!button) continue;
-    const row=layout[key];
-    if (!row) {
-      if (button.classList.contains('touch-custom')) {
-        button.classList.remove('touch-custom');
-        for (const field of ['x','y','size','opacity'])button.style.removeProperty('--touch-'+field);
-      }
-      continue;
+    const row=layout[key]||{};
+    button.classList.toggle('touch-custom',row.x!==undefined);
+    button.classList.toggle('touch-sized',row.size!==undefined && row.x===undefined);
+    button.classList.toggle('touch-opacity',row.opacity!==undefined && row.x===undefined);
+    for (const field of Object.keys(bounds)) {
+      const property='--touch-'+field;
+      if (row[field]===undefined) button.style.removeProperty(property);
+      else if (field==='x'||field==='y') button.style.setProperty(property,row[field]*100+'%');
+      else button.style.setProperty(property,String(row[field])+(field==='size'?'px':''));
     }
-    button.classList.add('touch-custom');
-    for (const [css,value] of Object.entries({x:row.x*100+'%',y:row.y*100+'%',size:row.size+'px',opacity:row.opacity}))
-      button.style.setProperty('--touch-'+css,String(value));
   }
 }
 
@@ -104,8 +113,11 @@ export function editTouchLayout(root,settings,save,refresh) {
   const surface=dialog.querySelector('.touch-layout-surface'),select=dialog.querySelector('select'),fields=dialog.querySelectorAll('[data-field]');
   const markers={},originalFocus=document.activeElement;
   let draft={},imported={},selected='fire',drag=null,version=2;
-  try {draft=validateLayout(settings.touchLayout);version=layoutVersion(draft,settings.touchLayoutVersion);} catch {}
-  const row=key=>draft[key]||defaultRow(key,version);
+  try {
+    const base=layoutVersion(settings.touchLayout,settings.touchLayoutVersion);
+    draft=validateLayout(settings.touchLayout,base);version=base;
+  } catch {}
+  const row=key=>({...defaultRow(key,version),...draft[key]});
   function render(){
     for(const [key,marker] of Object.entries(markers)){
       const r=row(key);
@@ -116,16 +128,22 @@ export function editTouchLayout(root,settings,save,refresh) {
     select.value=selected;
     for(const field of fields)field.value=String(row(selected)[field.dataset.field]);
   }
-  function move(x,y){draft[selected]={...row(selected),x:clamp(x,.015,.985),y:clamp(y,.02,.98)};render();}
+  function change(values){
+    draft[selected]={...(version===1?row(selected):draft[selected]),...values};
+    render();
+  }
+  function move(x,y){change({x:clamp(x,.015,.985),y:clamp(y,.02,.98)});}
   for(const [key,[label]] of Object.entries(controls)){
     select.add(new Option(label,key));const marker=document.createElement('button');
     marker.type='button';marker.textContent=label;markers[key]=marker;surface.append(marker);
     marker.addEventListener('pointerdown',e=>{
       if (drag||e.button!==0) return;
-      selected=key;drag={id:e.pointerId,key};render();marker.setPointerCapture(e.pointerId);
+      selected=key;drag={id:e.pointerId,key,startX:e.clientX,startY:e.clientY,moved:false};render();marker.setPointerCapture(e.pointerId);
     });
     marker.addEventListener('pointermove',e=>{
       if (drag?.id!==e.pointerId || drag.key!==key)return;
+      if (!drag.moved && Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<3)return;
+      drag.moved=true;
       const rect=surface.getBoundingClientRect();move((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
     });
     for(const event of ['pointerup','pointercancel','lostpointercapture'])marker.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null;});
@@ -137,7 +155,7 @@ export function editTouchLayout(root,settings,save,refresh) {
     });
   }
   select.onchange=()=>{selected=select.value;render();};
-  for(const field of fields)field.oninput=()=>{draft[selected]={...row(selected),[field.dataset.field]:Number(field.value)};render();};
+  for(const field of fields)field.oninput=()=>change({[field.dataset.field]:Number(field.value)});
   const text=dialog.querySelector('textarea'),status=dialog.querySelector('[role=status]');
   dialog.querySelector('[data-export]').onclick=()=>{text.value=exportTouchProfile({...settings,...imported,touchLayoutVersion:version},draft);text.select();status.textContent='Profile ready to copy.';};
   dialog.querySelector('[data-import]').onclick=()=>{

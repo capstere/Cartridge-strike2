@@ -27,7 +27,6 @@ export function bonusPresentation(bonus, item, tick) {
 export class BonusHud {
   constructor(root, settings, activate) {
     this.root = root;
-    this.preferences = settings;
     this.keys = bonusBindings(settings.bonusKeys, BONUS_KEYS);
     this.pad = bonusBindings(settings.bonusPad, BONUS_PAD);
     this.presses = new Map();
@@ -95,8 +94,7 @@ export class BonusHud {
         button.style.setProperty('--bonus-progress', percent + '%');
         view.percent = percent;
       }
-      const compact = mode === 'touch' && this.preferences.hudMode === 'clean';
-      const status = kind === 'active' ? (compact ? 'On ' : 'Active · ') + text : text;
+      const status = kind === 'active' ? (mode === 'touch' ? 'On ' : 'Active · ') + text : text;
       const label = item.name + ', ' + status + ', ' + this.keys[i].slice(3) + ' or ' + padNames[this.pad[i]];
       if (button.getAttribute('aria-label') !== label) {
         button.dataset.state = kind;

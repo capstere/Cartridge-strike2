@@ -10,7 +10,7 @@ const options=webkitMode?{}:{executablePath:process.env.CHROMIUM_PATH||'/usr/bin
   args:['--ozone-platform=headless','--use-gl=angle','--use-angle=gl-egl','--enable-gpu','--disable-software-rasterizer']};
 const browser=await type.launch(options);
 const out=process.env.CS3_HUD_OUTPUT||'test-results/icon-viewport',origin=process.env.FPS_TEST_ORIGIN||'http://127.0.0.1:8765';
-const report={engine:type.name(),version:browser.version(),physicalPhone:false,frames:[],errors:[]};
+const report={engine:type.name(),version:browser.version(),physicalPhone:false,frames:[],errors:[],violations:[]};
 await mkdir(out,{recursive:true});
 try{
   const ctx=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:1});
@@ -33,12 +33,25 @@ try{
   assert.equal(report.build,process.env.CS3_HUD_BUILD);
   const cdp=webkitMode?null:await ctx.newCDPSession(page);
   for(const [width,height,side,top,bottom] of [[844,390,44,0,21],[844,320,44,0,21],[667,320,24,14,15],[568,320,26,10,15],[390,844,0,0,0],[844,390,44,0,21]]){
+    if(width<height && cdp){
+      const button=await page.locator('[data-mobile-action=fire]').boundingBox();assert(button);
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:1}]});
+      assert(await page.evaluate(()=>__fps.mobile.state.fire&&__fps.mobile.buttonPointers.size===1));
+      report.ownedFingerBeforeRotation=true;
+    }
     await page.setViewportSize({width,height});
     if(cdp)await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:side,right:side,top,bottom}});
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
     if(width<height){
+      await page.waitForFunction(()=>__fps.modal==='pause');
       const stuck=await page.evaluate(()=>__fps.mobile.state.fire||__fps.mobile.state.interact||__fps.mobile.buttonPointers.size>0);
-      assert(!stuck,'Portrait transition clears held input');report.frames.push({width,height,portrait:true,stuck});continue;
+      assert(!stuck,'Portrait transition clears held input');report.frames.push({width,height,portrait:true,paused:true,stuck});
+      if(cdp)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      continue;
+    }
+    if(report.frames.at(-1)?.portrait){
+      await page.locator('#resume:visible').tap();await page.waitForFunction(()=>__fps.modal===null);
+      report.resumedAfterRotation=true;
     }
     const row=await page.evaluate(()=>{
       const sample=document.createElement('div');sample.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(sample);
@@ -61,20 +74,21 @@ try{
     assert(!row.stuck);
     const [left,t,right,b]=row.insets;
     const slop=.6;
+    const check=(passes,message)=>{if(!passes)report.violations.push(message);};
     for(const [id,r] of Object.entries(row.targets)){
-      assert(r.w>=44-slop&&r.h>=44-slop,id+' target under 44 CSS px at '+width+'x'+height);
-      assert(r.x>=left-slop&&r.y>=t-slop&&r.x+r.w<=width-right+slop&&r.y+r.h<=height-b+slop,id+' outside safe viewport at '+width+'x'+height);
-      if(!r.disabled) assert(r.hit,id+' missed its own center at '+width+'x'+height);
+      check(r.w>=44-slop&&r.h>=44-slop,id+' target under 44 CSS px at '+width+'x'+height);
+      check(r.x>=left-slop&&r.y>=t-slop&&r.x+r.w<=width-right+slop&&r.y+r.h<=height-b+slop,id+' outside safe viewport at '+width+'x'+height);
+      if(!r.disabled) check(r.hit,id+' missed its own center at '+width+'x'+height);
     }
-    for(const id of ['fire','weapon','jump','crouch','grenade'])assert(row.targets[id],id+' expected in ordinary active play');
+    for(const id of ['fire','weapon','jump','crouch','grenade'])check(row.targets[id],id+' expected in ordinary active play');
     const active=Object.entries(row.targets).filter(([,r])=>!r.disabled);
     for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
       const [a,x]=active[i],[c,y]=active[j];
       const gap=Math.max(x.x-y.x-y.w,y.x-x.x-x.w,x.y-y.y-y.h,y.y-x.y-x.h);
-      assert(gap>=-slop,a+' overlaps '+c+' at '+width+'x'+height+' by '+(-gap).toFixed(1)+' CSS px');
+      check(gap>=-slop,a+' overlaps '+c+' at '+width+'x'+height+' by '+(-gap).toFixed(1)+' CSS px');
     }
   }
-  assert.deepEqual(report.errors,[]);report.status='PASS';
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.violations,[]);report.status='PASS';
 } finally {
   await writeFile(join(out,type.name()+'-viewport.json'),JSON.stringify(report,null,2)+'\n');
   await browser.close();

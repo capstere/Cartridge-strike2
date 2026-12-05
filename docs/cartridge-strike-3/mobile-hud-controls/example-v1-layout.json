@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "settings": {
+    "mobileAutoFire": true,
+    "touchStick": "fixed",
+    "touchMode": "on",
+    "touchDoubleAim": false
+  },
+  "layout": {
+    "fire": {"x": 0.83, "y": 0.52, "size": 62, "opacity": 0.75},
+    "weapon": {"x": 0.84, "y": 0.88, "size": 48, "opacity": 0.8},
+    "reload": {"x": 0.66, "y": 0.82, "size": 46, "opacity": 0.65}
+  }
+}

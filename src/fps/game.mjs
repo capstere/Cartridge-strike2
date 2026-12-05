@@ -1,3 +1,4 @@
+import {interactionKey} from '../../shared/multiplayer/input.mjs';
 import {FFA,finiteActionMode,respawnMode,resetModeObjectives,soloSideSize,tickMatchMode} from './match-modes.mjs';
 import {BONUSES,activeBonus,bonusTick,bonusOrigin,eligibleBonusKill,earnBonusKill,ordinaryCombatDamage,createBonusState,clearActorBonus,stepActorBonuses,requestActorBonus,visibleUav} from './bonuses.mjs';
 import {applyClassPurchase,equippedDefinition,quoteClass} from './arsenal.mjs';
@@ -124,6 +125,7 @@ export class Game {
     return this;
   }
   beginRound() {
+    this.cancelTouchUse();
     this.beforeBeginRound?.();
     this.jumpEdge=false;
     this.world.glass?.reset();
@@ -177,7 +179,7 @@ export class Game {
   }
   weaponItem(id) { const w = WEAPONS[id]; return { id, ammo: w.magazine, reserve: w.reserve }; }
   item(actor = this.player) { const w = equippedDefinition(actor); return actor.inventory[w?.slot] ?? null; }
-  pause(value = true) { this.state.paused = Boolean(value); this.accumulator = 0; this.firePress = null; this.crouchEdge=false;this.jumpEdge=false; for (const a of this.actors) { a.bonusRequest=null;this.interruptCartridge(a);interruptRush(a,this.state.time);a.waitTriggerRelease=false; a.fireHeld = false; a.interactHeld = false; resetJump(a); a.action = null; } }
+  pause(value = true) { this.cancelTouchUse(); this.state.paused = Boolean(value); this.accumulator = 0; this.firePress = null; this.crouchEdge=false;this.jumpEdge=false; for (const a of this.actors) { a.bonusRequest=null;this.interruptCartridge(a);interruptRush(a,this.state.time);a.waitTriggerRelease=false; a.fireHeld = false; a.interactHeld = false; resetJump(a); a.action = null; } }
   advanceWarmup(dt,input) {
     if(!this.warmupRemaining)return false;
     if(Number.isFinite(input.yaw))this.player.yaw=input.yaw;
@@ -277,8 +279,13 @@ export class Game {
         }
       }
       actor.fireHeld = !!controls.fire;
-      this.interact(actor, controls);
-      actor.interactHeld = !!controls.interact;
+      // A render can span zero or several fixed steps. Resolve the original
+      // physical press against the target after this step's movement.
+      const touchUse = controls.touchUse;
+      const touchActive = touchUse && this.sampleTouchUse(touchUse, actor);
+      if (touchActive && !touchUse.hold) actor.interactHeld=false;
+      this.interact(actor, touchActive ? {...controls,interact:true} : controls);
+      actor.interactHeld = !!controls.interact || !!(touchActive && touchUse.hold);
     }
     tickZombies(this,dt);
     this.updateGrenades(dt);
@@ -667,6 +674,24 @@ export class Game {
     const action = this.interactionForInput(actor);
     return action?.duration && holdInterrupted(actor) ? null : action;
   }
+  beginTouchUse(key, hold) {
+    this.cancelTouchUse();
+    const actor=this.player;
+    if (!key || !actor) return null;
+    return this.touchUse={key,hold,active:true,actorId:actor.id,life:actor.lifeId,epoch:actor.controlEpoch,round:this.state.round};
+  }
+  cancelTouchUse() {
+    if (this.touchUse) this.touchUse.active=false;
+    this.touchUse=null;
+  }
+  sampleTouchUse(press, actor=this.player) {
+    if (press!==this.touchUse || !press.active) return false;
+    const action=this.availableInteraction(actor);
+    const valid=actor?.id===press.actorId && actor.lifeId===press.life && actor.controlEpoch===press.epoch &&
+      this.state.round===press.round && interactionKey(action)===press.key && !!action?.duration===press.hold;
+    if (!valid || !press.hold) this.cancelTouchUse();
+    return valid;
+  }
   interactionPrompt(action, touch = false) {
     if (!action) return '';
     const hold = !!action.duration;
@@ -695,6 +720,10 @@ export class Game {
   interact(actor, input) {
     if(isEndless(this)&&!this.state.drops.length)return;
     const interaction = input.interact ? this.interactionForInput(actor, input.interactTarget) : null;
+    if (input.touchUseTarget && interactionKey(interaction)!==input.touchUseTarget) {
+      actor.action=null;
+      return;
+    }
     if (!interaction) { actor.action = null;if(input.interact&&(!this.config.networkSlice||!isEndless(this))){const door=this.world.doors?.nearest(actor);if(door)this.world.doors.request(door,this.state.time,actor);} return; }
     if (interaction.duration) {
       if (holdInterrupted(actor)) { actor.action = null; return; }

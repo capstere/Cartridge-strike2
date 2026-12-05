@@ -838,13 +838,26 @@ html.touch-fps[data-touch-layout=icons][data-hud] #mobile-controls :is(.mobile-f
 }
 html.touch-fps #mobile-controls .mobile-fire { --dial-size:var(--fire-d) }
 html.touch-fps #mobile-controls .mobile-jump { --offset-bottom:var(--inner-col) }
-html.touch-fps #mobile-controls .mobile-aim { --offset-right:calc(var(--action-step) + 4px); --offset-bottom:calc(var(--action-step) + 8px) }
+html.touch-fps #mobile-controls .mobile-aim { --offset-right:var(--inner-col); --offset-bottom:calc(var(--action-step) + 8px) }
 html.touch-fps #mobile-controls .mobile-crouch { --offset-right:var(--inner-col) }
 html.touch-fps #mobile-controls .mobile-reload { --offset-right:var(--middle-col) }
 html.touch-fps #mobile-controls .mobile-weapon { --offset-right:var(--outer-col) }
 html.touch-fps #mobile-controls .mobile-grenade { --offset-right:var(--middle-col); --offset-bottom:var(--action-step) }
 html.touch-fps #mobile-controls .mobile-grenade-type { --offset-right:var(--outer-col); --offset-bottom:var(--action-step) }
 html.touch-fps #mobile-controls .mobile-interact { --offset-right:calc(var(--outer-col) + var(--action-step)); --offset-bottom:var(--action-step) }
+
+/* A saved position uses the normal size for its safe-area clamp until the
+   player edits size too. Appearance edits leave the standard anchors in place. */
+html.touch-fps[data-touch-layout=icons] #mobile-controls .mobile-button.touch-custom { --touch-size:var(--dial-size,var(--action-d)) }
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-run,.mobile-sneak,.mobile-drop,.mobile-inspect).touch-custom { --touch-size:54px }
+html.touch-fps[data-touch-layout=icons] #mobile-controls .mobile-stick.fixed.touch-custom { --touch-size:100px }
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-custom { --touch-size:44px }
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-button,.mobile-stick.fixed).touch-sized,
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-sized button {
+  width:var(--touch-size)!important; height:var(--touch-size)!important; min-width:44px!important; min-height:44px!important;
+}
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-button,.mobile-stick.fixed).touch-opacity,
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-opacity { opacity:var(--touch-opacity) }
 
 html.touch-fps[data-touch-layout] #bonus-controls:not([hidden]) { gap:3px; pointer-events:none }
 html.touch-fps[data-touch-layout=icons] #bonus-controls:not([hidden]):not(.touch-custom) {
@@ -908,6 +921,8 @@ html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo {
 html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo strong { font-size:20px!important }
 html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo strong span { font-size:11px!important; color:#d5dfeb!important }
 html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo>small { font:700 10px/1 var(--h-disp)!important; letter-spacing:.025em!important; color:#e4edf7!important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+/* The existing ammo field already names the equipped knife. */
+html.touch-fps[data-touch-layout=icons]:has(#mobile-controls:not(.mobile-dead) [data-attack=knife]) #hud .ammo>small { display:none }
 html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo #ammo-pips { margin:2px 0 0 }
 html.touch-fps[data-touch-layout=icons].hud-low-health #hud .vitals { border-bottom-color:#ff8c76!important }
 html.touch-fps[data-touch-layout=icons].hud-low-ammo #hud .ammo { border-bottom-color:#ffc57b!important }

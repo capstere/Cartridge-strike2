@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {interactionKey} from '../shared/multiplayer/input.mjs';
+import '../server/register-shared.mjs';
+const {Game}=await import('../src/fps/game.mjs');
+const {createWorld}=await import('../src/fps/world.mjs');
 import {MobileControls} from '../src/fps/mobile-controls.mjs';
 import {TacticalControls} from '../src/fps/tactical-controls.mjs';
 function fixture({coarse=true,points=5,onModeChange,...overrides}={}){
@@ -10,7 +15,7 @@ function fixture({coarse=true,points=5,onModeChange,...overrides}={}){
  Object.defineProperty(globalThis,'window',{configurable:true,value:Object.assign(new EventTarget(),{matchMedia:()=>({matches:coarse})})});
  Object.defineProperty(globalThis,'document',{configurable:true,value:Object.assign(new EventTarget(),{documentElement:new Element()})});
  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{maxTouchPoints:points}});
- const mobile=new MobileControls({root,onLook(){},onAction(){},onModeChange,...overrides});mobile.show(true);
+ const mobile=new MobileControls({root,beginTouchUse:(key,hold)=>({key,hold,active:true}),onLook(){},onAction(){},onModeChange,...overrides});mobile.show(true);
  const send=(node,type,id,x=100,y=100)=>{const e=new Event(type,{cancelable:true});Object.assign(e,{pointerId:id,pointerType:'touch',clientX:x,clientY:y});node.dispatchEvent(e);};
  return {mobile,zone,fire,interact,look,run,grenade,selector,send,restore(){for(const [k,d]of Object.entries(saved)){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}}};
 }
@@ -156,21 +161,89 @@ test('a newly available or changed USE target needs a new press, including betwe
   f.send(f.look,'pointerdown',1);
   target='pickup:7';f.mobile.setInteractionTarget(target);b.hidden=false;
   f.send(b,'pointermove',1);f.send(b,'pointerup',1);
-  assert.equal(f.mobile.input().interact,false);assert.equal(f.mobile.lookId,1);
+  assert.equal(f.mobile.input().touchUse,null);assert.equal(f.mobile.lookId,1);
   f.send(b,'pointerdown',2);f.send(b,'pointerup',2);
-  assert.equal(f.mobile.input().interact,true);assert.equal(f.mobile.input().interact,false);
+  const tap=f.mobile.input().touchUse;assert(tap.active);assert.equal(f.mobile.input().touchUse,tap);
   f.send(b,'pointerdown',3);f.send(b,'pointercancel',3);
-  assert.equal(f.mobile.input().interact,false);
+  assert.equal(f.mobile.input().touchUse,null);
   b.dataset.useGesture='hold';target='plant';f.mobile.setInteractionTarget(target);
-  f.send(b,'pointerdown',4);assert(f.mobile.input().interact);
-  target='defuse';assert(!f.mobile.input().interact);
+  f.send(b,'pointerdown',4);assert(f.mobile.input().touchUse?.hold);
+  target='defuse';assert(!f.mobile.input().touchUse);
   assert(!f.mobile.buttonPointers.has(4));assert(!b.hasPointerCapture(4));
   f.mobile.setInteractionTarget(target);f.send(b,'pointermove',4);f.send(b,'pointerup',4);
-  assert(!f.mobile.input().interact);
-  f.send(b,'pointerdown',5);assert(f.mobile.input().interact);
+  assert(!f.mobile.input().touchUse);
+  f.send(b,'pointerdown',5);assert(f.mobile.input().touchUse?.hold);
   target=null;f.mobile.setInteractionTarget(null);assert(!b.hasPointerCapture(5));
-  assert(!f.mobile.input().interact);assert.equal(f.mobile.lookId,1);
+  assert(!f.mobile.input().touchUse);assert.equal(f.mobile.lookId,1);
  }finally{f.restore();}
+});
+
+const testLevel=JSON.parse(readFileSync(new URL('../levels/synthetic-demo.json',import.meta.url)));
+function gestureMatch(mode='endless') {
+ const game=new Game(createWorld({fresh:true,levelProject:structuredClone(testLevel)}),{
+   controllers:{'counterAnalysts-0':'human','analysts-0':'human'},localPlayerId:'counterAnalysts-0',
+   config:{mode,zombies:false,wanderers:false},
+ }).start();
+ game.warmupRemaining=0;game.state.phase='active';
+ const hud=fixture({getInteractionTarget:()=>interactionKey(game.availableInteraction()),
+   beginTouchUse:(key,hold)=>game.beginTouchUse(key,hold)});
+ const show=()=>{
+   const action=game.availableInteraction();
+   hud.mobile.setInteractionTarget(interactionKey(action));
+   hud.interact.dataset.useGesture=action?.duration?'hold':'tap';hud.interact.hidden=!action;
+ };
+ return {...hud,game,show};
+}
+test('released USE survives a 120 Hz render, applies once on the fixed tick, and a fresh tap can apply on the next tick',()=>{
+ const f=gestureMatch(),g=f.game;
+ try {
+  Object.assign(g.player,{x:3,z:.4,y:0,moving:0,onGround:true});
+  g.dropItem({x:3.35,z:.4,y:0},g.weaponItem('shotgun'));f.show();
+  f.send(f.interact,'pointerdown',2);f.send(f.interact,'pointerup',2);
+  g.update(1/120,f.mobile.input());assert.equal(g.player.weapon,'cr4');
+  g.update(1/120,f.mobile.input());assert.equal(g.player.weapon,'shotgun');
+  f.show();f.send(f.interact,'pointerdown',3);f.send(f.interact,'pointerup',3);
+  g.update(1/60,f.mobile.input());assert.equal(g.player.weapon,'cr4');
+  g.update(1/30,f.mobile.input());assert.equal(g.player.weapon,'cr4');
+ } finally {f.restore();}
+});
+test('subtick taps cancel on a changed target, control owner, pause, or input reset',()=>{
+ const f=gestureMatch(),g=f.game;
+ try {
+  Object.assign(g.player,{x:3,z:.4,y:0,moving:0,onGround:true});
+  const drop=()=>g.dropItem({x:3.35,z:.4,y:0},g.weaponItem('shotgun'));
+  const stopped=[
+   ()=>{g.state.drops.length=0;drop();},
+   ()=>{g.player.lifeId=(g.player.lifeId||0)+1;},
+   ()=>{g.player.controlEpoch=(g.player.controlEpoch||0)+1;},
+   ()=>{g.pause(true);g.pause(false);},
+   ()=>f.mobile.clearActions(),
+   ()=>f.mobile.clear(),
+  ];
+  for (const cancel of stopped) {
+   g.state.drops.length=0;drop();f.show();f.send(f.interact,'pointerdown',2);f.send(f.interact,'pointerup',2);
+   const sampled=f.mobile.input();g.update(1/120,sampled);cancel();
+   // A previous render's sampled object cannot resurrect a cancelled press.
+   g.update(1/60,sampled);assert.equal(g.player.weapon,'cr4');
+   g.update(1/60,f.mobile.input());assert.equal(g.player.weapon,'cr4');
+   g.accumulator=0;
+  }
+ } finally {f.restore();}
+});
+test('a held bomb pickup does not start a plant during catch-up; a separate stationary hold does',()=>{
+ const f=gestureMatch('classic'),g=f.game;
+ try {
+  const {x,z}=g.world.anchors.bomb;
+  Object.assign(g.player,{x,z,y:0,moving:0,onGround:true});
+  Object.assign(g.bomb,{status:'dropped',carrierId:null,x,y:0,z});
+  f.show();assert.equal(f.interact.dataset.useGesture,'tap');f.send(f.interact,'pointerdown',7);
+  g.update(1/30,f.mobile.input());assert.equal(g.bomb.carrierId,g.player.id);assert.equal(g.player.action,null);
+  f.show();g.update(1/30,f.mobile.input());assert.equal(g.player.action,null);
+  f.send(f.interact,'pointerup',7);f.send(f.interact,'pointerdown',8);
+  assert.equal(f.interact.dataset.useGesture,'hold');
+  g.update(1/30,f.mobile.input());assert.equal(g.player.action?.type,'plant');
+  f.send(f.interact,'pointerup',8);g.update(1/60,f.mobile.input());assert.equal(g.player.action,null);
+ } finally {f.restore();}
 });
 
 test('an empty grenade cannot take an existing pointer and a valid direct throw owns both edges',()=>{

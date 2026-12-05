@@ -1,3 +1,4 @@
+import {interactionKey} from '../../shared/multiplayer/input.mjs';
 import { equippedDefinition } from './arsenal.mjs';
 
 const $ = id => document.getElementById(id);
@@ -109,8 +110,7 @@ export class FocusHud {
   }
 
   interactionKey(action) {
-    if (!action) return null;
-    return action.type + ':' + (action.target.id ?? 'bomb') + ':' + (action.target.escortId ?? '');
+    return interactionKey(action);
   }
 
   updateInteraction(game, action) {

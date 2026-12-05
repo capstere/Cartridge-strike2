@@ -250,6 +250,7 @@ const mobile=new MobileControls({
   },
   directGrenadeActive:()=>grenadeButton.blocksFire(),
   getInteractionTarget:()=>!modal && !teamRadioOpen && !holdingDeployment() ? focusHud?.interactionKey(game?.availableInteraction()) : null,
+  beginTouchUse:(key,hold)=>game.beginTouchUse(key,hold),
   settings,onFirePress:()=>recordFirePress(true),
   scopeTrigger:phase=>tactical?.scopedTrigger(phase),
   cancelThrow(){
@@ -950,7 +951,8 @@ function input(dt=1/60){
    sneak:keyboard.held('sneak')||!!touch?.sneak,
    fire:!directGrenade && (fire||!!touch?.fire||!!pad?.fire||autoFire),
    aim:tactical.wanted||tactical.padAim,autoFire,
-   interact:keyboard.held('interact')||!!touch?.interact||!!pad?.interact,
+   interact:keyboard.held('interact')||!!pad?.interact,
+   touchUse:touch?.touchUse,
    yaw:aimYaw,pitch:aimPitch
  };
 }

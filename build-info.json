@@ -1571,8 +1571,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 66741,
-      "sha256": "00d4c22e6e77afdc5fde9f40c4003d5c5da544e4eacd3d63ce689a89005b9836"
+      "bytes": 68105,
+      "sha256": "46caca845e3e76ea2bd629e5c73f1785133734fb1fca22c3349d6104e26d5a44"
     },
     {
       "path": "fps/icon-192.png",
@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58501,
-      "sha256": "c5870abca53b18ab120ad1956fa205fe15a18bc740d63eafe10b442dd7f8fe21"
+      "sha256": "6ecf53fa63943a9f7d389a8c7565d77891d87ff9e65ec027e983ffa1ad39bea0"
     },
     {
       "path": "fps/lobby.css",
@@ -2942,7 +2942,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "5eb51b5e4f732af039ff63c16bca321b8bae37f3919601b72afcd5cb1e016233"
+      "sha256": "c8ecd57992b3035dafa6ac7adeb21f2e6660202447b8bd43fc3ed6d3493ba2d3"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2956,13 +2956,13 @@
     },
     {
       "path": "shared/multiplayer/input.mjs",
-      "bytes": 2835,
-      "sha256": "0cb9bdd611c6d845013b147416a1cedbf258503c83e9665732f430a908ce4c19"
+      "bytes": 3494,
+      "sha256": "5c41a347b77775e59a92a361d0fe67c76d7e56b19be95b2b978435b68889bbf5"
     },
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "aafd5de6ae76e7ec4e00c4483753e6f9418a989d4c606de2faa80f19727d5102"
+      "sha256": "1ab88125cc84d4d5f1a45d097c6a371c0aa145180b64550fb6e969cd0e6b2584"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -2971,8 +2971,8 @@
     },
     {
       "path": "shared/multiplayer/protocol.mjs",
-      "bytes": 2511,
-      "sha256": "bee0e0f656de9a1b89c66fc948198c3b8cd7bf9802dd74c0fc3327ba19f1cff3"
+      "bytes": 2545,
+      "sha256": "ac53f3c4c6f4804591792fefaac9c09a672f2c7e3f6ec16e97400fcc544c9cdb"
     },
     {
       "path": "shared/multiplayer/replay.mjs",
@@ -2982,7 +2982,7 @@
     {
       "path": "shared/multiplayer/rules.mjs",
       "bytes": 5096,
-      "sha256": "669a836ac8b5c8a1f8f1d649b36fce7d34b645e1c8c8b4cb7fb413bf6ffd95f9"
+      "sha256": "115f6f0ccffebd8a702513d1a002de74e848b74365eaa2b8ffeeac17a59d8b9c"
     },
     {
       "path": "shared/multiplayer/world.mjs",
@@ -3036,8 +3036,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 93037,
-      "sha256": "6a02a121f306a52703c607928d477aa9717a6e134304b20e1970964199322e8b"
+      "bytes": 93105,
+      "sha256": "05d5d011d792b21b4d6ccdc8886c381674aec680ae9ae903ca059fa22e0afb70"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3076,8 +3076,8 @@
     },
     {
       "path": "src/fps/bonus-hud.mjs",
-      "bytes": 6962,
-      "sha256": "65f079a7f12a7bede76b0ea55fca2d69e9712aa926c2b046a2030be8fc48779f"
+      "bytes": 6858,
+      "sha256": "5f2a5a53c255319c13d30367c3583687da950ba8d19114e1c7686ba8081aae9b"
     },
     {
       "path": "src/fps/bonuses.mjs",
@@ -3281,8 +3281,8 @@
     },
     {
       "path": "src/fps/focus-hud.mjs",
-      "bytes": 9824,
-      "sha256": "ecbd04d6c3227db4c018586295c999b6a17009a9711d0967bd50922d49175b39"
+      "bytes": 9796,
+      "sha256": "f9e20f4f8adc701044b90a25300978f0de57b3eb217ce8660bb31d9a0caf58a4"
     },
     {
       "path": "src/fps/frame-time-window.mjs",
@@ -3311,8 +3311,8 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 55431,
-      "sha256": "cdf6c6979c0ba1bf6d3ec1c7ea2da30ec0c28e88352c3734e30e543af4c62c55"
+      "bytes": 56905,
+      "sha256": "ae3bd77917e119fb952856938627433650b5cd973a62eb7cea8971c9607f80d1"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
@@ -3441,13 +3441,13 @@
     },
     {
       "path": "src/fps/mobile-controls.mjs",
-      "bytes": 18056,
-      "sha256": "dfa8da5b0abce49e3cec4752fc107e4252949e941d99a320a706950b8fc70e39"
+      "bytes": 18485,
+      "sha256": "7ab9bdcdd69d84d4d779bad2abe20c707d43bda9753243f1b48346933b48b090"
     },
     {
       "path": "src/fps/mobile-layout.mjs",
-      "bytes": 9289,
-      "sha256": "a613c139c1c0c1788d3bf561f4795b2747be19f634449417057af24b3f3ab5f6"
+      "bytes": 10246,
+      "sha256": "e985461a61be651d14c823c9f359f30a8fb653dc8aa6869a26c2e68ca8755f99"
     },
     {
       "path": "src/fps/mobile-profile.mjs",
@@ -3501,8 +3501,8 @@
     },
     {
       "path": "src/fps/network/session.mjs",
-      "bytes": 56318,
-      "sha256": "0997c061e2ffbe02e07f50094f0148b6cc54ac6c86f6ddbf7d950a492253e497"
+      "bytes": 57271,
+      "sha256": "14e7b9101a206387732b22115e6f43c76e5f70b6eb85bc9a9e10ed8e1a28caa9"
     },
     {
       "path": "src/fps/operator-equipment.mjs",
@@ -4200,7 +4200,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82827943,
+  "bytes": 82833749,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",
