@@ -134,7 +134,7 @@ export class Renderer extends EngineRenderer {
     this.scene.environmentIntensity=.72;
     this.combatVisuals=new CombatVisuals(this.scene,world,settings);
     this.contextRevision=0;
-    this.contextLost=e=>{e.preventDefault();this.contextRevision++;this.preparedSpawnKey=null;this.spawnFramePrepared=false;this.injury.reset();this.injuryComposite.reset();};
+    this.contextLost=e=>{e.preventDefault();this.contextRevision++;this.combatVisuals.he.clear();this.preparedSpawnKey=null;this.spawnFramePrepared=false;this.injury.reset();this.injuryComposite.reset();};
     canvas.addEventListener('webglcontextlost',this.contextLost);
     this.presentationDisposed=false;this.presentationRestores=[];this.presentationField=null;
     // Stage the field before the existing app declares its assets ready. Never bake in render().
@@ -437,14 +437,16 @@ export class Renderer extends EngineRenderer {
       this.stats.triangles=this.renderer.info.render.triangles;
     }
   }
-  events(events,game,{presentInjury=true}={}){
+  events(events,game,{presentInjury=true,presentHE=!game.state.paused,authority=game.state}={}){
     if(presentInjury)this.injury.events(events,game);
-    this.glassVisuals?.events(events,game);this.combatVisuals?.events(events,game);
+    this.glassVisuals?.events(events,game);
+    const presented=this.combatVisuals.events(events,game,{presentHE,authority});
     const playerHit=e=>e.sourceId===game.player?.id && (
       game.actors.some(a=>a.id===e.actorId && combatOpponents(game.player,a,game.state.mode)) ||
       game.state.zombies?.some(z=>z.id===e.actorId));
-    super.events(events.filter(e=>e.type!=='hit'||playerHit(e)),game);
-    this.actionVisuals?.events(events,game);
+    super.events(presented.filter(e=>e.type!=='hit'||playerHit(e)),game);
+    this.actionVisuals?.events(presented,game);
+    return presented;
   }
   resetTransient(){
     this.injury?.reset();

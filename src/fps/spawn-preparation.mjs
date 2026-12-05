@@ -221,6 +221,21 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     const prepare=software?prepareSoftwareWorld:prepareWorldMaterials;
     const materials=variants===owner.preparedMaterialProfile?owner.spawnPreparation:await prepare(owner,check,yieldWork);
     check();
+    // Submit the real HE instance buffers, texture and program before play.
+    // An empty slot clips in the vertex shader. No blast event is synthesized.
+    const he = owner.combatVisuals?.he.mesh;
+    if (he) {
+      const count = he.geometry.instanceCount;
+      try {
+        he.geometry.instanceCount = Math.max(1, count);
+        withDrawState(gpu, () => {
+          for (const target of [null, ...(owner.visualDepth?.target ? [owner.visualDepth.target] : [])]) {
+            gpu.setRenderTarget(target);
+            drawRepresentatives(owner, [he], []);
+          }
+        });
+      } finally { he.geometry.instanceCount = count; }
+    }
     // The view scene, equipped attachments and sidearm use the actual texture
     // upload and draw paths. Keep the flash program ready without firing a shot.
     const muzzle=owner.muzzle;
