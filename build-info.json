@@ -1571,8 +1571,8 @@
     },
     {
       "path": "fps/hud.css",
-      "bytes": 52937,
-      "sha256": "1537b7328eae499fd90bb3d151d556f2507ec54077c212468c8b5f98d11f7037"
+      "bytes": 66741,
+      "sha256": "00d4c22e6e77afdc5fde9f40c4003d5c5da544e4eacd3d63ce689a89005b9836"
     },
     {
       "path": "fps/icon-192.png",
@@ -1587,7 +1587,7 @@
     {
       "path": "fps/index.html",
       "bytes": 58501,
-      "sha256": "10514d8ca4aab566975c19a1169c8a7eeabffb9fd4bc545b5b2d945189b34b4e"
+      "sha256": "c5870abca53b18ab120ad1956fa205fe15a18bc740d63eafe10b442dd7f8fe21"
     },
     {
       "path": "fps/lobby.css",
@@ -1643,6 +1643,11 @@
       "path": "fps/sw.js",
       "bytes": 2589,
       "sha256": "1dd09df7d25b5ebbd39a34c306377d60acc3cbb9d220dfc24536d034cd2c4689"
+    },
+    {
+      "path": "fps/touch-icons.svg",
+      "bytes": 3227,
+      "sha256": "941937f71f1b910f5d73ccd5eeb5ce553ee287dd72063d7b438ca6c8bba00111"
     },
     {
       "path": "fps/type.css",
@@ -2937,7 +2942,7 @@
     {
       "path": "shared/multiplayer/build.mjs",
       "bytes": 660,
-      "sha256": "1c57e6ed3366ac080df66f6c5b6de559bef9b874adda7854f65c3c4b75df99b4"
+      "sha256": "5eb51b5e4f732af039ff63c16bca321b8bae37f3919601b72afcd5cb1e016233"
     },
     {
       "path": "shared/multiplayer/collision-contract.mjs",
@@ -2957,7 +2962,7 @@
     {
       "path": "shared/multiplayer/map-build.mjs",
       "bytes": 2831,
-      "sha256": "482f28adf4a631d3d5b49f061e2c2d6f662d9277e9543cbdecbed805988ef38a"
+      "sha256": "aafd5de6ae76e7ec4e00c4483753e6f9418a989d4c606de2faa80f19727d5102"
     },
     {
       "path": "shared/multiplayer/maps.mjs",
@@ -3031,8 +3036,8 @@
     },
     {
       "path": "src/fps/app.mjs",
-      "bytes": 92695,
-      "sha256": "26da3dfb4c279acb48614e16c3e8e6979e6b139c86a1a226c5d549d5f5d9f895"
+      "bytes": 93037,
+      "sha256": "6a02a121f306a52703c607928d477aa9717a6e134304b20e1970964199322e8b"
     },
     {
       "path": "src/fps/appearance-package.mjs",
@@ -3071,8 +3076,8 @@
     },
     {
       "path": "src/fps/bonus-hud.mjs",
-      "bytes": 6411,
-      "sha256": "9429542171ddcbc869ead81cbaf612a5a7280f6bea46bef9a3a311c5128b6d72"
+      "bytes": 6962,
+      "sha256": "65f079a7f12a7bede76b0ea55fca2d69e9712aa926c2b046a2030be8fc48779f"
     },
     {
       "path": "src/fps/bonuses.mjs",
@@ -3276,8 +3281,8 @@
     },
     {
       "path": "src/fps/focus-hud.mjs",
-      "bytes": 9138,
-      "sha256": "76a1b3f8422906703a55031a9a2872e19e2dda8ac658c6acb6520d78909af03a"
+      "bytes": 9824,
+      "sha256": "ecbd04d6c3227db4c018586295c999b6a17009a9711d0967bd50922d49175b39"
     },
     {
       "path": "src/fps/frame-time-window.mjs",
@@ -3306,8 +3311,8 @@
     },
     {
       "path": "src/fps/game.mjs",
-      "bytes": 54459,
-      "sha256": "c2bae8fc2aa388fe3b147c7cc3997f5db3f84942dc2569f69c4ae87da6c23a86"
+      "bytes": 55431,
+      "sha256": "cdf6c6979c0ba1bf6d3ec1c7ea2da30ec0c28e88352c3734e30e543af4c62c55"
     },
     {
       "path": "src/fps/gamepad-controls.mjs",
@@ -3436,18 +3441,18 @@
     },
     {
       "path": "src/fps/mobile-controls.mjs",
-      "bytes": 16122,
-      "sha256": "962a6de311e6904609ee8ecc8493ccf33cefdd9ad50ccc0a8550b47455ab1128"
+      "bytes": 18056,
+      "sha256": "dfa8da5b0abce49e3cec4752fc107e4252949e941d99a320a706950b8fc70e39"
     },
     {
       "path": "src/fps/mobile-layout.mjs",
-      "bytes": 7889,
-      "sha256": "2ba627bbb971822db4ca38d2d853f3e48fb15250c0934915b8560e0543db0adb"
+      "bytes": 9289,
+      "sha256": "a613c139c1c0c1788d3bf561f4795b2747be19f634449417057af24b3f3ab5f6"
     },
     {
       "path": "src/fps/mobile-profile.mjs",
-      "bytes": 5486,
-      "sha256": "7f9d83b62dcf0b76df52163b7188c58ccdeec091f9892dc1817526302114f4b2"
+      "bytes": 5537,
+      "sha256": "314a3cf1dffcf7f00304dbd6231688af76650d8325c4c2fc5a74f35db3be685a"
     },
     {
       "path": "src/fps/model-primitives.mjs",
@@ -3811,8 +3816,8 @@
     },
     {
       "path": "src/fps/tactical-controls.mjs",
-      "bytes": 12880,
-      "sha256": "505ed92d4023a50ac055e5a9f093f951ef52c2d5c1772442df1357919c970fdf"
+      "bytes": 12638,
+      "sha256": "cf5493d17b088394aa57d899d78a4c64d0636b0ee4e8db98be29ee11091e8d32"
     },
     {
       "path": "src/fps/tactical-map.mjs",
@@ -4195,7 +4200,7 @@
       "sha256": "9b0c24534a47f2e1c9549a63a5e00a850577e22fe8d18dbc7a532008a027cb89"
     }
   ],
-  "bytes": 82805218,
+  "bytes": 82827943,
   "sourceDirectoriesExcluded": [
     "references",
     "reviews",

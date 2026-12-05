@@ -92,7 +92,7 @@ try{
        report.cases.push(row);
        assert.deepEqual(row.viewport,[width,height]);
        assert(row.card.right>row.card.left&&row.scoreText.includes('CA')&&row.controls.grenade&&row.controls.aim);
-       assert.equal(!!row.controls.fire,!autoFire);
+       assert.equal(!!row.controls.fire,old ? !autoFire : true);
        const type=row.controls.grenadeType;
        row.clearance={card:compare(type,row.card),score:compare(type,row.score)};
        for(const [id,bounds] of Object.entries(row.controls)){

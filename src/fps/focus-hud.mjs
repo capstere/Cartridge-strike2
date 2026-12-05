@@ -32,6 +32,7 @@ export class FocusHud {
   installDrawer() {
     const root = this.mobile.root;
     for (const b of root.querySelectorAll('[data-mobile-action]')) this.buttons.set(b.dataset.mobileAction, b);
+    this.buttons.get('interact').hidden = true;
     this.more = document.createElement('button');
     this.more.type = 'button'; this.more.id = 'mobile-more'; this.more.className = 'mobile-button mobile-more';
     this.more.textContent = 'MORE'; this.more.setAttribute('aria-label', 'Show more game controls');
@@ -107,6 +108,25 @@ export class FocusHud {
     button.toggleAttribute('data-focus-hidden', this.mode === 'clean' && !visible && !held);
   }
 
+  interactionKey(action) {
+    if (!action) return null;
+    return action.type + ':' + (action.target.id ?? 'bomb') + ':' + (action.target.escortId ?? '');
+  }
+
+  updateInteraction(game, action) {
+    const button = this.buttons.get('interact');
+    if (!button) return;
+    this.mobile.setInteractionTarget(this.interactionKey(action));
+    if (button.hidden !== !action) button.hidden = !action;
+    if (!action) return;
+    const label = game.interactionPrompt(action, true);
+    if (button.getAttribute('aria-label') !== label) {
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      button.dataset.useGesture = action.duration ? 'hold' : 'tap';
+    }
+  }
+
   updateTouchUtilities(game,player) {
     const inventory=player.inventory;
     const available=Object.keys(GRENADE_TYPES).filter(id=>inventory[id]>0);
@@ -140,10 +160,10 @@ export class FocusHud {
     }
   }
 
-  update() {
+  update(interaction) {
     this.applyMode();
     const g = this.getGame(), p = g?.player;
-    if (!p) { this.reset(); return; }
+    if (!p) { this.updateInteraction(g, null); this.reset(); return; }
     const root = document.documentElement;
     const live = p.alive && !this.getModal() && !g.state.paused;
     if (!live) this.reset();
@@ -170,8 +190,6 @@ export class FocusHud {
     this.updateTouchUtilities(g,p);
     const firearm = ['primary', 'pistol'].includes(w?.slot);
     this.contextButton('reload', firearm && (p.reloadUntil || (item && item.ammo < w.magazine)));
-    let interact = !!p.action || this.mobile.state.interact;
-    if (p.alive && g.phase === 'active') interact ||= !!g.interaction(p) || !!g.world.doors?.nearest(p);
-    this.contextButton('interact', interact);
+    this.updateInteraction(g, live ? (interaction === undefined ? g.availableInteraction(p) : interaction) : null);
   }
 }

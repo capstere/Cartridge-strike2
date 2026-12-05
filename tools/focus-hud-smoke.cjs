@@ -99,7 +99,7 @@ async function inspectButtons(page, center=true){
      return {stock:p.inventory[id],projectiles:g.state.grenades.filter(v=>v.ownerId===p.id&&v.type===id).length,weapon:p.weapon};
    },held.id);
    assert.equal(cast.stock,held.stock-1);assert.equal(cast.projectiles,1);assert.equal(cast.weapon,original);
-   assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(),false,'Auto-fire returns after the throw');
+   assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(),true,'The ordinary attack returns after the throw');
 
    const compact=await page.locator('#minimap').boundingBox();
    await page.locator('#mobile-more').tap();await page.locator('[data-utility=karta]').tap();await draw(page);

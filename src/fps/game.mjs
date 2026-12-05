@@ -30,6 +30,7 @@ export const direction = (yaw, pitch = 0) => ({ x: -Math.sin(yaw) * Math.cos(pit
 const point = a => ({ x: a.x, y: a.y ?? 0, z: a.z });
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 const EPS = 1e-8;
+const holdInterrupted = actor => actor.moving > .15 || !actor.onGround;
 const inHeadRegion = (body, hitY) => Number.isFinite(hitY) && hitY >= body.y + body.height * .83;
 
 /** One resolver owns the complete hybrid rule table. Candidates carry simulation
@@ -655,23 +656,48 @@ export class Game {
       this.world.segmentClear(eye(actor),{x:item.x,y:(item.y??0)+.4,z:item.z},{vision:false}));
     return drop ? { type: 'pickupWeapon', target: drop } : null;
   }
+  // Bots may query a destination while approaching it. A player's actual
+  // interaction also has to pass the network reload and hold-position rules.
+  interactionForInput(actor, targetId) {
+    if (this.config.networkSlice && actor?.reloadUntil) return null;
+    return this.interaction(actor, targetId);
+  }
+  availableInteraction(actor = this.player) {
+    if (this.state.paused || this.warmupRemaining || actor?.pending || actor?.connected === false) return null;
+    const action = this.interactionForInput(actor);
+    return action?.duration && holdInterrupted(actor) ? null : action;
+  }
+  interactionPrompt(action, touch = false) {
+    if (!action) return '';
+    const hold = !!action.duration;
+    const control = touch ? (hold ? 'Hold' : 'Tap') : (hold ? 'Hold E' : 'E');
+    let task;
+    switch (action.type) {
+      case 'plant': task = 'Plant in ' + missionRoomName(this.world); break;
+      case 'defuse': task = 'Defuse'; break;
+      case 'pickupBomb': task = 'Pick up bomb'; break;
+      case 'escort': task = action.target.escortId ? 'Stop escort' : 'Start escort'; break;
+      case 'pickupWeapon': {
+        const {id, ammo, reserve} = action.target.item;
+        task = `Pick up ${WEAPONS[id].name} · ${ammo}/${reserve}`;
+        break;
+      }
+      default: return '';
+    }
+    return control + ' · ' + task;
+  }
   prompt(actor = this.player) {
     if(this.config.networkSlice && this.config.mode!=='classic'&&!this.state.drops.length)return '';
     if (!actor?.alive) return 'Eliminated · spectate a surviving teammate';
     if (this.phase === 'buy') return 'B · Buy equipment';
-    const action = this.interaction(actor);
-    if (!action) return '';
-    if(action.type==='pickupWeapon'){
-      const item=action.target.item;return `E · Pick up ${WEAPONS[item.id].name} · ${item.ammo}/${item.reserve}`;
-    }
-    return { plant: 'Hold E · Plant in '+missionRoomName(this.world), defuse: 'Hold E · Defuse', pickupBomb: 'E · Pick up bomb', escort: action.target.escortId ? 'E · Stop escort' : 'E · Start escort' }[action.type];
+    return this.interactionPrompt(this.availableInteraction(actor));
   }
   interact(actor, input) {
     if(isEndless(this)&&!this.state.drops.length)return;
-    const interaction = input.interact && (!this.config.networkSlice||!actor.reloadUntil) ? this.interaction(actor, input.interactTarget) : null;
+    const interaction = input.interact ? this.interactionForInput(actor, input.interactTarget) : null;
     if (!interaction) { actor.action = null;if(input.interact&&(!this.config.networkSlice||!isEndless(this))){const door=this.world.doors?.nearest(actor);if(door)this.world.doors.request(door,this.state.time,actor);} return; }
     if (interaction.duration) {
-      if (actor.moving > .15 || !actor.onGround) { actor.action = null; return; }
+      if (holdInterrupted(actor)) { actor.action = null; return; }
       if (!actor.action || actor.action.type !== interaction.type) {
         actor.action = { type: interaction.type, start: this.state.time, duration: interaction.duration, x: actor.x, z: actor.z };
         this.emit(interaction.type, actor, { duration: interaction.duration });

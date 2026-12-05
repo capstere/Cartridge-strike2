@@ -15,11 +15,13 @@ const progressFor = (bonus, item) => Math.min(item.threshold, bonus?.progress ||
 
 export function bonusPresentation(bonus, item, tick) {
   if (bonus?.active?.id === item.id && bonus.active.endTick > tick) {
-    return ['active', Math.ceil((bonus.active.endTick - tick) / BONUS_HZ) + ' s'];
+    const remaining = bonus.active.endTick - tick;
+    return ['active', Math.ceil(remaining / BONUS_HZ) + ' s', Math.min(100, Math.round(100 * remaining / item.durationTicks))];
   }
-  if (bonus?.charges?.[item.id]) return ['ready','Ready'];
-  if (bonus?.earnedMask & (1 << (item.slot - 1))) return ['spent','Used'];
-  return ['locked', progressFor(bonus, item) + '/' + item.threshold];
+  if (bonus?.charges?.[item.id]) return ['ready','Ready',100];
+  if (bonus?.earnedMask & (1 << (item.slot - 1))) return ['spent','Used',0];
+  const earned = progressFor(bonus, item);
+  return ['locked', earned + '/' + item.threshold, Math.round(100 * earned / item.threshold)];
 }
 
 export class BonusHud {
@@ -49,6 +51,10 @@ export class BonusHud {
     const cancel = event => this.presses.delete(event.pointerId);
     root.addEventListener('pointercancel', cancel);
     root.addEventListener('lostpointercapture', cancel);
+    const interrupt = () => { this.presses.clear(); this.release = null; };
+    doc.defaultView.addEventListener('blur', interrupt);
+    doc.defaultView.addEventListener('orientationchange', interrupt);
+    doc.addEventListener('visibilitychange', () => { if (doc.hidden) interrupt(); });
     this.buttons = BONUSES.map(item => {
       const button = document.createElement('button');
       const field = document.createElement('span');
@@ -70,7 +76,7 @@ export class BonusHud {
           activate(item.slot);
       });
       root.append(button);
-      return {button,state,key};
+      return {button,state,key,percent:null};
     });
   }
   update(game, blocked, mode='keyboard') {
@@ -81,9 +87,14 @@ export class BonusHud {
       return;
     }
     const bonus = game.player.bonus;
+    const tick = bonusTick(game.state.time);
     for (const [i,item] of BONUSES.entries()) {
-      const {button,state,key} = this.buttons[i];
-      const [kind,text] = bonusPresentation(bonus,item,bonusTick(game.state.time));
+      const view = this.buttons[i], {button,state,key} = view;
+      const [kind,text,percent] = bonusPresentation(bonus,item,tick);
+      if (mode === 'touch' && view.percent !== percent) {
+        button.style.setProperty('--bonus-progress', percent + '%');
+        view.percent = percent;
+      }
       const compact = mode === 'touch' && this.preferences.hudMode === 'clean';
       const status = kind === 'active' ? (compact ? 'On ' : 'Active · ') + text : text;
       const label = item.name + ', ' + status + ', ' + this.keys[i].slice(3) + ' or ' + padNames[this.pad[i]];
@@ -92,7 +103,6 @@ export class BonusHud {
         button.setAttribute('aria-label', label);
         button.title = label;
         state.textContent = status;
-        if (kind === 'locked') button.style.setProperty('--bonus-progress', progressFor(bonus, item) / item.threshold * 100 + '%');
       }
       if(key){
         key.hidden=kind!=='ready' || mode==='touch';
