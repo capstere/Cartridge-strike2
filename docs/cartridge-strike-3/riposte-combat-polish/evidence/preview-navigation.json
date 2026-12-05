@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-05T01:33:01.790Z",
+  "entry": "https://pgp-overnight-prophet-isolation.trycloudflare.com/play/fps/",
+  "revision": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+  "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+  "protocol": 26,
+  "checks": [
+    "Canonical HTTPS game and build",
+    "Fresh sign-in in the game",
+    "Family play → Options → Back → Leave → signed-in Main",
+    "Create → Options → Back → Leave → signed-in Main",
+    "Join via issued invitation → Options → Back → Leave → signed-in Main",
+    "Solo deployed and game clock advanced"
+  ],
+  "lobbies": [
+    {
+      "route": "Family",
+      "rosterAndClassPreserved": true,
+      "host": true,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    },
+    {
+      "route": "Create",
+      "rosterAndClassPreserved": true,
+      "host": true,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    },
+    {
+      "route": "Join",
+      "rosterAndClassPreserved": true,
+      "host": false,
+      "sameSocket": true,
+      "sameRoom": true,
+      "sameAuthoritativeSeat": true
+    }
+  ],
+  "extraTabs": 0,
+  "departures": 0,
+  "errors": [],
+  "releaseHeaderVerified": true,
+  "browser": "156.0.8078.79",
+  "loginStatus": 200,
+  "returningAccount": true,
+  "signedInLeaves": 3,
+  "helperPeerLeft": true,
+  "privateInvitationRedeemed": true,
+  "cleanlyClosedSockets": 3,
+  "soloClock": [
+    "0:15",
+    "0:14"
+  ],
+  "soloUnderOriginalLogin": true,
+  "sameLoginThroughAllLeaves": true,
+  "sameDocument": true,
+  "status": "PASS",
+  "cleanup": {
+    "testDeviceRoomGrantsCleared": true,
+    "testSessionSignedOut": true
+  },
+  "finished": "2026-12-05T01:35:55.627Z"
+}

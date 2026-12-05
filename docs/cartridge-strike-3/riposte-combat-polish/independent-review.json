@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "signed_off_utc": "2026-12-05T01:37:28Z",
+  "reviewer": "Independent project reviewer",
+  "issue": 98,
+  "candidate": {
+    "pull_request": 100,
+    "github_sha": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+    "native_checkout_sha": "5469828b46036f45b99bb929ab2bc29bb0f8b1e1",
+    "exact_git_tree": "2932923ec87dc5ffda951e9a0dbcd5cf01d22135",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26,
+    "baseline_live_sha": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+    "baseline_comparison_sha": "3a512f123073408af24e5068d7860b3245424197",
+    "baseline_build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c"
+  },
+  "decision": {
+    "status": "PASS",
+    "reviewed_by": "Independent project reviewer",
+    "recommendation": "The corrected #98 candidate is ready for its authorized production release once the operator’s CI, backup, rollback and zero-occupancy checks pass.",
+    "remaining_source_findings": 0
+  },
+  "scope": [
+    "Traced confirmed Solo and network HE events from the authority through CombatVisuals, the single preallocated presenter and the existing Riposte positional audio owner. Reviewed duplicate handling, round and world scope, pause, replay, hidden tabs, reset, context restoration, resource disposal and warmup.",
+    "Traced accepted equipped-knife fire through prediction and confirmation, local and remote actor models, the teammate spectator camera, wrist animation, fitted geometry, existing glove and shirt appearances and lifecycle resets.",
+    "Traced WEAPON’s primary, pistol and knife cycle, manual and automatic FIRE, and the MORE menu. The gameplay and input diffs and deterministic probes confirm the existing rules and HUD footprints."
+  ],
+  "controls": {
+    "quickMelee_action": false,
+    "knife_in_MORE": false,
+    "extra_knife_button": false
+  },
+  "resolved_findings": [
+    {
+      "issue": "A dead local player following a teammate saw an idle first-person knife during the teammate’s accepted swing.",
+      "verification": "Reproduced against the original renderer and reviewed the corrected viewKnifeSwingAt lookup and regression. Local and spectated players retain separate swing times. Unknown and previous-life actors are rejected.",
+      "source_lines": [
+        "src/fps/render-engine.mjs:139",
+        "src/fps/render-engine.mjs:267",
+        "tools/knife-spectator.test.mjs:5"
+      ]
+    },
+    {
+      "issue": "A presentation reset dropped fresh, distinct HE detonations at the same fixed simulation time.",
+      "verification": "Reproduced the loss with the real presenter. With the correction, a real Game.detonateGrenade probe retired Solo serial 2 and presented new serials 3 and 4 exactly once. Scoped tests also covered the network case and filtered old clones. Native landmark fixtures now check actual admission even behind cover.",
+      "source_lines": [
+        "src/fps/he-blast.mjs:149",
+        "src/fps/he-blast.mjs:247",
+        "src/fps/he-blast.test.mjs:47"
+      ]
+    },
+    {
+      "issue": "Knife selection linked a previously unseen polymer program and uploaded two grip batches during live play.",
+      "verification": "Reviewed the corrective preparation draw and its restoration of per-mesh culling flags. On both measured profiles first selection, first swing, HE and subsequent actions linked zero additional programs and created zero tracked buffers or textures.",
+      "source_lines": [
+        "src/fps/spawn-preparation.mjs:244",
+        "src/fps/spawn-preparation.mjs:254"
+      ]
+    }
+  ],
+  "independent_checks": {
+    "targeted_tests": {
+      "passed": 23,
+      "files": [
+        "src/fps/equipped-knife.test.mjs",
+        "src/fps/he-blast.test.mjs",
+        "src/fps/view-character-appearance.test.mjs",
+        "tools/knife-spectator.test.mjs"
+      ]
+    },
+    "authority_comparison": {
+      "method": "Ran both checked-in deterministic probes independently on the active production checkout and corrected candidate source. Both sets of command outputs matched byte for byte.",
+      "grenade_and_knife_output_sha256": "c8ced13c0747aa3306929f6927bb34d0d8249c39906835ca8f4f569495c7ee15",
+      "fixed_step_knife_output_sha256": "adbaf38e86cea05c29398b6484e9e80be31df31651549b9890a18629002bb16d",
+      "observations": "Matched fuse, inventory, trajectory, damage, cover and AI hearing, and accepted fixed-step knife attacks on ticks 14 and 50 at 60 Hz. Armour, body block, miss, reach, cadence and firearm ammunition matched."
+    },
+    "audio": {
+      "method": "Submitted scoped duplicate detonations through CombatVisuals and the production Riposte AudioSystem with instrumented Web Audio nodes.",
+      "near_m": 4,
+      "near_onset_ms": 8.9,
+      "near_debris_ms": 358.9,
+      "far_m": 40,
+      "far_onset_ms": 88.9,
+      "open_lowpass_hz": 18000,
+      "covered_lowpass_hz": 780,
+      "observations": "Panners used the event origin. The far case produced the far take. Master mute produced zero voices. Reset stopped and disconnected all scheduled sources, including debris."
+    }
+  },
+  "native_evidence": {
+    "hardware": "Raspberry Pi 5, native Chromium with Broadcom V3D 7.1.10.2. Low uses 844 by 390 CSS pixels and a 658 by 304 framebuffer. Desktop Standard uses 960 by 540.",
+    "method": "Cross-checked the sample-level rAF data against the fixed hardware, camera, scale, actors and thresholds in the predeclared measurement plan. Read the matched media and counterfactual frame evidence.",
+    "warm_p95_ms": {
+      "order": [
+        "single HE",
+        "four simultaneous HE",
+        "equipped knife"
+      ],
+      "low": [
+        16.8,
+        33.3,
+        16.7
+      ],
+      "standard": [
+        50.1,
+        50.1,
+        50.1
+      ]
+    },
+    "recovery": "Four bursts remained the saturation ceiling. Expiry and reset returned to zero active bursts, instances and voices.",
+    "visual": "The matched office frames show a bright onset and warm fire at 0.2 s, followed by dark smoke at 0.6/1.5 s. Reduced flash retains the fire and smoke. All seven Low scenes admitted HE, all were clear at 2.4 s, and the wall and floor occlusion controls had zero visible changed pixels at all five sample times. Peak near-camera coverage measured 5.981%. The matched touch comparison shows the recognizable blade, fitted glove, cross-body swing and return to the equipped knife.",
+    "outlier": "One Standard warm HE frame took 83.4 ms. Four 16-frame pairs at the same smoke age measured 50.1 ms p95 with the draw visible and hidden, and the 83.4 ms interval did not recur. Its individual cause is unmeasured. Hardware GPU timing was unavailable; rAF intervals are end-to-end frame timings.",
+    "source_reference": "docs/cartridge-strike-3/riposte-combat-polish/evidence/README.md"
+  },
+  "public_preview_peers": {
+    "method": "Read the two-client HTTPS/WSS receipt and checked the ordinary selection, fire and stock assertions in its verifier. These were two independent protocol clients.",
+    "map": "floor5-prepared",
+    "tick_advance": 78,
+    "metres_per_player": [
+      0.21,
+      0.21
+    ],
+    "ammo_after_fire": [
+      28,
+      28
+    ],
+    "ammo_after_reload": [
+      30,
+      30
+    ],
+    "shared_shots_per_peer": [
+      2,
+      2
+    ],
+    "knife": "Both peers received the same accepted action once. The owner remained equipped through recovery and both firearm magazines retained their counts.",
+    "he": "Both peers received event 39 once in match 1 and world 1. The source consumed one HE.",
+    "consented_leaves": 2
+  },
+  "rendered_play": {
+    "local_authority": "One native Chromium touch owner and an independent Colyseus SDK observer in an isolated continuous Floor 5 room. The verifier positioned two actors for the eligible automatic test. A manual equipped swing produced one owner prediction, one confirmation, one suppressed duplicate and one observer action. One automatic swing reduced the eligible target's health by 45. One HE rendered on the owner and reached the peer once. Replaying a cloned shot and HE preserved the event watermark, swing and counts.",
+    "ordinary_public_guest_solo": "Opened the candidate’s public menu and entered Solo in a single tab without a test query. WEAPON selected sidearm then knife, one manual attack produced nine visible swing frames and recovered to knife, and one HE rendered following one stock debit. Map expansion/closure and pause/resume passed without uncaught errors.",
+    "signed_in_navigation": "The returning-account preview receipt verifies fresh sign-in and Family, Create and invitation Join through Options and Back. Each route kept its roster, equipment class, socket, room and authoritative seat. All three leaves returned to Main under the same login and document. Solo advanced; zero extra tabs, departures or browser errors were recorded.",
+    "eligible_solo_auto": "The separate controlled, rendered Solo run verified the reticle target before enabling normal input. With zero manual trigger taps, two automatic attacks 0.600 seconds apart dealt 90 health damage. Moving the target beyond reach produced zero further attacks."
+  },
+  "evidence_files": [
+    "evidence/rules.json",
+    "evidence/knife-authority.json",
+    "evidence/README.md",
+    "evidence/touch-comparison.webp",
+    "evidence/after/landmarks.json",
+    "evidence/after/late-smoke-control.json",
+    "evidence/preview-two-client.json",
+    "evidence/rendered-two-client.json",
+    "evidence/preview-touch.json",
+    "evidence/preview-navigation.json",
+    "evidence/solo-auto.json"
+  ],
+  "limits": [
+    "The touchscreen results use Chromium emulation. Physical iPhone and Android input, controller feel, subjective listening and owner preference remain outstanding.",
+    "This review covers the candidate and its isolated preview. Deployment, the live occupancy check and the post-publication production checks have their own receipts."
+  ]
+}
