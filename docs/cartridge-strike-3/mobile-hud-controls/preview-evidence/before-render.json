@@ -1,0 +1,1444 @@
+{
+  "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+  "baseline": true,
+  "photos": {
+    "bright": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        42,
+        0,
+        6.3,
+        -1.5707963267948966,
+        0
+      ],
+      "weapon": "smg",
+      "buttons": {
+        "UAV": {
+          "box": [
+            338.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "UAV, 2/3, H or D-pad up",
+          "state": "locked",
+          "hit": false
+        },
+        "Rage": {
+          "box": [
+            391.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 2/5, J or D-pad right",
+          "state": "locked",
+          "hit": false
+        },
+        "Immortal": {
+          "box": [
+            444.04,
+            325,
+            61.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 2/8, K or D-pad down",
+          "state": "locked",
+          "hit": false
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "reload": {
+          "box": [
+            608,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Reload",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": false,
+          "label": "Prepare HE grenade, 1 available",
+          "state": null,
+          "hit": true
+        },
+        "grenadeType": {
+          "box": [
+            600,
+            137,
+            48,
+            44
+          ],
+          "disabled": false,
+          "label": "Change grenade type",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        },
+        "aim": {
+          "box": [
+            744,
+            185,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Toggle aim or hold to aim",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          71.69,
+          331,
+          38.86,
+          26
+        ],
+        "#armor": [
+          116.55,
+          333,
+          60.97,
+          14
+        ],
+        "#ammo": [
+          739,
+          335,
+          58,
+          21
+        ],
+        "#ammo span": [
+          775.91,
+          344,
+          21.09,
+          12
+        ],
+        "#weapon-name": [
+          739,
+          324,
+          58,
+          11
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          44,
+          321,
+          145.52,
+          48
+        ],
+        "#bonus-controls": [
+          338.04,
+          325,
+          167.92,
+          44
+        ],
+        "crosshairLines": [
+          [
+            410,
+            194,
+            6,
+            2
+          ],
+          [
+            428,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            183,
+            2,
+            6
+          ],
+          [
+            421,
+            201,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "clean",
+      "armor": 42,
+      "hp": 100,
+      "time": 224.01666666666668,
+      "root": "hud",
+      "filter": "none"
+    },
+    "pressed": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        42.41900028379965,
+        0,
+        6.271042879801759,
+        -1.5039414610579873,
+        0.052889372339540885
+      ],
+      "weapon": "smg",
+      "buttons": {
+        "UAV": {
+          "box": [
+            338.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "UAV, 2/3, H or D-pad up",
+          "state": "locked",
+          "hit": false
+        },
+        "Rage": {
+          "box": [
+            391.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 2/5, J or D-pad right",
+          "state": "locked",
+          "hit": false
+        },
+        "Immortal": {
+          "box": [
+            444.04,
+            325,
+            61.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 2/8, K or D-pad down",
+          "state": "locked",
+          "hit": false
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "reload": {
+          "box": [
+            608,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Reload",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": false,
+          "label": "Prepare HE grenade, 1 available",
+          "state": null,
+          "hit": true
+        },
+        "grenadeType": {
+          "box": [
+            600,
+            137,
+            48,
+            44
+          ],
+          "disabled": false,
+          "label": "Change grenade type",
+          "state": null,
+          "hit": true
+        },
+        "fire": {
+          "box": [
+            736,
+            177,
+            64,
+            64
+          ],
+          "disabled": false,
+          "label": "Fire",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        },
+        "aim": {
+          "box": [
+            672,
+            185,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Toggle aim or hold to aim",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          71.69,
+          331,
+          38.86,
+          26
+        ],
+        "#armor": [
+          116.55,
+          333,
+          60.97,
+          14
+        ],
+        "#ammo": [
+          739,
+          335,
+          58,
+          21
+        ],
+        "#ammo span": [
+          775.91,
+          344,
+          21.09,
+          12
+        ],
+        "#weapon-name": [
+          739,
+          324,
+          58,
+          11
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          44,
+          321,
+          145.52,
+          48
+        ],
+        "#bonus-controls": [
+          338.04,
+          325,
+          167.92,
+          44
+        ],
+        "crosshairLines": [
+          [
+            406.81,
+            194,
+            6,
+            2
+          ],
+          [
+            431.19,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            179.81,
+            2,
+            6
+          ],
+          [
+            421,
+            204.19,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "clean",
+      "armor": 42,
+      "hp": 100,
+      "time": 224.11666666666676,
+      "root": "hud",
+      "filter": "none"
+    },
+    "dark-ready": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        -20.541,
+        0,
+        -30.03999,
+        3.141592653589793,
+        -0.27
+      ],
+      "weapon": "smg",
+      "buttons": {
+        "UAV": {
+          "box": [
+            338.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": false,
+          "label": "UAV, Ready, H or D-pad up",
+          "state": "ready",
+          "hit": true
+        },
+        "Rage": {
+          "box": [
+            391.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 3/5, J or D-pad right",
+          "state": "locked",
+          "hit": false
+        },
+        "Immortal": {
+          "box": [
+            444.04,
+            325,
+            61.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 3/8, K or D-pad down",
+          "state": "locked",
+          "hit": false
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "reload": {
+          "box": [
+            608,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Reload",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": false,
+          "label": "Prepare HE grenade, 1 available",
+          "state": null,
+          "hit": true
+        },
+        "grenadeType": {
+          "box": [
+            600,
+            137,
+            48,
+            44
+          ],
+          "disabled": false,
+          "label": "Change grenade type",
+          "state": null,
+          "hit": true
+        },
+        "fire": {
+          "box": [
+            736,
+            177,
+            64,
+            64
+          ],
+          "disabled": false,
+          "label": "Fire",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        },
+        "aim": {
+          "box": [
+            672,
+            185,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Toggle aim or hold to aim",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          71.69,
+          331,
+          25.91,
+          26
+        ],
+        "#armor": [
+          103.59,
+          333,
+          53.34,
+          14
+        ],
+        "#ammo": [
+          739,
+          335,
+          58,
+          21
+        ],
+        "#ammo span": [
+          775.91,
+          344,
+          21.09,
+          12
+        ],
+        "#weapon-name": [
+          739,
+          324,
+          58,
+          11
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          44,
+          321,
+          124.94,
+          48
+        ],
+        "#bonus-controls": [
+          338.04,
+          325,
+          167.92,
+          44
+        ],
+        "crosshairLines": [
+          [
+            410,
+            194,
+            6,
+            2
+          ],
+          [
+            428,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            183,
+            2,
+            6
+          ],
+          [
+            421,
+            201,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "clean",
+      "armor": 8,
+      "hp": 26,
+      "time": 224.56666666666712,
+      "root": "hud",
+      "filter": "none"
+    },
+    "knife-active": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        -20.541,
+        0,
+        -30.03999,
+        3.141592653589793,
+        -0.27
+      ],
+      "weapon": "knife",
+      "buttons": {
+        "UAV": {
+          "box": [
+            338.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "UAV, On 15 s, H or D-pad up",
+          "state": "active",
+          "hit": false
+        },
+        "Rage": {
+          "box": [
+            391.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 3/5, J or D-pad right",
+          "state": "locked",
+          "hit": false
+        },
+        "Immortal": {
+          "box": [
+            444.04,
+            325,
+            61.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 3/8, K or D-pad down",
+          "state": "locked",
+          "hit": false
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": true,
+          "label": "Grenades empty",
+          "state": null,
+          "hit": true
+        },
+        "fire": {
+          "box": [
+            736,
+            177,
+            64,
+            64
+          ],
+          "disabled": false,
+          "label": "Fire",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          71.69,
+          331,
+          25.91,
+          26
+        ],
+        "#armor": [
+          103.59,
+          333,
+          53.34,
+          14
+        ],
+        "#ammo": [
+          739,
+          335,
+          58,
+          21
+        ],
+        "#weapon-name": [
+          739,
+          324,
+          58,
+          11
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          44,
+          321,
+          124.94,
+          48
+        ],
+        "#bonus-controls": [
+          338.04,
+          325,
+          167.92,
+          44
+        ],
+        "crosshairLines": [
+          [
+            414,
+            194,
+            6,
+            2
+          ],
+          [
+            424,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            187,
+            2,
+            6
+          ],
+          [
+            421,
+            197,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "clean",
+      "armor": 8,
+      "hp": 26,
+      "time": 225.1666666666676,
+      "root": "hud",
+      "filter": "none"
+    },
+    "full": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        -20.541,
+        0,
+        -30.03999,
+        3.141592653589793,
+        -0.27
+      ],
+      "weapon": "knife",
+      "buttons": {
+        "UAV": {
+          "box": [
+            327.41,
+            325,
+            73.27,
+            44
+          ],
+          "disabled": true,
+          "label": "UAV, Active · 15 s, H or D-pad up",
+          "state": "active",
+          "hit": true
+        },
+        "Rage": {
+          "box": [
+            403.67,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 3/5, J or D-pad right",
+          "state": "locked",
+          "hit": true
+        },
+        "Immortal": {
+          "box": [
+            456.67,
+            325,
+            59.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 3/8, K or D-pad down",
+          "state": "locked",
+          "hit": true
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "reload": {
+          "box": [
+            608,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Reload",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": true,
+          "label": "Grenades empty",
+          "state": null,
+          "hit": true
+        },
+        "fire": {
+          "box": [
+            736,
+            177,
+            64,
+            64
+          ],
+          "disabled": false,
+          "label": "Fire",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        },
+        "interact": {
+          "box": [
+            608,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Hold to interact",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          213.48,
+          364.24,
+          16.84,
+          16.9
+        ],
+        "#armor": [
+          238.12,
+          370.77,
+          27.85,
+          6.82
+        ],
+        "#ammo": [
+          543.21,
+          365.9,
+          101.4,
+          16.9
+        ],
+        "#weapon-name": [
+          543.21,
+          354.98,
+          101.4,
+          10.92
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          191.59,
+          358.69,
+          117,
+          29.31
+        ],
+        "#bonus-controls": [
+          327.41,
+          325,
+          189.19,
+          44
+        ],
+        "crosshairLines": [
+          [
+            414,
+            194,
+            6,
+            2
+          ],
+          [
+            424,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            187,
+            2,
+            6
+          ],
+          [
+            421,
+            197,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "full",
+      "armor": 8,
+      "hp": 26,
+      "time": 225.1666666666676,
+      "root": "hud",
+      "filter": "none"
+    },
+    "white-wall": {
+      "viewport": [
+        844,
+        390
+      ],
+      "buffer": [
+        658,
+        304
+      ],
+      "position": [
+        36.9236,
+        0,
+        14.27635,
+        1.25,
+        0
+      ],
+      "weapon": "smg",
+      "buttons": {
+        "UAV": {
+          "box": [
+            338.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "UAV, On 14 s, H or D-pad up",
+          "state": "active",
+          "hit": false
+        },
+        "Rage": {
+          "box": [
+            391.04,
+            325,
+            50,
+            44
+          ],
+          "disabled": true,
+          "label": "Rage, 3/5, J or D-pad right",
+          "state": "locked",
+          "hit": false
+        },
+        "Immortal": {
+          "box": [
+            444.04,
+            325,
+            61.92,
+            44
+          ],
+          "disabled": true,
+          "label": "Immortal, 3/8, K or D-pad down",
+          "state": "locked",
+          "hit": false
+        },
+        "pause": {
+          "box": [
+            748,
+            8,
+            52,
+            44
+          ],
+          "disabled": false,
+          "label": "Pause the game",
+          "state": null,
+          "hit": true
+        },
+        "reload": {
+          "box": [
+            608,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Reload",
+          "state": null,
+          "hit": true
+        },
+        "weapon": {
+          "box": [
+            672,
+            321,
+            56,
+            48
+          ],
+          "disabled": false,
+          "label": "Switch weapon",
+          "state": null,
+          "hit": true
+        },
+        "grenade": {
+          "box": [
+            590,
+            185,
+            68,
+            56
+          ],
+          "disabled": true,
+          "label": "Grenades empty",
+          "state": null,
+          "hit": true
+        },
+        "fire": {
+          "box": [
+            736,
+            177,
+            64,
+            64
+          ],
+          "disabled": false,
+          "label": "Fire",
+          "state": null,
+          "hit": true
+        },
+        "jump": {
+          "box": [
+            672,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Jump",
+          "state": null,
+          "hit": true
+        },
+        "crouch": {
+          "box": [
+            744,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Crouch",
+          "state": null,
+          "hit": true
+        },
+        "interact": {
+          "box": [
+            608,
+            249,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Hold to interact",
+          "state": null,
+          "hit": true
+        },
+        "aim": {
+          "box": [
+            672,
+            185,
+            56,
+            56
+          ],
+          "disabled": false,
+          "label": "Toggle aim or hold to aim",
+          "state": null,
+          "hit": true
+        }
+      },
+      "fields": {
+        "#health": [
+          71.69,
+          331,
+          38.86,
+          26
+        ],
+        "#armor": [
+          116.55,
+          333,
+          60.97,
+          14
+        ],
+        "#ammo": [
+          739,
+          335,
+          58,
+          21
+        ],
+        "#ammo span": [
+          775.91,
+          344,
+          21.09,
+          12
+        ],
+        "#weapon-name": [
+          739,
+          324,
+          58,
+          11
+        ],
+        "#crosshair": [
+          422,
+          195,
+          0,
+          0
+        ],
+        ".vitals": [
+          44,
+          321,
+          145.52,
+          48
+        ],
+        "#bonus-controls": [
+          338.04,
+          325,
+          167.92,
+          44
+        ],
+        "crosshairLines": [
+          [
+            410,
+            194,
+            6,
+            2
+          ],
+          [
+            428,
+            194,
+            6,
+            2
+          ],
+          [
+            421,
+            183,
+            2,
+            6
+          ],
+          [
+            421,
+            201,
+            2,
+            6
+          ]
+        ]
+      },
+      "mode": "clean",
+      "armor": 42,
+      "hp": 100,
+      "time": 225.76666666666807,
+      "root": "hud",
+      "filter": "none"
+    }
+  },
+  "errors": [],
+  "game": {
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26,
+    "defaultAuto": true,
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "fov": 76,
+    "seed": 99
+  },
+  "fireDrag": {
+    "fire": true,
+    "move": 1,
+    "yaw": -0.8937714610579873,
+    "ammo": 16,
+    "selected": "smg",
+    "throwInProgress": false,
+    "grenadePointer": null,
+    "fireOwners": [
+      "fire"
+    ],
+    "yawBeforeOutside": -1.5039414610579873
+  },
+  "release": {
+    "fire": false,
+    "owners": 0,
+    "move": 0
+  },
+  "film": {
+    "frames": 48,
+    "playbackFps": 20,
+    "simulatedSeconds": 2.4,
+    "source": "Clocked rendered gameplay, Pi Chromium"
+  },
+  "status": "PASS"
+}

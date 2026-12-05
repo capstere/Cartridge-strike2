@@ -1,0 +1,837 @@
+{
+  "before": {
+    "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "samples": {
+      "bright": {
+        "UAV": {
+          "changedPixels": 192,
+          "contrastP90": 17.95
+        },
+        "Rage": {
+          "changedPixels": 223,
+          "contrastP90": 18.08
+        },
+        "Immortal": {
+          "changedPixels": 315,
+          "contrastP90": 18.18
+        },
+        "pause": {
+          "changedPixels": 176,
+          "contrastP90": 16.31
+        },
+        "reload": {
+          "changedPixels": 201,
+          "contrastP90": 16.45
+        },
+        "weapon": {
+          "changedPixels": 226,
+          "contrastP90": 17.28
+        },
+        "grenade": {
+          "changedPixels": 288,
+          "contrastP90": 16.74
+        },
+        "grenadeType": {
+          "changedPixels": 122,
+          "contrastP90": 16.85
+        },
+        "jump": {
+          "changedPixels": 164,
+          "contrastP90": 17.74
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 16.45
+        },
+        "aim": {
+          "changedPixels": 94,
+          "contrastP90": 16.5
+        },
+        "#health": {
+          "changedPixels": 475,
+          "contrastP90": 17.95
+        },
+        "#armor": {
+          "changedPixels": 179,
+          "contrastP90": 13.8
+        },
+        "#ammo": {
+          "changedPixels": 288,
+          "contrastP90": 17.77
+        },
+        "#ammo span": {
+          "changedPixels": 100,
+          "contrastP90": 15.39
+        },
+        "#weapon-name": {
+          "changedPixels": 271,
+          "contrastP90": 16.52
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 5.65
+        }
+      },
+      "pressed": {
+        "UAV": {
+          "changedPixels": 192,
+          "contrastP90": 18.04
+        },
+        "Rage": {
+          "changedPixels": 223,
+          "contrastP90": 17.93
+        },
+        "Immortal": {
+          "changedPixels": 315,
+          "contrastP90": 18.26
+        },
+        "pause": {
+          "changedPixels": 176,
+          "contrastP90": 16.31
+        },
+        "reload": {
+          "changedPixels": 203,
+          "contrastP90": 17.46
+        },
+        "weapon": {
+          "changedPixels": 228,
+          "contrastP90": 17.48
+        },
+        "grenade": {
+          "changedPixels": 286,
+          "contrastP90": 16.23
+        },
+        "grenadeType": {
+          "changedPixels": 121,
+          "contrastP90": 16.47
+        },
+        "fire": {
+          "changedPixels": 163,
+          "contrastP90": 19.36
+        },
+        "jump": {
+          "changedPixels": 163,
+          "contrastP90": 16.33
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 17.59
+        },
+        "aim": {
+          "changedPixels": 95,
+          "contrastP90": 17.14
+        },
+        "#health": {
+          "changedPixels": 475,
+          "contrastP90": 17.95
+        },
+        "#armor": {
+          "changedPixels": 178,
+          "contrastP90": 9.49
+        },
+        "#ammo": {
+          "changedPixels": 290,
+          "contrastP90": 17.57
+        },
+        "#ammo span": {
+          "changedPixels": 100,
+          "contrastP90": 13.55
+        },
+        "#weapon-name": {
+          "changedPixels": 271,
+          "contrastP90": 15.53
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 10.43
+        }
+      },
+      "dark-ready": {
+        "UAV": {
+          "changedPixels": 264,
+          "contrastP90": 17.62
+        },
+        "Rage": {
+          "changedPixels": 225,
+          "contrastP90": 18.12
+        },
+        "Immortal": {
+          "changedPixels": 313,
+          "contrastP90": 18.15
+        },
+        "pause": {
+          "changedPixels": 179,
+          "contrastP90": 17.36
+        },
+        "reload": {
+          "changedPixels": 206,
+          "contrastP90": 17.77
+        },
+        "weapon": {
+          "changedPixels": 228,
+          "contrastP90": 17.78
+        },
+        "grenade": {
+          "changedPixels": 288,
+          "contrastP90": 17.47
+        },
+        "grenadeType": {
+          "changedPixels": 123,
+          "contrastP90": 17.67
+        },
+        "fire": {
+          "changedPixels": 163,
+          "contrastP90": 17.59
+        },
+        "jump": {
+          "changedPixels": 164,
+          "contrastP90": 17.59
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 17.59
+        },
+        "aim": {
+          "changedPixels": 100,
+          "contrastP90": 17.58
+        },
+        "#health": {
+          "changedPixels": 327,
+          "contrastP90": 15.43
+        },
+        "#armor": {
+          "changedPixels": 165,
+          "contrastP90": 13.55
+        },
+        "#ammo": {
+          "changedPixels": 272,
+          "contrastP90": 17.79
+        },
+        "#ammo span": {
+          "changedPixels": 100,
+          "contrastP90": 15.88
+        },
+        "#weapon-name": {
+          "changedPixels": 275,
+          "contrastP90": 16.74
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 6.33
+        }
+      },
+      "knife-active": {
+        "UAV": {
+          "changedPixels": 263,
+          "contrastP90": 17.59
+        },
+        "Rage": {
+          "changedPixels": 224,
+          "contrastP90": 17.32
+        },
+        "Immortal": {
+          "changedPixels": 313,
+          "contrastP90": 18.16
+        },
+        "pause": {
+          "changedPixels": 183,
+          "contrastP90": 17.73
+        },
+        "weapon": {
+          "changedPixels": 228,
+          "contrastP90": 17.85
+        },
+        "grenade": {
+          "changedPixels": 302,
+          "contrastP90": 17.74
+        },
+        "fire": {
+          "changedPixels": 163,
+          "contrastP90": 17.74
+        },
+        "jump": {
+          "changedPixels": 164,
+          "contrastP90": 17.84
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 17.84
+        },
+        "#health": {
+          "changedPixels": 327,
+          "contrastP90": 15.43
+        },
+        "#armor": {
+          "changedPixels": 165,
+          "contrastP90": 14.19
+        },
+        "#ammo": {
+          "changedPixels": 503,
+          "contrastP90": 17.88
+        },
+        "#weapon-name": {
+          "changedPixels": 171,
+          "contrastP90": 16.99
+        },
+        "crosshair": {
+          "changedPixels": 152,
+          "contrastP90": 6.3
+        }
+      },
+      "full": {
+        "UAV": {
+          "changedPixels": 348,
+          "contrastP90": 13.55
+        },
+        "Rage": {
+          "changedPixels": 223,
+          "contrastP90": 8.33
+        },
+        "Immortal": {
+          "changedPixels": 293,
+          "contrastP90": 8.24
+        },
+        "pause": {
+          "changedPixels": 183,
+          "contrastP90": 17.53
+        },
+        "reload": {
+          "changedPixels": 263,
+          "contrastP90": 17.7
+        },
+        "weapon": {
+          "changedPixels": 228,
+          "contrastP90": 17.7
+        },
+        "grenade": {
+          "changedPixels": 302,
+          "contrastP90": 17.59
+        },
+        "fire": {
+          "changedPixels": 163,
+          "contrastP90": 14.63
+        },
+        "jump": {
+          "changedPixels": 164,
+          "contrastP90": 17.7
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 17.7
+        },
+        "interact": {
+          "changedPixels": 115,
+          "contrastP90": 17.62
+        },
+        "#health": {
+          "changedPixels": 150,
+          "contrastP90": 15.88
+        },
+        "#armor": {
+          "changedPixels": 56,
+          "contrastP90": 8.91
+        },
+        "#ammo": {
+          "changedPixels": 314,
+          "contrastP90": 18.45
+        },
+        "#weapon-name": {
+          "changedPixels": 57,
+          "contrastP90": 1.26
+        },
+        "crosshair": {
+          "changedPixels": 152,
+          "contrastP90": 6.3
+        }
+      },
+      "white-wall": {
+        "UAV": {
+          "changedPixels": 258,
+          "contrastP90": 17.42
+        },
+        "Rage": {
+          "changedPixels": 225,
+          "contrastP90": 18.15
+        },
+        "Immortal": {
+          "changedPixels": 313,
+          "contrastP90": 18.02
+        },
+        "pause": {
+          "changedPixels": 176,
+          "contrastP90": 16.21
+        },
+        "reload": {
+          "changedPixels": 206,
+          "contrastP90": 17.77
+        },
+        "weapon": {
+          "changedPixels": 228,
+          "contrastP90": 17.77
+        },
+        "grenade": {
+          "changedPixels": 300,
+          "contrastP90": 16.17
+        },
+        "fire": {
+          "changedPixels": 163,
+          "contrastP90": 17.05
+        },
+        "jump": {
+          "changedPixels": 162,
+          "contrastP90": 16.32
+        },
+        "crouch": {
+          "changedPixels": 209,
+          "contrastP90": 16.31
+        },
+        "interact": {
+          "changedPixels": 112,
+          "contrastP90": 16.14
+        },
+        "aim": {
+          "changedPixels": 94,
+          "contrastP90": 16.26
+        },
+        "#health": {
+          "changedPixels": 473,
+          "contrastP90": 17.84
+        },
+        "#armor": {
+          "changedPixels": 178,
+          "contrastP90": 10.3
+        },
+        "#ammo": {
+          "changedPixels": 272,
+          "contrastP90": 17.57
+        },
+        "#ammo span": {
+          "changedPixels": 100,
+          "contrastP90": 13.68
+        },
+        "#weapon-name": {
+          "changedPixels": 271,
+          "contrastP90": 15.53
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 3.96
+        }
+      }
+    }
+  },
+  "after": {
+    "revision": "bb9408e6462bc4e142c80baa559e7f3fe0588d32",
+    "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+    "samples": {
+      "bright": {
+        "UAV": {
+          "changedPixels": 210,
+          "contrastP90": 14.7
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 13.16
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 12.74
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 12.39
+        },
+        "reload": {
+          "changedPixels": 195,
+          "contrastP90": 12.21
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 15.99
+        },
+        "grenade": {
+          "changedPixels": 289,
+          "contrastP90": 12.46
+        },
+        "grenadeType": {
+          "changedPixels": 221,
+          "contrastP90": 15.15
+        },
+        "fire": {
+          "changedPixels": 299,
+          "contrastP90": 9.11
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 13.18
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 15.31
+        },
+        "aim": {
+          "changedPixels": 188,
+          "contrastP90": 16.28
+        },
+        "#health": {
+          "changedPixels": 235,
+          "contrastP90": 17.77
+        },
+        "#armor": {
+          "changedPixels": 147,
+          "contrastP90": 16.5
+        },
+        "#ammo": {
+          "changedPixels": 334,
+          "contrastP90": 17.81
+        },
+        "#ammo span": {
+          "changedPixels": 114,
+          "contrastP90": 13.97
+        },
+        "#weapon-name": {
+          "changedPixels": 198,
+          "contrastP90": 15.27
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 5.65
+        }
+      },
+      "pressed": {
+        "UAV": {
+          "changedPixels": 210,
+          "contrastP90": 14.59
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 14.7
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 12.52
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 12.39
+        },
+        "reload": {
+          "changedPixels": 195,
+          "contrastP90": 15.15
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 15.15
+        },
+        "grenade": {
+          "changedPixels": 289,
+          "contrastP90": 16.16
+        },
+        "grenadeType": {
+          "changedPixels": 221,
+          "contrastP90": 12.26
+        },
+        "fire": {
+          "changedPixels": 299,
+          "contrastP90": 6.13
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 15.34
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 15.15
+        },
+        "aim": {
+          "changedPixels": 188,
+          "contrastP90": 12.21
+        },
+        "#health": {
+          "changedPixels": 235,
+          "contrastP90": 17.77
+        },
+        "#armor": {
+          "changedPixels": 147,
+          "contrastP90": 16.78
+        },
+        "#ammo": {
+          "changedPixels": 331,
+          "contrastP90": 17.75
+        },
+        "#ammo span": {
+          "changedPixels": 113,
+          "contrastP90": 13.83
+        },
+        "#weapon-name": {
+          "changedPixels": 198,
+          "contrastP90": 15.01
+        },
+        "crosshair": {
+          "changedPixels": 135,
+          "contrastP90": 10.43
+        }
+      },
+      "dark-ready": {
+        "UAV": {
+          "changedPixels": 279,
+          "contrastP90": 11.46
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 15.95
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 15.67
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 15.1
+        },
+        "reload": {
+          "changedPixels": 195,
+          "contrastP90": 16.45
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 16.32
+        },
+        "grenade": {
+          "changedPixels": 290,
+          "contrastP90": 15.82
+        },
+        "grenadeType": {
+          "changedPixels": 221,
+          "contrastP90": 16.32
+        },
+        "fire": {
+          "changedPixels": 299,
+          "contrastP90": 9.48
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 15.82
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 16.46
+        },
+        "aim": {
+          "changedPixels": 188,
+          "contrastP90": 15.82
+        },
+        "#health": {
+          "changedPixels": 172,
+          "contrastP90": 14.67
+        },
+        "#armor": {
+          "changedPixels": 119,
+          "contrastP90": 16.32
+        },
+        "#ammo": {
+          "changedPixels": 320,
+          "contrastP90": 17.89
+        },
+        "#ammo span": {
+          "changedPixels": 114,
+          "contrastP90": 13.99
+        },
+        "#weapon-name": {
+          "changedPixels": 198,
+          "contrastP90": 15.58
+        },
+        "crosshair": {
+          "changedPixels": 128,
+          "contrastP90": 6.33
+        }
+      },
+      "knife-active": {
+        "UAV": {
+          "changedPixels": 276,
+          "contrastP90": 11.57
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 16.53
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 16.39
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 16.36
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 16.41
+        },
+        "grenade": {
+          "changedPixels": 299,
+          "contrastP90": 13.01
+        },
+        "fire": {
+          "changedPixels": 278,
+          "contrastP90": 9.69
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 16.44
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 16.56
+        },
+        "#health": {
+          "changedPixels": 172,
+          "contrastP90": 14.67
+        },
+        "#armor": {
+          "changedPixels": 119,
+          "contrastP90": 16.53
+        },
+        "#ammo": {
+          "changedPixels": 468,
+          "contrastP90": 17.92
+        },
+        "#weapon-name": null,
+        "crosshair": {
+          "changedPixels": 176,
+          "contrastP90": 6.3
+        }
+      },
+      "full": {
+        "UAV": {
+          "changedPixels": 276,
+          "contrastP90": 11.57
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 16.53
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 16.39
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 16.36
+        },
+        "reload": {
+          "changedPixels": 195,
+          "contrastP90": 16.56
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 16.41
+        },
+        "grenade": {
+          "changedPixels": 299,
+          "contrastP90": 13.01
+        },
+        "fire": {
+          "changedPixels": 278,
+          "contrastP90": 9.69
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 16.44
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 16.56
+        },
+        "#health": {
+          "changedPixels": 172,
+          "contrastP90": 14.67
+        },
+        "#armor": {
+          "changedPixels": 119,
+          "contrastP90": 16.53
+        },
+        "#ammo": {
+          "changedPixels": 468,
+          "contrastP90": 17.92
+        },
+        "#weapon-name": null,
+        "crosshair": {
+          "changedPixels": 176,
+          "contrastP90": 6.3
+        }
+      },
+      "white-wall": {
+        "UAV": {
+          "changedPixels": 275,
+          "contrastP90": 11.57
+        },
+        "Rage": {
+          "changedPixels": 181,
+          "contrastP90": 12.36
+        },
+        "Immortal": {
+          "changedPixels": 197,
+          "contrastP90": 12.36
+        },
+        "pause": {
+          "changedPixels": 164,
+          "contrastP90": 12.23
+        },
+        "reload": {
+          "changedPixels": 195,
+          "contrastP90": 16.32
+        },
+        "weapon": {
+          "changedPixels": 132,
+          "contrastP90": 16.32
+        },
+        "grenade": {
+          "changedPixels": 298,
+          "contrastP90": 12.46
+        },
+        "fire": {
+          "changedPixels": 299,
+          "contrastP90": 8.03
+        },
+        "jump": {
+          "changedPixels": 149,
+          "contrastP90": 12.23
+        },
+        "crouch": {
+          "changedPixels": 170,
+          "contrastP90": 16.45
+        },
+        "aim": {
+          "changedPixels": 188,
+          "contrastP90": 12.23
+        },
+        "#health": {
+          "changedPixels": 235,
+          "contrastP90": 17.77
+        },
+        "#armor": {
+          "changedPixels": 147,
+          "contrastP90": 16.5
+        },
+        "#ammo": {
+          "changedPixels": 320,
+          "contrastP90": 17.65
+        },
+        "#ammo span": {
+          "changedPixels": 114,
+          "contrastP90": 13.75
+        },
+        "#weapon-name": {
+          "changedPixels": 198,
+          "contrastP90": 14.87
+        },
+        "crosshair": {
+          "changedPixels": 224,
+          "contrastP90": 11.17
+        }
+      }
+    }
+  },
+  "method": "P90 of changed pixels (max RGB difference above 12), using WCAG relative luminance of the normal pixel and the same pixel with glyph ink suppressed. Crosshair sampling includes its 2 CSS px perimeter. These are rendered scene measurements at DPR 1."
+}

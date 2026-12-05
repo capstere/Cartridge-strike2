@@ -1,0 +1,192 @@
+{
+  "baseline": false,
+  "fixture": {
+    "version": 1,
+    "layout": {
+      "fire": {
+        "x": 0.83,
+        "y": 0.52,
+        "size": 62,
+        "opacity": 0.75
+      },
+      "weapon": {
+        "x": 0.84,
+        "y": 0.88,
+        "size": 48,
+        "opacity": 0.8
+      },
+      "reload": {
+        "x": 0.66,
+        "y": 0.82,
+        "size": 46,
+        "opacity": 0.65
+      }
+    },
+    "settings": {
+      "mobileAutoFire": true,
+      "touchStick": "fixed",
+      "touchMode": "on",
+      "touchDoubleAim": false
+    }
+  },
+  "errors": [],
+  "build": "aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f",
+  "oldGeometry": {
+    "fire": [
+      669.52,
+      171.8,
+      62,
+      62,
+      0.75
+    ],
+    "weapon": [
+      684.95,
+      319.19,
+      48,
+      48,
+      0.8
+    ],
+    "reload": [
+      534.03,
+      296.8,
+      46,
+      46,
+      0.65
+    ],
+    "jump": [
+      704,
+      260,
+      56,
+      56,
+      1
+    ],
+    "crouch": [
+      776,
+      260,
+      56,
+      56,
+      1
+    ]
+  },
+  "resetGeometry": {
+    "fire": [
+      765.7,
+      313.7,
+      66.3,
+      66.3,
+      1
+    ],
+    "weapon": [
+      601.7,
+      333.2,
+      46.8,
+      46.8,
+      1
+    ],
+    "reload": [
+      656.31,
+      333.2,
+      46.8,
+      46.8,
+      1
+    ],
+    "jump": [
+      785.2,
+      258.91,
+      46.8,
+      46.8,
+      1
+    ],
+    "crouch": [
+      710.91,
+      333.2,
+      46.8,
+      46.8,
+      1
+    ]
+  },
+  "opacityOnly": {
+    "before": [
+      {
+        "width": 844,
+        "height": 390,
+        "aim": {
+          "x": 678.90625,
+          "y": 259.609375,
+          "width": 46.796875,
+          "height": 46.796875
+        },
+        "fire": {
+          "x": 733.703125,
+          "y": 302.703125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "opacity": 1
+      },
+      {
+        "width": 667,
+        "height": 320,
+        "aim": {
+          "x": 531,
+          "y": 204,
+          "width": 44,
+          "height": 44
+        },
+        "fire": {
+          "x": 583,
+          "y": 247,
+          "width": 58,
+          "height": 58
+        },
+        "opacity": 1
+      }
+    ],
+    "after": [
+      {
+        "width": 844,
+        "height": 390,
+        "aim": {
+          "x": 678.90625,
+          "y": 259.609375,
+          "width": 46.796875,
+          "height": 46.796875
+        },
+        "fire": {
+          "x": 733.703125,
+          "y": 302.703125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "opacity": 0.8
+      },
+      {
+        "width": 667,
+        "height": 320,
+        "aim": {
+          "x": 531,
+          "y": 204,
+          "width": 44,
+          "height": 44
+        },
+        "fire": {
+          "x": 583,
+          "y": 247,
+          "width": 58,
+          "height": 58
+        },
+        "opacity": 0.8
+      }
+    ],
+    "v2ExportImportedAndReloaded": true
+  },
+  "behavior": {
+    "matchedOldHitAreas": true,
+    "v1RoundTrip": true,
+    "prefsPersisted": true,
+    "cancelPreservedOld": true,
+    "explicitResetToV2": true,
+    "newDefaultPersisted": true
+  },
+  "status": "PASS"
+}
