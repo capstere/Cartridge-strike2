@@ -1,6 +1,14 @@
 # Persistent project status
 
-## Current Pi release — issue #96 lighter mobile HUD
+## Current Pi release — #98 HE and equipped knife
+
+The Pi serves the merged #98 revision `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. The pinned release manager verified public two-client gameplay at 2026-12-05T01:47:11.544559+00:00. The release introduces a single HE presentation and updates the blade, grip and arm sweep of the existing equipped knife. WEAPON selects it and the existing trigger swings it. [Play](https://cs2.capstere.com/play/fps/) · [PR #100](https://github.com/capstere/Cartridge-strike2/pull/100) · [Production receipt](riposte-combat-polish/production.json)
+
+The canonical site passed returning-account sign-in and Solo. Family, Create and Join retained the same authoritative seat and socket through Options and Back. Leave returned to the signed-in main screen in the same tab. Two players moved, fired and reloaded. A scheduled health check returned HTTP 200 from the authority and tunnel. The immediate rollback is `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The isolated restore and post-release comparison covered accounts, progression, loadouts and family settings. [Capture and review](riposte-combat-polish/RUN.md) · [Recovery procedure](BACKUP_AND_ROLLBACK.md)
+
+Pi Chromium covered emulated touch and desktop rendering. Physical iPhone, Android and controller use, subjective listening and off-device recovery still need human or separate-device testing.
+
+## Previous Pi release — issue #96 lighter mobile HUD
 
 The Pi runs the [PR #97 merge](https://github.com/capstere/Cartridge-strike2/pull/97) at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`. Public HTML, HUD CSS and modules, and the authority agree on build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The manager verified public gameplay on 3 December 2026 at 23:16 UTC (4 December at 00:16 CET). All 17 applicable final PR checks passed, and the merge and preflight main passed their push workflows. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](mobile-hud-light/production.json) · [Merge review](mobile-hud-light/merge-review.json)
 
@@ -8,15 +16,9 @@ Production checks covered a normal upgrade of a previously used browser with sav
 
 The immediate rollback is #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. Its two-client recovery rehearsal used a fresh schema-5 backup on the Pi. The final state comparison covered accounts, progression, loadouts, family settings and service configuration. #88 remains installed as older recovery. [Rollback procedure](BACKUP_AND_ROLLBACK.md)
 
-## Selected work — #98 release, followed by #99 preview
+## Next assignment — #99 playable touch HUD preview
 
-The [5 December night assignment](NIGHT_RUN_2026-12-05.md) records the owner's authority to finish/review/merge/publish #98 after relevant checks and the established backup/idle/rollback procedure, then prepare #99 stages 1–2 on a separate branch and isolated preview. These instructions are prepared, not proof of Pi execution. #99 remains open for physical iPhone acceptance before final adjustment/release; [H99-1…H99-5](mobile-hud-controls/ACCEPTANCE.md) cover FIRE drag, fresh press, contrast, Safari viewport/safe areas and saved-layout compatibility.
-
-### Retained correction and scope
-
-Jesper rejected additional mobile knife controls and asked for a careful HUD revision. WEAPON already selects the knife. The [corrected combat assignment](riposte-combat-polish/README.md) retains the HE visual replacement and improves the existing equipped knife presentation; the proposed quickMelee command, T/R3 mappings, delayed contact and automatic firearm return are withdrawn. Existing damage, cadence, hit timing, selection and attack controls remain.
-
-The [mobile HUD proposal](mobile-hud-controls/PLAN.md) contains the owner screenshot and preferred icon mockup, a [source audit](mobile-hud-controls/CODE_AUDIT.md), contextual USE correction and proposed two-thumb layout. Fire-and-look, floating joystick, HUD editing, mild aim friction and several feedback features already exist. The owner confirmed 1A (manual-first FIRE, optional auto-fire with FIRE remaining available; same slot for equipped knife) and 2A (false-positive USE visibility only, retain automatic doors). [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99) queues the focused USE correction, sharp-gameplay icon preview, physical iPhone feedback and final layout. Preserve WEAPON, saved preferences, FOV/aim rules and actual bonus states; no default left FIRE. A coded, playable preview comes before physical iPhone review; final layout adjustment follows that feedback, separately from #98. This update is documentation/reference preparation only; it claims no runtime or Pi activation. Unpublished Codex work is not inferred from the absence of an open PR.
+Start #99 from current main in its own worktree. The owner selected manual-first FIRE and contextual USE (1A and 2A). Deliver the USE fix and a playable icon layout with a separate URL, before/after evidence and the five-point iPhone test. Keep the issue and PR open for Jesper's physical iPhone feedback. [Night assignment](NIGHT_RUN_2026-12-05.md) · [Plan](mobile-hud-controls/PLAN.md) · [Acceptance checks](mobile-hud-controls/ACCEPTANCE.md)
 
 ## Previous Pi release — issue #89
 

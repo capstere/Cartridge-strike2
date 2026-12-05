@@ -1,6 +1,22 @@
 # Backup and rollback
 
-## Current production and immediate rollback — issue #96
+## Current production and immediate rollback — issue #98
+
+Production is `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. The installed `previous` link points to #96 at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. Both releases use account schema 5. [Production and recovery evidence](riposte-combat-polish/production.json)
+
+The fresh backup `20261205T013805754486Z` and the manager's activation backup `20261205T014659137473Z` reside under the Pi's root-private backup directory. The isolated predecessor served two clients from restored state. All 16 account tables matched their backup in both directions. The original family data matched byte for byte. The procedure also verified the retained source bundle. Off-device recovery is still untested.
+
+For an ordinary rollback, check both installed links, preserve the current account database and family file, and wait for zero connected players, rooms and reconnect reservations. The installed manager verifies public gameplay after switching both client and authority. An interrupted cutover uses the operator guide's resume procedure. [Operator guide](../../deploy/online/README.md)
+
+```sh
+manager=/opt/cartridge-strike2-pilot/operations/a6bbb9e221e081625929794ac116c6c9d4ad71a4/deploy/online/manage.py
+sudo /usr/bin/python3 -I "$manager" status
+readlink -f /opt/cartridge-strike2-pilot/previous
+sudo /usr/bin/python3 -I "$manager" rollback
+sudo /usr/bin/python3 -I "$manager" verify
+```
+
+## Previous verified recovery point — issue #96
 
 Production runs `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The verified `previous` link selects #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009`, protocol 26. #88 is retained as older recovery. The public client and authority were checked together after activation. [Production receipt](mobile-hud-light/production.json)
 

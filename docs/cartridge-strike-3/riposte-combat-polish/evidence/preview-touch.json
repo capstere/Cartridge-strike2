@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-05T01:31:58.244Z",
+  "entry": "https://pgp-overnight-prophet-isolation.trycloudflare.com/play/fps/",
+  "revision": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+  "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+  "protocol": 26,
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "device": "Chromium emulated touch on the Pi",
+  "testQuery": false,
+  "mainToGuestSolo": true,
+  "match": "ENDLESS ACTION ∞",
+  "clock": "0:02",
+  "hp": "100",
+  "armour": "60 armor",
+  "ammo": "30 / 180",
+  "weapon": "Pulse SMG",
+  "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+  "clean": "clean",
+  "jump": {
+    "width": 56,
+    "height": 56
+  },
+  "mapVisible": true,
+  "combat": {
+    "selectionThroughWeapon": [
+      "Sidearm A",
+      "Knife"
+    ],
+    "oneManualSwing": 1,
+    "recoveryToKnife": true,
+    "actualSwingFrames": 9,
+    "acceptedHE": 1,
+    "worldBurstRendered": true,
+    "stockBefore": 1,
+    "stockAfter": 0
+  },
+  "laterClock": "0:03",
+  "expandedAndCompactMap": true,
+  "pausedAndResumed": true,
+  "tabs": 1,
+  "uncaughtErrors": []
+}

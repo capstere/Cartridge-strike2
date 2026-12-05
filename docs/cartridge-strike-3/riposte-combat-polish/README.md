@@ -1,6 +1,6 @@
 # Riposte combat polish — HE explosion and equipped knife
 
-**Issue #98 — scope corrected 5 December 2026. This is planning; no runtime implementation or production activation is made by this update.**
+Published on the Raspberry Pi through [PR #100](https://github.com/capstere/Cartridge-strike2/pull/100). [Production receipt](production.json) · [Matched clips and independent review](RUN.md) · [Isolated playable build](https://pgp-overnight-prophet-isolation.trycloudflare.com/play/fps/)
 
 Jesper selected Riposte's grenade explosion and knife presentation as visual references. On 5 December he corrected the mobile approach: WEAPON already selects the knife, and Knife must not be added to MORE or become an additional dedicated mobile control. Improve the existing equipped knife's blade, grip and hand-led motion. The prior new quick-melee action, T/R3 mappings, delayed contact and automatic firearm return are withdrawn from this assignment.
 

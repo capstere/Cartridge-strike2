@@ -2,7 +2,15 @@
 
 Updated **5 December 2026**. This is the starting point for a new ChatGPT or Codex session. Read [AGENTS.md](AGENTS.md) for coordination, then this current section before using any older plan.
 
-## Current production — issue #96 lighter mobile HUD
+## Current production — #98 HE and equipped knife
+
+The Pi serves the merged #98 revision `a6bbb9e221e081625929794ac116c6c9d4ad71a4`, build `a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9`, protocol 26. The pinned release manager verified public two-client gameplay at 2026-12-05T01:47:11.544559+00:00. The release introduces a single HE presentation and updates the blade, grip and arm sweep of the existing equipped knife. WEAPON selects it and the existing trigger swings it. [Play](https://cs2.capstere.com/play/fps/) · [PR #100](https://github.com/capstere/Cartridge-strike2/pull/100) · [Production receipt](docs/cartridge-strike-3/riposte-combat-polish/production.json)
+
+The canonical site passed returning-account sign-in and Solo. Family, Create and Join retained the same authoritative seat and socket through Options and Back. Leave returned to the signed-in main screen in the same tab. Two players moved, fired and reloaded. A scheduled health check returned HTTP 200 from the authority and tunnel. The immediate rollback is `b010ddd6dd9c2d658db0dd4caea904c23da5c244`, build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The isolated restore and post-release comparison covered accounts, progression, loadouts and family settings. [Capture and review](docs/cartridge-strike-3/riposte-combat-polish/RUN.md) · [Recovery procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md)
+
+Pi Chromium covered emulated touch and desktop rendering. Physical iPhone, Android and controller use, subjective listening and off-device recovery still need human or separate-device testing.
+
+## Previous production — issue #96 lighter mobile HUD
 
 [Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [Production verification](docs/cartridge-strike-3/mobile-hud-light/production.json) · [Family room](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/)
 
@@ -20,19 +28,9 @@ Guest Solo checks exercised Clean and Full, both minimap views, conditional FIRE
 
 The pinned manager waited for zero players and rooms, including reconnect reservations. A fresh private backup restored #89 for a two-client rehearsal. Public checks preserved account data, progression, loadouts and family settings. A scheduled health check returned HTTP 200 from both the authority and tunnel. Off-device recovery remains untested. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md) · [#89 production history](docs/cartridge-strike-3/follow-up-89/production.json)
 
-## Next assignment — sequential #98 release and #99 preview
+## Next assignment — #99 playable touch HUD preview
 
-The owner's **5 December [night assignment](docs/cartridge-strike-3/NIGHT_RUN_2026-12-05.md)** authorizes Codex on the Pi to finish, independently review, push, merge and publish the bounded #98 presentation changes after the applicable checks and existing backup/idle/rollback gates. This supersedes #98's earlier preview-only stop; it is not evidence that a task has started or that production changed. Start one fresh session only after previous work is complete, preserve local work, and use separate branches/worktrees per issue.
-
-After #98 is published and verified, continue with #99 stages 1–2: the USE correction and a coded, playable icon preview in an isolated Pi environment. Keep #99/its PR open for Jesper’s physical iPhone feedback before final adjustment and release. The [five mandatory acceptance checks](docs/cartridge-strike-3/mobile-hud-controls/ACCEPTANCE.md) cover FIRE drag/pointer release, fresh press, light/dark contrast, landscape Safari chrome/safe areas and old saved layouts. Automate what is observable before delivery; do not count emulation as a physical phone pass.
-
-### Retained scope and owner choices
-
-On 5 December Jesper rejected adding Knife to MORE or another dedicated mobile knife control: WEAPON already cycles to the equipped knife. He wants simple two-thumb controls and prefers the supplied icon HUD reference. The [revised HUD plan](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) and [current-code audit](docs/cartridge-strike-3/mobile-hud-controls/CODE_AUDIT.md) distinguish existing features and the owner-confirmed direction (1A, 2A). [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99) tracks the staged HUD work.
-
-[Issue #98](https://github.com/capstere/Cartridge-strike2/issues/98) now keeps the HE presentation replacement and improves the existing equipped knife's blade/grip/hand motion. The [corrected Codex prompt](docs/cartridge-strike-3/riposte-combat-polish/CODEX_PROMPT.md) withdraws the proposed new quickMelee action, T/R3 mappings, delayed contact and automatic firearm return. Existing knife balance, accepted-fire timing, WEAPON and attack controls remain. The original source/video evidence is retained; the 4 December preparation review is marked superseded for execution.
-
-USE has a source-level availability mismatch: nearby-door detection can show the control even when the current interaction cannot execute. Ordinary doors also auto-open separately. The owner confirmed incorrect USE visibility only (2A); preserve ordinary automatic door opening. The owner also confirmed manual FIRE as the main control (1A), optional auto-fire with FIRE remaining visible, same attack slot for knife, WEAPON retained, no default left FIRE, passive ammo, compact health and real bonus rings. #99 proceeds in order: focused USE fix, coded sharp-gameplay icon preview, physical iPhone feedback, then final adjustment and verification. Keep saved preferences and existing FOV/aim rules. Exact positions remain subject to physical preview; #99 is separate from #98. This update changes planning/reference material only. No runtime, production or rollback change is claimed. No open PR was returned at inspection, but unpublished Pi work is unknown; preserve ongoing work and do not interrupt an active Codex task.
+Start #99 from current main in its own worktree. The owner selected manual-first FIRE and contextual USE (1A and 2A). Deliver the USE fix and a playable icon layout with a separate URL, before/after evidence and the five-point iPhone test. Keep the issue and PR open for Jesper's physical iPhone feedback. [Night assignment](docs/cartridge-strike-3/NIGHT_RUN_2026-12-05.md) · [Plan](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) · [Acceptance checks](docs/cartridge-strike-3/mobile-hud-controls/ACCEPTANCE.md)
 
 ## Issue #89 implementation and owner acceptance
 

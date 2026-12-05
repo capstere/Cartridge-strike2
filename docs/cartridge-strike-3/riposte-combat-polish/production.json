@@ -1,0 +1,625 @@
+{
+  "status": "PASS",
+  "issue": 98,
+  "pr": 100,
+  "entry": "https://cs2.capstere.com/play/fps/",
+  "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+  "reviewedHead": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+  "mergedAndReviewedTree": "2932923ec87dc5ffda951e9a0dbcd5cf01d22135",
+  "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+  "protocol": 26,
+  "activatedAndPubliclyVerifiedUTC": "2026-12-05T01:47:11.544559+00:00",
+  "receiptUTC": "2026-12-05T01:51:26.544387+00:00",
+  "immediateRollback": {
+    "revision": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+    "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+    "protocol": 26,
+    "previousLinkVerified": true,
+    "freshIsolatedRehearsal": "PASS"
+  },
+  "privateRecovery": {
+    "privateBackup": "20261205T013805754486Z",
+    "snapshotUTC": "2026-12-05T01:38:05.880991+00:00",
+    "storage": "root-private backup on the same Pi disk",
+    "accountSnapshot": "WAL-consistent SQLite backup, including pending match credits",
+    "restoredAccountSchema": 5,
+    "restoredAllAccountTables": 16,
+    "allRestoredAccountTablesBidirectionallyEqual": true,
+    "familyRoundTripBytesIdentical": true,
+    "sourceBundle": {
+      "status": "PASS",
+      "branches": {
+        "pr97": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+        "pr95": "fd9c254da32a5a70ddb41cd178783083ba8278c6"
+      },
+      "sizeBytes": 302339668,
+      "selfContainedFreshBareFetch": true,
+      "bothTreesMatch": true,
+      "connectivityCheck": true,
+      "storage": "same Raspberry Pi; off-device recovery untested"
+    },
+    "verifiedRuntime": {
+      "status": "PASS",
+      "restoredRevision": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+      "restoredBuild": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+      "restoredProtocol": 26,
+      "startedAt": "2026-12-05T01:38:46.410852+00:00",
+      "completedAt": "2026-12-05T01:39:04.741606+00:00",
+      "retainedReleases": [
+        {
+          "revision": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+          "tree": "65c05cddfc60192b68131920f6377446f44e8f4d",
+          "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+          "manifestFiles": 835,
+          "privateServerFiles": 26,
+          "pinnedManagementFiles": 4,
+          "rootOwnedAndProtected": true
+        },
+        {
+          "revision": "fd9c254da32a5a70ddb41cd178783083ba8278c6",
+          "tree": "661c90e82a0b76e56b8d6a8f7bc9a47928caeb6e",
+          "build": "2c9cd76801ae176e9f45437f8931a5db09f9c438ad4d10bf0fbf86d776862009",
+          "manifestFiles": 835,
+          "privateServerFiles": 26,
+          "pinnedManagementFiles": 4,
+          "rootOwnedAndProtected": true
+        }
+      ],
+      "accountRestore": {
+        "source": "fresh private backup and independently restored SQLite copy",
+        "schema": 5,
+        "integrity": "ok",
+        "foreignKeys": "ok",
+        "bothPredecessorStartsServedAccountAPI": true,
+        "existingAccountLoadoutAndProgressRowsEqualAfterRehearsal": true
+      },
+      "privateGameplay": {
+        "observations": {
+          "clients": 2,
+          "map": "floor5-prepared",
+          "build": "ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c",
+          "gameplayPeers": 2,
+          "checkpoints": [
+            {
+              "clients": 2,
+              "readyOnEachSocket": 2,
+              "analysts": 1,
+              "counterAnalysts": 1
+            }
+          ],
+          "tickAdvance": 78,
+          "movementMetres": [
+            0.21,
+            0.21
+          ],
+          "ammoAfterFire": [
+            28,
+            28
+          ],
+          "reloadAmmo": [
+            30,
+            30
+          ],
+          "sharedShots": [
+            2,
+            2
+          ],
+          "consentedLeaves": 2
+        },
+        "distinctClients": 2,
+        "readyRosterReplicatedOnBoth": true,
+        "remoteMovementShootingAndReloadVerifiedBothWays": true,
+        "gracefulDepartures": 2
+      },
+      "privateFamily": {
+        "schema": 1,
+        "distinctClientsPerStart": 2,
+        "allSettingsReplicatedOnBoth": 12,
+        "oneSettingChangedOnlyOnDisposableClone": true,
+        "persistedAcrossProcessRestartAndVerifiedOnBoth": true
+      },
+      "isolation": {
+        "separateNetworkAndMountNamespaces": true,
+        "onlyInterface": "loopback",
+        "serverAndClientsUnprivilegedWithFreshSyntheticCredentials": true,
+        "sourceState": "byte-exact copies of private restored database and family file",
+        "privateTmpfsDestroyed": true,
+        "originalPrivateBackupContentsAndMetadataUnchanged": true,
+        "productionPointersServiceDatabaseFamilyAndConfigWitnessesUnchanged": true
+      },
+      "scope": "same-device restore; off-device disaster recovery untested"
+    },
+    "cutoverBackup": "20261205T014659137473Z"
+  },
+  "occupancy": {
+    "rooms": 0,
+    "players": 0,
+    "roomCountIncludesReconnectReservations": true,
+    "guard": "The immutable release manager fenced public admission and checked zero players and zero rooms twice, including reconnect reservations."
+  },
+  "stage": {
+    "verifiedUtc": "2026-12-05T01:46:52.720219+00:00",
+    "approvedMerge": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "comparedWithPreview": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+    "lockedDependenciesVerified": true,
+    "pinnedOperationsMarkerAndSdkMatch": true,
+    "byteIdenticalProjectFiles": 865,
+    "publicFiles": 837,
+    "privateFiles": 27,
+    "manifestSha256": "0793618f5bf9337d0e10ee8252f63bdb3c8e8448b08e7fb4a716b49b5b0303ad",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26
+  },
+  "publicClient": {
+    "utc": "2026-12-05T01:47:26.647308+00:00",
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "canonicalHttp": 200,
+    "revisionInNavigationResponse": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "cachedEntryPolicy": "private, no-store",
+    "edgeStatus": "DYNAMIC",
+    "htmlSha256": "10514d8ca4aab566975c19a1169c8a7eeabffb9fd4bc545b5b2d945189b34b4e",
+    "publicBuildMatchesAuthority": true,
+    "familyLink": "https://cs2.capstere.com/play/fps/?screen=family",
+    "linkedAssets": {
+      "shared/multiplayer/build.mjs": {
+        "linkedAsset": "asset=1c57e6ed3366ac08",
+        "sha256": "1c57e6ed3366ac080df66f6c5b6de559bef9b874adda7854f65c3c4b75df99b4"
+      },
+      "shared/multiplayer/map-build.mjs": {
+        "linkedAsset": "asset=482f28adf4a631d3",
+        "sha256": "482f28adf4a631d3d5b49f061e2c2d6f662d9277e9543cbdecbed805988ef38a"
+      },
+      "src/fps/app.mjs": {
+        "linkedAsset": "asset=26da3dfb4c279acb",
+        "sha256": "26da3dfb4c279acb48614e16c3e8e6979e6b139c86a1a226c5d549d5f5d9f895"
+      },
+      "src/fps/he-blast.mjs": {
+        "linkedAsset": "asset=0af3c7b105d22054",
+        "sha256": "0af3c7b105d22054afae15d3110b341f6686c93cb5c775329e3b54d8c33aad44"
+      },
+      "src/fps/knife-presentation.mjs": {
+        "linkedAsset": "asset=a2cbc4bd200b8fce",
+        "sha256": "a2cbc4bd200b8fce0699fa1ff65f568baf103e956642103c55cbb934d6835b84"
+      },
+      "src/fps/model-primitives.mjs": {
+        "linkedAsset": "asset=3be7318c52742afe",
+        "sha256": "3be7318c52742afed3638e3e459b6f9912c7e84dbab22f01fdbc90349bc62f57"
+      },
+      "src/fps/render-engine.mjs": {
+        "linkedAsset": "asset=91dde60c73acbeb4",
+        "sha256": "91dde60c73acbeb4c4657318a5deff84a8ec82ac2ac329549a93d3a56ae3a34b"
+      },
+      "src/fps/mobile-controls.mjs": {
+        "linkedAsset": "asset=962a6de311e69046",
+        "sha256": "962a6de311e6904609ee8ecc8493ccf33cefdd9ad50ccc0a8550b47455ab1128"
+      },
+      "src/fps/network/session.mjs": {
+        "linkedAsset": "asset=0997c061e2ffbe02",
+        "sha256": "0997c061e2ffbe02e07f50094f0148b6cc54ac6c86f6ddbf7d950a492253e497"
+      },
+      "fps/hud.css": {
+        "linkedAsset": "asset=1537b7328eae499f",
+        "sha256": "1537b7328eae499fd90bb3d151d556f2507ec54077c212468c8b5f98d11f7037"
+      }
+    }
+  },
+  "browserUpgrade": {
+    "normalNavigation": true,
+    "priorProductionProfile": true,
+    "allSavedSettingsByteEqual": true,
+    "pageErrors": []
+  },
+  "navigation": {
+    "started": "2026-12-05T01:47:34.981Z",
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26,
+    "checks": [
+      "Canonical HTTPS game and build",
+      "Fresh sign-in in the game",
+      "Family play → Options → Back → Leave → signed-in Main",
+      "Create → Options → Back → Leave → signed-in Main",
+      "Join via issued invitation → Options → Back → Leave → signed-in Main",
+      "Solo deployed and game clock advanced"
+    ],
+    "lobbies": [
+      {
+        "route": "Family",
+        "rosterAndClassPreserved": true,
+        "host": true,
+        "sameSocket": true,
+        "sameRoom": true,
+        "sameAuthoritativeSeat": true
+      },
+      {
+        "route": "Create",
+        "rosterAndClassPreserved": true,
+        "host": true,
+        "sameSocket": true,
+        "sameRoom": true,
+        "sameAuthoritativeSeat": true
+      },
+      {
+        "route": "Join",
+        "rosterAndClassPreserved": true,
+        "host": false,
+        "sameSocket": true,
+        "sameRoom": true,
+        "sameAuthoritativeSeat": true
+      }
+    ],
+    "extraTabs": 0,
+    "departures": 0,
+    "errors": [],
+    "releaseHeaderVerified": true,
+    "browser": "156.0.8078.79",
+    "loginStatus": 200,
+    "returningAccount": true,
+    "signedInLeaves": 3,
+    "helperPeerLeft": true,
+    "privateInvitationRedeemed": true,
+    "cleanlyClosedSockets": 3,
+    "soloClock": [
+      "0:15",
+      "0:14"
+    ],
+    "soloUnderOriginalLogin": true,
+    "sameLoginThroughAllLeaves": true,
+    "sameDocument": true,
+    "status": "PASS",
+    "cleanup": {
+      "testDeviceRoomGrantsCleared": true,
+      "testSessionSignedOut": true
+    },
+    "finished": "2026-12-05T01:50:30.646Z"
+  },
+  "guestTouchSolo": {
+    "verifiedAt": "2026-12-05T01:51:20.926Z",
+    "entry": "https://cs2.capstere.com/play/fps/",
+    "revision": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26,
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "device": "Chromium emulated touch on the Pi",
+    "testQuery": false,
+    "mainToGuestSolo": true,
+    "match": "ENDLESS ACTION ∞",
+    "clock": "0:02",
+    "hp": "100",
+    "armour": "60 armor",
+    "ammo": "30 / 180",
+    "weapon": "Pulse SMG",
+    "gpu": "ANGLE (Broadcom, V3D 7.1.10.2, OpenGL ES 3.1)",
+    "clean": "clean",
+    "jump": {
+      "width": 56,
+      "height": 56
+    },
+    "mapVisible": true,
+    "combat": {
+      "selectionThroughWeapon": [
+        "Sidearm A",
+        "Knife"
+      ],
+      "oneManualSwing": 1,
+      "recoveryToKnife": true,
+      "actualSwingFrames": 10,
+      "acceptedHE": 1,
+      "worldBurstRendered": true,
+      "stockBefore": 1,
+      "stockAfter": 0
+    },
+    "laterClock": "0:03",
+    "expandedAndCompactMap": true,
+    "pausedAndResumed": true,
+    "tabs": 1,
+    "uncaughtErrors": []
+  },
+  "publicTwoClientActivation": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 81,
+    "movementMetres": [
+      0.28,
+      0.28
+    ],
+    "ammoAfterFire": [
+      28,
+      28
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      2,
+      2
+    ],
+    "consentedLeaves": 2
+  },
+  "publicTwoClientRepeat": {
+    "status": "PASS",
+    "path": "HTTPS/WSS via public origin",
+    "clients": 2,
+    "map": "floor5-prepared",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "unauthenticatedStatus": 401,
+    "wrongRoomCodeRejected": true,
+    "checkpoints": [
+      {
+        "clients": 2,
+        "readyOnEachSocket": 2,
+        "analysts": 1,
+        "counterAnalysts": 1
+      }
+    ],
+    "gameplayPeers": 2,
+    "tickAdvance": 78,
+    "movementMetres": [
+      0.21,
+      0.21
+    ],
+    "ammoAfterFire": [
+      28,
+      28
+    ],
+    "reloadAmmo": [
+      30,
+      30
+    ],
+    "sharedShots": [
+      2,
+      2
+    ],
+    "consentedLeaves": 2
+  },
+  "postReleasePreservation": {
+    "checkedAt": "2026-12-05T01:51:21.276555+00:00",
+    "live": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+    "recovery": "b010ddd6dd9c2d658db0dd4caea904c23da5c244",
+    "build": "a1a8f1be44f5c77e4d4c940685c2e646346e6f17141cccf5f948f29bcf7291d9",
+    "protocol": 26,
+    "rooms": 0,
+    "players": 0,
+    "originalFamilySettingsByteIdentical": true,
+    "familyVersion": 1,
+    "familyFields": 12,
+    "configPreserved": true,
+    "privateBackup": "20261205T013805754486Z",
+    "activationBackup": "20261205T014659137473Z",
+    "verifiedActivationMarkerMatchesExactPair": true,
+    "schema": 5,
+    "accountsLoadoutsAndProgressPreserved": true,
+    "comparedOriginalTables": [
+      "users",
+      "arsenals",
+      "weapon_progress",
+      "summaries",
+      "rewards",
+      "challenge_progress",
+      "challenge_maps",
+      "match_progression"
+    ],
+    "integrity": "ok",
+    "foreignKeys": "ok",
+    "comparedUnexpiredAccessTables": [
+      "sessions",
+      "devices",
+      "grants",
+      "invites",
+      "public_grants"
+    ],
+    "configuration": {
+      "status": "PASS",
+      "checkedUTC": "2026-12-05T01:51:21.265698+00:00",
+      "privateConfigurationAndUnitFiles": 15,
+      "contentsPermissionsAndOwnershipMatch": true,
+      "stableMonitorUnitAndProbeMatchInstalledReceipt": true,
+      "releasePointersRecorded": true
+    }
+  },
+  "scheduledHealth": {
+    "utc": "2026-12-05T01:47:54.814444+00:00",
+    "exitCode": 0,
+    "journal": [
+      "Authority /health HTTP 200",
+      "Tunnel /ready HTTP 200"
+    ],
+    "scheduledWithoutManualStart": true
+  },
+  "tunnelStayedRunning": true,
+  "ci": {
+    "status": "PASS",
+    "reviewedHead": "6c1b6998fb4d799af10317d277b9eed4615f6191",
+    "applicablePassed": 17,
+    "conditionalSkipped": 3,
+    "runs": [
+      {
+        "id": 47460845954,
+        "name": "Release distributions",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47460845954"
+      },
+      {
+        "id": 47460845929,
+        "name": "Multiplayer 30-minute soak",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47460845929"
+      },
+      {
+        "id": 47460845853,
+        "name": "FPS regression",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/capstere/Cartridge-strike2/actions/runs/47460845853"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 145485730230,
+        "workflow": "Release distributions",
+        "name": "english-release-journey",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485730408,
+        "workflow": "Release distributions",
+        "name": "verify-distributions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485730470,
+        "workflow": "Release distributions",
+        "name": "public-recovery",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485730590,
+        "workflow": "Release distributions",
+        "name": "pages-cache-upgrade",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145486036888,
+        "workflow": "Release distributions",
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 145485733028,
+        "workflow": "Multiplayer 30-minute soak",
+        "name": "authoritative-soak",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 145485892932,
+        "workflow": "FPS regression",
+        "name": "operator-wardrobe",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893188,
+        "workflow": "FPS regression",
+        "name": "multiplayer-accounts",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893208,
+        "workflow": "FPS regression",
+        "name": "mobile-controls",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893244,
+        "workflow": "FPS regression",
+        "name": "multiplayer-maps",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893260,
+        "workflow": "FPS regression",
+        "name": "multiplayer-gameplay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893333,
+        "workflow": "FPS regression",
+        "name": "node-tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893336,
+        "workflow": "FPS regression",
+        "name": "multiplayer-foundation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893337,
+        "workflow": "FPS regression",
+        "name": "lan-windows-latest-chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893370,
+        "workflow": "FPS regression",
+        "name": "content-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893396,
+        "workflow": "FPS regression",
+        "name": "lan-ubuntu-latest-chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893449,
+        "workflow": "FPS regression",
+        "name": "competitive-matches",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893455,
+        "workflow": "FPS regression",
+        "name": "multiplayer-pass3b",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485893505,
+        "workflow": "FPS regression",
+        "name": "lan-macos-15-webkit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145485894595,
+        "workflow": "FPS regression",
+        "name": "experience-windows-desktop",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "limits": [
+    "Physical iPhone, Android and controller use and subjective listening await human testing.",
+    "Private recovery ran on this Pi disk. Off-device backup recovery is unverified."
+  ]
+}
