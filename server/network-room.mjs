@@ -9,6 +9,7 @@ import {DEFAULT_MAP_ID,networkMap} from '../shared/multiplayer/maps.mjs';
 import {BASE_ENTITLEMENTS,equipmentKey,resolveClass} from '../src/fps/arsenal.mjs';
 import {copyWeaponHandling} from '../src/fps/weapon-actions.mjs';
 import {WEAPONS} from '../src/fps/config.mjs';
+import {interactionKey} from '../shared/multiplayer/input.mjs';
 import {clearFlash} from '../src/fps/flash.mjs';
 import {equipEndless,onlinePrimaries,respawnActor,respawnPoint} from '../src/fps/action-rules.mjs';
 import {zombiePosition} from '../src/fps/zombie-poses.mjs';
@@ -333,6 +334,7 @@ export class NetworkRoom extends Room {
     // Only actual seats (including the ordinary reconnect grace) keep its game ticking.
     if(this.familyRoom&&!this.seats.size)return;
     this.match.beforeTick();
+    let releasedTouchActors;
     const frames=new Map();this.tickActions=new Map();this.lag.shots.clear();
     // Only this authority admits timestamps and binds the pending shot to a seat.
     this.sim.game.authorizeShot ??= (actor,shot)=>{
@@ -358,6 +360,7 @@ export class NetworkRoom extends Room {
       // renderer sent catch-up frames faster than the server timer could drain.
       // Coalesce controls, never simulation time. Preserve a short fire press
       // with ITS orientation/tick/stamp even if a release follows in this batch.
+      let pressedTouchTarget, releasedUse=false, useDown=!!seat.actor.interactHeld;
       let latest,shot,jumpEdge=false,crouchEdge=false,shellStop=false,reload=false,consumed=0;
       for(let f;(f=buffer.next());){
         consumed++;
@@ -380,25 +383,40 @@ export class NetworkRoom extends Room {
               stamp:latest.stamp,fireId:f.fireId,lifeId:f.lifeId,epoch:f.controlEpoch,sessionId:client.sessionId};
           }
           seat.holdThrow=!!input.holdThrow;seat.trigger=f.fire;seat.aim=!!input.aim;
-          if(!input.interact)seat.releaseInteract=false;
+          if(!input.interact){seat.releaseInteract=false;releasedUse=true;}
           input.interact=!!input.interact&&!seat.releaseInteract;
+          if (input.interact && !useDown && input.touchUseTarget) pressedTouchTarget=input.touchUseTarget;
+          useDown=input.interact;
           seat.interactUntil=this.classic&&input.interact?this.clock.elapsedTime+180:0;
+          seat.useLeaseTarget=input.touchUseTarget;
           reload ||= f.reloadId>seat.lastReload;
           seat.lastFire=Math.max(seat.lastFire,f.fireId);seat.lastReload=Math.max(seat.lastReload,f.reloadId);
         }catch{this.metrics.invalid++;}
       }
       this.metrics.coalesced+=Math.max(0,consumed-1);
       if(!latest){
-        const interact=this.classic&&seat.interactUntil>this.clock.elapsedTime;
+        const interact=this.classic && seat.interactUntil>this.clock.elapsedTime && (!seat.useLeaseTarget || !!seat.actor.action);
         // A missing movement sample stops travel. Stance persists until release
         // and a held level cannot turn into a second physical jump press.
         if(seat.aim || interact || seat.actor.crouchHeld || seat.actor.jumpHeld || (seat.holdThrow && (seat.actor.cartridge || seat.actor.waitTriggerRelease || seat.actor.pendingShot))){
-          frames.set(client.sessionId,{aim:!!seat.aim,interact,holdThrow:!!seat.holdThrow,
+          frames.set(client.sessionId,{aim:!!seat.aim,interact,touchUseTarget:seat.useLeaseTarget,holdThrow:!!seat.holdThrow,
             crouch:!!seat.actor.crouchHeld,crouchEdge:false,jump:!!seat.actor.jumpHeld,jumpEdge:false});
         }
         continue;
       } // no cached held movement/fire on silence
       const input=latest.input;
+      if (releasedUse && pressedTouchTarget) {
+        // Compress a complete touch tap, preserving its original target across movement.
+        // A hold whose last sample was released must stay released.
+        if (!input.interact) {
+          const action=this.sim.game.availableInteraction(seat.actor);
+          if (action && !action.duration && interactionKey(action)===pressedTouchTarget) {
+            input.interact=true;input.touchUseTarget=pressedTouchTarget;
+            (releasedTouchActors ??= []).push(seat.actor);
+          }
+        }
+        if (input.interact && input.touchUseTarget===pressedTouchTarget) seat.actor.interactHeld=false;
+      }
       if(shot && !seat.actor.pendingShot && this.sim.game.phase==='active' && !reload && !seat.actor.reloadUntil && !seat.actor.action){
         const rewindStamp=(WEAPONS[seat.actor.weapon].projectile || WEAPONS[seat.actor.weapon].slot==='grenade') ? 0 : this.lag.admit(seat,shot,shot.stamp);
         if(rewindStamp!==null)queueShot(seat.actor,{...shot,rewindStamp},this.sim.game.state.time);
@@ -410,6 +428,7 @@ export class NetworkRoom extends Room {
     this.teamComms.prune();
     const oldLives=new Map(this.sim.game.actors.map(a=>[a.id,a.lifeId]));
     const events=this.sim.tick(frames);
+    if (releasedTouchActors) for (const actor of releasedTouchActors) actor.interactHeld=false;
     this.accountMatch?.observe?.(this,events);
     this.match.afterTick();
     for(const seat of this.participants())if(!this.classic&&seat.ready&&oldLives.get(seat.id)!==seat.actor.lifeId){

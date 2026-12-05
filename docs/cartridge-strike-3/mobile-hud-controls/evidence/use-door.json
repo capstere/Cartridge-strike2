@@ -1,0 +1,77 @@
+{
+  "baseline": "29d7f13ed77a8f05467e605b667b9b266d376df1",
+  "baselineRuntime": "a6bbb9e221e081625929794ac116c6c9d4ad71a4",
+  "fixture": "Floor 5 D04. Real Game and doors, real FocusHud updater with an in-memory DOM. The online simulation uses the multiplayer TDM configuration.",
+  "before": [
+    {
+      "mode": "Solo",
+      "door": "D04",
+      "controls": {
+        "clean": {
+          "visible": true,
+          "label": "Hold to interact"
+        },
+        "full": {
+          "visible": true,
+          "label": "Hold to interact"
+        }
+      },
+      "prompt": "",
+      "manualPressRequestedDoor": false,
+      "automaticDoorOpened": true
+    },
+    {
+      "mode": "online simulation",
+      "door": "D04",
+      "controls": {
+        "clean": {
+          "visible": true,
+          "label": "Hold to interact"
+        },
+        "full": {
+          "visible": true,
+          "label": "Hold to interact"
+        }
+      },
+      "prompt": "",
+      "manualPressRequestedDoor": false,
+      "automaticDoorOpened": true
+    }
+  ],
+  "after": [
+    {
+      "mode": "Solo",
+      "door": "D04",
+      "controls": {
+        "clean": {
+          "visible": false,
+          "label": null
+        },
+        "full": {
+          "visible": false,
+          "label": null
+        }
+      },
+      "prompt": "",
+      "manualPressRequestedDoor": false,
+      "automaticDoorOpened": true
+    },
+    {
+      "mode": "online simulation",
+      "door": "D04",
+      "controls": {
+        "clean": {
+          "visible": false,
+          "label": null
+        },
+        "full": {
+          "visible": false,
+          "label": null
+        }
+      },
+      "prompt": "",
+      "manualPressRequestedDoor": false,
+      "automaticDoorOpened": true
+    }
+  ]
+}

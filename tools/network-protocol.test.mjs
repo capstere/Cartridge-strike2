@@ -13,6 +13,15 @@ test('network boundary rejects spoofing, invalid numbers, old lives and future/s
  for(const key of ['protocolVersion','protocolHash','mapId','mapHash','collisionHash','configHash','buildHash'])assert.throws(()=>checkContract({...CONTRACT,[key]:'wrong'},CONTRACT),new RegExp(key));
  assert.equal(safeName('  A\u0000B\u202e '),'AB');assert.equal(safeName('a'.repeat(50)).length,24);
 });
+test('touch interaction keys are optional and can only constrain a valid button press',()=>{
+ const accept=extra=>validateNetworkInput({...frame,...extra},{lifeId:2},120);
+ assert.equal(accept({interact:true}).touchUseTarget,undefined);
+ assert.equal(accept({interact:false,touchUseTarget:'plant:bomb:'}).touchUseTarget,undefined);
+ for (const key of ['plant:bomb:','defuse:bomb:','pickupBomb:bomb:','pickupWeapon:drop-57:','escort:hostage-2:','escort:hostage-2:counterAnalysts-1'])
+   assert.equal(accept({interact:true,touchUseTarget:key}).touchUseTarget,key);
+ for (const invalid of [{},'door:1:','pickupWeapon:drop-1:other','plant:bomb:extra','x'.repeat(81)])
+   assert.throws(()=>accept({interact:true,touchUseTarget:invalid}),/Invalid touch interaction target/);
+});
 test('shared prediction matches authoritative movement through authoritative doors, corners, jumps and crouch',{timeout:15000},async()=>{
  const create=()=>createHeadlessSimulation({mapId:'synthetic-demo',controllers:{'analysts-0':'human','counterAnalysts-0':'human'},config:NETWORK_CONFIG});
  const [a,b]=await Promise.all([create(),create()]);

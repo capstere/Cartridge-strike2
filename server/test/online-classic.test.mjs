@@ -46,7 +46,31 @@ test('Classic economy, timed objectives, new lives, reserved seats and rematch',
  assert.equal(otherReceipts.length,0);
  g.state.buyDeadline=g.state.time;await until(()=>host.state.roundPhase==='active','live');
  await reject('armor','buyTime');resume(host);resume(defender);
- at(a,g.world.anchors.bomb);send(host,{interact:true});await until(()=>a.action?.type==='plant','plant begins');
+ at(a,g.world.anchors.bomb);
+ const dropBomb=()=>Object.assign(g.bomb,{status:'dropped',carrierId:null,x:a.x,y:a.y,z:a.z});
+ dropBomb();send(host,{interact:true,touchUseTarget:'pickupBomb:bomb:'});await until(()=>g.bomb.carrierId===a.id,'single pickup input');
+ const pickupTick=r.sim.tickNumber;
+ await until(()=>r.sim.tickNumber>=pickupTick+4,'short gap after pickup');
+ assert.equal(a.action,null,'lost next packet cannot turn a pickup into a plant');
+ send(host,{interact:false});await until(()=>!r.seats.get(host.sessionId).interactUntil,'pickup release');
+ dropBomb();
+ const hostBuffer=r.inputs.get(host.sessionId),tickBeforeBatch=r.fixedTick;
+ let bothArrived=false;
+ const collectBoth=t.mock.method(r,'fixedTick',function(){
+   if(!bothArrived && hostBuffer.size<2)return;
+   bothArrived=true;
+   return tickBeforeBatch.call(this);
+ });
+ try {
+   send(host,{interact:true,touchUseTarget:'pickupBomb:bomb:'});send(host,{interact:false});
+   await until(()=>bothArrived && g.bomb.carrierId===a.id,'both tap edges in one authority tick');
+ } finally {collectBoth.mock.restore();}
+ assert.equal(a.action,null);assert.equal(r.seats.get(host.sessionId).interactUntil,0);
+ send(host,{interact:true,touchUseTarget:'pickupBomb:bomb:'});
+ await until(()=>r.seats.get(host.sessionId).interactUntil>0,'delayed pickup reaches the changed objective');
+ assert.equal(a.action,null,'a pickup which raced with another pickup cannot start a plant');
+ send(host,{interact:false});await until(()=>!r.seats.get(host.sessionId).interactUntil,'stale target release');
+ send(host,{interact:true,touchUseTarget:'plant:bomb:'});await until(()=>a.action?.type==='plant','plant begins');
  await until(()=>!a.action,'input silence cancels hold');assert.equal(g.bomb.status,'carried');
  await hold(host,()=>host.state.bombStatus==='planted','plant from a held control');
  const deadline=g.bomb.deadline;
@@ -82,7 +106,7 @@ test('Classic economy, timed objectives, new lives, reserved seats and rematch',
    }
    return result;
  });
- at(b,g.bomb);send(defender,{interact:true});
+ at(b,g.bomb);send(defender,{interact:true,touchUseTarget:'defuse:bomb:'});
  await until(()=>admissions.length===1,'first held input accepted');
  const first=admissions[0];
  assert.equal(first.held,true);assert.equal(first.action,'defuse');

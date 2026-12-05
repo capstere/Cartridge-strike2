@@ -14,7 +14,7 @@ for(const f of info.files){
 }
 const required = [
  'index.html', 'fps/index.html', 'audio/Preparation.mp3',
- 'fps/hud.css', 'fps/lobby.css', 'fps/match-loading.css', 'fps/menu-modern.css',
+ 'fps/hud.css', 'fps/touch-icons.svg', 'fps/lobby.css', 'fps/match-loading.css', 'fps/menu-modern.css',
  'ui/cs-mobile.css', 'ui/cs-mobile.mjs', 'ui/cs-theme.css',
  'src/fps/mobile-profile.mjs', 'src/fps/mobile-layout.mjs', 'src/fps/sound-levels.mjs', 'ui/cs-install.mjs',
  'fps/app.webmanifest', 'fps/sw.js', 'fps/offline.html', 'fps/icon-192.png', 'fps/icon-512.png',

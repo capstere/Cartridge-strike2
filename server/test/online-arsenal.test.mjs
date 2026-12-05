@@ -84,6 +84,21 @@ test('two clients see equipped kits and smoke, pending class stays private throu
   await until(()=>own(a).handling.primaryKit==='sil,xmag:desert','original player reacquired fittings');
   assert.equal(actor.inventory.primary.ammo,fired);send(a,{interact:false});
 
+  // Both peers see the same two choices. The winner takes the first; the
+  // second peer's already-issued touch cannot silently acquire the runner-up.
+  send(b,{interact:false});g.state.drops.length=0;go(other,actor);
+  g.dropItem(actor,g.weaponItem('shotgun'));g.dropItem(actor,g.weaponItem('smg'));
+  const [first,second]=g.state.drops;
+  await until(()=>[a,b].every(p=>p.state.drops.has(first.id)&&p.state.drops.has(second.id)),'both peers see both drops');
+  const target='pickupWeapon:'+first.id+':';
+  send(b,{interact:true,touchUseTarget:target});
+  await until(()=>other.inventory.primary?.id==='shotgun'&&!a.state.drops.has(first.id),'first peer wins pickup');
+  const original=actor.inventory.primary;
+  send(a,{interact:true,touchUseTarget:target});
+  await until(()=>seat.useLeaseTarget===target,'losing touch arrives at the authority');
+  assert.equal(actor.inventory.primary,original);assert(g.state.drops.includes(second));
+  send(a,{interact:false});send(b,{interact:false});
+
   a.send('select',{slot:'smoke',serial:1,lifeId:actor.lifeId,controlEpoch:actor.controlEpoch});
   await until(()=>own(a).weapon==='smoke','equipped smoke');await delay(260);
   send(a,{fire:true,fireId:2});await until(()=>b.state.grenades.size===1,'peer sees thrown smoke');

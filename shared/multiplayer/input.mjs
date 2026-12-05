@@ -4,7 +4,13 @@
 const axes = {forward: 1, strafe: 1, yaw: Math.PI, pitch: 1.49};
 const buttons = ['jump', 'jumpEdge', 'crouch','crouchEdge','holdThrow', 'sneak', 'sprint', 'aim', 'fire', 'interact', 'reload'];
 const slots = ['primary', 'pistol', 'knife'];
-const fields = new Set([...Object.keys(axes), ...buttons, 'select']);
+const fields = new Set([...Object.keys(axes), ...buttons, 'select', 'touchUseTarget']);
+const touchTarget=/^(?:(?:plant|defuse|pickupBomb):bomb:|pickupWeapon:drop-[0-9]+:|escort:hostage-[0-9]+:(?:counterAnalysts-[0-4])?)$/;
+
+// A touch target only narrows the ordinary interaction the simulation finds.
+export function interactionKey(action) {
+  return action ? action.type + ':' + (action.target.id ?? 'bomb') + ':' + (action.target.escortId ?? '') : null;
+}
 
 export function validateInput(frame) {
   if (!frame || typeof frame !== 'object' || Array.isArray(frame) ||
@@ -23,6 +29,11 @@ export function validateInput(frame) {
     if (frame[key] === undefined) continue;
     if (typeof frame[key] !== 'boolean') throw new Error('Invalid input button: ' + key);
     input[key] = frame[key];
+  }
+  const target=frame.touchUseTarget;
+  if (target!==undefined && target!=='') {
+    if (typeof target!=='string' || target.length>80 || !touchTarget.test(target)) throw Error('Invalid touch interaction target');
+    if (input.interact) input.touchUseTarget=target;
   }
   if (frame.select !== undefined) {
     if (!slots.includes(frame.select)) throw new Error('Invalid weapon selection');

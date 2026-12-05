@@ -116,7 +116,7 @@ try{
     await delay(500);assert.equal(shooter.inventory.pistol.ammo,initial,'manual mode does not shoot at the enemy by itself');
     await setAuto(mobile,true);
     await until(async()=>{await aimAtOpponent(mobile);return shooter.inventory.pistol.ammo<=initial-3;},'three server-confirmed automatic pistol shots');
-    assert(await mobile.locator('[data-mobile-action=fire]').isHidden(),'auto mode hides the ordinary trigger');
+    assert(await mobile.locator('[data-mobile-action=fire]').isVisible(),'optional auto mode preserves the ordinary trigger');
     assert(target.hp<10000,'ordinary server hits apply damage');
 
     target.x=24;

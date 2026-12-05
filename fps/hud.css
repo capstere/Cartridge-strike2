@@ -750,3 +750,197 @@ html.touch-fps[data-hud=clean] #bonus-controls kbd:not([hidden]) {
     top:max(calc(var(--optional-top) + 48px),calc(var(--hud-top) + 102px));
   }
 }
+
+/* The touch glyphs share the same pointer owners as FIRE, WEAPON and USE.
+   Keeping the artwork in CSS lets the controls keep their English action names. */
+html.touch-fps[data-touch-layout] {
+  --action-d:clamp(44px,12dvh,52px);
+  --action-step:clamp(49px,14dvh,60px);
+  --fire-d:clamp(58px,17dvh,68px);
+  --inner-col:calc(var(--fire-d) + 8px);
+  --middle-col:calc(var(--inner-col) + var(--action-step));
+  --outer-col:calc(var(--middle-col) + var(--action-step));
+  --bonus-bottom:calc(var(--hud-bottom) + var(--fire-d) + var(--action-d) + 16px);
+  --vitals-top:calc(var(--hud-top) + var(--compact-map) * .71 + 25px);
+  --dial-surface:rgb(17 28 40 / .88);
+  --dial-edge:#b2c4d2;
+  --dial-ink:#f4f8fc;
+}
+html.touch-fps #mobile-controls .mobile-fire { --glyph-x:0%; --glyph-y:0% }
+html.touch-fps #mobile-controls [data-attack=knife] { --glyph-x:20% }
+html.touch-fps #mobile-controls [data-attack=throw] { --glyph-x:40% }
+html.touch-fps #mobile-controls [data-attack=launch] { --glyph-x:60% }
+html.touch-fps #mobile-controls .mobile-aim { --glyph-x:80%; --glyph-y:0% }
+html.touch-fps #mobile-controls .mobile-jump { --glyph-x:100%; --glyph-y:0% }
+html.touch-fps #mobile-controls .mobile-crouch { --glyph-x:0%; --glyph-y:50% }
+html.touch-fps #mobile-controls .mobile-reload { --glyph-x:20%; --glyph-y:50% }
+html.touch-fps #mobile-controls .mobile-weapon { --glyph-x:40%; --glyph-y:50% }
+html.touch-fps #mobile-controls .mobile-grenade { --glyph-x:60%; --glyph-y:50% }
+html.touch-fps #mobile-controls .mobile-grenade-type { --glyph-x:80%; --glyph-y:50% }
+html.touch-fps #mobile-controls .mobile-interact { --glyph-x:100%; --glyph-y:50% }
+html.touch-fps #bonus-controls [data-bonus-name=UAV] { --glyph-x:0%; --bonus-color:#72dae9 }
+html.touch-fps #bonus-controls [data-bonus-name=Rage] { --glyph-x:20%; --bonus-color:#ffab80 }
+html.touch-fps #bonus-controls [data-bonus-name=Immortal] { --glyph-x:40%; --bonus-color:#f5d477 }
+html.touch-fps #mobile-controls .mobile-more { --glyph-x:60%; --glyph-y:100% }
+html.touch-fps #mobile-controls .mobile-more[aria-expanded=true] { --glyph-x:80% }
+html.touch-fps #mobile-controls .mobile-pause { --glyph-x:100%; --glyph-y:100% }
+
+/* The atlas is six columns by three rows. The mask retains a single ink color
+   on every glyph, including in the real pressed/disabled states. */
+html.touch-fps[data-touch-layout] #mobile-controls :is(.mobile-fire,.mobile-aim,.mobile-jump,.mobile-crouch,.mobile-reload,.mobile-weapon,.mobile-grenade,.mobile-grenade-type,.mobile-interact,.mobile-more,.mobile-pause)::before,
+html.touch-fps[data-touch-layout] #bonus-controls button::before {
+  content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:var(--glyph-size,25px); height:var(--glyph-size,25px); visibility:visible;
+  background:currentColor;
+  -webkit-mask:url('touch-icons.svg') var(--glyph-x) var(--glyph-y) / 600% 300% no-repeat;
+  mask:url('touch-icons.svg') var(--glyph-x) var(--glyph-y) / 600% 300% no-repeat;
+  pointer-events:none;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls :is(.mobile-fire,.mobile-aim,.mobile-jump,.mobile-crouch,.mobile-reload,.mobile-weapon,.mobile-grenade,.mobile-grenade-type,.mobile-interact,.mobile-more,.mobile-pause) {
+  border:1px solid var(--dial-edge)!important; border-radius:50%;
+  background:var(--dial-surface)!important; color:var(--dial-ink)!important;
+  box-shadow:inset 0 0 0 2px #122232,0 1px 3px #03070acc!important;
+  font-size:0; letter-spacing:0!important; text-shadow:none!important;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls :is(.mobile-more,.mobile-pause) {
+  --glyph-size:19px; width:44px; height:44px; border-radius:8px;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls .mobile-fire {
+  --glyph-size:31px; border:2px solid #ffc8a7!important; background:rgb(117 39 31 / .93)!important;
+  color:#fff1cf!important; box-shadow:inset 0 0 0 2px #823528,0 1px 3px #240e0bce!important;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls .mobile-button:is(:active,.pressed,.active,[aria-pressed=true],[aria-expanded=true]) {
+  background:#255475!important; border-color:white!important; color:white!important;
+  box-shadow:inset 0 0 0 2px #91d3ff,0 1px 3px #091620!important;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls .mobile-fire:is(:active,.pressed) {
+  background:#a1462b!important; border-color:#fff5df!important;
+  box-shadow:inset 0 0 0 2px #ffd6aa,0 1px 3px #240e0bce!important;
+}
+html.touch-fps[data-touch-layout] #mobile-controls .mobile-button:focus-visible,
+html.touch-fps[data-touch-layout] #bonus-controls button:focus-visible { outline:2px solid white; outline-offset:2px }
+html.touch-fps[data-touch-layout] #mobile-controls .mobile-grenade::before { --glyph-size:21px; top:36% }
+html.touch-fps[data-touch-layout] #mobile-controls .grenade-stock {
+  position:absolute; inset:auto 0 4px; text-align:center; font:700 10px/1 var(--h-disp); color:var(--dial-ink);
+  text-shadow:0 1px 1px #0e1620; pointer-events:none;
+}
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls .mobile-grenade[aria-disabled=true] {
+  color:#b6c3ce!important; border-style:dashed!important; pointer-events:none;
+}
+html.touch-fps[data-touch-layout] #mobile-controls .mobile-grenade[aria-disabled=true].pressed { pointer-events:auto }
+html.touch-fps[data-touch-layout][data-hud] #mobile-controls .mobile-interact[data-use-gesture=hold] { border-style:double!important; border-width:3px!important }
+
+/* Default positions reserve a context slot at the edge of two staggered rows.
+   Explicit saved anchors retain the editor's size, opacity and safe-area clamp. */
+html.touch-fps[data-touch-layout=icons][data-hud] #mobile-controls :is(.mobile-fire,.mobile-aim,.mobile-jump,.mobile-crouch,.mobile-reload,.mobile-weapon,.mobile-grenade,.mobile-grenade-type,.mobile-interact):not(.touch-custom) {
+  top:auto; left:auto; right:calc(var(--hud-right) + var(--offset-right,0px)); bottom:calc(var(--hud-bottom) + var(--offset-bottom,0px));
+  width:var(--dial-size,var(--action-d)); min-width:44px; height:var(--dial-size,var(--action-d)); min-height:44px; padding:0;
+}
+html.touch-fps #mobile-controls .mobile-fire { --dial-size:var(--fire-d) }
+html.touch-fps #mobile-controls .mobile-jump { --offset-bottom:var(--inner-col) }
+html.touch-fps #mobile-controls .mobile-aim { --offset-right:var(--inner-col); --offset-bottom:calc(var(--action-step) + 8px) }
+html.touch-fps #mobile-controls .mobile-crouch { --offset-right:var(--inner-col) }
+html.touch-fps #mobile-controls .mobile-reload { --offset-right:var(--middle-col) }
+html.touch-fps #mobile-controls .mobile-weapon { --offset-right:var(--outer-col) }
+html.touch-fps #mobile-controls .mobile-grenade { --offset-right:var(--middle-col); --offset-bottom:var(--action-step) }
+html.touch-fps #mobile-controls .mobile-grenade-type { --offset-right:var(--outer-col); --offset-bottom:var(--action-step) }
+html.touch-fps #mobile-controls .mobile-interact { --offset-right:calc(var(--outer-col) + var(--action-step)); --offset-bottom:var(--action-step) }
+
+/* A saved position uses the normal size for its safe-area clamp until the
+   player edits size too. Appearance edits leave the standard anchors in place. */
+html.touch-fps[data-touch-layout=icons] #mobile-controls .mobile-button.touch-custom { --touch-size:var(--dial-size,var(--action-d)) }
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-run,.mobile-sneak,.mobile-drop,.mobile-inspect).touch-custom { --touch-size:54px }
+html.touch-fps[data-touch-layout=icons] #mobile-controls .mobile-stick.fixed.touch-custom { --touch-size:100px }
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-custom { --touch-size:44px }
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-button,.mobile-stick.fixed).touch-sized,
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-sized button {
+  width:var(--touch-size)!important; height:var(--touch-size)!important; min-width:44px!important; min-height:44px!important;
+}
+html.touch-fps[data-touch-layout=icons] #mobile-controls :is(.mobile-button,.mobile-stick.fixed).touch-opacity,
+html.touch-fps[data-touch-layout=icons] #bonus-controls.touch-opacity { opacity:var(--touch-opacity) }
+
+html.touch-fps[data-touch-layout] #bonus-controls:not([hidden]) { gap:3px; pointer-events:none }
+html.touch-fps[data-touch-layout=icons] #bonus-controls:not([hidden]):not(.touch-custom) {
+  left:auto; right:var(--hud-right); top:auto; bottom:var(--bonus-bottom); transform:none;
+}
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls button {
+  --glyph-y:100%; --glyph-size:19px;
+  position:relative; flex:none; width:44px; height:44px; min-width:44px; min-height:44px; padding:0;
+  /* The dial is circular but a valid press can start anywhere in its full target. */
+  --bonus-fill:var(--dial-surface); --bonus-edge:var(--dial-edge);
+  border:0; border-radius:0; color:var(--dial-ink); box-shadow:none;
+  background:radial-gradient(circle closest-side,var(--bonus-fill) calc(100% - 1.5px),var(--bonus-edge) calc(100% - 1px),transparent 100%);
+  pointer-events:none;
+}
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls.touch-custom button { width:var(--touch-size); height:var(--touch-size) }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls button:enabled { pointer-events:auto }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls button::before { top:38% }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls button::after {
+  content:''; position:absolute; inset:2px; border-radius:50%;
+  background:conic-gradient(var(--bonus-color) var(--bonus-progress,0%),#718291 var(--bonus-progress,0%));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px)); pointer-events:none;
+}
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls button[data-state] .bonus-field {
+  position:absolute; inset:62% 0 auto; display:block; transform:none; padding:0; border:0;
+  background:transparent; color:inherit; text-shadow:none; box-shadow:none; pointer-events:none;
+  font:700 9px/1 var(--h-disp); letter-spacing:.025em; text-transform:uppercase; text-align:center;
+}
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls .bonus-field strong,
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls .bonus-field::after { display:none }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls [data-state=ready]:enabled { --bonus-fill:#173850; --bonus-edge:white }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls [data-state=active] { --bonus-fill:#143b32; --bonus-edge:#e4ffef }
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls [data-state=spent]::after,
+html.touch-fps[data-touch-layout][data-hud] #bonus-controls [data-state=ready]:disabled::after {
+  border:1.5px dashed var(--dial-edge); background:none; -webkit-mask:none; mask:none;
+}
+
+/* Passive plates and the crosshair never own a camera press. The solid stroke
+   around the crosshair keeps its original spread visible on bright geometry. */
+html.touch-fps[data-touch-layout] #hud #crosshair i { box-shadow:0 0 0 1px #11171e,0 0 2px 1px #11171e7d }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .bottom-hud { transform:none; pointer-events:none }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud :is(.vitals,.ammo) {
+  position:fixed; margin:0; min-width:0; pointer-events:none;
+  color:#f4f8fc; border:1px solid #aebcca!important; border-radius:5px!important;
+  background:rgb(13 23 34 / .9)!important; text-shadow:0 1px 1px #091017;
+}
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .vitals {
+  top:var(--vitals-top); left:var(--hud-left); right:auto; bottom:auto;
+  display:flex; align-items:center; gap:4px; width:var(--compact-map); height:28px; padding:3px 6px!important;
+}
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .vitals>strong { font-size:18px!important }
+html.touch-fps[data-touch-layout=icons] #hud .vitals .health-symbol { font-size:15px; color:#99e5bd }
+html.touch-fps[data-touch-layout=icons] #hud .vitals div { flex:1; min-width:0 }
+html.touch-fps[data-touch-layout=icons] #hud #health-caption { display:none }
+html.touch-fps[data-touch-layout=icons] #hud #armor { display:block; overflow:hidden; font:650 9px/1 var(--h-disp); letter-spacing:0; white-space:nowrap }
+html.touch-fps[data-touch-layout=icons] #hud :is(#health-meter,#armor-meter) { width:100%; height:2px; margin-top:1px }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo {
+  right:calc(var(--hud-right) + 146px); bottom:var(--bonus-bottom); top:auto; left:auto;
+  display:flex; flex-direction:column; justify-content:center; width:78px; max-width:78px; height:40px; padding:3px 6px!important;
+}
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo strong { font-size:20px!important }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo strong span { font-size:11px!important; color:#d5dfeb!important }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo>small { font:700 10px/1 var(--h-disp)!important; letter-spacing:.025em!important; color:#e4edf7!important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+/* The existing ammo field already names the equipped knife. */
+html.touch-fps[data-touch-layout=icons]:has(#mobile-controls:not(.mobile-dead) [data-attack=knife]) #hud .ammo>small { display:none }
+html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo #ammo-pips { margin:2px 0 0 }
+html.touch-fps[data-touch-layout=icons].hud-low-health #hud .vitals { border-bottom-color:#ff8c76!important }
+html.touch-fps[data-touch-layout=icons].hud-low-ammo #hud .ammo { border-bottom-color:#ffc57b!important }
+html.touch-fps[data-touch-layout=icons]:not(.hud-map-open) { --optional-top:calc(var(--vitals-top) + 33px) }
+html.touch-fps[data-touch-layout=icons].hud-map-open #hud .vitals { visibility:hidden }
+@media (orientation:landscape) and (max-height:400px) {
+  html.touch-fps[data-touch-layout=icons][data-hud] #hud #killfeed {
+    left:var(--hud-left); right:auto; top:calc(var(--vitals-top) + 32px); max-width:min(170px,24vw); align-items:flex-start;
+  }
+  html.touch-fps[data-touch-layout=icons]:has(#mobile-controls :is(.mobile-sneak,.mobile-drop,.mobile-inspect):not([hidden])) #hud #killfeed { top:calc(var(--optional-top) + 47px) }
+}
+@media (orientation:portrait) {
+  html.touch-fps[data-touch-layout=icons] { --vitals-top:calc(var(--more-top) + 4px) }
+  html.touch-fps[data-touch-layout=icons][data-hud] #mobile-controls #mobile-more { left:calc(var(--hud-left) + var(--compact-map) + 5px); top:var(--hud-top) }
+}
+
+@media (orientation:landscape) and (max-height:230px) {
+  html.touch-fps[data-touch-layout=icons] #bonus-controls:not([hidden]):not(.touch-custom) { right:calc(var(--hud-right) + 52px) }
+  html.touch-fps[data-touch-layout=icons][data-hud] #hud .ammo { right:calc(var(--hud-right) + 198px) }
+}
+html.touch-fps[data-touch-layout=legacy][data-hud] #mobile-controls :is(.mobile-weapon,.mobile-reload,.mobile-grenade-type) { border-radius:8px }

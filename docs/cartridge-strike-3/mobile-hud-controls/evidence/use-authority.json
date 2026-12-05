@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-05T02:02:51.803604+00:00",
+  "source": "a7ec44771b3f5c5d61a28bcf88bebd7453237be1",
+  "environment": "Isolated Raspberry Pi authority. The existing online arsenal and Classic room suites send ordinary inputs from independent Colyseus clients. The observer counts human actions and does not change inputs, simulation outcomes or network state.",
+  "suites": [
+    "two clients see equipped kits and smoke, pending class stays private through reconnect, respawn and paid Classic rematch",
+    "Classic economy, timed objectives, new lives, reserved seats and rematch",
+    "server BotControllers pick up, plant, defuse and lead a physical hostage"
+  ],
+  "counts": {
+    "classic": {
+      "plant-started": 3,
+      "plant-completed": 2,
+      "ineligibleInputs": 4,
+      "defuse-started": 4,
+      "defuse-completed": 1
+    },
+    "endless": {
+      "ineligibleInputs": 1,
+      "pickupWeapon-completed": 2
+    }
+  },
+  "actionsWithoutMatchingAvailability": 0,
+  "unavailableInputsAreSamplesNotDistinctPresses": true,
+  "command": "CS3_USE_OUTPUT=/tmp/cs3-use-proof node --import ./server/register-shared.mjs --import ./docs/cartridge-strike-3/mobile-hud-controls/evidence/use-authority-observer.mjs --test --test-concurrency=1 server/test/online-arsenal.test.mjs server/test/online-classic.test.mjs",
+  "reproduction": "Create the scratch output directory first. The observer writes one aggregate JSON object per worker process; the test process runs in an isolated local server, with earlier/equivalent local client and server contracts. See the preview release receipt for the published preview build identity."
+}

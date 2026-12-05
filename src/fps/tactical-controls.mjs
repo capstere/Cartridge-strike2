@@ -166,15 +166,14 @@ export class TacticalControls {
     const p = this.getGame()?.player, w = equippedDefinition(p);
     const trigger = this.mobile.root?.querySelector('[data-mobile-action="fire"]');
     if (!trigger) return;
-    const manual = w?.slot === 'grenade' || !!w?.projectile || (p?.weapon==='sniper' && this.settings.touchQuickShot);
-    // Auto-fire must not make grenades/rocket launchers impossible to use.
-    const direct = w?.slot === 'grenade' && this.directGrenadeActive?.();
-    const held = this.mobile.buttonPointers.size>0 && [...this.mobile.buttonPointers.values()].includes(trigger);
-    trigger.hidden = !held && (direct || (!!this.settings.mobileAutoFire && !manual));
+    trigger.hidden = !!this.directGrenadeActive?.();
     this.mobile.root.classList.toggle('manual-trigger-visible',!trigger.hidden);
-    const label = w?.slot === 'grenade' ? 'THROW' : w?.projectile ? 'LAUNCH' : 'FIRE';
-    if (trigger.textContent !== label) trigger.textContent = label;
-    trigger.setAttribute('aria-label', label === 'THROW' ? 'Throw selected grenade' : 'Fire');
+    const attack = p?.weapon==='knife' ? 'knife' : w?.slot==='grenade' ? 'throw' : w?.projectile ? 'launch' : 'fire';
+    if (trigger.dataset.attack!==attack) {
+      trigger.dataset.attack=attack;
+      trigger.textContent=attack==='knife'?'SWING':attack.toUpperCase();
+      trigger.setAttribute('aria-label', {knife:'Swing equipped knife',throw:'Throw selected grenade',launch:'Fire launcher',fire:'Fire'}[attack]);
+    }
   }
 
   lookScale(touch, yaw, pitch) {

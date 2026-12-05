@@ -7,16 +7,17 @@ import {GamepadControls} from './gamepad-controls.mjs';
 test('bonus labels distinguish locked, charged, spent and active at fixed ticks', () => {
   const state = createBonusState(), uav = BONUSES[0];
   state.progress = 2;
-  assert.deepEqual(bonusPresentation(state,uav,40),['locked','2/3']);
+  assert.deepEqual(bonusPresentation(state,uav,40),['locked','2/3',67]);
   state.earnedMask = 1;
-  assert.deepEqual(bonusPresentation(state,uav,40),['spent','Used']);
+  assert.deepEqual(bonusPresentation(state,uav,40),['spent','Used',0]);
   state.charges.uav = 1;
-  assert.deepEqual(bonusPresentation(state,uav,40),['ready','Ready']);
+  assert.deepEqual(bonusPresentation(state,uav,40),['ready','Ready',100]);
   state.charges.uav = 0;
   state.active = {id:'uav',startTick:40,endTick:940};
-  assert.deepEqual(bonusPresentation(state,uav,40),['active','15 s']);
-  assert.deepEqual(bonusPresentation(state,uav,939),['active','1 s']);
-  assert.deepEqual(bonusPresentation(state,uav,940),['spent','Used']);
+  assert.deepEqual(bonusPresentation(state,uav,40),['active','15 s',100]);
+  assert.deepEqual(bonusPresentation(state,uav,490),['active','8 s',50]);
+  assert.deepEqual(bonusPresentation(state,uav,939),['active','1 s',0]);
+  assert.deepEqual(bonusPresentation(state,uav,940),['spent','Used',0]);
 });
 test('stored bindings cannot duplicate a weapon, radio, inspect or another bonus', () => {
   for (const invalid of [null,['KeyZ','Digit1','KeyH'],['KeyH','KeyJ','KeyJ']]) {

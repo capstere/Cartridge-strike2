@@ -62,10 +62,10 @@ const renderBudget=new RenderBudget();
 const presentationPacer=new PresentationPacer();
 const minimapCache=new MinimapCache($('minimap'));
 const minimapPanel=$('minimap').closest('.map-panel');
-const settings={grenadeGuide:true,grenadeWarning:true,mobileAutoFire:!networkMode,sensitivity:.0022,volume:.55,reducedMotion:false,reducedFlash:true,difficulty:'casual',graphics:'standard',blood:'standard',mode:'classic',firefight:true,combatSounds:true,friendlyFire:true,wanderers:true,radioVoice:true,loadout:'smg'};
+const settings={grenadeGuide:true,grenadeWarning:true,mobileAutoFire:false,sensitivity:.0022,volume:.55,reducedMotion:false,reducedFlash:true,difficulty:'casual',graphics:'standard',blood:'standard',mode:'classic',firefight:true,combatSounds:true,friendlyFire:true,wanderers:true,radioVoice:true,loadout:'smg'};
 let storedSettings={};
 try{storedSettings=JSON.parse(localStorage.getItem('cartridge-settings')||'{}')||{};Object.assign(settings,storedSettings);}catch{}
-if(typeof settings.mobileAutoFire!=='boolean')settings.mobileAutoFire=!networkMode;
+settings.mobileAutoFire=settings.mobileAutoFire===true;
 if(touchDevice&&!Object.hasOwn(storedSettings,'graphics'))settings.graphics='low';
 normalizeTouchProfile(settings);
 for(const key of ['menuMusicVolume','announcementVolume'])settings[key]=Number.isFinite(settings[key])?Math.max(0,Math.min(1,settings[key])):1;
@@ -226,10 +226,11 @@ function showDeployment(now){
  if(mouseLookButton.textContent!==gestureLabel)mouseLookButton.textContent=gestureLabel;
  showMouseLook(needsTouchAudio || !!(during || active && !testMode) && !mobile.enabled && !gamepad.active && document.pointerLockElement!==$('game'));
 }
-let firePress=null;
-function recordFirePress(){
- if(!modal && !holdingDeployment() && !teamRadioOpen && game?.player?.alive && game.phase==='active'){
-   firePress ??= {yaw:yaw+(tactical.breathYaw||0),pitch:Math.max(-1.49,Math.min(1.49,pitch+(tactical.breathPitch||0))),weapon:game.player.weapon,life:game.player.lifeId,epoch:game.player.controlEpoch,round:game.state.round};
+let firePress=null, touchFirePress=false;
+function recordFirePress(fromTouch=false){
+ if(!firePress && !modal && !holdingDeployment() && !teamRadioOpen && game?.player?.alive && game.phase==='active'){
+   touchFirePress=fromTouch;
+   firePress= {yaw:yaw+(tactical.breathYaw||0),pitch:Math.max(-1.49,Math.min(1.49,pitch+(tactical.breathPitch||0))),weapon:game.player.weapon,life:game.player.lifeId,epoch:game.player.controlEpoch,round:game.state.round};
  }
 }
 const bonusHud = new BonusHud($('bonus-controls'),settings,requestBonus);
@@ -240,10 +241,22 @@ function requestBonus(slot) {
 }
 const grenadeButton=new DirectGrenadeButton(()=>game,()=>!modal && !teamRadioOpen && !holdingDeployment());
 const mobile=new MobileControls({
-  onGrenade(phase){if(phase==='press'){firePress=null;resetAutoAim();}grenadeButton.handle(phase);},
-  settings,onFirePress:recordFirePress,
+  onGrenade(phase){
+    if (phase!=='press') {grenadeButton.handle(phase);return;}
+    if (grenadeButton.blocksFire() || !(game?.player?.inventory[grenadeButton.type]>0)) return false;
+    grenadeButton.handle('press');
+    if (!grenadeButton.gesture?.accepted) {grenadeButton.handle('cancel');return false;}
+    firePress=null;resetAutoAim();return true;
+  },
+  directGrenadeActive:()=>grenadeButton.blocksFire(),
+  getInteractionTarget:()=>!modal && !teamRadioOpen && !holdingDeployment() ? focusHud?.interactionKey(game?.availableInteraction()) : null,
+  beginTouchUse:(key,hold)=>game.beginTouchUse(key,hold),
+  settings,onFirePress:()=>recordFirePress(true),
   scopeTrigger:phase=>tactical?.scopedTrigger(phase),
-  cancelThrow(){if (WEAPONS[game?.player?.weapon]?.slot==='grenade' && !modal && !holdingDeployment()) showPause();},
+  cancelThrow(){
+    if (touchFirePress) firePress=null;
+    if (WEAPONS[game?.player?.weapon]?.slot==='grenade' && !modal && !holdingDeployment()) showPause();
+  },
   onModeChange(touch) { settings.mobile = touch; clearInput(); },
   root:$('mobile-controls'),
   onLook(dx,dy){if(modal||teamRadioOpen||!game?.player?.alive)return;const k=settings.sensitivity*2.15*settings.touchLookSensitivity*(tactical?.lookScale(true,yaw,pitch)??1);const before=pitch;yaw-=dx*k;pitch=Math.max(-1.49,Math.min(1.49,pitch-dy*k*(settings.invertLookY?-1:1)));recoil.counter(pitch-before);},
@@ -270,7 +283,7 @@ focusHud=new FocusHud({
  getGrenadeType:()=>grenadeButton.type,canRadio:()=>!!networkSession?.canSendTeamComms(),
  onRadio:(unifiedApp||networkMode)?toggleTeamRadio:null,networkMode
 });
-applyTouchLayout(mobile.root,settings.touchLayout);
+applyTouchLayout(mobile.root,settings.touchLayout,settings.touchLayoutVersion);
 function selectTeamRadio(index){
  teamRadioSelection=(index+teamRadioChoices.length)%teamRadioChoices.length;
  const selected=teamRadioButtons.children[teamRadioSelection];
@@ -352,7 +365,7 @@ const menuMusicControls=$('menu-music-controls');
 function settingsPanel(target){
  const panel=$(target), focus=captureOptionsFocus(panel);
  const select=(key,values)=>`<select data-setting="${key}">${values.map(([value,label])=>`<option value="${value}" ${settings[key]===value?'selected':''}>${label}</option>`).join('')}</select>`;
- panel.innerHTML=`<label class="setting">Graphics ${select('graphics',[['standard','Standard'],['low','Low']])}</label><label class="setting">Blood ${select('blood',[['standard','Full'],['reduced','Reduced'],['off','Off']])}</label><label class="setting">Mouse sensitivity <input aria-label="Mouse sensitivity" data-setting="sensitivity" type="range" min="0.0006" max="0.006" step="0.0001" value="${settings.sensitivity}"></label><label class="setting">Volume <input aria-label="Volume" data-setting="volume" type="range" min="0" max="1" step="0.05" value="${settings.volume}"></label><label class="setting">Hit and elimination sounds <input data-setting="combatSounds" type="checkbox" ${settings.combatSounds?'checked':''}></label><label class="setting">Radio voices <input data-setting="radioVoice" type="checkbox" ${settings.radioVoice?'checked':''}></label><label class="setting">Reduced motion <input data-setting="reducedMotion" type="checkbox" ${settings.reducedMotion?'checked':''}></label><label class="setting">Reduced flash and ringing <input data-setting="reducedFlash" type="checkbox" ${settings.reducedFlash?'checked':''}></label>${(mobile.touchCapable || mobile.enabled)?`<label class="setting">Mobile auto-fire <input aria-label="Mobile auto-fire" data-setting="mobileAutoFire" type="checkbox" ${settings.mobileAutoFire?'checked':''}></label><p class="setting-note" data-mobile-fire-note>Fire when the reticle settles on a visible opponent. Turn off to use the Fire button. Grenades and rockets always use manual fire.</p>`:''}`;
+ panel.innerHTML=`<label class="setting">Graphics ${select('graphics',[['standard','Standard'],['low','Low']])}</label><label class="setting">Blood ${select('blood',[['standard','Full'],['reduced','Reduced'],['off','Off']])}</label><label class="setting">Mouse sensitivity <input aria-label="Mouse sensitivity" data-setting="sensitivity" type="range" min="0.0006" max="0.006" step="0.0001" value="${settings.sensitivity}"></label><label class="setting">Volume <input aria-label="Volume" data-setting="volume" type="range" min="0" max="1" step="0.05" value="${settings.volume}"></label><label class="setting">Hit and elimination sounds <input data-setting="combatSounds" type="checkbox" ${settings.combatSounds?'checked':''}></label><label class="setting">Radio voices <input data-setting="radioVoice" type="checkbox" ${settings.radioVoice?'checked':''}></label><label class="setting">Reduced motion <input data-setting="reducedMotion" type="checkbox" ${settings.reducedMotion?'checked':''}></label><label class="setting">Reduced flash and ringing <input data-setting="reducedFlash" type="checkbox" ${settings.reducedFlash?'checked':''}></label>${(mobile.touchCapable || mobile.enabled)?`<label class="setting">Mobile auto-fire <input aria-label="Mobile auto-fire" data-setting="mobileAutoFire" type="checkbox" ${settings.mobileAutoFire?'checked':''}></label><p class="setting-note" data-mobile-fire-note>Automatically fire at an eligible target. You can still press Fire to attack and drag to aim.</p>`:''}`;
  bonusHud.settings(panel,settings,saveSettings);
  panel.insertAdjacentHTML('beforeend',tactical.settingsMarkup()+grenadeSettingsMarkup(settings)+focusHudSettings(settings)+touchSettingsMarkup(settings)+displaySettingsMarkup(settings));
  if(canOfferInstall())panel.insertAdjacentHTML('beforeend','<button type="button" data-install-game>Install game</button><p class="setting-note" data-install-note role="status"></p>');
@@ -374,7 +387,7 @@ function settingsPanel(target){
      const output=input.parentElement.querySelector('output');if(output)output.value=String(settings[key]);
    }
    for(const help of document.querySelectorAll('[data-touch-help]'))help.textContent=touchHelp(settings);
-   if(key==='mobileAutoFire'){storedSettings.mobileAutoFire=settings.mobileAutoFire;mobile.setAutoFire(settings.mobileAutoFire);tactical.syncTrigger();resetAutoAim();}
+   if(key==='mobileAutoFire'){mobile.setAutoFire(settings.mobileAutoFire);tactical.syncTrigger();resetAutoAim();}
    saveSettings();
    if(key==='touchMode'){
      settingsPanel(target);
@@ -592,10 +605,8 @@ async function joinInternalRoom(options,status){
  if(attempt!==internalAttempt||pageDisposed)throw Error('Join cancelled.');
  if(!soloBeforeRoom){
   soloBeforeRoom={world,game,team,labels:sessionLabels.map(([selector])=>document.querySelector(selector).textContent),
-   buyLabel:document.querySelector('[data-mobile-action="buy"]').getAttribute('aria-label'),mapLabel:$('minimap').getAttribute('aria-label'),
-   autoFire:settings.mobileAutoFire};
+   buyLabel:document.querySelector('[data-mobile-action="buy"]').getAttribute('aria-label'),mapLabel:$('minimap').getAttribute('aria-label')};
   for(const [selector,label] of sessionLabels){if(label)document.querySelector(selector).textContent=label;}
-  if(!Object.hasOwn(storedSettings,'mobileAutoFire')){settings.mobileAutoFire=false;mobile.setAutoFire(false);}
  }
  networkMode=internetMode=true;familyRoomLink=!!options.family;
  document.documentElement.classList.add('network-session-ui');focusHud.networkMode=true;
@@ -620,7 +631,6 @@ function cancelInternalRoom(){
  sessionLabels.forEach(([selector],index)=>{document.querySelector(selector).textContent=saved.labels[index];});
  document.querySelector('[data-mobile-action="buy"]').setAttribute('aria-label',saved.buyLabel);
  $('minimap').setAttribute('aria-label',saved.mapLabel);
- if(!Object.hasOwn(storedSettings,'mobileAutoFire')){settings.mobileAutoFire=saved.autoFire;mobile.setAutoFire(settings.mobileAutoFire);}
  syncKeyboardHelp();setPrivateCharacterActors(privateCharacterDraft?[team+'-0']:[]);
  $('menu').hidden=false;restoringSolo=true;$('start').disabled=true;
  const restore=async()=>{
@@ -840,7 +850,9 @@ function updateHud(){bonusHud.update(game, !!modal || radioOpen || teamRadioOpen
    setText('bomb-status',isEndless(game)?`FRIENDLY FIRE ${game.config.friendlyFire?'ON':'OFF'} · Z RADIO`:bombStatus);
    setText('hostage-status',isEndless(game)?'Free play · leave at any time':`HOSTAGES ${rescued}/2 · ${s.hostages.filter(h=>h.alive===false).length} dead`);
  }
- const prompt=p.alive&&s.phase==='active'?game.prompt(p):'';$('prompt').hidden=!prompt;setText('prompt-text',prompt);const action=p.action;const progress=action?Math.max(0,Math.min(1,(s.time-action.start)/(action.duration||1))):0;$('action-progress').style.width=`${progress*100}%`;$('prompt').querySelector('.progress').hidden=!action;
+ const interaction=p.alive && s.phase==='active' ? game.availableInteraction(p) : null;
+ const prompt=interaction ? game.interactionPrompt(interaction,mobile.enabled) : '';
+ $('prompt').hidden=!prompt;setText('prompt-text',prompt);const action=p.action;const progress=action?Math.max(0,Math.min(1,(s.time-action.start)/(action.duration||1))):0;$('action-progress').style.width=`${progress*100}%`;$('prompt').querySelector('.progress').hidden=!action;
  mobile.show(!modal&&game.phase!=='menu'&&game.phase!=='match',p.alive);$('crosshair').classList.toggle('auto-target',!!autoFireTarget&&mobile.enabled&&settings.mobileAutoFire);
  const inventory=p.inventory;const slots=[['1',inventory.primary?.id],['2',inventory.pistol?.id],['3','knife'],['4',['smoke','flash','he'].filter(k=>inventory[k]>0).join('/')],['5',b.carrierId===p.id?'bomb':null]];setHtml('weapon-slots',slots.map(([num,id])=>`<span class="${id===p.weapon||(num==='4'&&['smoke','flash','he'].includes(p.weapon))?'selected':''}"><b>${num}</b>${id?(WEAPONS[id]?.name?.replace(' Analyst','').replace(' Counter','')||'Grenades'):'—'}</span>`).join(''));
  $('spawn-protection').hidden=!p.alive||!(p.spawnProtectedUntil>s.time);if(networkSession)updateTeamRadio();else if(s.time>radioUntil)$('radio-caption').textContent='';$('spectate').hidden=p.alive;$('death-restart').hidden=$('mobile-death-restart').hidden=!canRestartAfterDeath();setText('respawn-status',isEndless(game)?`RESPAWN IN ${Math.max(0,(p.respawnAt||s.time)-s.time).toFixed(1)} s`:(mobile.enabled||gamepad.active?'You return next round':'← → Switch teammate · You return next round'));if(!p.alive){$('spectate').querySelector('span').textContent=`SPECTATING ${view.name}`;const c=p.deathCause;setText('death-cause',c?`${c.sourceName||'Explosion'} · ${WEAPONS[c.weapon]?.name||c.weapon||'Damage'}`:'You were eliminated.');}$('round-result').hidden=s.phase!=='result';if(s.phase==='result'){$('result-title').dataset.winner=s.result.winner||'';setText('result-title',s.result.winner?`${TEAMS[s.result.winner]} win`:'Round draw');setText('result-reason',roundReasons[s.result.reason]||s.result.reason);}
@@ -883,7 +895,7 @@ function updateHud(){bonusHud.update(game, !!modal || radioOpen || teamRadioOpen
    }
  }
  if(holdingDeployment()){setText('phase','DEPLOYING');setText('reload-text','');$('prompt').hidden=true;$('spawn-protection').hidden=true;}
- if(board)scoreboard();minimap();setText('perf',`${renderer.stats.fps} FPS`);focusHud.update();
+ if(board)scoreboard();minimap();setText('perf',`${renderer.stats.fps} FPS`);focusHud.update(interaction);
 }
 function input(dt=1/60){
  if(replayFrame)return {};
@@ -915,7 +927,7 @@ function input(dt=1/60){
  const aimYaw=yaw+scope.yaw, aimPitch=Math.max(-1.49,Math.min(1.49,pitch+scope.pitch));
  const directGrenade=grenadeButton.blocksFire();
  let autoFire=false;autoFireTarget=null;
- if(!directGrenade&&mobile.enabled&&settings.mobileAutoFire&&!(settings.touchQuickShot&&game.player.weapon==='sniper')&&!focusHud?.expanded&&!fire&&!touch?.fire&&!pad?.fire&&game.phase==='active'){
+ if(!directGrenade&&mobile.enabled&&settings.mobileAutoFire&&!(settings.touchQuickShot&&game.player.weapon==='sniper')&&!focusHud?.expanded&&!firePress&&!fire&&!touch?.fire&&!pad?.fire&&game.phase==='active'){
    const target=game.reticleTarget(game.player,aimYaw,aimPitch);
    if(target){
      autoFireTarget=target.id;
@@ -939,7 +951,8 @@ function input(dt=1/60){
    sneak:keyboard.held('sneak')||!!touch?.sneak,
    fire:!directGrenade && (fire||!!touch?.fire||!!pad?.fire||autoFire),
    aim:tactical.wanted||tactical.padAim,autoFire,
-   interact:keyboard.held('interact')||!!touch?.interact||!!pad?.interact,
+   interact:keyboard.held('interact')||!!pad?.interact,
+   touchUse:touch?.touchUse,
    yaw:aimYaw,pitch:aimPitch
  };
 }

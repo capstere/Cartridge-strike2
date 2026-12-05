@@ -21,10 +21,11 @@ export function normalizeTouchProfile(settings) {
 
 export function touchHelp(settings) {
   const run=settings.touchRun==='stick'?'Push the stick past its ring to run.':'Tap Run and move forward. Lift the stick to stop.';
-  const fire=settings.mobileAutoFire?'Auto-fire follows a visible target.':'Hold Fire and drag to keep looking.';
+  const fire='Hold Fire and drag to aim. With the knife equipped, tap the same button to swing.'+
+    (settings.mobileAutoFire?' Auto-fire also attacks eligible targets.':'');
   const double=settings.touchDoubleAim?' Double-tap the look area to toggle aim.':'';
   const scope=settings.touchQuickShot?' With the scout rifle, hold Fire to scope, drag to aim and release to shoot.':'';
-  return run+' Press Crouch while running to slide. '+fire+' Tap Aim to toggle, or hold it for temporary aim.'+double+scope+' Hold GREN. to prepare a grenade and release to throw. Tap TYPE to change grenades.';
+  return run+' Press Crouch while running to slide. '+fire+' Tap Aim to toggle, or hold it for temporary aim.'+double+scope+' Hold Grenade and release to throw. Tap Grenade type to change grenades.';
 }
 
 export function touchSettingsMarkup(settings) {

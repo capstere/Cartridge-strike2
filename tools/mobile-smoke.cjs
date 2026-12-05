@@ -87,14 +87,14 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     assert.equal(state.graphics, 'low', 'Fresh mobile visits should start with low graphics');
     assert.ok(state.pixelRatio <= 0.8, 'Mobile should cap GPU pixel ratio');
     assert.equal(state.pointerLocks, 0, 'Touch start must never invoke pointer lock');
-    assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), false,
-      'Riposte-style auto-trigger should hide the manual fire button by default');
+    assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), true,
+      'Fresh touch controls expose the manual fire button');
     await page.locator('[data-mobile-action=pause]').tap();
     await page.locator('#pause-options').tap();
     const controlsCategory = page.locator('#pause-settings [data-options-category=controls]');
     await controlsCategory.tap();
     const autoSetting = page.locator('#pause [data-setting=mobileAutoFire]');
-    assert.equal(await autoSetting.isChecked(), true, 'Auto-fire setting defaults to enabled');
+    assert.equal(await autoSetting.isChecked(), false, 'Fresh touch controls default to manual fire');
     await autoSetting.uncheck();
     await page.locator('#pause-options-back').tap();
     await page.locator('#resume').tap();
@@ -169,8 +169,8 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     await autoSetting.check();
     await page.locator('#pause-options-back').tap();
     await page.locator('#resume').tap();
-    assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), false,
-      'Auto-fire setting should hide manual trigger again');
+    assert.equal(await page.locator('[data-mobile-action=fire]').isVisible(), true,
+      'Optional auto-fire keeps the manual trigger available');
     const autoOutcome = await page.evaluate(() => {
       const g = __fps.game, p = g.player;
       g.state.phase = 'active';
@@ -203,7 +203,7 @@ async function openOriginal(browser, mobile, mode = 'classic') {
     assert.equal((await page.evaluate(() => window.__pointerLockAttempts)), 0,
       'Resume must not attempt unsupported pointer lock');
 
-    console.log('MOBILE PASS: auto-fire default, aim target, repeated pistol shots, manual opt-out, recoil, dual-touch, pause/resume', state);
+    console.log('MOBILE PASS: manual default, aim target, repeated automatic pistol shots, manual override, recoil, dual-touch, pause/resume', state);
     await mobileCtx.close();
 
     const { context: desktopCtx, page: desktop, state: desktopState } = await openOriginal(browser, false, 'endless');

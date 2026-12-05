@@ -356,6 +356,7 @@ export class NetworkSession {
     if(this.closed)throw this.problem instanceof Error ? this.problem : Error(this.problem||'Room closed before spawn.');
   }
   resetWorldBindings(){
+    this.cancelTouchUse();
     this.replay.reset();this.progression=null;this.rewardSerial=0;
     this.prediction?.dispose();
     this.prediction=null;
@@ -470,6 +471,7 @@ export class NetworkSession {
       this.replay.reset();this.rewardSerial=0;
       if(this.progression?.matchId!==state.matchId)this.progression=null;
     }
+    if(newMatch||newPhase||newRound||modeChanged)this.cancelTouchUse();
     if(newMatch||newRound||modeChanged){
       this.events=[];
       this.clearTeamComms();
@@ -606,6 +608,7 @@ export class NetworkSession {
     if(this.cosmeticWeapon!==self.weapon){this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;this.nextCosmetic=0;this.cosmeticWeapon=self.weapon;}
     const newLife=self.lifeId!==this.lifeId;
     if(newLife||self.alive!==this.alive||self.controlEpoch!==this.controlEpoch){
+      this.cancelTouchUse();
       this.directGrenadeIntent=null;
       const newConnection=self.controlEpoch!==this.controlEpoch;this.controlEpoch=self.controlEpoch;
       this.lifeId=self.lifeId;this.alive=self.alive;this.metrics.resets++;
@@ -684,6 +687,10 @@ export class NetworkSession {
     }
     this.events=this.events.slice(-128);
   }
+  cancelTouchUse(){
+    this.sentTouchUse=null;
+    if (this.view.touchUse) this.view.cancelTouchUse();
+  }
   advanceFrame(now,controls={}){
     if(this.closed||this.connectionState==='reconnecting'||!this.predict||!this.prediction)return;
     const steps=Math.min(6,this.predict.tick(now)),state=this.room.state,self=state.actors.get(this.localPlayerId);
@@ -697,19 +704,28 @@ export class NetworkSession {
       this.jumpEdge ||= controls.jumpEdge ?? (!!controls.jump && !this.jumpDown);
       if(controls.crouchEdge)this.crouchEdge=true;
       if(controls.firePress)this.firePress ??= controls.firePress;
-    }else{this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;}
+    }else{this.cancelTouchUse();this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;}
     this.jumpDown=!!controls.jump;
     for(let i=0;i<steps;i++){
       if(state.phase!=='active'||!this.enabled||!self.alive||stale)break;
       const data=this.input.data;
+      const actor=this.prediction.world.actor;
+      const touch=controls.touchUse;
+      // The protocol carries a button level. Put a release on the wire between
+      // distinct fingers even if they tapped on consecutive prediction ticks.
+      const needsRelease=this.sentTouchUse && this.sentTouchUse!==touch;
+      const touchActive=touch?.active && !needsRelease && this.view.sampleTouchUse(touch,{
+        ...this.view.player,x:actor.x,y:actor.y,z:actor.z,height:actor.height,onGround:actor.onGround,moving:actor.moving,
+      });
+      this.sentTouchUse=touchActive ? touch : null;
       Object.assign(data,{lifeId:self.lifeId,controlEpoch:self.controlEpoch,sampleTick:state.tick,fireId:this.fireId,reloadId:this.reloadId,
         forward:controls.forward||0,strafe:controls.strafe||0,yaw:wrapYaw(controls.yaw??self.yaw),pitch:controls.pitch??self.pitch,
         holdThrow:throwing && stocked && !!controls.fire && !controls.autoFire,jump:!!controls.jump,jumpEdge:!!this.jumpEdge,crouch:!!controls.crouch,crouchEdge:!!this.crouchEdge,sneak:!!controls.sneak,sprint:!!controls.sprint,
-        fireEdge:!!weapon && !!this.firePress,shotYaw:wrapYaw(this.firePress?.yaw??0),shotPitch:this.firePress?.pitch??0,interact:!!controls.interact,aim:!!controls.aim,fire:!!weapon && !!controls.fire});
+        fireEdge:!!weapon && !!this.firePress,shotYaw:wrapYaw(this.firePress?.yaw??0),shotPitch:this.firePress?.pitch??0,interact:!!controls.interact || !!touchActive,touchUseTarget:touchActive ? touch.key : '',aim:!!controls.aim,fire:!!weapon && !!controls.fire});
       const time=this.prediction.world.game.state.time;
       const shotReady=!!weapon && (!self.handling?.waitTriggerRelease || data.fireEdge) && !self.handling?.cartridgeStart && (state.mode!=='classic'||state.roundPhase==='active')&&time+1e-8>=Math.max(this.nextCosmetic,self.nextShot)&&
         stocked && !self.reloadUntil && !(self.handling?.boltUntil>time) && !(self.handling?.equipUntil>time);
-      const actor=this.prediction.world.actor,shouldered=rushReady(actor);
+      const shouldered=rushReady(actor);
       if(data.fireEdge)data.fire=true;
       if(controls.autoFire && !data.fireEdge){
         // Auto-trigger is local input intent, never a new server privilege.
@@ -787,6 +803,7 @@ export class NetworkSession {
     enabled=!!enabled && this.connectionState!=='reconnecting';
     const generation=[this.localPlayerId,this.matchId,this.matchPhase,this.lifeId,this.controlEpoch].join('/');
     if(this.enabled===enabled && this.lastControlGeneration===generation)return;
+    this.cancelTouchUse();
     this.lastControlGeneration=generation;
     if(!enabled)this.directGrenadeIntent=null;
     this.jumpEdge=false;this.crouchEdge=false;this.firePress=null;this.pendingCosmetic=null;
@@ -812,6 +829,7 @@ export class NetworkSession {
   }
   beginReconnect(){
     if(this.closed||this.connectionState==='reconnecting')return;
+    this.cancelTouchUse();
     if(this.loadingRevision&&this.pendingKit){
       // A server-confirmed seat can reconnect while loading the host's next
       // map. Its private reply might have been lost with the old transport.
@@ -839,7 +857,7 @@ export class NetworkSession {
     if(this.closed)return;this.problem=message;this.dispose();this.onDisconnect(message);
   }
   dispose(leave=true){
-    if(this.closed)return;this.closed=true;this.lobbyPreparation?.abort();this.connectionState='disconnected';
+    if(this.closed)return;this.cancelTouchUse();this.closed=true;this.lobbyPreparation?.abort();this.connectionState='disconnected';
     this.replay.reset();this.progression=null;
     clearTimeout(this.reconnectTimer);this.reconnectTimer=null;
     clearInterval(this.watchdog);this.watchdog=null;clearTimeout(this.joinTimer);this.joinTimer=null;this.joinAbort?.abort();this.mapAbort?.abort();
