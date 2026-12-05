@@ -136,6 +136,11 @@ export class Renderer{
   if(d.contact)d.contact.visible=false;
   return animateCorpse(model,a,time,d.fall);
  }
+ viewKnifeSwingAt(actor,localPlayer){
+  if(actor.id===localPlayer?.id)return knifeSwingAt(this,actor);
+  const model=this.actors.get(actor.id);
+  return model?knifeSwingAt(model.userData,actor):-Infinity;
+ }
  weaponEjection(actor){
   const local=actor.id===this.viewActorId, model=local?this.weaponModel:this.actors.get(actor.id)?.userData.weaponModel;
   if(!model||model.userData.id!==actor.weapon||!model.userData.eject)return null;
@@ -259,7 +264,7 @@ export class Renderer{
    this.wallTarget=hit?Math.max(0,Math.min(1,(.62-hit.distance)/.35)):0;
  }
  this.wallAmount=(this.wallAmount||0)+((this.wallTarget||0)-(this.wallAmount||0))*(1-Math.exp(-14*dt));
- if(this.weaponModel){syncActorWeaponFittings(this.weaponModel,p);if(p.outfitId)setNetworkOutfit(p.id,p.outfitId);syncWeaponAppearance(this.weaponModel,privateCharacterAppearance(p.id,p.team,this.operatorViewProfiles));this.recoil*=Math.exp(-dt*18);const pose=animateWeapon(this.weaponModel,p,t,dt,{inspecting:Number.isFinite(this.inspectAt)&&t>=this.inspectAt&&t<this.inspectUntil,nearWall:this.wallAmount,reducedMotion:this.settings.reducedMotion,recoil:this.recoil,shotAt:this.shotAt??-Infinity,switchAt:this.switchAt,throwAt:this.throwAt??-Infinity,swingAt:knifeSwingAt(this,p)});this.weaponModel.visible=p.alive!==false&&s.phase!=='menu'&&!(p.weapon==='sniper'&&p.aimAmount>.92);this.muzzle.visible=this.weaponModel.visible&&t<(this.muzzleUntil||0);this.weaponModel.updateMatrixWorld(true);const muzzle=pose?.muzzle||this.weaponModel.userData.muzzle||new THREE.Vector3(0,.08,-.4);this.muzzle.position.copy(pose?.muzzle||this.weaponModel.localToWorld(muzzle.clone()));this.muzzle.rotation.z=t*83;}
+ if(this.weaponModel){syncActorWeaponFittings(this.weaponModel,p);if(p.outfitId)setNetworkOutfit(p.id,p.outfitId);syncWeaponAppearance(this.weaponModel,privateCharacterAppearance(p.id,p.team,this.operatorViewProfiles));this.recoil*=Math.exp(-dt*18);const pose=animateWeapon(this.weaponModel,p,t,dt,{inspecting:Number.isFinite(this.inspectAt)&&t>=this.inspectAt&&t<this.inspectUntil,nearWall:this.wallAmount,reducedMotion:this.settings.reducedMotion,recoil:this.recoil,shotAt:this.shotAt??-Infinity,switchAt:this.switchAt,throwAt:this.throwAt??-Infinity,swingAt:this.viewKnifeSwingAt(p,game.player)});this.weaponModel.visible=p.alive!==false&&s.phase!=='menu'&&!(p.weapon==='sniper'&&p.aimAmount>.92);this.muzzle.visible=this.weaponModel.visible&&t<(this.muzzleUntil||0);this.weaponModel.updateMatrixWorld(true);const muzzle=pose?.muzzle||this.weaponModel.userData.muzzle||new THREE.Vector3(0,.08,-.4);this.muzzle.position.copy(pose?.muzzle||this.weaponModel.localToWorld(muzzle.clone()));this.muzzle.rotation.z=t*83;}
  this.updateLaser(p,s.phase);
  this.facilityScene?.update(this.camera);this.renderer.info.reset();this.renderer.autoClear=true;this.renderer.render(this.scene,this.camera);if(this.weaponModel?.visible){this.renderer.autoClear=false;this.renderer.clearDepth();this.renderer.render(this.viewScene,this.viewCamera);}this.stats.drawCalls=this.renderer.info.render.calls;this.stats.triangles=this.renderer.info.render.triangles;const now=performance.now();this.stats.fps=this.frameTimes.push(now-this.lastFrame);this.stats.resolutionScale=this.resScale;this.stats.pixelRatio=this.renderer.getPixelRatio();this.lastFrame=now;
  }
