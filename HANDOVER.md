@@ -10,6 +10,14 @@ The canonical site passed returning-account sign-in and Solo. Family, Create and
 
 Pi Chromium covered emulated touch and desktop rendering. Physical iPhone, Android and controller use, subjective listening and off-device recovery still need human or separate-device testing.
 
+## #99 phone preview — awaiting Jesper’s iPhone
+
+The isolated Pi preview serves `bb9408e6462bc4e142c80baa559e7f3fe0588d32`, client/server build `aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f`, protocol 27, from `cs3/99-contextual-icon-hud`. [Play the preview](https://cables-glory-criterion-circus.trycloudflare.com/play/fps/) · [Open draft PR #101](https://github.com/capstere/Cartridge-strike2/pull/101) · [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99)
+
+USE follows executable actions in Solo and multiplayer. New mobile profiles start with manual FIRE. WEAPON cycles to the knife, with a blade icon on the same attack control. The editor preserves old layouts and lets players explicitly adopt the new default. The public two-client game, normal navigation, touch gestures, saved profiles, Chromium and WebKit checks passed. The preview has its own accounts and family room. Its two user services are enabled. The evidence page records the temporary tunnel’s lifetime and restart procedure. [Before/after captures, service receipts and review](https://github.com/capstere/Cartridge-strike2/blob/c8c5c58c8a5ee809aca4293e919033c6edab433a/docs/cartridge-strike-3/mobile-hud-controls/preview-evidence/README.md)
+
+**Next step** — Jesper tests FIRE drag, fresh press, contrast, Safari with its bars and Home indicator, and an existing layout on his physical iPhone. The issue and PR stay open for that feedback. Record the device, iOS/Safari and those five results before stage 4. [Phone test card](https://github.com/capstere/Cartridge-strike2/blob/bb9408e6462bc4e142c80baa559e7f3fe0588d32/docs/cartridge-strike-3/mobile-hud-controls/IPHONE_TEST.md)
+
 ## Previous production — issue #96 lighter mobile HUD
 
 [Play Cartridge-Strike 3](https://cs2.capstere.com/play/fps/) · [Production verification](docs/cartridge-strike-3/mobile-hud-light/production.json) · [Family room](https://cs2.capstere.com/room/JESPERS-ROOM) · [Legacy save transfer](https://capstere.github.io/Cartridge-strike2/fps/)
@@ -27,10 +35,6 @@ The canonical HTML, HUD assets and running authority matched the reviewed build.
 Guest Solo checks exercised Clean and Full, both minimap views, conditional FIRE, a saved touch layout and the reviewed gesture and bonus cases in Pi Chromium touch emulation. Physical iPhone/Android readability and touch feel, native iOS scaling and safe areas, and subjective sound and gameplay feel remain unverified for this release. [Matched before/after frames](docs/cartridge-strike-3/mobile-hud-light/evidence/README.md) · [Independent review](docs/cartridge-strike-3/mobile-hud-light/merge-review.json)
 
 The pinned manager waited for zero players and rooms, including reconnect reservations. A fresh private backup restored #89 for a two-client rehearsal. Public checks preserved account data, progression, loadouts and family settings. A scheduled health check returned HTTP 200 from both the authority and tunnel. Off-device recovery remains untested. [Rollback procedure](docs/cartridge-strike-3/BACKUP_AND_ROLLBACK.md) · [#89 production history](docs/cartridge-strike-3/follow-up-89/production.json)
-
-## Next assignment — #99 playable touch HUD preview
-
-Start #99 from current main in its own worktree. The owner selected manual-first FIRE and contextual USE (1A and 2A). Deliver the USE fix and a playable icon layout with a separate URL, before/after evidence and the five-point iPhone test. Keep the issue and PR open for Jesper's physical iPhone feedback. [Night assignment](docs/cartridge-strike-3/NIGHT_RUN_2026-12-05.md) · [Plan](docs/cartridge-strike-3/mobile-hud-controls/PLAN.md) · [Acceptance checks](docs/cartridge-strike-3/mobile-hud-controls/ACCEPTANCE.md)
 
 ## Issue #89 implementation and owner acceptance
 

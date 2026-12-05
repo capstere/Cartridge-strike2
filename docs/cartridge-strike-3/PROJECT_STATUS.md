@@ -8,6 +8,14 @@ The canonical site passed returning-account sign-in and Solo. Family, Create and
 
 Pi Chromium covered emulated touch and desktop rendering. Physical iPhone, Android and controller use, subjective listening and off-device recovery still need human or separate-device testing.
 
+## #99 phone preview — awaiting Jesper’s iPhone
+
+The isolated Pi preview serves `bb9408e6462bc4e142c80baa559e7f3fe0588d32`, client/server build `aef71ddef4e7b60e874b2a725cdec0233080c19edb77ec53747a8e381c245a1f`, protocol 27, from `cs3/99-contextual-icon-hud`. [Play the preview](https://cables-glory-criterion-circus.trycloudflare.com/play/fps/) · [Open draft PR #101](https://github.com/capstere/Cartridge-strike2/pull/101) · [Issue #99](https://github.com/capstere/Cartridge-strike2/issues/99)
+
+USE follows executable actions in Solo and multiplayer. New mobile profiles start with manual FIRE. WEAPON cycles to the knife, with a blade icon on the same attack control. The editor preserves old layouts and lets players explicitly adopt the new default. The public two-client game, normal navigation, touch gestures, saved profiles, Chromium and WebKit checks passed. The preview has its own accounts and family room. Its two user services are enabled. The evidence page records the temporary tunnel’s lifetime and restart procedure. [Before/after captures, service receipts and review](https://github.com/capstere/Cartridge-strike2/blob/c8c5c58c8a5ee809aca4293e919033c6edab433a/docs/cartridge-strike-3/mobile-hud-controls/preview-evidence/README.md)
+
+**Next step** — Jesper tests FIRE drag, fresh press, contrast, Safari with its bars and Home indicator, and an existing layout on his physical iPhone. The issue and PR stay open for that feedback. Record the device, iOS/Safari and those five results before stage 4. [Phone test card](https://github.com/capstere/Cartridge-strike2/blob/bb9408e6462bc4e142c80baa559e7f3fe0588d32/docs/cartridge-strike-3/mobile-hud-controls/IPHONE_TEST.md)
+
 ## Previous Pi release — issue #96 lighter mobile HUD
 
 The Pi runs the [PR #97 merge](https://github.com/capstere/Cartridge-strike2/pull/97) at `b010ddd6dd9c2d658db0dd4caea904c23da5c244`. Public HTML, HUD CSS and modules, and the authority agree on build `ee299eb268f8894b1e8ec73fa595f9c234ed27c5811e924b33f5dd273600018c`, protocol 26. The manager verified public gameplay on 3 December 2026 at 23:16 UTC (4 December at 00:16 CET). All 17 applicable final PR checks passed, and the merge and preflight main passed their push workflows. [Play](https://cs2.capstere.com/play/fps/) · [Production receipt](mobile-hud-light/production.json) · [Merge review](mobile-hud-light/merge-review.json)
@@ -15,10 +23,6 @@ The Pi runs the [PR #97 merge](https://github.com/capstere/Cartridge-strike2/pul
 Production checks covered a normal upgrade of a previously used browser with saved settings, returning-account Solo and three room flows, retained seats and sockets, signed-in Leave, two-client movement/fire/reload and the mobile HUD in Chromium touch emulation. A natural health timer recorded HTTP 200 for both probes. Physical handset input, readability, native iOS text scaling and safe areas, and subjective game and audio feel remain open. [Input and image evidence](mobile-hud-light/README.md)
 
 The immediate rollback is #89 at `fd9c254da32a5a70ddb41cd178783083ba8278c6`, build `2c9cd768`, protocol 26. Its two-client recovery rehearsal used a fresh schema-5 backup on the Pi. The final state comparison covered accounts, progression, loadouts, family settings and service configuration. #88 remains installed as older recovery. [Rollback procedure](BACKUP_AND_ROLLBACK.md)
-
-## Next assignment — #99 playable touch HUD preview
-
-Start #99 from current main in its own worktree. The owner selected manual-first FIRE and contextual USE (1A and 2A). Deliver the USE fix and a playable icon layout with a separate URL, before/after evidence and the five-point iPhone test. Keep the issue and PR open for Jesper's physical iPhone feedback. [Night assignment](NIGHT_RUN_2026-12-05.md) · [Plan](mobile-hud-controls/PLAN.md) · [Acceptance checks](mobile-hud-controls/ACCEPTANCE.md)
 
 ## Previous Pi release — issue #89
 
