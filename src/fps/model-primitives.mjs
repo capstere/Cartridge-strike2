@@ -3,7 +3,8 @@ import {donorWeapons,buildDonorParts,disposeDonorPalette} from './riposte-models
 import {CARTRIDGE} from './grenade-physics.mjs';
 import { createThrowableCartridge, disposeThrowableCartridges } from './throwable-cartridge.mjs';
 import {buildBazookaParts} from './action-models.mjs';
-import {fitPresentationHands, poseViewHands, refitViewArms, disposePresentationHands} from './presentation-hands.mjs';
+import {knifeBladeGeometry} from './knife-presentation.mjs';
+import {fitPresentationHands, poseViewHands, poseEquippedKnife, refitViewArms, disposePresentationHands} from './presentation-hands.mjs';
 import {envelope, reloadIsEmpty, reloadPhase} from './strike-kit-timing.mjs';
 // Original Cartridge Strike models. No Valve art or downloaded character assets.
 // All dimensions are metres; cosmetic meshes never participate in gameplay RNG,
@@ -348,13 +349,21 @@ function rifle(root, id, p) {
 
 function knife(root, p) {
   const body = group(root, 'knife');
-  profile(body, [[-.045, .019], [-.34, .019], [-.40, -.012], [-.33, -.043], [-.045, -.025]], .008, p.edge, .001);
-  profile(body, [[-.048, .02], [-.34, .02], [-.399, -.012], [-.31, -.004], [-.048, -.003]], .009, p.steel, .0005);
-  bevel(body, 0, -.006, .035, .040, .049, .165, p.polymer, .009);
-  for (let i = 0; i < 8; i++) bevel(body, 0, -.006, -.023 + i * .017, .044, .053, .003, p.black, .0005);
-  bevel(body, 0, -.005, -.053, .097, .077, .015, p.steel, .003);
-  cylinder(body, [0, -.006, .116], [0, -.006, .124], .024, .024, p.steel);
-  consolidate(body); return { grip: new THREE.Vector3(.01, -.026, .032), support: new THREE.Vector3(-.22, -.04, -.02), muzzle: new THREE.Vector3(0, 0, -.4) };
+  // The loft, fuller and ringed grip follow Riposte's procedural buildKnifeModel.
+  // Copyright (c) 2026 BenDBSS, MIT (licenses/riposte-MIT.txt).
+  p.edge.color.setHex(0xc3cbd2);
+  mesh(body, knifeBladeGeometry(), p.edge);
+  for (const x of [-.0024, .0024]) bevel(body, x, .0055, -.057, .0008, .0022, .073, p.steel, .0003);
+  bevel(body, 0, -.001, .004, .014, .062, .009, p.steel, .003);
+  cylinder(body, [0, -.002, .008], [0, -.002, .126], .016, .014, p.polymer);
+  for (let i = 0; i < 7; i++) {
+    const z = .014 + i * .017;
+    cylinder(body, [0, -.002, z], [0, -.002, z + .004], .017, .017, p.black);
+  }
+  cylinder(body, [0, -.002, .126], [0, -.002, .135], .015, .014, p.steel);
+  mesh(body, new THREE.TorusGeometry(.0065, .0017, 5, 12), p.steel, 0, -.002, .140).rotation.y = Math.PI / 2;
+  consolidate(body);
+  return {grip: new THREE.Vector3(0, -.002, .067), support: new THREE.Vector3(-.22, -.04, -.02), muzzle: new THREE.Vector3(0, -.0016, -.185)};
 }
 
 function bomb(root, p) {
@@ -389,7 +398,7 @@ function buildWeapon(id = 'p9', { viewmodel = true } = {}) {
     magazineGrip = parts.magazine.worldToLocal(new THREE.Box3().setFromObject(parts.magazine).getCenter(new THREE.Vector3()));
   }
   root.userData = { ...root.userData, ...parts, id, weapon, arms, viewmodel, ...(refinedP9?{visualVariant:'p9-firstperson-refined'}:{}), pump: weapon.userData.pump,
-    magazineHome: parts.magazine?.position.clone(), magazineGrip:parts.magazineGrip||magazineGrip, slideHome: parts.slide?.position.clone(), authored: parts.donorKey?'Adapted from Riposte, BenDBSS (MIT)':'Cartridge Strike original geometry' };
+    magazineHome: parts.magazine?.position.clone(), magazineGrip:parts.magazineGrip||magazineGrip, slideHome: parts.slide?.position.clone(), authored: (parts.donorKey || id==='knife')?'Adapted from Riposte, BenDBSS (MIT)':'Cartridge Strike original geometry' };
   if (viewmodel) fitPresentationHands(root);
   return root;
 }
@@ -646,19 +655,6 @@ function mechanisms(model, actor, time, shotAt) {
   return {progress,reloading,reach,shot,handAction,empty};
 }
 
-// Adapt the three presentation beats of Riposte 06c-models, KNIFE_STAB,
-// to the retained Cartridge blade and its existing first-person hand socket.
-function knifeSwing(model,phase,reducedMotion){
-  const start=.14,end=.46;
-  const wound=phase<start?smooth(phase/start):1-smooth((phase-start)/(end-start));
-  const sweep=phase<start?0:phase<end?smooth((phase-start)/(end-start)):1-smooth((phase-end)/(1-end));
-  const arc=Math.sin(Math.PI*clamp((phase-start)/(end-start),0,1));
-  const gain=reducedMotion?.6:1;
-  model.position.x+=(-.22*wound+.19*sweep)*gain;
-  model.position.y+=(.07*wound-.055*sweep)*gain;
-  model.position.z-=arc*.08*gain;
-  model.rotation.z+=(-.56*wound+.34*sweep)*gain;
-}
 export function animateWeapon(model, actor, time, dt, { reducedMotion = false, shotAt = -Infinity, switchAt = -Infinity, throwAt = -Infinity, swingAt = -Infinity, recoil = 0 } = {}) {
   const d = model.userData, { progress, reloading, reach, shot, handAction, empty } = mechanisms(model, actor, time, shotAt);
   const speed = clamp((actor.moving || 0) / 4.2), stride = (actor.distanceWalked || time * speed * 3) * 8;
@@ -681,17 +677,18 @@ export function animateWeapon(model, actor, time, dt, { reducedMotion = false, s
     model.position.z+=.09*pull-.16*cast;
     model.rotation.x+=.40*pull-.64*cast;model.rotation.z-=.19*pull;
   }
-  if (d.id==='knife'&&swingAge>=0&&swingAge<.42)knifeSwing(model,swingAge/.42,reducedMotion);
   if (actor.action) { model.position.y -= .12; model.rotation.x -= .25; }
   if (d.viewmodel) {
     const shell = d.id === 'shotgun';
     const hold = reloading ? (shell ? envelope(progress, 0, .095, .91, empty?.94:1) : envelope(progress, .015, .15, .78, .92)) : 0;
     const release = !shell && d.id !== 'bazooka' ? envelope(progress, .42, .46, .51, .56) : 0;
     poseViewHands(model, hold, handAction, shot, release, Math.max(throwing,pull));
+    if (d.id === 'knife') poseEquippedKnife(model, swingAge, reducedMotion);
     if (!d.presentationMotion) refitViewArms(model);
   }
   model.updateMatrixWorld(true);
-  return { muzzle: model.localToWorld(d.muzzle.clone()), reloading, pitchKick:-shot*.065 };
+  const muzzleFrame = d.id === 'knife' ? d.weapon : model;
+  return { muzzle: muzzleFrame.localToWorld(d.muzzle.clone()), reloading, pitchKick:-shot*.065 };
 }
 
 export function animateActor(model, actor, time, dt, { cameraYaw = 0, shotAt = -Infinity } = {}) {

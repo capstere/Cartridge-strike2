@@ -18,6 +18,7 @@ import { createRoomVisualPlan,buildRoomVisuals,roomMaterialOverride,createRoomFi
 import { buildCartridgeProps } from './cartridge-props.mjs';
 import { disposeCartridgeResources } from './cartridge-v11.mjs';
 import { CombatEffects } from './effects.mjs';
+import {rememberKnifeSwing, knifeSwingAt} from './knife-presentation.mjs';
 const boxGeo=new THREE.BoxGeometry(1,1,1),sphereGeo=new THREE.SphereGeometry(1,12,8),smokeGeo=new THREE.PlaneGeometry(2,2);
 // Inherited RGB arrays were authored for the old direct-output WebGL palette.
 // Treat those as sRGB exactly once. GLTF materials/textures retain loader semantics.
@@ -146,7 +147,40 @@ export class Renderer{
   return port;
  }
  resize(){this.surface?.measure('graphics');}
- events(events,game){this.combatEffects.handle(events,game);for(const e of events){if(e.type==='shot'||e.type==='knife'){const actor=this.actors.get(e.actorId);if(actor)actor.userData.shotAt=game.state.time;}if(e.type==='throw'&&e.actorId===game.player?.id)this.throwAt=game.state.time;if(e.type==='tracer'&&e.from&&e.to&&e.weapon!=='knife')this.tracerBatch.add(e.from,e.to,game.state.time);if(e.type==='shot'||e.type==='knife'){if(e.actorId===game.player?.id){this.recoil=.035;this.shotAt=game.state.time;if(e.weapon==='knife')this.swingAt=game.state.time;else this.muzzleUntil=e.suppressed?0:game.state.time+.055;}}if(['explosion','flash'].includes(e.type)&&Number.isFinite(e.x)){const blast=e.type!=='flash';for(let i=0;i<(blast?12:4);i++){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(blast?.44:.28,blast?.44:.28),new THREE.MeshBasicMaterial({map:this.muzzle.material.map,color:blast?0xffb06a:0xfff8de,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));const a=i*2.4,r=(i%3)*.12;mesh.position.set(e.x+Math.cos(a)*r,(e.y??1)+Math.sin(i)*r,e.z+Math.sin(a)*r);this.scene.add(mesh);this.effects.push({mesh,until:game.state.time+(blast?.28:.11),start:game.state.time,billboard:true,origin:mesh.position.clone(),velocity:new THREE.Vector3(Math.cos(a)*2.2,1+Math.sin(i)*1.5,Math.sin(a)*2.2)});}}}}
+ events(events,game){
+  this.combatEffects.handle(events,game);
+  for(const e of events){
+    const local=e.actorId===game.player?.id;
+    if(e.type==='kill'||e.type==='respawn'||(e.type==='switch'&&e.weapon!=='knife')){
+      const model=this.actors.get(e.actorId);
+      if(model)model.userData.knifeSwing=null;
+      if(local)this.knifeSwing=null;
+    }
+    if(e.type==='shot'||e.type==='knife'){
+      const model=this.actors.get(e.actorId);
+      if(e.weapon==='knife'){
+        const source=local?game.player:game.state.actors.find(actor=>actor.id===e.actorId);
+        if(model)rememberKnifeSwing(model.userData,e,source,game.state.time);
+        if(local){rememberKnifeSwing(this,e,source,game.state.time);this.muzzleUntil=0;}
+      }else{
+        if(model)model.userData.shotAt=game.state.time;
+        if(local){this.recoil=.035;this.shotAt=game.state.time;this.muzzleUntil=e.suppressed?0:game.state.time+.055;}
+      }
+    }
+    if(e.type==='throw'&&local)this.throwAt=game.state.time;
+    if(e.type==='tracer'&&e.from&&e.to&&e.weapon!=='knife')this.tracerBatch.add(e.from,e.to,game.state.time);
+    if(['explosion','flash'].includes(e.type)&&Number.isFinite(e.x)){
+      const blast=e.type!=='flash';
+      for(let i=0;i<(blast?12:4);i++){
+        const mesh=new THREE.Mesh(new THREE.PlaneGeometry(blast?.44:.28,blast?.44:.28),new THREE.MeshBasicMaterial({map:this.muzzle.material.map,color:blast?0xffb06a:0xfff8de,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+        const a=i*2.4,r=(i%3)*.12;
+        mesh.position.set(e.x+Math.cos(a)*r,(e.y??1)+Math.sin(i)*r,e.z+Math.sin(a)*r);
+        this.scene.add(mesh);
+        this.effects.push({mesh,until:game.state.time+(blast?.28:.11),start:game.state.time,billboard:true,origin:mesh.position.clone(),velocity:new THREE.Vector3(Math.cos(a)*2.2,1+Math.sin(i)*1.5,Math.sin(a)*2.2)});
+      }
+    }
+  }
+ }
 
  render(game,viewActor,dt){const s=game.state,p=viewActor||game.player||this.world.anchors.analysts[0],h=p.height||1.72,t=s.time;this.viewActorId=p.id;const eye=h-.12,bob=this.settings.reducedMotion?0:Math.sin(p.rushing?(p.distanceWalked||0)*8.8:t*11)*(p.moving?(p.rushing?.023:.018):0)*(1-(p.aimAmount||0)*.9);this.camera.position.set(p.x,p.y+eye+bob,p.z);this.camera.rotation.set(p.pitch||0,p.yaw||0,0);this.camera.updateMatrixWorld();
  this.actorFrustum.setFromProjectionMatrix(this.actorProjection.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse));this.stats.posedActors=0;this.stats.culledActors=0;
@@ -181,7 +215,7 @@ export class Renderer{
   if(dead){model.visible=this.corpsePose(model,a,corpseTime);continue;}
   model.userData.fall=null;model.position.set(a.x,a.y||0,a.z);model.rotation.set(0,a.yaw||0,0);
   const previousWeapon=model.userData.weaponModel;
-  animateActor(model,a,t,dt,{cameraYaw:this.camera.rotation.y,distanceSquared:this.camera.position.distanceToSquared(model.position),shotAt:model.userData.shotAt??-Infinity});
+  animateActor(model,a,t,dt,{cameraYaw:this.camera.rotation.y,distanceSquared:this.camera.position.distanceToSquared(model.position),shotAt:model.userData.shotAt??-Infinity,swingAt:knifeSwingAt(model.userData,a)});
   if(previousWeapon!==model.userData.weaponModel)model.userData.weaponModel?.traverse(o=>{if(o.isMesh)o.castShadow=false;});
  }
  for(const g of s.grenades){let model=this.grenades.get(g.id);if(!model){model=createThrownCartridge(g,t);this.grenades.set(g.id,model);this.scene.add(model);}updateThrownCartridge(model,g,t);}for(const [id,m]of this.grenades)if(!s.grenades.some(g=>g.id===id)){this.disposeTransient(m);this.grenades.delete(id);}
@@ -225,7 +259,7 @@ export class Renderer{
    this.wallTarget=hit?Math.max(0,Math.min(1,(.62-hit.distance)/.35)):0;
  }
  this.wallAmount=(this.wallAmount||0)+((this.wallTarget||0)-(this.wallAmount||0))*(1-Math.exp(-14*dt));
- if(this.weaponModel){syncActorWeaponFittings(this.weaponModel,p);if(p.outfitId)setNetworkOutfit(p.id,p.outfitId);syncWeaponAppearance(this.weaponModel,privateCharacterAppearance(p.id,p.team,this.operatorViewProfiles));this.recoil*=Math.exp(-dt*18);const pose=animateWeapon(this.weaponModel,p,t,dt,{inspecting:Number.isFinite(this.inspectAt)&&t>=this.inspectAt&&t<this.inspectUntil,nearWall:this.wallAmount,reducedMotion:this.settings.reducedMotion,recoil:this.recoil,shotAt:this.shotAt??-Infinity,switchAt:this.switchAt,throwAt:this.throwAt??-Infinity,swingAt:this.swingAt??-Infinity});this.weaponModel.visible=p.alive!==false&&s.phase!=='menu'&&!(p.weapon==='sniper'&&p.aimAmount>.92);this.muzzle.visible=this.weaponModel.visible&&t<(this.muzzleUntil||0);this.weaponModel.updateMatrixWorld(true);const muzzle=pose?.muzzle||this.weaponModel.userData.muzzle||new THREE.Vector3(0,.08,-.4);this.muzzle.position.copy(pose?.muzzle||this.weaponModel.localToWorld(muzzle.clone()));this.muzzle.rotation.z=t*83;}
+ if(this.weaponModel){syncActorWeaponFittings(this.weaponModel,p);if(p.outfitId)setNetworkOutfit(p.id,p.outfitId);syncWeaponAppearance(this.weaponModel,privateCharacterAppearance(p.id,p.team,this.operatorViewProfiles));this.recoil*=Math.exp(-dt*18);const pose=animateWeapon(this.weaponModel,p,t,dt,{inspecting:Number.isFinite(this.inspectAt)&&t>=this.inspectAt&&t<this.inspectUntil,nearWall:this.wallAmount,reducedMotion:this.settings.reducedMotion,recoil:this.recoil,shotAt:this.shotAt??-Infinity,switchAt:this.switchAt,throwAt:this.throwAt??-Infinity,swingAt:knifeSwingAt(this,p)});this.weaponModel.visible=p.alive!==false&&s.phase!=='menu'&&!(p.weapon==='sniper'&&p.aimAmount>.92);this.muzzle.visible=this.weaponModel.visible&&t<(this.muzzleUntil||0);this.weaponModel.updateMatrixWorld(true);const muzzle=pose?.muzzle||this.weaponModel.userData.muzzle||new THREE.Vector3(0,.08,-.4);this.muzzle.position.copy(pose?.muzzle||this.weaponModel.localToWorld(muzzle.clone()));this.muzzle.rotation.z=t*83;}
  this.updateLaser(p,s.phase);
  this.facilityScene?.update(this.camera);this.renderer.info.reset();this.renderer.autoClear=true;this.renderer.render(this.scene,this.camera);if(this.weaponModel?.visible){this.renderer.autoClear=false;this.renderer.clearDepth();this.renderer.render(this.viewScene,this.viewCamera);}this.stats.drawCalls=this.renderer.info.render.calls;this.stats.triangles=this.renderer.info.render.triangles;const now=performance.now();this.stats.fps=this.frameTimes.push(now-this.lastFrame);this.stats.resolutionScale=this.resScale;this.stats.pixelRatio=this.renderer.getPixelRatio();this.lastFrame=now;
  }
@@ -248,7 +282,7 @@ export class Renderer{
   this.laserDot.scale.setScalar(.006+hit.distance*.0017);
  }
  smokeOpacity(actor,smokes){let value=0;for(const sm of smokes){const d=Math.hypot(actor.x-sm.x,actor.z-sm.z);if(d<(sm.radius||3)&&this.world.segmentClear({x:actor.x,y:(actor.y||0)+1,z:actor.z},{x:sm.x,y:Math.max(.5,sm.y),z:sm.z},{vision:false}))value=Math.max(value,Math.min(.97,((sm.radius||3)-d)*.8));}return value;}
- resetTransient(){this.tracerBatch.clear();this.combatEffects.clear();this.effectTime=null;this.lightAt=-1;this.shadowAt=-Infinity;for(const model of this.actors.values()){model.userData.fall=null;model.rotation.set(0,0,0);}for(const f of this.effects)this.disposeTransient(f.mesh);this.effects=[];for(const map of [this.grenades,this.smokes,this.drops]){for(const m of map.values())this.disposeTransient(m);map.clear();}this.recoil=0;this.shotAt=-1;this.throwAt=-1;this.swingAt=-1;this.muzzleUntil=0;this.switchAt=-1;this.muzzle.visible=false;this.bombModel.visible=false;this.lastWeapon='';this.frameTimes.clear();this.lastFrame=performance.now();}
+ resetTransient(){this.tracerBatch.clear();this.combatEffects.clear();this.effectTime=null;this.lightAt=-1;this.shadowAt=-Infinity;for(const model of this.actors.values()){model.userData.fall=null;model.userData.knifeSwing=null;model.rotation.set(0,0,0);}for(const f of this.effects)this.disposeTransient(f.mesh);this.effects=[];for(const map of [this.grenades,this.smokes,this.drops]){for(const m of map.values())this.disposeTransient(m);map.clear();}this.recoil=0;this.shotAt=-1;this.throwAt=-1;this.knifeSwing=null;this.knifeResetAt=-Infinity;this.muzzleUntil=0;this.switchAt=-1;this.muzzle.visible=false;this.bombModel.visible=false;this.lastWeapon='';this.frameTimes.clear();this.lastFrame=performance.now();}
  disposeTransient(object){releaseWeaponFittings(object);this.scene.remove(object);if(object.isInstancedMesh)object.dispose();const mats=new Set(),geos=new Set();object.traverse(o=>{if(o.material&&!o.material.userData.sharedWeapon)mats.add(o.material);if(o.geometry&&!o.geometry.userData.sharedWeapon&&o.geometry!==boxGeo&&o.geometry!==sphereGeo&&o.geometry!==smokeGeo)geos.add(o.geometry);});for(const m of mats){if(m.map!==this.smokeMap&&m.map!==this.muzzle.material.map)m.map?.dispose();m.dispose();}for(const g of geos)g.dispose();}
  dispose(){
   // Built-in view finishes belong to this renderer, including retired outfits.

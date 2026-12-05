@@ -239,7 +239,7 @@ export async function prepareMatchFrames(owner,game,signal,onStage=()=>{}){
     // The view scene, equipped attachments and sidearm use the actual texture
     // upload and draw paths. Keep the flash program ready without firing a shot.
     const muzzle=owner.muzzle;
-    for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.weapon].filter(Boolean))){
+    for(const weapon of new Set([player.inventory?.pistol?.id,player.inventory?.primary?.id,player.inventory?.knife?.id,player.weapon].filter(Boolean))){
       pose({...player,weapon});
       const old=muzzle.visible;
       try{muzzle.visible=true;withDrawState(gpu,()=>owner.nativeRender(owner.viewScene,owner.viewCamera));}

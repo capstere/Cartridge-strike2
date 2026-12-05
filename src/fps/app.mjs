@@ -404,7 +404,9 @@ for(const control of document.querySelectorAll('[data-solo-rule]')){
 document.querySelector('[data-difficulty-note]').textContent=DIFFICULTIES[settings.difficulty].description;
 $('menu').addEventListener('cs-menu-screen',event=>{if(event.detail.screen==='options')settingsPanel('menu-settings');});
 settingsPanel('menu-settings');settingsPanel('pause-settings');syncKeyboardHelp();
-function clearInput(){grenadeButton.handle('cancel');bonusHud.root.hidden=true;keyboard.clear();gamepad.clear();fire=false;firePress=null;mobile.clear();tactical?.reset();grenadeAssist?.reset();focusHud?.reset();resetAutoAim();radioOpen=false;teamRadioOpen=false;teamRadioMenu.hidden=true;if($('radio-menu'))$('radio-menu').hidden=true;if(game?.player){game.player.fireHeld=false;game.player.interactHeld=false;game.player.action=null;}}
+function clearInput(){
+ if(renderer){renderer.knifeSwing=null;renderer.knifeResetAt=game?.state.time??-Infinity;}
+ grenadeButton.handle('cancel');bonusHud.root.hidden=true;keyboard.clear();gamepad.clear();fire=false;firePress=null;mobile.clear();tactical?.reset();grenadeAssist?.reset();focusHud?.reset();resetAutoAim();radioOpen=false;teamRadioOpen=false;teamRadioMenu.hidden=true;if($('radio-menu'))$('radio-menu').hidden=true;if(game?.player){game.player.fireHeld=false;game.player.interactHeld=false;game.player.action=null;}}
 function unlockMouse(){
  // Pause and shop can open between paints. Their buttons immediately take
  // ownership of the gesture that can reacquire the mouse.
